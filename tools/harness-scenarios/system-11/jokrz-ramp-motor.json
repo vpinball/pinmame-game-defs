@@ -1,0 +1,109 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Jokerz! power-up with three balls in the trough (11, 12, 13) and the centre ramp down (16 = 1, 15 = 0), Auto-Up (-6 = 1). When the ROM runs the ramp motor (15) the host steps the two ramp switches on a fixed schedule through up and down twice, starting 5 s after power-up: the run records at which switch change the ROM stops the motor. The schedule is a scripted stand-in for the mechanism, not a measurement of its travel time.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 16,
+      "state": 1
+    },
+    {
+      "switch": 59,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    15,
+    16
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "power-up: motor running with the ramp down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ramp leaves the down position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ramp reaches the up position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ramp leaves the up position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ramp reaches the down position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ramp leaves the down position again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ramp reaches the up position again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ramp leaves the up position again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ramp reaches the down position again"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "observe attract mode"
+    }
+  ]
+}

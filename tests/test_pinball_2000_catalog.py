@@ -137,6 +137,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# RollerCoaster Tycoon moved from partial to author_ready.
 		# So did Laser War (Data East).
 		# The X Files moved from partial to author_ready.
+		# Jokerz! moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
@@ -145,6 +146,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# Airborne moved from partial to author_ready.
 				# Six Million Dollar Man moved from partial to author_ready.
 				# Pinball Magic moved from partial to author_ready.
+		# Jokerz! moved from partial to author_ready.
 				"author_ready_count": 115,
 				"driver_count": 2981,
 				"game_count": 822,

@@ -1,0 +1,1490 @@
+{
+  "driver_ids": [
+    "jokrz_l6"
+  ],
+  "extractor": {
+    "id": "system11-service-evidence",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.jokerz.1988"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game <set> --rom-path <vpinmame-roms> --work-dir <run>/state --scenario <scenario> --output <run>/run.json. The initialization run starts from an empty state directory; every other run starts from a new one that holds only the NVRAM file the initialization wrote. Service scenarios set Manual-Down (-6 = 0), pulse Advance (-7) to enter the tests, set Auto-Up (-6 = 1) and pulse Advance until the test's title is displayed.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "jokrz_l6",
+    "observations": {
+      "named_output_addresses": {
+        "coil-01-outhole": 1,
+        "coil-01c-f-l-upr-l-jo": 25,
+        "coil-02-trough": 2,
+        "coil-02c-f-l-upr-l2-ke": 26,
+        "coil-03-b-l-drop-target": 3,
+        "coil-03c-f-l-upr-r2-r": 27,
+        "coil-04-b-r-drop-target": 4,
+        "coil-04c-f-l-upr-r-z": 28,
+        "coil-05-t-l-kicker": 5,
+        "coil-05c-f-l-dbl-yer-scr": 29,
+        "coil-06-t-l-drop-target": 6,
+        "coil-06c-f-l-t-l-d-t-top-jok": 30,
+        "coil-07-b-l-kicker": 7,
+        "coil-07c-f-l-b-l-d-t-mid-jok": 31,
+        "coil-08-knocker": 8,
+        "coil-08c-f-l-b-r-d-t-bot-jok": 32,
+        "coil-09-f-l-on-center-ramp": 9,
+        "coil-10-playfield-g-i": 10,
+        "coil-11-f-l-wheel": 11,
+        "coil-12-a-c-select": 12,
+        "coil-13-wheel-coil-b": 13,
+        "coil-14-wheel-coil-a": 14,
+        "coil-15-center-ramp": 15,
+        "coil-16-t-r-eject": 16,
+        "coil-17-left-jet": 17,
+        "coil-18-left-sling": 18,
+        "coil-19-right-jet": 19,
+        "coil-20-right-sling": 20,
+        "coil-21-bottom-jet": 21,
+        "coil-22-f-l-ramp-jackpot": 22,
+        "lamp-01-bonus-1k-left": 1,
+        "lamp-02-bonus-1k": 2,
+        "lamp-03-bonus-1k": 3,
+        "lamp-04-bonus-1k-right": 4,
+        "lamp-05-bonus-5k": 5,
+        "lamp-06-bonus-10k-b-l": 6,
+        "lamp-07-bonus-10k-b-r": 7,
+        "lamp-08-bonus-10k-t-l": 8,
+        "lamp-09-bonus-10k-t-r": 9,
+        "lamp-10-bonus-50k": 10,
+        "lamp-11-2x": 11,
+        "lamp-12-3x": 12,
+        "lamp-13-4x": 13,
+        "lamp-14-5x": 14,
+        "lamp-15-6x": 15,
+        "lamp-16-7x": 16,
+        "lamp-17-lane-b-of-bet": 17,
+        "lamp-18-lane-e-of-bet": 18,
+        "lamp-19-lane-t-of-bet": 19,
+        "lamp-20-left-outlane": 20,
+        "lamp-21-left-return": 21,
+        "lamp-22-right-return": 22,
+        "lamp-23-right-outlane": 23,
+        "lamp-24-double-scores": 24,
+        "lamp-25-b-l-drop-target": 25,
+        "lamp-26-b-r-drop-target": 26,
+        "lamp-27-t-l-drop-target": 27,
+        "lamp-28-upr-plyfld-ace": 28,
+        "lamp-29-upr-plyfld-king": 29,
+        "lamp-30-upr-plyfld-queen": 30,
+        "lamp-31-upr-plyfld-jack": 31,
+        "lamp-32-upr-plyfld-10": 32,
+        "lamp-33-spinner-3k": 33,
+        "lamp-34-draw-poker": 34,
+        "lamp-35-special": 35,
+        "lamp-36-1-bell": 36,
+        "lamp-37-2-bells": 37,
+        "lamp-38-3-bells": 38,
+        "lamp-39-4-bells": 39,
+        "lamp-40-5-bells": 40,
+        "lamp-41-hearts": 41,
+        "lamp-42-spades": 42,
+        "lamp-43-clubs": 43,
+        "lamp-44-diamonds": 44,
+        "lamp-45-left-ramp": 45,
+        "lamp-46-right-ramp": 46,
+        "lamp-47-left-jet-s-10k": 47,
+        "lamp-48-right-jet-s-10k": 48,
+        "lamp-49-jackpot": 49,
+        "lamp-50-deal-again": 50,
+        "lamp-51-upr-plyfld-ill-l": 51,
+        "lamp-52-upr-plyfld-ill": 52,
+        "lamp-53-upr-plyfld-ill": 53,
+        "lamp-54-upr-plyfld-ill": 54,
+        "lamp-55-upr-plyfld-ill": 55,
+        "lamp-56-upr-plyfld-ill-r": 56,
+        "lamp-57-backgls-0-5-mil": 57,
+        "lamp-58-backgls-1-0-mil": 58,
+        "lamp-59-backgls-1-5-mil": 59,
+        "lamp-60-backgls-2-0-mil": 60,
+        "lamp-61-backgls-2-5-mil": 61,
+        "lamp-62-backgls-3-0-mil": 62,
+        "lamp-63-backgls-3-5-mil": 63,
+        "lamp-64-backgls-4-0-mil": 64
+      },
+      "runs": {
+        "boot-baseline-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (3 times, last 2.16), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.22), 16 at 0.27 (2 times, last 2.07), 1 at 1.66, 7 at 1.78, 5 at 1.93; JOKERZ | ). On-times by address: 1: 1.66-1.78 s; 5: 1.93-2.07 s; 7: 1.78-1.92 s; 9: 0.27-0.32 s; 10: 0.27-0.32 s; 11: 0.27-0.32 s; 12: 0.27-0.32 s, 1.22-1.57 s, 2.16-end s; 13: 0.27-0.32 s; 14: 0.27-0.32 s; 15: 0.27-0.32 s, 1.22-end s; 16: 0.27-0.32 s, 2.07-2.19 s (observed to 27.04 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-drops-bottom-left-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 25 = 1, 26 = 1, 27 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (3 times, last 2.21), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.22), 16 at 0.27 (2 times, last 2.12), 1 at 1.68, 7 at 1.82, 5 at 1.97; ERZ | ). On-times by address: 1: 1.68-1.78 s; 5: 1.97-2.1 s; 7: 1.82-1.97 s; 9: 0.27-0.31 s; 10: 0.27-0.31 s; 11: 0.27-0.31 s; 12: 0.27-0.31 s, 1.22-1.59 s, 2.21-end s; 13: 0.27-0.31 s; 14: 0.27-0.31 s; 15: 0.27-0.31 s, 1.22-end s; 16: 0.27-0.31 s, 2.12-2.22 s (observed to 27.03 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-drops-bottom-right-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 36 = 1, 37 = 1, 38 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (3 times, last 2.21), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.23), 16 at 0.27 (2 times, last 2.12), 1 at 1.68, 7 at 1.84, 5 at 1.97; OKERZ | ). On-times by address: 1: 1.68-1.8 s; 5: 1.97-2.1 s; 7: 1.84-1.97 s; 9: 0.27-0.31 s; 10: 0.27-0.31 s; 11: 0.27-0.31 s; 12: 0.27-0.31 s, 1.23-1.6 s, 2.21-end s; 13: 0.27-0.31 s; 14: 0.27-0.31 s; 15: 0.27-0.31 s, 1.23-end s; 16: 0.27-0.31 s, 2.12-2.22 s (observed to 27.04 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-drops-top-left-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 41 = 1, 42 = 1, 43 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (3 times, last 2.21), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.21), 16 at 0.27 (2 times, last 2.12), 1 at 1.68, 7 at 1.83, 5 at 1.97; OKERZ | ). On-times by address: 1: 1.68-1.79 s; 5: 1.97-2.1 s; 7: 1.83-1.97 s; 9: 0.27-0.32 s; 10: 0.27-0.32 s; 11: 0.27-0.32 s; 12: 0.27-0.32 s, 1.21-1.6 s, 2.21-end s; 13: 0.27-0.32 s; 14: 0.27-0.32 s; 15: 0.27-0.32 s, 1.21-end s; 16: 0.27-0.32 s, 2.12-2.22 s (observed to 27.03 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-left-lock-1-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 45 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.02 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (16 times, last 26.17), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.23), 16 at 0.27 (2 times, last 1.99), 1 at 1.70, 5 at 1.84, 7 at 2.34 (13 times, last 26.00); ?O8HMMORE WITH | ). On-times by address: 1: 1.7-1.81 s; 5: 1.84-1.99 s; 7: 13 pulses from 2.34 to 26.0 s, 1.91-2.05 s apart; 9: 0.27-0.33 s; 10: 0.27-0.33 s; 11: 0.27-0.33 s; 12: 16 pulses from 0.27 to 26.17 s, 0.36-2.04 s apart; 13: 0.27-0.33 s; 14: 0.27-0.33 s; 15: 0.27-0.33 s, 1.23-end s; 16: 0.27-0.33 s, 1.99-2.13 s (observed to 27.05 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-left-lock-2-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 45 = 1, 46 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (16 times, last 26.07), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.22), 16 at 0.27 (2 times, last 1.99), 1 at 1.71, 5 at 1.86, 7 at 2.34 (13 times, last 25.90); MORE WITH JOKE | ). On-times by address: 1: 1.71-1.81 s; 5: 1.86-1.99 s; 7: 13 pulses from 2.34 to 25.9 s, 1.91-2.06 s apart; 9: 0.27-0.32 s; 10: 0.27-0.32 s; 11: 0.27-0.32 s; 12: 16 pulses from 0.27 to 26.07 s, 0.37-2.04 s apart; 13: 0.27-0.32 s; 14: 0.27-0.32 s; 15: 0.27-0.32 s, 1.22-end s; 16: 0.27-0.32 s, 1.99-2.13 s (observed to 27.05 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-outhole-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 10 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (15 times, last 26.65), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.24), 16 at 0.27 (2 times, last 2.12), 1 at 1.70 (13 times, last 26.48), 7 at 1.83, 5 at 1.99; WITH JOKERZ | ). On-times by address: 1: 13 pulses from 1.7 to 26.48 s, 1.96-2.18 s apart; 5: 1.99-2.08 s; 7: 1.83-1.95 s; 9: 0.27-0.31 s; 10: 0.27-0.31 s; 11: 0.27-0.31 s; 12: 15 pulses from 0.27 to 26.65 s, 0.97-2.2 s apart; 13: 0.27-0.31 s; 14: 0.27-0.31 s; 15: 0.27-0.31 s, 1.24-end s; 16: 0.27-0.31 s, 2.12-2.23 s (observed to 27.05 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-ramp-up-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 12 = 1, 13 = 1, 15 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (2 times, last 1.22), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.22), 16 at 0.27;  | ). On-times by address: 9: 0.27-0.32 s; 10: 0.27-0.32 s; 11: 0.27-0.32 s; 12: 0.27-0.32 s, 1.22-end s; 13: 0.27-0.32 s; 14: 0.27-0.32 s; 15: 0.27-0.32 s, 1.22-23.49 s; 16: 0.27-0.32 s (observed to 27.05 s).",
+          "solenoid_addresses_seen": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-shooter-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 14 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.28, 10 at 0.28, 11 at 0.28, 12 at 0.28 (3 times, last 2.23), 13 at 0.28, 14 at 0.28, 15 at 0.28 (2 times, last 1.25), 16 at 0.28 (2 times, last 2.14), 1 at 1.70, 7 at 1.85, 5 at 1.98; J????Z | ). On-times by address: 1: 1.7-1.82 s; 5: 1.98-2.11 s; 7: 1.85-1.98 s; 9: 0.28-0.32 s; 10: 0.28-0.32 s; 11: 0.28-0.32 s; 12: 0.28-0.32 s, 1.25-1.62 s, 2.23-end s; 13: 0.28-0.32 s; 14: 0.28-0.32 s; 15: 0.28-0.32 s, 1.25-end s; 16: 0.28-0.32 s, 2.14-2.24 s (observed to 27.04 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-top-left-kicker-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 44 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.07 s: 9 at 0.32, 10 at 0.32, 11 at 0.32, 12 at 0.32 (15 times, last 25.67), 13 at 0.32, 14 at 0.32, 15 at 0.32 (2 times, last 1.28), 16 at 0.32 (2 times, last 2.06), 1 at 1.78, 7 at 1.93, 5 at 2.15 (13 times, last 25.49); MUCH MORE WITH | ). On-times by address: 1: 1.78-1.88 s; 5: 13 pulses from 2.15 to 25.49 s, 1.86-2.02 s apart; 7: 1.93-2.05 s; 9: 0.32-0.38 s; 10: 0.32-0.38 s; 11: 0.32-0.38 s; 12: 15 pulses from 0.32 to 25.67 s, 0.96-2.02 s apart; 13: 0.32-0.38 s; 14: 0.32-0.38 s; 15: 0.32-0.38 s, 1.28-end s; 16: 0.32-0.38 s, 2.06-2.2 s (observed to 27.11 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-top-right-eject-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 16 = 1, 47 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (3 times, last 2.18), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.21), 16 at 0.27 (15 times, last 26.70), 1 at 1.69, 7 at 1.83, 5 at 1.98; AND SO MUCH MORE | ). On-times by address: 1: 1.69-1.8 s; 5: 1.98-2.1 s; 7: 1.83-1.98 s; 9: 0.27-0.31 s; 10: 0.27-0.31 s; 11: 0.27-0.31 s; 12: 0.27-0.31 s, 1.21-1.58 s, 2.18-end s; 13: 0.27-0.31 s; 14: 0.27-0.31 s; 15: 0.27-0.31 s, 1.21-end s; 16: 15 pulses from 0.27 to 26.7 s, 1.8-1.97 s apart (observed to 27.06 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-trough-ramp-down-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 12 = 1, 13 = 1, 16 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe power-up and attract mode (0.0-27.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (2 times, last 1.24), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.24), 16 at 0.27;  | ). On-times by address: 9: 0.27-0.32 s; 10: 0.27-0.32 s; 11: 0.27-0.32 s; 12: 0.27-0.32 s, 1.24-end s; 13: 0.27-0.32 s; 14: 0.27-0.32 s; 15: 0.27-0.32 s, 1.24-23.27 s; 16: 0.27-0.32 s (observed to 27.05 s).",
+          "solenoid_addresses_seen": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "c-side-test-l6": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 9,
+              "matched_text": "C-SIDE"
+            }
+          ],
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Steps (window; outputs that rose, with their times in seconds; display at the end): stabilize initialized ROM (0.0-10.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (3 times, last 2.15), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.22), 16 at 0.27 (2 times, last 2.06), 1 at 1.66, 7 at 1.79, 5 at 1.94; HIGHEST SCORES | ); manual down (10.01-10.31 s: none; HIGHEST SCORES | ); enter diagnostic tests (10.31-12.51 s: 23 at 10.44; MUSIC OFF | OO OO); auto up (12.51-12.81 s: none; MUSIC OFF | OO OO); locate C-SIDE TEST (12.81-34.62 s: 1 at 25.61, 13 at 34.15, 14 at 34.16; C-SIDE SW. TEST | O9); observe the relay alternating (34.62-54.62 s: 12 at 35.79 (5 times, last 51.60); SELECTED A-SIDE | O9). On-times by address: 1: 1.66-1.79 s, 25.61-25.75 s; 5: 1.94-2.06 s; 7: 1.79-1.91 s; 9: 0.27-0.31 s; 10: 0.27-0.31 s; 11: 0.27-0.31 s; 12: 8 pulses from 0.27 to 51.6 s, 0.93-33.64 s apart; 13: 0.27-0.31 s, 34.15-end s; 14: 0.27-0.31 s, 34.16-end s; 15: 0.27-0.31 s, 1.22-10.45 s; 16: 0.27-0.31 s, 2.06-2.18 s; 23: 10.44-end s (observed to 54.66 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            23
+          ]
+        },
+        "coil-test-l6": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 5,
+              "matched_text": "COIL"
+            }
+          ],
+          "limitation": "A pulsed address is ROM activity, not proof that a load is fitted.",
+          "note": "Coil Test, 30 pulses a cycle. Address = display: 1 = OUTHOLE | OS O1 'A' SIDE; 25 = F.L. UPR. L. /JO | OS O1 'C' SIDE; 2 = TROUGH | OS O2 'A' SIDE; 26 = F.L. UPR. L2./KE | OS O2 'C' SIDE; 3 = B.L. DROP TARGET | OS O3 'A' SIDE; 27 = F.L. UPR. R2./R | OS O3 'C' SIDE; 4 = B.R. DROP TARGET | OS O4 'A' SIDE; 28 = F.L. UPR. R. /Z | OS O4 'C' SIDE; 5 = T.L. KICKER | OS OS 'A' SIDE; 29 = F.L. DBL. YER SCR. | OS OS 'C' SIDE; 6 = T.L. DROP TARGET | OS O6 'A' SIDE; 30 = F.L. T.L. D.T./TOP JOK | OS O6 'C' SIDE; 7 = B.L. KICKER | OS O7 'A' SIDE; 31 = F.L. B.L. D.T./MID JOK | OS O7 'C' SIDE; 8 = KNOCKER | OS O8 'A' SIDE; 32 = F.L. B.R. D.T./BOT JOK | OS O8 'C' SIDE; 9 = F.L.ON CENTER RAMP | OS O9; 10 = PLAYFIELD G.I. | OS 1O; 11 = F.L. WHEEL | OS 11; 12 = A/C SELECT | OS 12; 13 = WHEEL COIL B | OS 13; 14 = WHEEL COIL A | OS 14; 15 = CENTER RAMP | OS 1S; 16 = T.R. EJECT | OS 16; 17 = LEFT JET | OS 17; 18 = LEFT SLING | OS 18; 19 = RIGHT JET | OS 19; 20 = RIGHT SLING | OS 2O; 21 = BOTTOM JET | OS 21; 22 = F.L. RAMP/JACKPOT | OS 22. Steps 01-08 pulse address n with the A/C select relay (12) off and then n + 24 with it on.",
+          "ordered_solenoid_on_sequence": [
+            1,
+            25,
+            2,
+            26,
+            3,
+            27,
+            4,
+            28,
+            5,
+            29,
+            6,
+            30,
+            7,
+            31,
+            8,
+            32,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        "gameplay-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "named_action_observations": [
+            {
+              "host_stimulus_switch_addresses": [
+                60
+              ],
+              "input_address": 60,
+              "input_kind": "switch",
+              "label": "left jet bumper (60)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                17
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                61
+              ],
+              "input_address": 61,
+              "input_kind": "switch",
+              "label": "right jet bumper (61)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                19
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                62
+              ],
+              "input_address": 62,
+              "input_kind": "switch",
+              "label": "lower jet bumper (62)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                21
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                63
+              ],
+              "input_address": 63,
+              "input_kind": "switch",
+              "label": "left kicker (63)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                18,
+                25,
+                26,
+                27,
+                28
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                64
+              ],
+              "input_address": 64,
+              "input_kind": "switch",
+              "label": "right kicker (64)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                20,
+                25,
+                26,
+                27,
+                28
+              ]
+            }
+          ],
+          "note": "Held from power-up: -6 = 1, 11 = 1, 12 = 1, 13 = 1, 15 = 0, 16 = 1, 59 = 0. Steps (window; outputs that rose, with their times in seconds; display at the end): attract mode, ramp motor search (0.0-14.01 s: 9 at 0.26, 10 at 0.26, 11 at 0.26, 12 at 0.26 (2 times, last 1.23), 13 at 0.26, 14 at 0.26, 15 at 0.26 (2 times, last 1.23), 16 at 0.26; 3) PF OO?.OOO | 4) CP SO?.OOO); left coin (14.01-15.63 s: 10 at 14.83; CREDITS 1 | ); left coin (15.63-17.25 s: none; CREDITS 2 | ); Credit button raises game-on (23) (17.25-18.4 s: 23 at 17.33, 11 at 17.51 (3 times, last 18.07), 2 at 17.63, 12 at 17.74, 28 at 17.83, 25 at 17.84, 26 at 17.84, 27 at 17.84; JACKPOT VALUE | ?.SO?.OOO); ball release (2) serves the first ball (18.4-19.93 s: 11 at 18.58 (2 times, last 18.82), 2 at 19.93; JACKPOT VALUE | ?.SO?.OOO); trough switch 13 opens (19.93-20.33 s: 12 at 20.02, 25 at 20.11, 26 at 20.11, 27 at 20.11, 28 at 20.11; JACKPOT VALUE | ?.SO?.OOO); ball in the shooter lane (14) (20.33-22.34 s: none; OO | BALL 1); ball plunged (22.34-23.14 s: 32 at 22.44 (2 times, last 22.91), 9 at 22.47 (2 times, last 22.97), 27 at 22.50 (2 times, last 22.99), 26 at 22.53 (2 times, last 23.03), 30 at 22.55 (2 times, last 23.06), 25 at 22.61 (2 times, last 23.11), 31 at 22.62, 28 at 22.94; / / \\ \\ | \\ \\ / /); upper playfield lane 28 (23.14-24.76 s: 31 at 23.14, 32 at 23.29; 1?UUU | BALL 1); BET lane B (17) (24.76-26.38 s: none; ????? | BALL 1); BET lane E (18) (26.38-28.0 s: none; .. | BALL 1); BET lane T (19) (28.0-29.62 s: 32 at 28.15 (5 times, last 29.25), 9 at 28.16 (4 times, last 29.07), 25 at 28.16 (4 times, last 29.27), 27 at 28.16 (5 times, last 29.30), 30 at 28.16 (5 times, last 29.21), 26 at 28.19 (5 times, last 29.21), 31 at 28.19 (4 times, last 29.16), 28 at 28.24 (4 times, last 29.12); ?? | ??); left jet bumper (60) (29.62-31.24 s: 17 at 29.64; ?? | ??); right jet bumper (61) (31.24-32.86 s: 19 at 31.24; 2X | 2X); lower jet bumper (62) (32.86-34.48 s: 21 at 32.86; 3?.OOO | BALL 1); left kicker (63) (34.48-36.1 s: 18 at 34.50, 25 at 34.59, 26 at 34.60, 27 at 34.68, 28 at 34.77;  | BALL 1); right kicker (64) (36.1-37.72 s: 20 at 36.11, 28 at 36.17, 27 at 36.20, 26 at 36.29, 25 at 36.37;  | BALL 1); 10 point top right (53) (37.72-39.35 s: none; .?... | BALL 1); 10 point bottom right (56) (39.35-40.97 s: none;  | BALL 1); spinner (48) (40.97-42.59 s: none; .? . | BALL 1); double score target (24) (42.59-44.21 s: none; ? . | BALL 1); left ramp (49) (44.21-45.83 s: 25 at 44.29 (3 times, last 45.23), 26 at 44.32 (3 times, last 45.31), 27 at 44.35 (4 times, last 45.79), 28 at 44.42 (4 times, last 45.73); MP VALU | VALU); upper playfield lane 29 (29) (45.83-47.45 s: none; RAMP /? UE 2SK | RAMP V? UE 2SK); right ramp (50) (47.45-49.07 s: 10 at 47.60, 28 at 47.60 (3 times, last 48.58), 32 at 47.60 (3 times, last 48.55), 9 at 47.63 (3 times, last 48.63), 27 at 47.66 (3 times, last 48.67), 26 at 47.67 (3 times, last 48.69), 30 at 47.71 (3 times, last 48.72), 25 at 47.75 (3 times, last 48.75), 31 at 47.78 (3 times, last 48.78); RAMP BONUS | 2SK); upper playfield lane 30 (30) (49.07-50.69 s: 32 at 49.08 (2 times, last 49.46), 28 at 49.25, 9 at 49.26, 27 at 49.31, 26 at 49.34, 30 at 49.37, 25 at 49.38, 31 at 49.41; 8?.64P BON | 2SK LL 1); bottom left target 25 down (50.69-51.69 s: none; 9?.64O | BALL 1); bottom left target 26 down (51.69-52.69 s: none; ?7?4? | BALL 1); bottom left target 27 down (52.69-52.69 s: none; ?7?4? | BALL 1); bottom left bank reset (3) (52.69-53.29 s: 3 at 53.28; 1?7??? | BALL 1); bottom left target 25 up again (53.29-53.49 s: 12 at 53.33; .,. . | BALL 1); bottom left target 26 up again (53.49-53.69 s: none; 12?.64O | BALL 1); bottom left target 27 up again (53.69-53.89 s: none; 12?.64O | BALL 1); bottom left bank standing (53.89-55.39 s: 3 at 54.07, 12 at 54.16; 12?.64O | BALL 1); bottom right target 36 down (55.39-56.39 s: none; 1???4? | BALL 1); bottom right target 37 down (56.39-57.39 s: none; 13?.64O | BALL 1); bottom right target 38 down (57.39-57.39 s: none; 13?.64O | BALL 1); bottom right bank reset (4) (57.39-57.98 s: 4 at 57.98; 16?.64O | BALL 1); bottom right target 36 up again (57.98-58.18 s: 12 at 58.02; 16?.64O | BALL 1); bottom right target 37 up again (58.18-58.38 s: none; ?????? | BALL 1); bottom right target 38 up again (58.38-58.58 s: none; ?????? | BALL 1); bottom right bank standing (58.58-60.08 s: 4 at 58.77, 12 at 58.87; ?????? | BALL 1); top left target 41 down (60.08-61.08 s: none; 17?.64O | BALL 1); top left target 42 down (61.08-62.09 s: none; ??? ? | BALL 1); top left target 43 down (62.09-62.09 s: none; ??? ? | BALL 1); top left bank reset (6) (62.09-62.66 s: 30 at 62.19 (2 times, last 62.33), 31 at 62.19 (2 times, last 62.33), 32 at 62.20 (2 times, last 62.33), 10 at 62.23, 6 at 62.66; MILLION IS LIT | 12 SECONDS LEFT); top left target 41 up again (62.66-62.86 s: 12 at 62.75; M L ION S I | 1 S CONDS E T); top left target 42 up again (62.86-63.06 s: none; MILLION IS LIT | 12 SECONDS LEFT); top left target 43 up again (63.06-63.26 s: 30 at 63.07, 31 at 63.07, 32 at 63.07, 10 at 63.10; I LIO I L T | 1 ECONDS L F); top left bank standing (63.26-64.76 s: 6 at 63.46, 12 at 63.56, 30 at 64.08, 31 at 64.08, 32 at 64.08; MILLION | 1O SECONDS LEFT); ball in the top left kicker (44) (64.76-64.76 s: none; MILLION | 1O SECONDS LEFT); top left kicker (5) fires (64.76-66.52 s: 10 at 64.89 (3 times, last 65.86), 30 at 64.89 (3 times, last 65.77), 31 at 64.89 (3 times, last 65.77), 32 at 64.89 (3 times, last 65.77), 9 at 65.02 (3 times, last 65.91), 5 at 66.51; SPOTTED A 1O | SPOTTED A 1O); ball leaves the top left kicker (66.52-68.02 s: 12 at 66.60, 30 at 66.82 (3 times, last 67.95), 31 at 66.82 (3 times, last 67.95), 32 at 66.82 (3 times, last 67.95); SPO1TED A 1O | SPOTTED A 1O); ball in the top right eject (47) (68.02-68.02 s: none; SPO1TED A 1O | SPOTTED A 1O); top right eject (16) fires (68.02-75.49 s: 30 at 68.51 (8 times, last 75.44), 31 at 68.51 (8 times, last 75.44), 32 at 68.51 (8 times, last 75.44), 13 at 68.66, 10 at 68.67 (2 times, last 74.46), 14 at 68.67, 11 at 68.71 (3 times, last 69.35), 9 at 71.54 (6 times, last 74.99), 25 at 71.66 (6 times, last 75.11), 28 at 71.66 (6 times, last 75.11), 26 at 71.74 (6 times, last 75.18), 27 at 71.74 (6 times, last 75.18), 16 at 75.49; 23?.64O MILLION | 7 SECONDS LEFT); ball leaves the top right eject (75.49-76.99 s: 30 at 75.59 (3 times, last 76.56), 31 at 75.59 (3 times, last 76.56), 32 at 75.59 (3 times, last 76.56); ?????? MILLION | 7 SECONDS LEFT); raise-ramp target (52) starts the ramp motor (15) (76.99-77.64 s: 10 at 77.09, 15 at 77.09, 22 at 77.09, 9 at 77.10 (2 times, last 77.62); RAISING ? | *ING RAMP); ramp moving up (77.64-78.64 s: 9 at 77.87 (5 times, last 78.60), 22 at 77.92 (3 times, last 78.53); RAISING RAMP | RAISING RAMP); ramp leaves the down position (78.64-80.15 s: 22 at 78.64 (13 times, last 80.14), 10 at 78.71, 9 at 78.72 (12 times, last 80.07); RAISING RAMP | RAISING RAMP); ramp reaches the up position (80.15-83.15 s: 9 at 80.22, 22 at 80.26 (10 times, last 83.00), 30 at 80.88 (11 times, last 83.03), 31 at 80.88 (11 times, last 83.03), 32 at 80.88 (11 times, last 83.03); 24?.64O MILLION | 2 SECONDS LEFT); one ball in the left lock (45) (83.15-83.15 s: none; 24?.64O MILLION | 2 SECONDS LEFT); ramp motor (15) runs after the lock (83.15-83.96 s: 30 at 83.18 (6 times, last 83.78), 31 at 83.18 (6 times, last 83.78), 32 at 83.18 (6 times, last 83.78), 22 at 83.24 (3 times, last 83.72), 15 at 83.95; 24?.64O MILLION | 2 SECONDS LEFT); ramp moving down (83.96-84.96 s: 10 at 83.97 (2 times, last 84.91), 9 at 84.01 (2 times, last 84.21), 25 at 84.01 (2 times, last 84.37), 27 at 84.01 (3 times, last 84.37), 31 at 84.01 (3 times, last 84.37), 26 at 84.02, 28 at 84.02, 30 at 84.02, 32 at 84.02 (2 times, last 84.09), 29 at 84.46; LK?? H ?HL | ?KF? A ?A?); ramp leaves the up position (84.96-86.46 s: 2 at 85.05, 12 at 85.12, 25 at 85.43, 26 at 85.43, 27 at 85.43, 28 at 85.43, 32 at 85.44 (9 times, last 86.45), 30 at 85.47 (9 times, last 86.45), 31 at 85.47 (9 times, last 86.45); ??LK?? H ?HL? | '??KF? A ?A??); ramp reaches the down position (86.46-88.46 s: 30 at 86.59 (13 times, last 88.34), 31 at 86.59 (13 times, last 88.34), 32 at 86.59 (13 times, last 88.34), 2 at 87.33, 12 at 87.42, 25 at 87.51, 26 at 87.51, 27 at 87.51, 28 at 87.51; ?????? MILLION | 2 SECONDS LEFT); ball release (2) serves the second ball (88.46-89.62 s: 30 at 88.47 (9 times, last 89.48), 31 at 88.47 (9 times, last 89.48), 32 at 88.47 (9 times, last 89.48), 2 at 89.61; 26?.64O MILLION | 2 SECONDS LEFT); trough switch 12 opens (89.62-90.02 s: 12 at 89.71, 25 at 89.80, 26 at 89.80, 27 at 89.80, 28 at 89.80, 30 at 89.85 (2 times, last 89.97), 31 at 89.85 (2 times, last 89.97), 32 at 89.85 (2 times, last 89.97); 26?.64O MILLION | 2 SECONDS LEFT); ball in the shooter lane (14) (90.02-92.02 s: 30 at 90.09 (16 times, last 91.96), 31 at 90.09 (16 times, last 91.96), 32 at 90.09 (16 times, last 91.96); 26?.64O MILLION | 2 SECONDS LEFT); ball plunged (92.02-92.82 s: 32 at 92.09 (2 times, last 92.58), 9 at 92.14 (2 times, last 92.65), 27 at 92.17 (2 times, last 92.67), 26 at 92.18 (2 times, last 92.70), 30 at 92.23 (2 times, last 92.73), 25 at 92.26 (2 times, last 92.74), 31 at 92.29 (2 times, last 92.78), 28 at 92.61; / / \\ \\ | \\ \\ / /); BET lane B (17) (92.82-94.44 s: 30 at 92.95 (11 times, last 94.22), 31 at 92.95 (11 times, last 94.22), 32 at 92.95 (11 times, last 94.22); 27?.64O MILLION | O SECONDS LEFT); raise-ramp target (52) starts the ramp motor (15) again (94.44-95.59 s: 10 at 94.55, 15 at 94.55, 22 at 94.55, 9 at 94.56 (3 times, last 95.52); RAISING RAMP | RAISING RAMP); ramp leaves the down position (95.59-97.09 s: 22 at 95.63 (11 times, last 96.98), 9 at 95.81 (11 times, last 97.06); RAISING RAMP | RAISING RAMP); ramp reaches the up position (97.09-100.09 s: 22 at 97.13, 9 at 97.19, 31 at 97.75, 32 at 97.75, 30 at 97.77;  | BALL 1); second ball in the left lock (46) (100.09-100.09 s: none;  | BALL 1); left lock kicker (7) fires (100.09-103.2 s: 30 at 100.11 (7 times, last 101.70), 22 at 100.57 (6 times, last 102.92), 9 at 100.92 (4 times, last 102.69), 25 at 101.00, 27 at 101.00, 31 at 101.00, 26 at 101.01 (8 times, last 101.82), 28 at 101.01 (6 times, last 101.70), 32 at 101.01 (5 times, last 101.57), 7 at 103.19; 3O?.64O ??---?? | ??---?? ??---??); first ball leaves the lock (103.2-103.5 s: 12 at 103.28, 22 at 103.39; 3O?.64O ?H---H? | ?H---H? ??---H?); lock empty (103.5-105.5 s: 9 at 103.63 (4 times, last 105.03), 22 at 103.85 (4 times, last 105.27); 3O?.64O ??---?? | ??---?? ??---??); two-ball play (105.5-111.5 s: 9 at 105.51 (13 times, last 111.10), 22 at 105.74 (13 times, last 111.34); 3O?.64O ??---?? | ??---?? ??---??); ball drains into the outhole (10) (111.5-111.5 s: none; 3O?.64O ??---?? | ??---?? ??---??); outhole kicker (1) (111.5-112.1 s: 9 at 111.56, 22 at 111.79, 1 at 112.09; 3O?.64O ?--?--? | ?--?--? ?--?--?); ball leaves the outhole (112.1-112.4 s: 12 at 112.20, 22 at 112.27; 3O?.64O ?--H--? | ?--H--? ?--H--?); ball in the trough (12) (112.4-115.4 s: 9 at 112.51 (6 times, last 113.65), 22 at 112.74, 15 at 113.08, 10 at 113.11, 31 at 113.13 (4 times, last 113.96), 32 at 113.13 (3 times, last 113.40), 11 at 113.81 (4 times, last 114.81); 3O?.64O | BALL 1); left outlane (20) (115.4-117.02 s: 10 at 115.48, 9 at 115.49 (7 times, last 116.81), 25 at 115.49 (7 times, last 116.96), 26 at 115.49 (7 times, last 116.99), 27 at 115.49 (7 times, last 116.75), 28 at 115.49 (7 times, last 116.77), 30 at 115.49 (7 times, last 116.83), 31 at 115.49 (7 times, last 116.81), 32 at 115.49 (7 times, last 116.77); ????4? | BALL 1); last ball drains into the outhole (10) (117.02-117.02 s: none; ????4? | BALL 1); outhole kicker (1) (117.02-117.61 s: 27 at 117.05, 28 at 117.07, 32 at 117.08, 9 at 117.11, 31 at 117.16, 30 at 117.19, 25 at 117.47, 1 at 117.61; 32?.64O | BALL 1); ball leaves the outhole (117.61-117.91 s: 12 at 117.72, 9 at 117.81, 28 at 117.81, 30 at 117.81, 31 at 117.81, 32 at 117.81; ?????? | BALL 1); ball in the trough (13) (117.91-118.91 s: none; ..?. . | BALL 1); ball release (2) serves ball 2 (118.91-124.54 s: 2 at 124.54; DEAL AGAIN | ); trough switch 13 opens (124.54-124.94 s: 12 at 124.63, 25 at 124.72, 26 at 124.72, 27 at 124.72, 28 at 124.72; DEAL AGAIN | ); ball in the shooter lane (14) (124.94-126.94 s: none; DEAL AGAIN | ); ball plunged (126.94-127.74 s: 32 at 127.01 (2 times, last 127.50), 28 at 127.03 (2 times, last 127.53), 9 at 127.06 (2 times, last 127.57), 27 at 127.09 (2 times, last 127.59), 26 at 127.13 (2 times, last 127.62), 30 at 127.15 (2 times, last 127.65), 25 at 127.18 (2 times, last 127.68), 31 at 127.21 (2 times, last 127.71); / / \\ \\ | \\ \\ / /); left return lane (21) (127.74-129.36 s: none; 41?64O | BALL 1); right return lane (22) (129.36-130.98 s: none; 41?.64O | BALL 1); right outlane (23) (130.98-132.6 s: 10 at 131.06, 25 at 131.07 (7 times, last 132.57), 26 at 131.07 (7 times, last 132.58), 27 at 131.07 (6 times, last 132.33), 28 at 131.07 (7 times, last 132.36), 9 at 131.09 (6 times, last 132.40), 30 at 131.09 (8 times, last 132.43), 31 at 131.09 (7 times, last 132.40), 32 at 131.09 (6 times, last 132.37); ????4? | BALL 1); playfield tilt (9) (132.6-133.72 s: none; TILT TILT | ); plumb bob tilt (1) (133.72-134.85 s: none; TILT TILT | ); plumb bob tilt (1) (134.85-135.97 s: none; TILT TILT | ); plumb bob tilt (1) (135.97-139.09 s: none; TILT TILT | ); ball drains into the outhole (10) (139.09-139.09 s: none; TILT TILT | ); end of ball (139.09-154.09 s: 1 at 139.70 (8 times, last 153.74), 12 at 139.79 (8 times, last 153.90); TILT TILT | ). On-times by address: 1: 10 pulses from 112.09 to 153.74 s, 1.96-22.09 s apart; 2: 6 pulses from 17.63 to 124.54 s, 2.28-65.12 s apart; 3: 53.28-53.36 s, 54.07-54.19 s; 4: 57.98-58.07 s, 58.77-58.88 s; 5: 66.51-66.63 s; 6: 62.66-62.77 s, 63.46-63.59 s; 7: 103.19-103.31 s; 9: 104 pulses from 0.26 to 132.4 s, 0.1-22.21 s apart; 10: 18 pulses from 0.26 to 131.06 s, 0.19-32.77 s apart; 11: 13 pulses from 0.26 to 114.81 s, 0.15-49.89 s apart; 12: 26 pulses from 0.26 to 153.9 s, 0.81-33.31 s apart; 13: 0.26-0.32 s, 68.66-69.49 s; 14: 0.26-0.32 s, 68.67-69.49 s; 15: 6 pulses from 0.26 to 113.08 s, 0.97-75.86 s apart; 16: 0.26-0.32 s, 75.49-75.62 s; 17: 29.64-29.79 s; 18: 34.5-34.63 s; 19: 31.24-31.41 s; 20: 36.11-36.28 s; 21: 32.86-33.02 s; 22: 70 pulses from 77.09 to 112.74 s, 0.1-10.83 s apart; 23: 17.33-132.66 s; 25: 49 pulses from 17.84 to 132.57 s, 0.11-22.28 s apart; 26: 55 pulses from 17.84 to 132.58 s, 0.04-22.4 s apart; 27: 51 pulses from 17.84 to 132.33 s, 0.12-22.43 s apart; 28: 53 pulses from 17.83 to 132.36 s, 0.11-22.41 s apart; 29: 84.46-84.9 s; 30: 139 pulses from 22.55 to 132.43 s, 0.09-18.5 s apart; 31: 137 pulses from 22.62 to 132.4 s, 0.09-18.62 s apart; 32: 141 pulses from 22.44 to 132.37 s, 0.07-18.35 s apart (observed to 154.12 s).",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        "ramp-motor-l6": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 12 = 1, 13 = 1, 15 = 0, 16 = 1, 59 = 0. Steps (window; outputs that rose, with their times in seconds; display at the end): power-up: motor running with the ramp down (0.0-7.01 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (2 times, last 1.23), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.23), 16 at 0.27; OO | ); ramp leaves the down position (7.01-8.51 s: none; OO | ); ramp reaches the up position (8.51-11.01 s: none; 1) BSO ?.OO?.OOO | 2) PVA ?.SO?.OOO); ramp leaves the up position (11.01-12.52 s: none; 1) BSO ?.OO?.OOO | 2) PVA ?.SO?.OOO); ramp reaches the down position (12.52-15.02 s: none; 3) PFZ ?.OO?.OOO | 4) CPG ?.SO?.OOO); ramp leaves the down position again (15.02-16.52 s: none; 3) PFZ ?.OO?.OOO | 4) CPG ?.SO?.OOO); ramp reaches the up position again (16.52-19.02 s: none; CREDITS O | ); ramp leaves the up position again (19.02-20.52 s: 15 at 19.52; DOUBLE YER SCORE | ); ramp reaches the down position again (20.52-23.02 s: none; AND SO MUCH MORE | ); observe attract mode (23.02-31.02 s: none; OO | ). On-times by address: 9: 0.27-0.32 s; 10: 0.27-0.32 s; 11: 0.27-0.32 s; 12: 0.27-0.32 s, 1.23-end s; 13: 0.27-0.32 s; 14: 0.27-0.32 s; 15: 0.27-0.32 s, 1.23-16.62 s, 19.52-20.99 s; 16: 0.27-0.32 s (observed to 31.04 s).",
+          "solenoid_addresses_seen": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "single-lamps-l6": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 4,
+              "matched_text": "SINGLE"
+            }
+          ],
+          "note": "Single Lamps: each Credit press (3) steps the designator, and designator n blinks public lamp n alone for every n from 1 to 64. Lamp = display: 1 = BONUS 1K (LEFT) | O4 O1; 2 = BONUS 1K | O4 O2; 3 = BONUS 1K | O4 O3; 4 = BONUS 1K (RIGHT) | O4 O4; 5 = BONUS SK | O4 OS; 6 = BONUS 1OK (B.L.) | O4 O6; 7 = BONUS 1OK (B.R.) | O4 O7; 8 = BONUS 1OK (T.L.) | O4 O8; 9 = BONUS 1OK (T.R.) | O4 O9; 10 = BONUS SOK | O4 1O; 11 = 2X | O4 11; 12 = 3X | O4 12; 13 = 4X | O4 13; 14 = SX | O4 14; 15 = 6X | O4 1S; 16 = 7X | O4 16; 17 = LANE \"B\" OF BET | O4 17; 18 = LANE \"E\" OF BET | O4 18; 19 = LANE \"T\" OF BET | O4 19; 20 = LEFT OUTLANE | O4 2O; 21 = LEFT RETURN | O4 21; 22 = RIGHT RETURN | O4 22; 23 = RIGHT OUTLANE | O4 23; 24 = DOUBLE SCORES | O4 24; 25 = B.L. DROP TARGET | O4 2S; 26 = B.R. DROP TARGET | O4 26; 27 = T.L. DROP TARGET | O4 27; 28 = UPR. PLYFLD. ACE | O4 28; 29 = UPR. PLYFLD. KING | O4 29; 30 = UPR. PLYFLD. QUEEN | O4 3O; 31 = UPR. PLYFLD. JACK | O4 31; 32 = UPR. PLYFLD. 1O | O4 32; 33 = SPINNER 3K | O4 33; 34 = DRAW POKER | O4 34; 35 = SPECIAL | O4 3S; 36 = 1 BELL | O4 36; 37 = 2 BELLS | O4 37; 38 = 3 BELLS | O4 38; 39 = 4 BELLS | O4 39; 40 = S BELLS | O4 4O; 41 = HEARTS | O4 41; 42 = SPADES | O4 42; 43 = CLUBS | O4 43; 44 = DIAMONDS | O4 44; 45 = LEFT RAMP | O4 4S; 46 = RIGHT RAMP | O4 46; 47 = LEFT JET'S 1OK | O4 47; 48 = RIGHT JET'S 1OK | O4 48; 49 = JACKPOT | O4 49; 50 = DEAL AGAIN | O4 SO; 51 = UPR. PLYFLD. ILL. L | O4 S1; 52 = UPR. PLYFLD. ILL. | O4 S2; 53 = UPR. PLYFLD. ILL. | O4 S3; 54 = UPR. PLYFLD. ILL. | O4 S4; 55 = UPR. PLYFLD. ILL. | O4 SS; 56 = UPR. PLYFLD. ILL. R | O4 S6; 57 = BACKGLS. O.S MIL. | O4 S7; 58 = BACKGLS. 1.O MIL. | O4 S8; 59 = BACKGLS. 1.S MIL. | O4 S9; 60 = BACKGLS. 2.O MIL. | O4 6O; 61 = BACKGLS. 2.S MIL. | O4 61; 62 = BACKGLS. 3.O MIL. | O4 62; 63 = BACKGLS. 3.S MIL. | O4 63; 64 = BACKGLS. 4.O MIL. | O4 64.",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            23
+          ]
+        },
+        "switch-levels-l6": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 6,
+              "matched_text": "LEVELS"
+            }
+          ],
+          "limitation": "A name shown while public n is held at 1 means that the ROM reads that address as active at 1.",
+          "note": "Switch Levels: each public address 1-64 and 81-88 held at 1 alone for 1.5 s. Address = display while held: 1 = PLUMB TILT | O6 O1; 2 = A/C RELAY C-SIDE | O6 O2; 3 = CREDIT BUTTON | O6 O3; 4 = RIGHT COIN SW. | O6 O4; 5 = CENTER COIN SW. | O6 OS; 6 = LEFT COIN SW. | O6 O6; 7 = SLAM TILT | O6 O7; 8 = HI. SCORE RESET | O6 O8; 9 = PLAYFIELD TILT | O6 O9; 10 = OUTHOLE | O6 1O; 11 = TROUGH 1 BALL | O6 11; 12 = TROUGH 2 BALLS | O6 12; 13 = TROUGH 3 BALLS | O6 13; 14 = SHOOTER LANE | O6 14; 15 = RAMP UP | O6 1S; 16 = RAMP DOWN | O6 16; 17 = LANE \"B\" OF BET | O6 17; 18 = LANE \"E\" OF BET | O6 18; 19 = LANE \"T\" OF BET | O6 19; 20 = LEFT OUTLANE | O6 2O; 21 = LEFT RETURN | O6 21; 22 = RIGHT RETURN | O6 22; 23 = RIGHT OUTLANE | O6 23; 24 = DOUBLE SCORES | O6 24; 25 = B.L. D.T. (TOP) | O6 2S; 26 = B.L. D.T. (MIDDLE) | O6 26; 27 = B.L. D.T. (BOTTOM) | O6 27; 28 = UPR. PLYFLD. ACE | O6 28; 29 = UPR. PLYFLD. KING | O6 29; 30 = UPR. PLYFLD. QUEEN | O6 3O; 31 = UPR. PLYFLD. JACK | O6 31; 32 = UPR. PLYFLD. 1O | O6 32; 33 = NOT USED | O6 33; 34 = NOT USED | O6 34; 35 = NOT USED | O6 3S; 36 = B.R. D.T. (TOP) | O6 36; 37 = B.R. D.T. (MIDDLE) | O6 37; 38 = B.R. D.T. (BOTTOM) | O6 38; 39 = NOT USED | O6 39; 40 = NOT USED | O6 4O; 41 = T.L. D.T. (TOP) | O6 41; 42 = T.L. D.T. (MIDDLE) | O6 42; 43 = T.L. D.T. (BOTTOM) | O6 43; 44 = T.L. KICKER | O6 44; 45 = L. LOCK (1 BALL) | O6 4S; 46 = L. LOCK (2 BALLS) | O6 46; 47 = T.R. EJECT | O6 47; 48 = SPINNER | O6 48; 49 = LEFT RAMP | O6 49; 50 = RIGHT RAMP | O6 SO; 51 = NOT USED | O6 S1; 52 = RAISE RAMP | O6 S2; 53 = 1O POINTS (T.R.) | O6 S3; 54 = NOT USED | O6 S4; 55 = NOT USED | O6 SS; 56 = 1O POINTS (B.R.) | O6 S6; 57 = RIGHT FLIPPER | O6 S7; 58 = LEFT FLIPPER | O6 S8; 59 = BACKGLS. WHEEL H. | O6 S9; 60 = LEFT JET | O6 6O; 61 = RIGHT JET | O6 61; 62 = BOTTOM JET | O6 62; 63 = LEFT SLING | O6 63; 64 = RIGHT SLING | O6 64; 81 = SWITCH LEVELS | O6; 82 = RIGHT FLIPPER | O6 S7; 83 = SWITCH LEVELS | O6; 84 = LEFT FLIPPER | O6 S8; 85 = SWITCH LEVELS | O6; 86 = SWITCH LEVELS | O6; 87 = SWITCH LEVELS | O6; 88 = SWITCH LEVELS | O6.",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        "wheel-test-59-0-l6": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 8,
+              "matched_text": "WHEEL TEST"
+            }
+          ],
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: 59 = 0. Steps (window; outputs that rose, with their times in seconds; display at the end): stabilize initialized ROM (0.0-10.02 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (3 times, last 2.17), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.24), 16 at 0.27 (2 times, last 2.08), 1 at 1.67, 7 at 1.79, 5 at 1.94; HIGHEST SCORES | ); manual down (10.02-10.32 s: none; HIGHEST SCORES | ); enter diagnostic tests (10.32-12.52 s: 23 at 10.44; MUSIC OFF | OO OO); auto up (12.52-12.82 s: none; MUSIC OFF | OO OO); locate WHEEL TEST (12.82-31.92 s: 1 at 25.58; WHEEL TEST | O8); observe the automatic wheel test (31.92-71.92 s: 13 at 34.11 (34 times, last 64.05), 14 at 34.13 (34 times, last 62.22); WHEEL K 1O K | O8 E?? H 2S6). On-times by address: 1: 1.67-1.79 s, 25.58-25.7 s; 5: 1.94-2.08 s; 7: 1.79-1.93 s; 9: 0.27-0.32 s; 10: 0.27-0.32 s; 11: 0.27-0.32 s; 12: 0.27-0.32 s, 1.24-1.58 s, 2.17-10.48 s; 13: 35 pulses from 0.27 to 64.05 s, 0.07-33.84 s apart; 14: 35 pulses from 0.27 to 62.22 s, 0.15-33.86 s apart; 15: 0.27-0.32 s, 1.24-10.48 s; 16: 0.27-0.32 s, 2.08-2.2 s; 23: 10.44-end s (observed to 72.0 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            23
+          ]
+        },
+        "wheel-test-59-1-l6": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 8,
+              "matched_text": "WHEEL TEST"
+            }
+          ],
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: 59 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): stabilize initialized ROM (0.0-10.01 s: 9 at 0.26, 10 at 0.26, 11 at 0.26, 12 at 0.26 (3 times, last 2.16), 13 at 0.26, 14 at 0.26, 15 at 0.26 (2 times, last 1.23), 16 at 0.26 (2 times, last 2.07), 1 at 1.66, 7 at 1.78, 5 at 1.94; HIGHEST SCORES | ); manual down (10.01-10.31 s: none; HIGHEST SCORES | ); enter diagnostic tests (10.31-12.51 s: 23 at 10.43; MUSIC OFF | OO OO); auto up (12.51-12.82 s: none; MUSIC OFF | OO OO); locate WHEEL TEST (12.82-31.92 s: 1 at 25.58; WHEEL TEST | O8); observe the automatic wheel test (31.92-71.92 s: 13 at 34.15 (46 times, last 63.00), 14 at 34.15 (43 times, last 63.03); WHEEL K 1O K | O8 E?? 2S6). On-times by address: 1: 1.66-1.78 s, 25.58-25.72 s; 5: 1.94-2.07 s; 7: 1.78-1.92 s; 9: 0.26-0.32 s; 10: 0.26-0.32 s; 11: 0.26-0.32 s; 12: 0.26-0.32 s, 1.23-1.57 s, 2.16-10.44 s; 13: 47 pulses from 0.26 to 63.0 s, 0.08-33.89 s apart; 14: 44 pulses from 0.26 to 63.03 s, 0.11-33.89 s apart; 15: 0.26-0.32 s, 1.23-10.44 s; 16: 0.26-0.32 s, 2.07-2.19 s; 23: 10.43-end s (observed to 71.95 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            23
+          ]
+        },
+        "wheel-test-reactive-l6": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 8,
+              "matched_text": "WHEEL TEST"
+            }
+          ],
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: 59 = 0. Steps (window; outputs that rose, with their times in seconds; display at the end): stabilize initialized ROM (0.0-10.02 s: 9 at 0.27, 10 at 0.27, 11 at 0.27, 12 at 0.27 (3 times, last 2.17), 13 at 0.27, 14 at 0.27, 15 at 0.27 (2 times, last 1.24), 16 at 0.27 (2 times, last 2.08), 1 at 1.68, 7 at 1.80, 5 at 1.95; HIGHEST SCORES | ); manual down (10.02-10.32 s: none; HIGHEST SCORES | ); enter diagnostic tests (10.32-12.52 s: 23 at 10.41; MUSIC OFF | OO OO); auto up (12.52-12.82 s: none; MUSIC OFF | OO OO); locate WHEEL TEST (12.82-31.92 s: 1 at 25.58; WHEEL TEST | O8); the ROM drives the wheel stepper (13 or 14) (31.92-34.12 s: 13 at 34.12; WHEEL K 1O K | O8 H OO1); wheel stepping (34.12-37.12 s: 14 at 34.13; WHEEL K 1O K | O8 E?? H 2S6); home input goes to 1 (synthetic flag) (37.12-37.63 s: none; WHEEL 1O Q Q | O8 E?? O84); home input returns to 0 (37.63-37.63 s: none; WHEEL 1O Q Q | O8 E?? O84); observe the rest of the wheel test (37.63-67.63 s: 13 at 40.75 (28 times, last 59.77), 14 at 40.91 (29 times, last 60.00); WHEEL K 1O K | O8 E?? H 2S6). On-times by address: 1: 1.68-1.8 s, 25.58-25.7 s; 5: 1.95-2.08 s; 7: 1.8-1.93 s; 9: 0.27-0.32 s; 10: 0.27-0.32 s; 11: 0.27-0.32 s; 12: 0.27-0.32 s, 1.24-1.59 s, 2.17-10.44 s; 13: 30 pulses from 0.27 to 59.77 s, 0.14-33.85 s apart; 14: 31 pulses from 0.27 to 60.0 s, 0.15-33.86 s apart; 15: 0.27-0.32 s, 1.24-10.44 s; 16: 0.27-0.32 s, 2.08-2.2 s; 23: 10.41-end s (observed to 67.68 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            23
+          ]
+        }
+      },
+      "service_language": "English",
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 6,
+        "boot_wait_s": 0,
+        "name": "coil-test-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-coil-test.json",
+        "scenario_sha256": "89343c30feb3a3f06ca8823923ca087a5120eeb190b660947b9ad45512c62620",
+        "self_test_pulses": 6,
+        "sha256": "0dfa4b5a99a8022c8ca141594cc7ab915d1bfb3df5e765285be9f0cdba980efb",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          -6
+        ]
+      },
+      {
+        "action_count": 69,
+        "boot_wait_s": 0,
+        "name": "single-lamps-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-single-lamps.json",
+        "scenario_sha256": "ee19a8afa98349163df420dc605fae7af8f28fe2ed467f991de6f8a0310ad659",
+        "self_test_pulses": 5,
+        "sha256": "72e997516cef3600c69fe5a085d2bdc71555614e9ecd7075b43749aa5fa48a37",
+        "snapshot_count": 70,
+        "watch_switches": [
+          -7,
+          -6,
+          3
+        ]
+      },
+      {
+        "action_count": 78,
+        "boot_wait_s": 0,
+        "name": "switch-levels-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-switch-levels.json",
+        "scenario_sha256": "59f9fd07dcde5e3868f0b263fe3069371cef9980f272ad1dc2e2214f5045bfe2",
+        "self_test_pulses": 7,
+        "sha256": "f24ff5fd813dd3a10b3f55e1712f0d0042822b85187f2c36709fdf50d5d4eb8f",
+        "snapshot_count": 151,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88
+        ]
+      },
+      {
+        "action_count": 6,
+        "boot_wait_s": 0,
+        "name": "c-side-test-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-c-side-test.json",
+        "scenario_sha256": "2a61495073d11a51111cce3cadeb05bb1e626000fc530a2c7268b0353034a3f1",
+        "self_test_pulses": 10,
+        "sha256": "f8f3ae935cf3e5cb692b07bcf919f65d596f9db9b6c34ec7c20b5dfbeeb85b92",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          -6,
+          2
+        ]
+      },
+      {
+        "action_count": 6,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 59
+          }
+        ],
+        "name": "wheel-test-59-0-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-wheel-test-59-0.json",
+        "scenario_sha256": "a1bd8739aa92277a7db4532b07215c355940f717fdd106e81d63a2f26c77417a",
+        "self_test_pulses": 9,
+        "sha256": "195d842e5ea37274d5c909ce4a5157da383b02e42d345745bef177cc6520cc65",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          -6,
+          59
+        ]
+      },
+      {
+        "action_count": 6,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 59
+          }
+        ],
+        "name": "wheel-test-59-1-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-wheel-test-59-1.json",
+        "scenario_sha256": "9b74f2d886e1131bb7cda8c7d33b7d3e7b1c8ca6063649ba25bc74b6a9cbe044",
+        "self_test_pulses": 9,
+        "sha256": "314be758470f86dd8123472b3b65abef0e40126ea7e1d5b0c7080bb07a387fb0",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          -6,
+          59
+        ]
+      },
+      {
+        "action_count": 10,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 59
+          }
+        ],
+        "name": "wheel-test-reactive-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-wheel-test-reactive.json",
+        "scenario_sha256": "6853a9ecd7ac55c2089a9f1a056f9449c48c85f8d3cd6822c76fde99796269b6",
+        "self_test_pulses": 9,
+        "sha256": "9b82f0d1feaf207c54d82f78500ea5071a365fb94f12baf9c0e43c138b767471",
+        "snapshot_count": 11,
+        "watch_switches": [
+          -7,
+          -6,
+          59
+        ]
+      },
+      {
+        "action_count": 10,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 0,
+            "switch": 59
+          }
+        ],
+        "name": "ramp-motor-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-ramp-motor.json",
+        "scenario_sha256": "4940de3b3feb584f5f541e81f88eadee01c74c91bca8d7ac16f09a34a3963d34",
+        "self_test_pulses": 0,
+        "sha256": "b0258c6834a66028035b96135ac8017ce36e82232a1fbdc9d3a4dab8a9d89aff",
+        "snapshot_count": 11,
+        "watch_switches": [
+          -7,
+          -6,
+          11,
+          12,
+          13,
+          15,
+          16,
+          59
+        ]
+      },
+      {
+        "action_count": 99,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 0,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 0,
+            "switch": 59
+          }
+        ],
+        "name": "gameplay-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-gameplay.json",
+        "scenario_sha256": "e4f1a5b10e8cc030ce0c42b23c45aa7ef9339de4bf13cc69c576b75553e59db3",
+        "self_test_pulses": 0,
+        "sha256": "54d94afeb87e351efe07fd4f113fed2885f94d2d7cfa2885326b37102d383072",
+        "snapshot_count": 100,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          3,
+          6,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          52,
+          53,
+          56,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          }
+        ],
+        "name": "boot-baseline-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-baseline.json",
+        "scenario_sha256": "0bcacc2607fceec4afce8df865c0c707f5b1ac1da460ae0235ff0c986ab91713",
+        "self_test_pulses": 0,
+        "sha256": "f3625423a58ee4e5d4a68b3d3c89a69378ad1745b68f140dd4afac41efc22c40",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 16
+          }
+        ],
+        "name": "boot-trough-ramp-down-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-trough-ramp-down.json",
+        "scenario_sha256": "d28c3beed918b2d611198c0b8760799e970910846fd8cddd6576e329232f15ae",
+        "self_test_pulses": 0,
+        "sha256": "cafdd972a3bc8b4340dd2ff9e979043984d116bfadab6afac59d4954453e2a4a",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          11,
+          12,
+          13,
+          16
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 15
+          }
+        ],
+        "name": "boot-ramp-up-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-ramp-up.json",
+        "scenario_sha256": "5201b47f9bb5db79a39951fb3f0c750d2f6eff27be0c0d171ff1a2297f3ec2ca",
+        "self_test_pulses": 0,
+        "sha256": "74db26dede14b1762fbf1ecba87ff210ca05092ccf824a692a455cf310ae17b4",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          11,
+          12,
+          13,
+          15
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 10
+          }
+        ],
+        "name": "boot-outhole-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-outhole.json",
+        "scenario_sha256": "4a3584729b7997b206b748fcc25b0fbc9410b090a77b8b8097a436e3f925ce1a",
+        "self_test_pulses": 0,
+        "sha256": "9a039599953a08537f8a6e0b53fa2757f069b765a6ff2606c9e7f0c840441192",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          10,
+          16
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 14
+          }
+        ],
+        "name": "boot-shooter-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-shooter.json",
+        "scenario_sha256": "921ef966fa2ff5a533fd797ca781681d522b2df95d62be6c1dc6e0d998a55dfa",
+        "self_test_pulses": 0,
+        "sha256": "d78d37388af823e695d622a5b4edd830522a289e7e549798bdc60cb026e366bb",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          14,
+          16
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 44
+          }
+        ],
+        "name": "boot-top-left-kicker-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-top-left-kicker.json",
+        "scenario_sha256": "7f92fbc8543df063b3dd823f1ada817714e1597e4f02604a4f199b99d24256ca",
+        "self_test_pulses": 0,
+        "sha256": "72fff49edd5ed119c24811b9ae3bc10da6994c5f8975aec36992cf13f79a91e4",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          16,
+          44
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 45
+          }
+        ],
+        "name": "boot-left-lock-1-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-left-lock-1.json",
+        "scenario_sha256": "a23fe940944482c76e615e50f8acf34994ffb2bf76f4201f401d5545d2e777e2",
+        "self_test_pulses": 0,
+        "sha256": "36e7fec94c25ea6a15106e117f5265876b1fb48f85fe1f98a09ef1ac0adc60f5",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          16,
+          45
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 45
+          },
+          {
+            "state": 1,
+            "switch": 46
+          }
+        ],
+        "name": "boot-left-lock-2-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-left-lock-2.json",
+        "scenario_sha256": "ba105f56e632612cdd318ce8d99711d21163b3bdaa6f684977254035bbfa112d",
+        "self_test_pulses": 0,
+        "sha256": "06314cdc31e2eb7eb07fe171f249bfddfc884f874ee1f385d3cbff9f6d001a2b",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          16,
+          45,
+          46
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 47
+          }
+        ],
+        "name": "boot-top-right-eject-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-top-right-eject.json",
+        "scenario_sha256": "b448c1b47ea248bd389fa6fe9e3b883730e7c71d10f23e673d5bffeeddf90401",
+        "self_test_pulses": 0,
+        "sha256": "23711b45639cfe7d3ac5692e7a18d5e4119eab0a56f7e2757c2adcfdc7430b12",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          16,
+          47
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 25
+          },
+          {
+            "state": 1,
+            "switch": 26
+          },
+          {
+            "state": 1,
+            "switch": 27
+          }
+        ],
+        "name": "boot-drops-bottom-left-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-drops-bottom-left.json",
+        "scenario_sha256": "51e689b1b131c7d30f834a30d7770193f9d30dc1c44ef66b7d6febdaaf0517fa",
+        "self_test_pulses": 0,
+        "sha256": "d852462bac059fce80bb98075d4337b20f6d8dddbb86bd9b1b450741eb214fe9",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          16,
+          25,
+          26,
+          27
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          },
+          {
+            "state": 1,
+            "switch": 38
+          }
+        ],
+        "name": "boot-drops-bottom-right-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-drops-bottom-right.json",
+        "scenario_sha256": "5664ab5b05b5473ad74746e8aefa1d0bfe661605ce797024abab74855fd5e774",
+        "self_test_pulses": 0,
+        "sha256": "4b23014e9af4498e1000f3e53b7951c559c2e84e8347b4f28aaa45afd8510eca",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          16,
+          36,
+          37,
+          38
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 16
+          },
+          {
+            "state": 1,
+            "switch": 41
+          },
+          {
+            "state": 1,
+            "switch": 42
+          },
+          {
+            "state": 1,
+            "switch": 43
+          }
+        ],
+        "name": "boot-drops-top-left-l6",
+        "nvram_initialization": "The initialization run init-l6/run.json (scenario jokrz-nvram-init.json, record SHA-256 b953d86810327aca10d0f495869551e6fdfa6399cedc0c12f7ab7d1ce70e0964) booted jokrz_l6 from an empty state directory and wrote nvram/jokrz_l6.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/jokrz-boot-drops-top-left.json",
+        "scenario_sha256": "556dd6eb131c932b204ede8e2b6336067eacb42eff0182b90674ef05449c5014",
+        "self_test_pulses": 0,
+        "sha256": "365017687ba33412c40f490fdbd6e3f88130b402954ee6ab0f22b0a00ba1f9c0",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -7,
+          -6,
+          16,
+          41,
+          42,
+          43
+        ]
+      }
+    ],
+    "rom_archive_sha256": "fbd20bf08f258b1fc858be06c92ad269e0a128507917419169c9c508c61536b5"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes and NVRAM remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is SHA-256 of manifest.json's exact bytes. manifest.json is compact canonical JSON with sorted keys, separators=(',', ':'), ensure_ascii=False, plus one LF, of {files: [{path, sha256, size}], format: 'pinmame-external-evidence-manifest', game, version: 1}; files lists every file under source.path recursively except manifest.json and manifest.sha256, sorted by POSIX relative path. tools/build_external_evidence_manifest.py writes and re-checks it.",
+    "path": "external:pinmame-review-artifacts/williams.jokerz.1988/harness",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "0e293cc0e1518fbe0902b4dccfbfd1e6f1c105eda69f8456ebf89093068b2e83"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

@@ -1,0 +1,60 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Jokerz! Draw Poker Wheel Test (test 08) with the wheel's home opto (public 59) held at 0 throughout: records how the ROM drives the wheel stepper (13 and 14) and what it displays when the input never changes.",
+  "initial_switches": [
+    {
+      "switch": 59,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    59
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "manual down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "enter diagnostic tests"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "WHEEL TEST"
+      ],
+      "max_pulses": 14,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "locate WHEEL TEST"
+    },
+    {
+      "type": "wait",
+      "seconds": 40,
+      "label": "observe the automatic wheel test"
+    }
+  ]
+}

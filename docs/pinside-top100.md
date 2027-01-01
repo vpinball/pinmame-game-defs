@@ -216,7 +216,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 265 | Wipe Out | `gottlieb.wipe-out.1993` | 94% |
 | 266 | Airborne | `capcom.airborne.1996` | 100% |
 | 267 | KISS | `bally.kiss.1979` | 100% |
-| 268 | Jokerz! | `williams.jokerz.1988` | 19% |
+| 268 | Jokerz! | `williams.jokerz.1988` | 100% |
 | 269 | Vector | `bally.vector.1981` | 100% |
 | 270 | Independence Day | `sega.independence-day.1996` | 13% |
 | 271 | Strange Science | `bally.strange-science.1986` | 13% |

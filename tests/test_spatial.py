@@ -393,6 +393,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# So did Laser War (Data East).
 		# The X Files moved from partial to author_ready.
 		# Pinball Magic moved from partial to author_ready.
+		# Jokerz! moved from partial to author_ready.
 		self.assertEqual(115, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
@@ -440,6 +441,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# So did Laser War (Data East).
 		# The X Files moved from partial to author_ready.
 		# Pinball Magic moved from partial to author_ready.
+		# Jokerz! moved from partial to author_ready.
 		self.assertEqual(115, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
@@ -547,6 +549,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# So did Laser War (Data East).
 		# The X Files moved from partial to author_ready.
 		# Pinball Magic moved from partial to author_ready.
+		# Jokerz! moved from partial to author_ready.
 		self.assertEqual(690, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
@@ -942,6 +945,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# So did Laser War (Data East).
 		# The X Files moved from partial to author_ready.
 		# Pinball Magic moved from partial to author_ready.
+		# Jokerz! moved from partial to author_ready.
 		self.assertEqual(115, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
@@ -1035,6 +1039,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# So did Laser War (Data East).
 		# The X Files moved from partial to author_ready.
 		# Pinball Magic moved from partial to author_ready.
+		# Jokerz! moved from partial to author_ready.
 		self.assertEqual(704, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}

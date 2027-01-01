@@ -308,7 +308,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 302 | 1988 | Space Team | Tecnoplay | partial | 13% |
 | 303 | 1988 | Banzai Run | Williams | partial | 19% |
 | 304 | 1988 | Cyclone | Williams | author_ready | 100% |
-| 305 | 1988 | Jokerz! | Williams | partial | 19% |
+| 305 | 1988 | Jokerz! | Williams | author_ready | 100% |
 | 306 | 1988 | Swords of Fury | Williams | author_ready | 100% |
 | 307 | 1988 | Taxi | Williams | partial | 94% |
 | 308 | 1987 | STUB - Thunder Man | Apple Time | stub | 0% |

@@ -1,0 +1,780 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Jokerz! gameplay probe from the retained initialized NVRAM with three balls in the trough (11, 12, 13), the centre ramp down (16) and Auto-Up (-6 = 1): two coins and Credit, a serve, an upper-playfield lane, the BET lanes, jets, kickers, spinner, both ramps, each drop-target bank completed, the top left kicker, the top right eject, the raise-ramp target with the ramp motor, one and then two balls in the left lock, two-ball play, two drains, the next ball, a playfield tilt and plumb bob tilts. The host answers drives only with fixed, scripted switch changes; the wheel's home input (59) stays 0 and PinMAME's mechanics are off.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    },
+    {
+      "switch": 16,
+      "state": 1
+    },
+    {
+      "switch": 59,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    44,
+    45,
+    46,
+    47
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "attract mode, ramp motor search"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "max_pulses": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "Credit button raises game-on (23)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 25,
+      "label": "ball release (2) serves the first ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "trough switch 13 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball in the shooter lane (14)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "upper playfield lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "BET lane B (17)"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "BET lane E (18)"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "BET lane T (19)"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left jet bumper (60)"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right jet bumper (61)"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "lower jet bumper (62)"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left kicker (63)"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right kicker (64)"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "10 point top right (53)"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "10 point bottom right (56)"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "spinner (48)"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "double score target (24)"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left ramp (49)"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "upper playfield lane 29 (29)"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right ramp (50)"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "upper playfield lane 30 (30)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "bottom left target 25 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "bottom left target 26 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "bottom left target 27 down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "bottom left bank reset (3)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "bottom left target 25 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "bottom left target 26 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "bottom left target 27 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "bottom left bank standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "bottom right target 36 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "bottom right target 37 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "bottom right target 38 down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "bottom right bank reset (4)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "bottom right target 36 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "bottom right target 37 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "bottom right target 38 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "bottom right bank standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "top left target 41 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "top left target 42 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "top left target 43 down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "top left bank reset (6)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "top left target 41 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 42,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "top left target 42 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "top left target 43 up again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "top left bank standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball in the top left kicker (44)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "top left kicker (5) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the top left kicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball in the top right eject (47)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        16
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "top right eject (16) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the top right eject"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 52,
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "max_pulses": 1,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "raise-ramp target (52) starts the ramp motor (15)"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp moving up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ramp leaves the down position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ramp reaches the up position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "one ball in the left lock (45)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 6,
+      "label": "ramp motor (15) runs after the lock"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp moving down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ramp leaves the up position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ramp reaches the down position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 25,
+      "label": "ball release (2) serves the second ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "trough switch 12 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball in the shooter lane (14)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "BET lane B (17)"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 52,
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "max_pulses": 1,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "raise-ramp target (52) starts the ramp motor (15) again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ramp leaves the down position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ramp reaches the up position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "second ball in the left lock (46)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 40,
+      "label": "left lock kicker (7) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "first ball leaves the lock"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 2,
+      "label": "lock empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "two-ball play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball drains into the outhole (10)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "outhole kicker (1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in the trough (12)"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left outlane (20)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "last ball drains into the outhole (10)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "outhole kicker (1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball in the trough (13)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 25,
+      "label": "ball release (2) serves ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "trough switch 13 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball in the shooter lane (14)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.8,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left return lane (21)"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right return lane (22)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right outlane (23)"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "playfield tilt (9)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "plumb bob tilt (1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "plumb bob tilt (1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "plumb bob tilt (1)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "ball drains into the outhole (10)"
+    },
+    {
+      "type": "wait",
+      "seconds": 15,
+      "label": "end of ball"
+    }
+  ]
+}

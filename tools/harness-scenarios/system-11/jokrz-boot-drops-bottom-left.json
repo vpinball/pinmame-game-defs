@@ -1,0 +1,42 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Jokerz! power-up from the retained initialized NVRAM with the centre ramp down (16) and the bottom left drop targets (25-27) at 1, Auto-Up (-6 = 1). Records which outputs the ROM drives while those switches stay as set; the host never changes them.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 16,
+      "state": 1
+    },
+    {
+      "switch": 25,
+      "state": 1
+    },
+    {
+      "switch": 26,
+      "state": 1
+    },
+    {
+      "switch": 27,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    16,
+    25,
+    26,
+    27
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "observe power-up and attract mode"
+    }
+  ]
+}
