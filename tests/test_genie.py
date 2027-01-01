@@ -202,7 +202,28 @@ class GenieTests(unittest.TestCase):
 	def test_option_switches_and_displays(self):
 		self.assertEqual(["S4", "S3", "S2", "S1", "S8", "S7", "S6", "S5", *(f"S{number}" for number in range(9, 25))], [self.dips[address]["aliases"][-1]["value"] for address in range(1, 25)])
 		self.assertEqual({29: "S2", 32: "S1"}, {address: self.dips[address]["aliases"][-1]["value"] for address in (29, 32)})
+		self.assertEqual(2, self.switches[73]["physical"]["quantity"])
 		self.assertEqual([(12, 6), (18, 6), (0, 6), (6, 6), (40, 2), (32, 2)], [(item["segment_start"], item["width"]) for item in self.definition["displays"]])
+
+	def test_sound_switches_are_described_by_the_value_pinmame_takes(self):
+		# A closed switch grounds the line, and the driver passes the DIP's value on as its level.
+		for address, one, zero in ((32, "Value 1: the scoring switches make sounds", "Value 0: plain tones"), (29, "Value 1: a tune plays", "Value 0: none")):
+			notes = self.dips[address]["physical"]["notes"]
+			self.assertIn(one, notes)
+			self.assertIn(zero, notes)
+			self.assertIn(curator.MANUAL, self.dips[address]["provenance"]["source_refs"])
+
+	def test_numbers_stand_where_the_factory_draws_them(self):
+		offsets = self.report["location_drawing"]
+		self.assertEqual(65, len(offsets))
+		self.assertEqual(offsets, curator.compare_with_drawing(ROOT, self.geometry))
+		self.assertLess(max(offsets.values()), curator.DRAWING_LIMIT)
+		for first, second in (("insert L28", "insert L29"), ("sw61", "sw74"), ("insert L5", "insert L6")):
+			geometry = copy.deepcopy(self.geometry)
+			store = geometry.objects if first.startswith("sw") else geometry.rows
+			store[first], store[second] = store[second], store[first]
+			with self.subTest(first), self.assertRaisesRegex(RuntimeError, "location drawing"):
+				curator.compare_with_drawing(ROOT, geometry)
 
 	def test_every_placement_was_measured(self):
 		placements = {placement["id"]: [placement["x"], placement["y"]] for item in self.definition["inputs"] + self.definition["outputs"] if item["spatial"]["status"] == "validated" for placement in item["spatial"]["placements"]}

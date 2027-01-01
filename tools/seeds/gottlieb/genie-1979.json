@@ -487,7 +487,7 @@
       "normally_closed": false,
       "physical": {
         "location": "sound board, lower cabinet",
-        "notes": "Push button S3 TEST on the multi-mode sound board. PinMAME passes this address to the sound board as its diagnostic line, which interrupts the board's processor (NMI). The game ROM does not see it. Not tried in a run.",
+        "notes": "Push button S3 TEST on the multi-mode sound board. PinMAME passes this address to the sound board as its diagnostic line, which interrupts the board's processor (NMI). The board then plays all its tunes and its sounds or tones in turn. The game ROM does not see it. Not tried in a run.",
         "switch_type": "button"
       },
       "provenance": {
@@ -3349,11 +3349,12 @@
       "normally_closed": false,
       "physical": {
         "location": "CPU board",
-        "notes": "Push button on the CPU board, RESET SW25 in the factory drawing. The guide says it clears the figure shown during bookkeeping. A short press at step 0 changed nothing; longer presses and the other steps were not tried. No effect during play.",
+        "notes": "Push button #25 on the CPU board. It sets the bookkeeping figure on display to zero, and the next press of the play/test button enters the zero, as the manual says. It is also the first step when a replay score is set anew. In a run a short press at step 0 changed nothing; longer presses and the other steps were not tried. No effect during play.",
         "switch_type": "button"
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.game.genie",
           "schematic.gottlieb-control-board-inputs",
@@ -3369,6 +3370,7 @@
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.game.genie",
             "schematic.gottlieb-control-board-inputs",
@@ -4128,7 +4130,7 @@
       "label": "Outside Rollovers (Two in Parallel)",
       "normally_closed": false,
       "physical": {
-        "notes": "Wire rollovers in the outermost lanes at the left (1) and at the right (2), marked 10,000 on the playfield. 10,000 points and no bonus. The chart and the factory's switch sheet print three. Each of three photographed boards has two slots so marked and fifteen rollover slots in all, every one of them accounted for. Factory sheet: OUTSIDE ROLLOVERS (3), the switch's own wire Blk-Blu-Blu (066).",
+        "notes": "Wire rollovers in the outermost lanes at the left (1) and at the right (2), marked 10,000 on the playfield. 10,000 points and no bonus. The chart and the factory's switch sheet print three. The manual's location drawing lists and shows two, and each of three photographed boards has two slots so marked. Factory sheet: OUTSIDE ROLLOVERS (3), the switch's own wire Blk-Blu-Blu (066).",
         "quantity": 2
       },
       "provenance": {
@@ -4318,6 +4320,7 @@
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "schematic.gottlieb-control-board-inputs",
           "vpm-library.gts1",
@@ -4332,6 +4335,7 @@
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "schematic.gottlieb-control-board-inputs",
             "vpm-library.gts1",
@@ -5880,20 +5884,24 @@
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.core.gts80s",
           "schematic.system-1-multi-mode-sound-board",
-          "vpx-script.genie"
+          "vpx-script.genie",
+          "vpx-script.genie-corpus"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.core.gts80s",
             "schematic.system-1-multi-mode-sound-board",
-            "vpx-script.genie"
+            "vpx-script.genie",
+            "vpx-script.genie-corpus"
           ],
           "status": "validated"
         },
@@ -5923,20 +5931,24 @@
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.core.gts80s",
           "schematic.system-1-multi-mode-sound-board",
-          "vpx-script.genie"
+          "vpx-script.genie",
+          "vpx-script.genie-corpus"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.core.gts80s",
             "schematic.system-1-multi-mode-sound-board",
-            "vpx-script.genie"
+            "vpx-script.genie",
+            "vpx-script.genie-corpus"
           ],
           "status": "validated"
         },
@@ -5966,20 +5978,24 @@
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.core.gts80s",
           "schematic.system-1-multi-mode-sound-board",
-          "vpx-script.genie"
+          "vpx-script.genie",
+          "vpx-script.genie-corpus"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.core.gts80s",
             "schematic.system-1-multi-mode-sound-board",
-            "vpx-script.genie"
+            "vpx-script.genie",
+            "vpx-script.genie-corpus"
           ],
           "status": "validated"
         },
@@ -6009,20 +6025,24 @@
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.core.gts80s",
           "schematic.system-1-multi-mode-sound-board",
-          "vpx-script.genie"
+          "vpx-script.genie",
+          "vpx-script.genie-corpus"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.core.gts80s",
             "schematic.system-1-multi-mode-sound-board",
-            "vpx-script.genie"
+            "vpx-script.genie",
+            "vpx-script.genie-corpus"
           ],
           "status": "validated"
         },
@@ -6051,25 +6071,29 @@
       "label": "Sound Board S2 Attract Mode Tune",
       "physical": {
         "location": "sound board",
-        "notes": "On: a tune plays between games, every six minutes according to the retained table's option dialog. Off: none. The sound board reads the switch itself, at PB4; PinMAME adds it to every command it sends to the board.",
+        "notes": "Value 1: a tune plays every six minutes while no game runs. Value 0: none. The value is the level at PB4 of the sound board, which PinMAME passes on as it stands. The switch on the board closes that line to ground, so the manual has it the other way round: S2 off plays the tune, S2 on does not.",
         "switch_type": "dip"
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.core.gts80s",
           "schematic.system-1-multi-mode-sound-board",
-          "vpx-script.genie"
+          "vpx-script.genie",
+          "vpx-script.genie-corpus"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.core.gts80s",
             "schematic.system-1-multi-mode-sound-board",
-            "vpx-script.genie"
+            "vpx-script.genie",
+            "vpx-script.genie-corpus"
           ],
           "status": "validated"
         },
@@ -6099,20 +6123,24 @@
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.core.gts80s",
           "schematic.system-1-multi-mode-sound-board",
-          "vpx-script.genie"
+          "vpx-script.genie",
+          "vpx-script.genie-corpus"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.core.gts80s",
             "schematic.system-1-multi-mode-sound-board",
-            "vpx-script.genie"
+            "vpx-script.genie",
+            "vpx-script.genie-corpus"
           ],
           "status": "validated"
         },
@@ -6142,20 +6170,24 @@
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.core.gts80s",
           "schematic.system-1-multi-mode-sound-board",
-          "vpx-script.genie"
+          "vpx-script.genie",
+          "vpx-script.genie-corpus"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.core.gts80s",
             "schematic.system-1-multi-mode-sound-board",
-            "vpx-script.genie"
+            "vpx-script.genie",
+            "vpx-script.genie-corpus"
           ],
           "status": "validated"
         },
@@ -6184,25 +6216,29 @@
       "label": "Sound Board S1 Sound or Tones",
       "physical": {
         "location": "sound board",
-        "notes": "Off: sounds. On: tones, according to PinMAME and the retained table's option dialog. The sound board reads the switch itself, at PB7; PinMAME adds it to every command it sends to the board.",
+        "notes": "Value 1: the scoring switches make sounds. Value 0: plain tones. The value is the level at PB7 of the sound board, which PinMAME passes on as it stands. The switch on the board closes that line to ground, so the manual has it the other way round: S1 off is sounds, S1 on is tones. The option dialogs of both tables name the two values in reverse.",
         "switch_type": "dip"
       },
       "provenance": {
         "source_refs": [
+          "manual.genie",
           "pinmame.core.gts1",
           "pinmame.core.gts80s",
           "schematic.system-1-multi-mode-sound-board",
-          "vpx-script.genie"
+          "vpx-script.genie",
+          "vpx-script.genie-corpus"
         ],
         "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
+            "manual.genie",
             "pinmame.core.gts1",
             "pinmame.core.gts80s",
             "schematic.system-1-multi-mode-sound-board",
-            "vpx-script.genie"
+            "vpx-script.genie",
+            "vpx-script.genie-corpus"
           ],
           "status": "validated"
         },
@@ -9331,7 +9367,7 @@
       "kind": "lamp",
       "label": "Same Player Shoots Again",
       "physical": {
-        "notes": "Lit from the award of an extra ball until the first score of that ball. The factory's illumination sheet feeds it straight from connector A6J4 pin 6, ahead of the T relay's contact, so a tilt does not cut it, unlike all the other playfield lamps. The sheet takes its output line on to connector A6J5 pin 7 as well. No backglass legend for it has been found."
+        "notes": "Lit from the award of an extra ball until the first score of that ball. The factory's illumination sheet feeds it straight from connector A6J4 pin 6, ahead of the T relay's contact, so a tilt does not cut it, unlike all the other playfield lamps. The sheet takes its output line on to connector A6J5 pin 7 as well. The manual's light box sheet draws a Shoot Again light there, a #455 bulb; no photograph of the backglass shows a legend for it."
       },
       "provenance": {
         "source_refs": [
@@ -12669,7 +12705,7 @@
       "label": "Game Over Legend",
       "physical": {
         "location": "backbox",
-        "notes": "In the upper right part of the glass. Lit between games, while the Q relay is off (lamp output 1). The match legend hangs on the same wire. The common factory drawing of the light box gives it a #455 bulb, which blinks by itself; whether this game left the factory with one is not known. No driver and no PinMAME address belong to it; the binding is this record's own."
+        "notes": "In the upper right part of the glass. Lit between games, while the Q relay is off (lamp output 1). The match legend hangs on the same wire. The light box sheet in the game's manual gives it a #455 bulb, which blinks by itself. No driver and no PinMAME address belong to it; the binding is this record's own."
       },
       "provenance": {
         "source_refs": [
@@ -13640,6 +13676,30 @@
       "uri": "http://www.pinballrebel.com/pinball/cards/Tech_Charts/Gottlieb_Genie_Tech_Chart.pdf"
     },
     {
+      "acquired_at": "2027-01-01T14:43:46Z",
+      "attribution": "D. Gottlieb & Co., uploaded to Scribd by Tatooinesky",
+      "excerpts": [
+        {
+          "id": "manual",
+          "locator": "Printed pages 1 to 12 and the list of the schematics on pages 15 to 19",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.genie.1979/manual.md",
+          "reviewed": true,
+          "sha256": "3bce7c39ef4135a33fde1a147f344a77882bb7bc834f4ae4ec5cdc345617ea7d",
+          "transcribed_by": "curator, 2027-01-01"
+        }
+      ],
+      "id": "manual.genie",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "The factory instruction manual as 22 page images, whose digests are in the manifest this digest names. Retained under external:pinmame-manuals/by-machine/gottlieb.genie.1979/scribd-223468180.",
+      "original_filename": "pages.manifest.json",
+      "revision": "undated",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "a7123eb3308682d4b1ca83cf63befca663bf7f3d16c98715e0666b8714ebf883",
+      "uri": "https://www.scribd.com/document/223468180/Gottlieb-Genie-Pinball-Instruction-Manual"
+    },
+    {
       "acquired_at": "2027-01-01T11:53:33Z",
       "attribution": "D. Gottlieb & Co., posted by Pinside member Quench",
       "excerpts": [
@@ -13649,7 +13709,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13672,7 +13732,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13695,7 +13755,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13739,7 +13799,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13762,7 +13822,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13785,7 +13845,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13808,7 +13868,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13831,7 +13891,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13854,7 +13914,7 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.genie.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "dd7716ba7351cce53124d02838aa4ae371bbc206576f8d6f31ac9249478e199a",
+          "sha256": "ab49b370c819c8b99ff40c86c89a1dd584088a08771c87e694efd5f054a26063",
           "transcribed_by": "curator, 2027-01-01"
         }
       ],
@@ -13983,7 +14043,7 @@
       "id": "ipdb.997",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "D. Gottlieb & Company, model 435, October 1979, System 1, 4 players, 6,800 units; widebody; design Ed Krynski, art Gordon Morison; 5 flippers, 3 pop bumpers, 1 slingshot, 5 star rollovers, 4 standup targets, drop targets in banks of 7 and 4, 1 spinning target, 1 kick-out hole. The factory manual is listed but withheld for copyright. Retained as external:pinmame-review-artifacts/gottlieb.genie.1979/photos/ipdb-997-page.json.",
+      "locator": "D. Gottlieb & Company, model 435, October 1979, System 1, 4 players, 6,800 units; widebody; design Ed Krynski, art Gordon Morison; 5 flippers, 3 pop bumpers, 1 slingshot, 5 star rollovers, 4 standup targets, drop targets in banks of 7 and 4, 1 spinning target, 1 kick-out hole. IPDB lists the factory manual but withholds it for copyright. Retained as external:pinmame-review-artifacts/gottlieb.genie.1979/photos/ipdb-997-page.json.",
       "sha256": "053ee1d4a5fa27adea074dafee648590b4c0c234a6e263d79c53de969ab5e32b",
       "source_id": "ipdb:997",
       "uri": "https://www.ipdb.org/machine.cgi?id=997"

@@ -9,11 +9,11 @@ targets, a spinning target, a kickout hole, five star rollover buttons, fifteen 
 
 ## Sources and how far they go
 
-The factory manual is not publicly available as a whole; IPDB lists it but withholds it for copyright. Three of its sheets are: the
-switch matrix (C-19273), the playboard solenoids (C-19271) and the playboard illumination (C-19272). Names, wires and connectors come from
+The factory manual is on Scribd (document 223468180); IPDB lists it but withholds it for copyright. Names, wires and connectors come from
 Inkochnito's technical chart, which was redrawn from the factory documents, and are checked:
 
-- the three sheets agree with the chart in every wire and pin but two, and correct three of its names (see Traps);
+- the manual's switch matrix (C-19273), playboard solenoids (C-19271) and playboard illumination (C-19272) agree with the chart in every wire and pin but two, and correct three of its names (see Traps);
+- the manual's location drawing has all 31 lamps, the rollovers, buttons, bumpers and drop targets where this record places those numbers;
 - Gottlieb's driver board schematic agrees in all outputs with transistor and pin, and the control board schematic in the
   pins of every switch line;
 - the ROM's own switch test names every fitted scoring and coin switch by the chart's number; its solenoid test
@@ -108,7 +108,7 @@ Scores are for one switch closure, with three balls a game (S9 on) and with five
 - **Tilt** ends the ball (or the game, option S12): relay T pulls in, nothing scores and no bonus is counted, but the kickout hole still kicks the ball
   out. If the tilt costs only the ball, the outhole kicker works, and T lets go when the kicked ball opens the
   outhole switch, just before the banks are raised. If it costs the game, T and Q drop at once. A slam
-  ends the game too: the knocker sounds three times and Q drops about 1.3 s later.
+  ends the game too: the knocker sounds three times and Q drops about 1.3 s later. The manual says coins and the replay button stay dead for three seconds.
 
 The factory cards for three and for five balls agree with this table. They give "rollover buttons" 2,000 or 200 points; that is true of the
 three at the upper left, while the two in front score 500, as the playfield prints.
@@ -138,6 +138,11 @@ three at the upper left, while the two in front score 500, as the playfield prin
 - **Backglass legends without an output.** The Q relay lights Ball in Play during a game and Game Over and Number to Match between games, the T relay lights
   Tilt. Follow lamps 1 and 2.
 - **Coin lockout.** Powered whenever the machine is on; the CPU has no control over it.
+
+- **Flippers' bats.** The two upper ones are small (C-11241), the three lower ones long (C-13150).
+- **Gates.** A one-way ball gate (A-3290) stands where the shooter lane comes out at the upper right; a hanging wire gate (A-17299) closes the gap between the seven-target bank and the top lanes.
+- **Movable posts.** The factory drilled a liberal and a conservative position for the posts at the right of the left lanes, along the right plastic, at the two right targets
+  and above the right return lane. The excerpt of the manual lists rubbers, posts, guides and caps.
 
 ## Option switches
 
@@ -170,24 +175,35 @@ Chute 1 adds S1 = 1, S2 = 2, S3 = 4 and S4 = 8; chute 2 does the same with S5-S8
 | S21 | high score hidden, and no award for beating it | high score shown between games |
 | S22 | no award | three credits for beating the high score, if S21 is on |
 | S23 | silent coins | coin tune |
-| Sound board S1 (32) | sounds | tones |
-| Sound board S2 (29) | no tune between games | a tune between games |
 
-S15, S16 and S24 have no function. What the two switches of the sound board do is read from PinMAME and a table's option dialog; it was not listened to.
+S15, S16 and S24 have no function.
+
+The two switches of the sound board read the other way round in PinMAME. On the board a closed switch pulls its line to ground; PinMAME passes the DIP's value on
+as the level of the line.
+
+| Switch on the board | Off | On | PinMAME |
+| --- | --- | --- | --- |
+| S1 | sounds | tones | DIP 32: 1 = sounds, 0 = tones |
+| S2 | a tune every six minutes between games | no tune | DIP 29: 1 = tune, 0 = no tune |
+
+Set DIP 32 to 1 for the game's own sounds. The option dialogs of both tables call that value "tones". This rests on the manual, the board's schematic,
+PinMAME's source and the program of the sound chip (`6530sys1.bin`), which at 0D56 reads the port, masks bit 4 and skips the idle timer when it is 0. Nobody listened to it.
 
 ## Service
 
 The test button inside the coin door steps through: 0 coins in chute 1, 1 coins in chute 2, 2 plays, 3 replays, 4
 slam tilts, 5 extra balls, 6 tilts, 7-9 replay levels, 10 high score, 11 displays of players 1 and 3, 12 displays
-of players 2 and 4, 13 lamps, then solenoids, then switches. The button on the CPU board (switch 56) is there to
-clear the bookkeeping figure on display; a press at step 0 changed nothing. The sound board has a test button of its own (switch -1).
+of players 2 and 4, 13 lamps, then solenoids, then switches. The button on the CPU board (switch 56) sets the
+bookkeeping figure on display to zero, and the next press of the test button enters the zero. Replay scores and the high score are set
+the same way: clear them, raise them in steps of 10,000 with the replay button, go on with the test button. In a run a short press at step 0 changed nothing. The sound board has a
+test button of its own (switch -1), which plays all its tunes and sounds.
 
 ## Traps
 
 - The chart prints "C" Rollover for 14 too, "#5 White" for 74 and wire 366 for the spinning target. The factory's sheet has D, #6 and 866.
-- Chart and factory sheet give three outside rollovers (73). The boards have two slots for them.
+- Chart and switch sheet give three outside rollovers (73). The manual's location drawing has two, and so have the boards.
 - The factory's illumination sheet prints 36 playboard lights besides three in the bumpers and one in the hole. The photographs show 36 in all.
 - In one table the hit handlers of the last two targets of the seven are swapped: 61 and 74 report each other. 61 is the last one on the right.
 - The same table has two slingshots that score 10 points. The machine has one kicking rubber, which does not score.
-- Lamp 4 has no legend on the backglass, as far as photographs show.
+- The manual's light box sheet has a Shoot Again light on lamp 4. Photographs of the backglass show no legend for it.
 - The shared ROM code reacts to some positions the machine does not wire (12, 15, 22, 25, 32, 34, 35, 42, 52, 62, 72). Leave them open.

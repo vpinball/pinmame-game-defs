@@ -8,7 +8,7 @@ Bounds: `left=0 top=0 right=1116 bottom=2186`. Coordinates are x/1116 and y/2186
 
 ## Method
 
-No factory location drawing is available. The table stretches a picture of a real board over its whole playfield, so that inserts, slots and star buttons read in it have table coordinates directly. Photographs of two other bare boards from above and of the back of another one are fitted to those readings ([tool](../../../tools/playfield_register.py), [seed](../../../tools/seeds/gottlieb/genie-1979-photo-register.json)). The fits: first board 58 controls, residual at most 0.0054, each predicted by the others within 0.0061; back 50 controls, residual at most 0.0072, each predicted by the others within 0.0094; second board 59 controls, residual at most 0.0037, each predicted by the others within 0.0047. Holes that the table's picture shows badly or covers, among them all round holes, contact holes, flipper shafts, bumper openings and slot ends, are measured on a bare board instead. Each position has to agree with at least one more board within 0.015.
+The table stretches a picture of a real board over its whole playfield, so that inserts, slots and star buttons read in it have table coordinates directly. Photographs of two other bare boards from above and of the back of another one are fitted to those readings ([tool](../../../tools/playfield_register.py), [seed](../../../tools/seeds/gottlieb/genie-1979-photo-register.json)). The fits: first board 58 controls, residual at most 0.0054, each predicted by the others within 0.0061; back 50 controls, residual at most 0.0072, each predicted by the others within 0.0094; second board 59 controls, residual at most 0.0037, each predicted by the others within 0.0047. Holes that the table's picture shows badly or covers, among them all round holes, contact holes, flipper shafts, bumper openings and slot ends, are measured on a bare board instead. Each position has to agree with at least one more board within 0.015.
 
 Two parts hang below: the weighted tilt switch and the coil of the kicking rubber. They are measured on two photographs of undersides, fitted to the positions above ([seed](../../../tools/seeds/gottlieb/genie-1979-photo-register-below.json)): second underside 8 controls, residual at most 0.0052, each predicted by the others within 0.0129; first underside 20 controls, residual at most 0.0075, each predicted by the others within 0.0119.
 
@@ -161,6 +161,16 @@ These lie at the edge of the board, a little outside the controls of every photo
 - seven-target bank opening, right end: second: 0.0389 beyond its controls, 6 controls held out over 0.0874, worst error 0.0037; back: 0.0389 beyond its controls, 6 controls held out over 0.0874, worst error 0.0036.
 - seven-target bank, left notch: second: 0.1083 beyond its controls, 13 controls held out over 0.22, worst error 0.0056; back: 0.1083 beyond its controls, 13 controls held out over 0.22, worst error 0.0061.
 - seven-target bank, right notch: second: 0.074 beyond its controls, 13 controls held out over 0.22, worst error 0.0056; back: 0.074 beyond its controls, 13 controls held out over 0.22, worst error 0.0061.
+
+## Comparison with the factory's location drawing
+
+Printed page 5 of the manual draws the playfield with numbered lamps and switches. The drawing is a sketch and no source of a coordinate, but it shows which number belongs where. 65 symbols read on it, fitted to the placements, each stand within 0.02 of the part with that number and nearer to it than to any other of them. The largest differences:
+
+- sw61: 0.0158
+- sw74: 0.0134
+- sw60: 0.0111
+- insert L33: 0.01
+- insert L32: 0.0092
 
 ## Drop targets
 

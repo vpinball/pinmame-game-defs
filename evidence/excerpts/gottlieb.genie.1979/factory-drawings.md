@@ -2,8 +2,8 @@
 
 Three sheets, C-19273, C-19271 and C-19272, are Genie's own. A Pinside member posted the first two (post 7756324 of the "Genie
 owners club" topic); the PinRepair guide (http://www.pinrepair.com/sys1/) reproduces all three as its examples. The others are
-drawings of the boards every System 1 game shares, also from that guide. Those say nothing about which loads this game connects. IPDB withholds the
-manual itself for copyright. Transcribed by a curator, the common sheets on 2026-12-23, the others on 2027-01-01.
+drawings of the boards every System 1 game shares, also from that guide. Those say nothing about which loads this game connects. The
+whole manual came to hand later; `manual.md` has the rest of it. Transcribed by a curator, the common sheets on 2026-12-23, the others on 2027-01-01.
 
 ## Genie switch matrix, C-19273
 

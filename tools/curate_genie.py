@@ -40,6 +40,7 @@ RUNTIME_PATH = Path("evidence/runtime/gts1/genie-1979.json")
 EXCERPTS = Path("evidence/excerpts") / MACHINE_ID
 CHART_EXCERPT = EXCERPTS / "technical-chart.md"
 FACTORY_EXCERPT = EXCERPTS / "factory-drawings.md"
+MANUAL_EXCERPT = EXCERPTS / "manual.md"
 
 VPX_RELATIVE = Path("gottlieb/genie-1979")
 TABLE_FILE = "Genie (1979).vpx"
@@ -58,6 +59,8 @@ CORE_LIBRARY_SHA256 = "a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324
 CORPUS_FILE, CORPUS_SCRIPT_SHA256 = "Genie (Gottlieb 1979).vbs", "1c98f981839139ca60b99971c5c10a7def9d3ef7dfe59665d30116d38a6c8ea5"
 CHART_FILE = "Gottlieb_Genie_Tech_Chart.pdf"
 CHART_SHA256 = "f624c480f9760e8da740e7bf8bc58dbeac3105103dfef0f85202da47ac05fac9"
+# The factory manual as page images, and the manifest that names their digests.
+MANUAL_FOLDER, MANUAL_PAGES_SHA256 = "scribd-223468180", "a7123eb3308682d4b1ca83cf63befca663bf7f3d16c98715e0666b8714ebf883"
 # Retained pages and photographs under review-artifacts/<machine>/.
 RETAINED = {
 	"photos/ipdb-997-page.json": "053ee1d4a5fa27adea074dafee648590b4c0c234a6e263d79c53de969ab5e32b",
@@ -98,7 +101,7 @@ RETAINED_MANIFESTS = {
 
 CORE, COMMON, GAME, SOUND_CORE = "pinmame.core.gts1", "pinmame.core.common", "pinmame.game.genie", "pinmame.core.gts80s"
 CATALOG, PROFILE = "pinmame.catalog.4ec52ff0ac13", "controller-profile.pinmame-gts1"
-CHART, GUIDE = "technical-chart.genie", "repair-guide.system-1"
+CHART, GUIDE, MANUAL = "technical-chart.genie", "repair-guide.system-1", "manual.genie"
 SWITCH_SHEET, COIL_SHEET, LAMP_SHEET = "schematic.genie-switch-matrix", "schematic.genie-playboard-solenoids", "schematic.genie-playboard-illumination"
 SWITCH_BOARD, INPUT_BOARD, DRIVER_BOARD = "schematic.gottlieb-control-board-switches", "schematic.gottlieb-control-board-inputs", "schematic.gottlieb-master-driver"
 BOTTOM_BOARD, LIGHT_BOX, SOUND_BOARD = "schematic.system-1-bottom-board", "schematic.system-1-light-box", "schematic.system-1-multi-mode-sound-board"
@@ -121,6 +124,8 @@ NAMESPACES = {SWITCH: "switch", DIP: "dip", SOLENOID: "solenoid", LAMP: "lamp"}
 TABLE_LIMIT, PIVOT_LIMIT = 0.01, 0.035
 # How far a drop target may stand from the line between the ends of its slot.
 SLOT_LIMIT = 0.015
+# How far a part may stand from its symbol in the factory's location drawing, which is not to scale everywhere.
+DRAWING_LIMIT = 0.02
 
 BANKS: dict[str, dict[str, Any]] = {
 	"seven-target": {"switches": (30, 70, 31, 71, 60, 74, 61), "ends": ("seven-target bank opening, left end", "seven-target bank opening, right end")},
@@ -169,9 +174,10 @@ PLAYFIELD_SWITCHES: dict[int, tuple[str, str, list[str], str]] = {
 	63: ("switch.500-point-rollovers-center-target", "500-Point Rollovers and Center Target (Four in Parallel)", ["lane 63A", "lane 63B", "lane 63C", "centre target opening"], "Wire rollovers at the upper right (1), at the upper left (2) and in a lane at the right side (3), and the round standup target in the middle (4). 500 points and 1,000 bonus. The target is placed at its opening in the playfield."),
 	64: ("switch.bottom-rollover-buttons", "Bottom Rollover Buttons (Two in Parallel)", ["star button 4", "star button 5"], "Star-shaped buttons at the left (1) and at the right (2) near the front. 500 points and 1,000 bonus, and they light the spinning target (lamp 5). The instruction cards give the rollover buttons 2,000 or 200 points; that holds for the three at the upper left only."),
 	66: ("switch.outhole", "Outhole", ["outhole opening, left arm"], "Closed while the ball waits in the outhole. Not part of the matrix: the switch connects CPU connector A1J7 pin 1 to A1J7 pin 8, the ground line. It ends the ball in play. Placed at the left arm of the outhole opening, where the kicker's arm reaches the ball; the switch hangs below."),
-	73: ("switch.outside-rollovers", "Outside Rollovers (Two in Parallel)", ["lane 73A", "lane 73B"], "Wire rollovers in the outermost lanes at the left (1) and at the right (2), marked 10,000 on the playfield. 10,000 points and no bonus. The chart and the factory's switch sheet print three. Each of three photographed boards has two slots so marked and fifteen rollover slots in all, every one of them accounted for."),
+	73: ("switch.outside-rollovers", "Outside Rollovers (Two in Parallel)", ["lane 73A", "lane 73B"], "Wire rollovers in the outermost lanes at the left (1) and at the right (2), marked 10,000 on the playfield. 10,000 points and no bonus. The chart and the factory's switch sheet print three. The manual's location drawing lists and shows two, and each of three photographed boards has two slots so marked."),
 }
-CABINET_SWITCHES: dict[int, tuple[str, str, str, str, str]] = {address: SYSTEM_1_CABINET_SWITCHES[address] for address in (0, 1, 2, 3, 56, 76)} | {
+CABINET_SWITCHES: dict[int, tuple[str, str, str, str, str]] = {address: SYSTEM_1_CABINET_SWITCHES[address] for address in (0, 1, 2, 3, 76)} | {
+	56: (*SYSTEM_1_CABINET_SWITCHES[56][:4], "Push button #25 on the CPU board. It sets the bookkeeping figure on display to zero, and the next press of the play/test button enters the zero, as the manual says. It is also the first step when a replay score is set anew. In a run a short press at step 0 changed nothing; longer presses and the other steps were not tried. No effect during play."),
 	4: ("switch.tilt", "Tilt", "cabinet.tilt", "tilt panel in the cabinet, and under the playfield", "Two normally open contacts in parallel: the tilt panel in the cabinet, and a weighted contact under the playfield, where the placement is. The factory's switch sheet brings strobe 4 to them through a contact of the Q relay, so the line is dead between games. Option S12 decides whether a tilt loses the ball or the game."),
 	82: ("switch.right-flipper-button", "Right Flipper Button", "cabinet.flipper.right.button", "cabinet right side", "Works the three right flippers directly, through connector A6J5 pin 5. The ROM cannot read it. PinMAME takes the button at this address and publishes solenoids 45 and 46 from it while solenoid 17 is on."),
 	84: ("switch.left-flipper-button", "Left Flipper Button", "cabinet.flipper.left.button", "cabinet left side", "Works the two left flippers directly, through connector A6J5 pin 4. The ROM cannot read it. PinMAME takes the button at this address and publishes solenoids 47 and 48 from it while solenoid 17 is on."),
@@ -181,7 +187,7 @@ REACTING_CELLS = (12, 15, 22, 25, 32, 34, 35, 42, 52, 62, 72)
 
 _LANES = " The two lamps of a letter go together: either lane of that letter puts both out. All eight are lit at the start of a ball and again when the left extra ball target is hit with lamp 11 lit."
 LAMPS: dict[int, tuple[str, str, str]] = {
-	4: ("lamp.shoot-again", "Same Player Shoots Again", "Lit from the award of an extra ball until the first score of that ball. The factory's illumination sheet feeds it straight from connector A6J4 pin 6, ahead of the T relay's contact, so a tilt does not cut it, unlike all the other playfield lamps. The sheet takes its output line on to connector A6J5 pin 7 as well. No backglass legend for it has been found."),
+	4: ("lamp.shoot-again", "Same Player Shoots Again", "Lit from the award of an extra ball until the first score of that ball. The factory's illumination sheet feeds it straight from connector A6J4 pin 6, ahead of the T relay's contact, so a tilt does not cut it, unlike all the other playfield lamps. The sheet takes its output line on to connector A6J5 pin 7 as well. The manual's light box sheet draws a Shoot Again light there, a #455 bulb; no photograph of the backglass shows a legend for it."),
 	5: ("lamp.spinning-target", "Spinning Target Adds Bonus When Lit", "Insert ADD BONUS in front of the spinning target. Lit by either of the two front rollover buttons. Put out by a 10-point contact, a pop bumper or top button, a 500-point rollover, the special target, either extra ball target and, as tried, the A rollover. It stays lit when the target turns, at the 3,000-point and the outside rollovers and at the front buttons."),
 	6: ("lamp.advance-multiplier", "Advance Multiplier When Lit", "Insert WHEN LIT at the four yellow targets. Every hit of a pop bumper or a top rollover button turns it over. While it is lit, the next yellow target raises the multiplier instead of the bonus and puts it out. It no longer comes on at 5X."),
 	7: ("lamp.left-d-rollover", "Left D Rollover When Lit", "Green insert of the D lane at the left side; the chart prints Bottom \"D\" Rollover." + _LANES),
@@ -458,7 +464,7 @@ def build_inputs(root: Path, geometry: Geometry) -> list[dict[str, Any]]:
 			finish(entry, located(identifier, "sensor", names, geometry, *((OUTHOLE_GUIDES,) if address == 66 else ())))
 		elif address in CABINET_SWITCHES:
 			identifier, label, role, location, notes = CABINET_SWITCHES[address]
-			refs = {4: (CHART, SWITCH_SHEET, CORE, SWITCH_BOARD, LIBRARY, GUIDE, RUNTIME, WIRED, COMPLETE), 56: (CORE, GAME, INPUT_BOARD, LIBRARY, GUIDE, RUNTIME), 76: (CORE, INPUT_BOARD, LIBRARY, GUIDE, RUNTIME),
+			refs = {4: (CHART, SWITCH_SHEET, CORE, SWITCH_BOARD, LIBRARY, GUIDE, RUNTIME, WIRED, COMPLETE), 56: (MANUAL, CORE, GAME, INPUT_BOARD, LIBRARY, GUIDE, RUNTIME), 76: (MANUAL, CORE, INPUT_BOARD, LIBRARY, GUIDE, RUNTIME),
 				82: (CORE, COMMON, LIBRARY, CHART, COIL_SHEET, SCRIPT, RUNTIME), 84: (CORE, COMMON, LIBRARY, CHART, COIL_SHEET, SCRIPT, RUNTIME)}.get(address, (CHART, SWITCH_SHEET, CORE, LIBRARY, GUIDE, RUNTIME))
 			physical: dict[str, Any] = {"location": location, "switch_type": "tilt" if address in (4, 76) else "button" if address in (0, 3, 56, 82, 84) else "other"}
 			if address in (4, 76):
@@ -471,7 +477,7 @@ def build_inputs(root: Path, geometry: Geometry) -> list[dict[str, Any]]:
 			finish(entry, located(identifier, "sensor", ["weighted tilt switch"], geometry) if address == 4 else not_applicable("cabinet_or_service", *refs))
 		elif address == -1:
 			refs = (CORE, SOUND_CORE, SOUND_BOARD)
-			entry = device("switch.sound-board-test", "Sound Board Test Button", "switch", SWITCH, address, "used", refs, "Push button S3 TEST on the multi-mode sound board. PinMAME passes this address to the sound board as its diagnostic line, which interrupts the board's processor (NMI). The game ROM does not see it. Not tried in a run.", location="sound board, lower cabinet", switch_type="button")
+			entry = device("switch.sound-board-test", "Sound Board Test Button", "switch", SWITCH, address, "used", refs, "Push button S3 TEST on the multi-mode sound board. PinMAME passes this address to the sound board as its diagnostic line, which interrupts the board's processor (NMI). The board then plays all its tunes and its sounds or tones in turn. The game ROM does not see it. Not tried in a run.", location="sound board, lower cabinet", switch_type="button")
 			entry["normally_closed"] = False
 			entry["roles"] = ["service.sound-test"]
 			finish(entry, not_applicable("cabinet_or_service", *refs))
@@ -498,11 +504,11 @@ def build_inputs(root: Path, geometry: Geometry) -> list[dict[str, Any]]:
 		printed = f"S{PRINTED_DIP[address]}" if address <= 24 else None
 		option = PRINTED_DIP.get(address, 0)
 		if address > 24:
-			location, identifier, refs = "sound board", f"dip.sound-{address}", (CORE, SOUND_CORE, SOUND_BOARD, SCRIPT)
+			location, identifier, refs = "sound board", f"dip.sound-{address}", (MANUAL, CORE, SOUND_CORE, SOUND_BOARD, SCRIPT, CORPUS)
 			used = address in (29, 32)
 			label, meaning = {
-				29: ("Sound Board S2 Attract Mode Tune", "On: a tune plays between games, every six minutes according to the retained table's option dialog. Off: none. The sound board reads the switch itself, at PB4; PinMAME adds it to every command it sends to the board."),
-				32: ("Sound Board S1 Sound or Tones", "Off: sounds. On: tones, according to PinMAME and the retained table's option dialog. The sound board reads the switch itself, at PB7; PinMAME adds it to every command it sends to the board."),
+				29: ("Sound Board S2 Attract Mode Tune", "Value 1: a tune plays every six minutes while no game runs. Value 0: none. The value is the level at PB4 of the sound board, which PinMAME passes on as it stands. The switch on the board closes that line to ground, so the manual has it the other way round: S2 off plays the tune, S2 on does not."),
+				32: ("Sound Board S1 Sound or Tones", "Value 1: the scoring switches make sounds. Value 0: plain tones. The value is the level at PB7 of the sound board, which PinMAME passes on as it stands. The switch on the board closes that line to ground, so the manual has it the other way round: S1 off is sounds, S1 on is tones. The option dialogs of both tables name the two values in reverse."),
 			}.get(address, (f"Unfitted Option Address {address}", "Lies in the bank PinMAME uses for the two switches of the sound board, but the driver masks it out and no switch belongs to it."))
 			printed = {29: "S2", 32: "S1"}.get(address)
 		elif option <= 8:
@@ -658,7 +664,7 @@ def hard_wired(root: Path, geometry: Geometry) -> list[dict[str, Any]]:
 	lockout["wiring"] = {"board": "Uncontrolled, bottom board harness", "power_connection": "A6J1-11", "power_wire": wire("277"), "return_component": "ground"}
 	lockout["spatial"] = not_applicable("cabinet_or_service", CHART, BOTTOM_BOARD)
 	outputs.append(lockout)
-	flashing = " The common factory drawing of the light box gives it a #455 bulb, which blinks by itself; whether this game left the factory with one is not known."
+	flashing = " The light box sheet in the game's manual gives it a #455 bulb, which blinks by itself."
 	legends = (
 		("lamp.ball-in-play-legend", "Ball in Play Legend", "A6J4-8, A6J3-15", "255", "Red field with an arrow to the small window. Lit during a game, while the Q relay is on (lamp output 1).", (LIT_GLASS,)),
 		("lamp.game-over-legend", "Game Over Legend", "A6J5-6, A6J3-1", "366", "In the upper right part of the glass. Lit between games, while the Q relay is off (lamp output 1). The match legend hangs on the same wire." + flashing, (LIT_FRONT, GLASS_REVERSE)),
@@ -780,6 +786,9 @@ def build_sources(root: Path) -> list[dict[str, Any]]:
 			"locator": f"One page: fuse list, switch matrix, lamps and solenoids. An enthusiast's chart redrawn from the factory documents, not a factory print. The curator script checks it against three sheets of Genie's own manual and the factory drawings of the common boards. Retained as external:pinmame-manuals/by-machine/{MACHINE_ID}/{CHART_FILE}.",
 			"original_filename": CHART_FILE, **unlicensed, "attribution": "Inkochnito (www.inkochnito.nl), hosted by Pinball Rebel", "acquired_at": "2027-01-01T11:41:55Z",
 			"excerpts": [excerpt("technical-chart", "The whole page")]},
+		{"id": MANUAL, "kind": "manual", "uri": "https://www.scribd.com/document/223468180/Gottlieb-Genie-Pinball-Instruction-Manual", "sha256": MANUAL_PAGES_SHA256, "revision": "undated",
+			"locator": f"The factory instruction manual as 22 page images, whose digests are in the manifest this digest names. Retained under external:pinmame-manuals/by-machine/{MACHINE_ID}/{MANUAL_FOLDER}.", "original_filename": "pages.manifest.json", **unlicensed,
+			"attribution": "D. Gottlieb & Co., uploaded to Scribd by Tatooinesky", "acquired_at": "2027-01-01T14:43:46Z", "excerpts": [excerpt("manual", "Printed pages 1 to 12 and the list of the schematics on pages 15 to 19")]},
 		forum(SWITCH_SHEET, "7756324_09de4689c333.png", club + "/page/5", "Quench", "11:53:33", "sheet C-19273 of the Genie manual, SWITCH MATRIX, page 17.", "Section \"Genie switch matrix, C-19273\"", "manual", "D. Gottlieb & Co., posted by "),
 		forum(COIL_SHEET, "7756324_39fc21db6b5a.png", club + "/page/5", "Quench", "11:53:31", "sheet C-19271 of the Genie manual, PLAYBOARD SOLENOIDS, page 18.", "Section \"Genie playboard solenoids, C-19271\"", "manual", "D. Gottlieb & Co., posted by "),
 		drawing(LAMP_SHEET, "pinrepair-genie1.gif", "Sheet C-19272 of the Genie manual, PLAYBOARD ILLUMINATION: controlled lamps, relay contacts and general illumination.", "Section \"Genie playboard illumination, C-19272\"", "2027-01-01T12:35:02Z"),
@@ -806,7 +815,7 @@ def build_sources(root: Path) -> list[dict[str, Any]]:
 			"locator": f"{len(runs['runs'])} harness runs of genie, listed with their digests in {RUNS_PATH.as_posix()} beside that of the folder's manifest.json, and retained under external:runtime-evidence/{MACHINE_ID}: switch, lamp and solenoid tests, scoring, lanes, banks, multiplier, bonus, award rules, option switches and coin settings. {runs['rom_note']}",
 			"license": "MIT", "attribution": "Generated locally from pinned PinMAME and an authorized ROM; ROM files are not redistributed"},
 		{"id": IPDB, "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=997", "sha256": RETAINED["photos/ipdb-997-page.json"], "source_id": "ipdb:997",
-			"locator": f"D. Gottlieb & Company, model 435, October 1979, System 1, 4 players, 6,800 units; widebody; design Ed Krynski, art Gordon Morison; 5 flippers, 3 pop bumpers, 1 slingshot, 5 star rollovers, 4 standup targets, drop targets in banks of 7 and 4, 1 spinning target, 1 kick-out hole. The factory manual is listed but withheld for copyright. Retained as {artifacts}/photos/ipdb-997-page.json.",
+			"locator": f"D. Gottlieb & Company, model 435, October 1979, System 1, 4 players, 6,800 units; widebody; design Ed Krynski, art Gordon Morison; 5 flippers, 3 pop bumpers, 1 slingshot, 5 star rollovers, 4 standup targets, drop targets in banks of 7 and 4, 1 spinning target, 1 kick-out hole. IPDB lists the factory manual but withholds it for copyright. Retained as {artifacts}/photos/ipdb-997-page.json.",
 			"license": "NOASSERTION", "attribution": "The Internet Pinball Database", "acquired_at": "2027-01-01T11:42:16Z"},
 		ipdb(CARD, 71689, "41.jpg", "factory instruction card B-19348-2 for five balls.", "Jean-Pierre Renault", excerpt("instruction-card", "Section \"Card B-19348-2, five balls\"")),
 		ipdb(SECOND_CARD, 52472, "32.jpg", "factory instruction card B-19347-2 for three balls.", "Mark Steinman", excerpt("instruction-card", "Section \"Card B-19347-2, three balls\"")),
@@ -849,6 +858,22 @@ def assemble(root: Path, geometry: Geometry) -> dict[str, Any]:
 	}
 
 
+def compare_with_drawing(root: Path, geometry: Geometry) -> dict[str, float]:
+	"""How far each part stands from its symbol in the manual's location drawing, which guards against exchanged numbers."""
+	(rows,) = tables(root, "Location drawing (printed page 5)", MANUAL_EXCERPT)
+	pixels = {row["Part"]: (float(row["x"]), float(row["y"])) for row in rows}
+	parts = {name: tuple(geometry.point(name)[0]) for name in pixels}
+	require({f"insert L{address}" for address in LAMPS} <= set(parts) and {name for _, _, name, _ in TARGETS.values()} <= set(parts), "location drawing: a lamp or a drop target is missing")
+	transform = playfield_register.homography([(pixels[name], parts[name]) for name in parts])
+	offsets = {}
+	for name, pixel in pixels.items():
+		place = playfield_register.project(transform, pixel)
+		distances = {other: playfield_register.distance(place, point) for other, point in parts.items()}
+		require(distances[name] <= DRAWING_LIMIT and min(distances, key=distances.__getitem__) == name, f"{name} does not stand where the factory's location drawing has it")
+		offsets[name] = round(distances[name], 4)
+	return offsets
+
+
 def build_spatial_report(definition: dict[str, Any], geometry: Geometry, root: Path = ROOT) -> dict[str, Any]:
 	devices = definition["inputs"] + definition["outputs"]
 	placed = [entry for entry in devices if entry["spatial"]["status"] == "validated"]
@@ -866,11 +891,12 @@ def build_spatial_report(definition: dict[str, Any], geometry: Geometry, root: P
 		"source_hashes": {"table_sha256": TABLE_SHA256, "embedded_script_sha256": SCRIPT_SHA256, "spatial_candidates_sha256": CANDIDATES_SHA256, "technical_chart_sha256": CHART_SHA256, "playfield_picture_sha256": PICTURE_SHA256,
 			"objects_seed_sha256": sha256(root / OBJECTS_PATH), "register_seed_sha256": sha256(root / REGISTER_PATH), "below_register_seed_sha256": sha256(root / BELOW_PATH)},
 		"placed_device_count": len(placed), "placement_count": len(rows), "not_applicable_device_count": len(devices) - len(placed),
-		"limits": {"photographs": geometry.register["limit"], "photographs_from_below": geometry.below["limit"], "table_object": TABLE_LIMIT, "table_object_of_a_target_or_flipper": PIVOT_LIMIT, "drop_target_slot": SLOT_LIMIT},
+		"limits": {"photographs": geometry.register["limit"], "photographs_from_below": geometry.below["limit"], "table_object": TABLE_LIMIT, "table_object_of_a_target_or_flipper": PIVOT_LIMIT, "drop_target_slot": SLOT_LIMIT, "location_drawing": DRAWING_LIMIT},
 		"photographs": {"register": geometry.register["pages"], "below": geometry.below["pages"]},
 		"placements": rows,
 		"positions": {name: {**row, **({"table_object": geometry.table[name]} if name in geometry.table else {})} for name, row in geometry.rows.items()},
 		"drop_targets": {name: {"point": list(geometry.objects[name]), "offset_from_slot": geometry.table[name]} for _, _, name, _ in TARGETS.values()},
+		"location_drawing": compare_with_drawing(root, geometry),
 		"unresolved_geometry": [],
 		"promotion_decision": "author_ready: every used playfield device has a placement that was measured on a picture of a real playfield and agrees with at least one other, or, for the drop targets, stands in order inside a slot measured so. Every other device has a controlled not-applicable record.",
 	}
@@ -891,7 +917,7 @@ def render_report(report: dict[str, Any]) -> str:
 		"Bounds: `left=0 top=0 right=1116 bottom=2186`. Coordinates are x/1116 and y/2186.", "",
 		f"{report['placed_device_count']} devices have {report['placement_count']} placements; {report['not_applicable_device_count']} devices have a controlled `not_applicable` record.", "",
 		"## Method", "",
-		"No factory location drawing is available. The table stretches a picture of a real board over its whole playfield, so that inserts, slots and star buttons read in it have table coordinates directly. Photographs of two other bare boards from above and of the back of another one are fitted to those readings ([tool](../../../tools/playfield_register.py), [seed](../../../tools/seeds/gottlieb/genie-1979-photo-register.json)). "
+		"The table stretches a picture of a real board over its whole playfield, so that inserts, slots and star buttons read in it have table coordinates directly. Photographs of two other bare boards from above and of the back of another one are fitted to those readings ([tool](../../../tools/playfield_register.py), [seed](../../../tools/seeds/gottlieb/genie-1979-photo-register.json)). "
 		f"The fits: {pages(report['photographs']['register'])}. Holes that the table's picture shows badly or covers, among them all round holes, contact holes, flipper shafts, bumper openings and slot ends, are measured on a bare board instead. Each position has to agree with at least one more board within {limits['photographs']}.", "",
 		f"Two parts hang below: the weighted tilt switch and the coil of the kicking rubber. They are measured on two photographs of undersides, fitted to the positions above ([seed](../../../tools/seeds/gottlieb/genie-1979-photo-register-below.json)): {pages(report['photographs']['below'])}.", "",
 		"A second reader, who did not know the first readings, read all light and contact holes and the flipper shafts again on both boards from above: 77 reads, mean difference 0.0007, largest 0.0022.", "",
@@ -904,6 +930,11 @@ def render_report(report: dict[str, Any]) -> str:
 		"## Extrapolated positions", "",
 		"These lie at the edge of the board, a little outside the controls of every photograph. For each, the controls nearest to it were left out and had to be predicted from the rest across a distance at least as large.", ""]
 	lines += [f"- {name}: {playfield_register.extrapolation_figures(row['extrapolation'])}." for name, row in positions.items() if "extrapolation" in row]
+	drawing = report["location_drawing"]
+	lines += ["", "## Comparison with the factory's location drawing", "",
+		f"Printed page 5 of the manual draws the playfield with numbered lamps and switches. The drawing is a sketch and no source of a coordinate, but it shows which number belongs where. {len(drawing)} symbols read on it, fitted to the placements, "
+		f"each stand within {limits['location_drawing']} of the part with that number and nearer to it than to any other of them. The largest differences:", ""]
+	lines += [f"- {name}: {offset}" for name, offset in sorted(drawing.items(), key=lambda item: (-item[1], item[0]))[:5]]
 	lines += ["", "## Drop targets", "", "| Table object | x | y | Distance from the slot's line |", "| --- | ---: | ---: | ---: |"]
 	lines += [f"| {name} | {row['point'][0]} | {row['point'][1]} | {row['offset_from_slot']} |" for name, row in report["drop_targets"].items()]
 	lines += ["", "## Placements", "", "A coil is placed where it acts or beside which part it hangs; its note says which.", "", "| Placement | Part | x | y |", "| --- | --- | ---: | ---: |"]
@@ -929,7 +960,11 @@ def check_external_evidence() -> None:
 		for name, point in load_json(ROOT / OBJECTS_PATH)["objects"].items():
 			require(actual.get(name) == point, f"object coordinate drift: {name}: {actual.get(name)} != {point}")
 	if text := os.environ.get("PINMAME_MANUALS_ROOT"):
-		verify(Path(text) / "by-machine" / MACHINE_ID / CHART_FILE, CHART_SHA256)
+		folder = Path(text) / "by-machine" / MACHINE_ID
+		verify(folder / CHART_FILE, CHART_SHA256)
+		verify(folder / MANUAL_FOLDER / "pages.manifest.json", MANUAL_PAGES_SHA256)
+		for page in load_json(folder / MANUAL_FOLDER / "pages.manifest.json")["pages"]:
+			verify(folder / MANUAL_FOLDER / page["path"], page["sha256"])
 	if text := os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"):
 		for name, expected in RETAINED.items():
 			verify(Path(text) / MACHINE_ID / name, expected)
