@@ -32,6 +32,7 @@ from pinmame_flipper_column import (
     vpm_staged_flipper_notes,
 )
 import drawing_callouts
+import tales_from_the_crypt_spatial as measured
 import tftc_manual
 import tftc_semantics as sem
 
@@ -282,16 +283,17 @@ for address, suffix, label, port_label in (
             + (
                 "The manual tells the operator to 'depress' it, and every retained service run pulses it at level 1 for 250 ms or less while the ROM advances one test per pulse and "
                 "stays put at 0, so public 1 is the depressed button. s11.c hands the PIA the complement (pia_set_input_ca1(S11_PIA2, !core_getSw(DE_SWADVANCE))), the level a "
-                "contact closing to ground presents, and its debug readout prints 'B-Down' for 1. A momentary push-button that rests released therefore rests with its contact open."
+                "contact closing to ground presents, and its debug readout prints 'B-Down' for 1. A momentary push-button that rests released therefore rests with its contact open, as the Cabinet Wiring Diagram (printed page 62) draws it."
                 if address == -7 else
                 "An alternate-action push-button with two maintained positions: the manual's audit and diagnostics text calls them FORWARD (up) and REVERSE (down). The retained service "
                 "runs hold it at 1 for the diagnostics walks (the manual says the switch must be REVERSE to enter diagnostics) and drop it to 0 for the lamp test, and s11.c's debug "
-                "readout prints 'G-Down' for 1, so public 1 is REVERSE. Unlike the Black button, s11.c hands the PIA the level uncomplemented "
-                "(pia_set_input_cb1(S11_PIA2, core_getSw(DE_SWUPDN))), and no retained page draws the coin-door switch circuit, so which position closes the contact is not "
-                "established; a two-position maintained switch also has no single rest position. Its contact polarity is left undeclared, which keeps the polarity requirement open."
+                "readout prints 'G-Down' for 1, so public 1 is REVERSE. The Cabinet Wiring Diagram (printed page 62) draws the FOR/REV contact between the common WHT wire and CN14-4. CPU sheet 1 "
+                "(printed page 69) pulls CN14-4 up and gates it with the interrupt through an LS02, so the PIA's CB1 changes at every interrupt only while the contact is closed. s11.c changes CB1 at "
+                "every interrupt only for public 0 (pia_set_input_cb1(S11_PIA2, core_getSw(DE_SWUPDN))). So the contact is closed in FORWARD, with the button up (public 0), and open in REVERSE, with "
+                "it down (public 1). A consumer sets the public level and never sees the contact."
             )
         )},
-        **({"normally_closed": False} if address == -7 else {}),
+        "normally_closed": address == -6,
         "spatial": not_applicable("cabinet_or_service", [S11_H, S11_C, MANUAL]),
     })
 
@@ -336,20 +338,22 @@ inputs.append({
     "kind": "dip_switch",
     "binding": {"group": "pinmame.input.dip", "device": 0},
     "aliases": [{"namespace": "pinmame.dip", "value": "0"}],
-    "availability": "unknown",
-    "provenance": prov("observed", [S11_C]),
+    "availability": "used",
+    "provenance": prov("validated", [S11_C, MANUAL]),
     "physical": {"notes": (
-        "s11.c declares MDRV_DIPS(1), commented '(actually a jumper)', and pia2a_r reads it as core_getDip(0) << 7 on PIA2 PA7, annotated 'PA7 (I) Jumper W7'. "
-        "This machine's manual prints a CPU jumper table (printed page 2) for the ROM and RAM jumpers but does not describe W7, so the meaning of the bit is not stated by any retained source."
+        "s11.c declares MDRV_DIPS(1), commented '(actually a jumper)', and pia2a_r reads it as core_getDip(0) << 7 on PIA2 PA7, annotated 'PA7 (I) Jumper W7'. The factory name is J8: the CPU "
+        "Board Logic Diagram (printed page 70) draws PA7, pin 9 of the 6821 at 11B, pulled up to +5 through RA19-9 (4.7K) and joined to ground by a link labelled J8. The manual's CPU Jumper Table "
+        "(PDF 2) lists J8 as installed for this game. A fitted J8 reads 0, which is PinMAME's default. Leave it at 0."
     )},
     "spatial": not_applicable("dip_switch", [S11_C]),
 })
 
 # --- Outputs: solenoid drives 1-16 --------------------------------------------------------------------
-# The coil's +VL side as drawn on the Special Coil Wiring Diagram: (wire, PPB pin, volts).
+# The coil's +VL side as drawn on the Special Coil Wiring Diagram: (wire, PPB pin, volts). Drive 7 follows the Playfield Coil/Flashlamp
+# Wiring Diagram and the ROM's 'TOP VUK 50V' instead.
 LEFT_POWER = {
     1: ("BRN", "PPB J6-3", 32), 2: ("BRN", "PPB J6-3", 32), 3: ("YEL-VIO", "PPB J7-8,9", 50), 4: ("BRN", "PPB J6-3", 32),
-    5: ("BRN", "PPB J7-3", 32), 6: ("YEL-VIO", "PPB J7-8,9", 50), 7: ("BRN", "PPB J6-3", 32), 8: ("BRN", "PPB J7-8,9", 32),
+    5: ("BRN", "PPB J7-3", 32), 6: ("YEL-VIO", "PPB J7-8,9", 50), 7: ("YEL-VIO", "PPB J7-8,9", 50), 8: ("BRN", "PPB J7-8,9", 32),
 }
 
 
@@ -434,6 +438,23 @@ for address in range(1, 9):
             "This is the autoplunger IPDB describes as shaped like a door handle with the head of the Crypt Keeper; the cabinet's Ball Launch Door Handle assembly "
             "(parts list items 1A and 1B) carries the launch-button switch 62. The manual's location drawing prints a '3L' box at the lower right of the shooter lane."
         )
+    if address == 5:
+        notes.append("The Playfield Coil/Flashlamp Wiring Diagram (printed page 65) draws this coil on the +50 VDC bus J7-8/9 instead, without a booster; the record follows the Special Coil Wiring Diagram.")
+    if address == 7:
+        notes.append(
+            "The Special Coil Wiring Diagram draws the coil on +32 VL with a BRN wire. The Playfield Coil/Flashlamp Wiring Diagram (printed page 65) draws it on the +50 VDC bus J7-8/9 behind the booster "
+            "transistor Q2, and the ROM's coil test names it 'TOP VUK 50V'; the record follows these two."
+        )
+    if address == 8:
+        notes.append(
+            "No position is recorded: no retained source says where the knocker is mounted. The location drawing prints no 8L. The major-assembly drawing has one callout for the 'Kickback & Knocker Assembly' "
+            "(500-5081-00), at the laser kick. Resolution path: a photograph of the open cabinet, or of the board's underside at the left outlane, that shows the knocker."
+        )
+    if address == 1:
+        notes.append(
+            "No position is recorded: the location drawing prints 1L on the 6-ball assembly beside the trough, and neither the table nor a retained photograph shows the coil. Resolution path: a photograph of the trough from "
+            "straight below with the board's front edge."
+        )
     entry = {
         "id": f"coil.{suffix}",
         "label": label,
@@ -448,7 +469,8 @@ for address in range(1, 9):
     located = spatial_for(entry["id"], "effect", f"solenoid.{address}", [TABLE, SCRIPT_REF, MANUAL])
     if located:
         entry["spatial"] = located
-        entry["physical"]["notes"] += " The coordinate is the retained table's model of the mechanism this coil actuates, not a claimed winding centre."
+        if address != 5:
+            entry["physical"]["notes"] += " The coordinate is the retained table's model of the mechanism this coil actuates, not a claimed winding centre."
     outputs.append(entry)
 
 for address in range(9, 17):
@@ -498,17 +520,18 @@ for address in range(9, 17):
         located = spatial_for(entry["id"], "effect", f"solenoid.{address}", [TABLE, SCRIPT_REF, MANUAL])
         if located:
             entry["spatial"] = located
-            entry["physical"]["notes"] += " The coordinate is the retained table's model of the mechanism this output actuates, not a claimed winding centre."
+            if address == 9:
+                entry["physical"]["notes"] += " The coordinate is the retained table's model of the mechanism this output actuates, not a claimed winding centre."
     elif address == 11:
         located = spatial_for(entry["id"], "emitter", "solenoid.11", [TABLE, SCRIPT_REF, MANUAL])
         if located:
             entry["spatial"] = located
             entry["physical"]["notes"] += (
-                " The retained table's GI collection holds 39 Light objects, none of which shows its own bulb mesh: wide lights (falloff 150-200 VPX units) that sit within 4 units of a "
-                "piece of the table's modelled GI bulb mesh (Primitive.bulbs, 28 separate bulbs in its world-space OBJ export), and small glow helpers (falloff 30-50) up to 24 units "
-                f"beside them. Each bulb-mesh piece that a GI light lies within 25 units of is one emitter, placed on the GI light nearest it, which gives {len(located['placements'])} "
-                "emitters; the other four pieces have no GI light near them and are not counted. The table's grouping is not the machine's wiring, the manual's bulb table does not say how many of its 91 No. 44 and 34 No. 555 bulbs "
-                "are general illumination, and the manual's own note says G.I. lamps are not shown on its lamp drawings, so no quantity is claimed."
+                " The 21 positions are holes in the board in which photographs of machines show a small bulb or a wired socket. The retained table has a light within 0.005 of 20 of them. It has four more, which are "
+                "withdrawn: two stand at empty holes, one at a hole that only passes the wires of a lamp above the board, and one where the board has no hole. The 21st is the lower round lobe of the left target "
+                "bank's opening. The manual's bulb drawing (printed page 39) marks three more No. 44 bulbs near (0.976, 0.056), (0.965, 0.256) and (0.474, 0.187): reflector lamps on brackets above the board, which have no "
+                "recorded position. Resolution path: two sharp photographs of one machine from different sides that show each of them with a dozen parts of the board around it. Two further No. 44 bulbs are on the "
+                "back panel. Four fused 6.3 VAC lines feed the illumination (F1 WHT/VIO, F2 WHT/GRN, F3 WHT/YEL, F4 WHT/BRN); no source says which bulb hangs on which line, and no total is claimed."
             )
     elif address == 10:
         entry["spatial"] = not_applicable("cabinet_or_service", [MANUAL])
@@ -600,14 +623,15 @@ for address in range(25, 33):
         "availability": "used",
         "provenance": prov("validated", [MANUAL, CORE, S11_C, SCRIPT_REF, RUNTIME_SRC]),
         "physical": {
-            "quantity": 4,
+            "quantity": 3 if drive == 2 else 4,
             "notes": (
                 f"Right half of the Left/Right relay pair on printed drive {drive}; the left half (the {row['Left coil']} coil) is published at address {drive}. The Special Coil Wiring "
                 f"Diagram prints '{row['Right set']}': four No. 89 bulbs, {plfd} on the playfield"
                 + (f", {back} on the back panel" if back else "") + (f", {insert} in the insert (backbox) panel" if insert else "")
-                + ". PinMAME types the whole 25-32 block as eight No. 89 flashers. The manual's bulb table lists 31 No. 89 bulbs against these drawings' 32 (18 playfield sockets against 19 drawn): "
-                "the one-bulb difference is not attributable to a drive, so per-drive quantities follow the drawings. "
-                f"The retained table binds SolCallback({address}) = Sol{drive}R (script lines {287 + drive})."
+                + ". PinMAME types the whole 25-32 block as eight No. 89 flashers. "
+                + ("The record counts three: the manual's drawing marks a third playfield lamp in the large hole at (0.942, 0.378), which is empty on two photographed machines, and its bulb table has 18 playfield "
+                   "sockets against the 19 of the wiring diagram. " if drive == 2 else "")
+                + f"The retained table binds SolCallback({address}) = Sol{drive}R (script lines {287 + drive})."
             ),
         },
         "wiring": coil_wiring(row, left=False),
@@ -615,10 +639,12 @@ for address in range(25, 33):
     located = spatial_for(entry["id"], "effect", f"solenoid.{address}", [TABLE, SCRIPT_REF, MANUAL])
     if located:
         entry["spatial"] = located
-        if len(located["placements"]) != 4:
+        if drive in (7, 8):
             entry["physical"]["notes"] += (
-                f" The retained table models {len(located['placements'])} lit objects for this flasher, not four bulb sockets; they are presentation effects and are not a socket survey."
+                f" The last position is the lamp in the middle of the Crypt Jam wheel, where the drawing prints one box for 7R and 8R. It is the table's and is not confirmed: the lamp stands on a tall bracket, and "
+                "two photographs put it 0.035 apart. Resolution path: a photograph of the wheel from straight above with the inserts lit by one drive, or a sharp one of the wheel's lamp board from straight below."
             )
+        entry["physical"]["notes"] += " Positions are recorded for the playfield lamps only, none for those on the back panel and in the backbox."
     outputs.append(entry)
 
 # --- 33-44: inert and printer-line addresses ---------------------------------------------------------------
@@ -927,7 +953,7 @@ mechanisms = [
         "behavior": (
             "The Kickback & Knocker Assembly (500-5081-00) sits at the lower left. The Laser Kick Test text states that rolling the ball over the left outlane switch should fire the Laser Kick, and that "
             "a late or early kick is corrected by adjusting the switch actuator. The rules' Crypt Kicker returns a ball from the left outlane when lit. The retained table fires a plunger at the outlane "
-            "from SolCallback(22). The assembly also carries the Knocker (drive 8)."
+            "from SolCallback(22). The assembly's printed name also covers the Knocker (drive 8); the manual does not say where the knocker is mounted."
         ),
         "provenance": prov("validated", MECH_REFS),
     },
@@ -1150,6 +1176,8 @@ EXCERPTS_MANUAL = [
         **image_fields("coil-flash-location.webp", f"{MANUAL_NAME} page 36, crop box 0.09,0.385,0.42,0.92, scanned page rendered at its native resolution (embedded image xref 175, 2552px across 8.51in), rendered at 221 dpi, capped to 620px wide, grayscale, 621x1301 WebP quality 60"),
         **CHECKED),
     excerpt_record("bulbs-and-assemblies.md", "printed pages 36 and 39 (PDF 40 and 43), Playfield - Major Assemblies and Lamp Bulbs & Sockets", **CHECKED),
+    excerpt_record("service-switch-circuit.md", "printed pages 62, 69 and 70 (PDF 73-74, 87-89) and the CPU Jumper Table (PDF 2): the diagnostics switches and jumper J8", **CHECKED),
+    excerpt_record("playfield-wiring.md", "printed pages 64-65 (PDF 77-78), Playfield Coil/Flashlamp Wiring Diagram", **CHECKED),
     excerpt_record("diagnostics-text.md", "printed page 27 (PDF 31), Laser Kick Test, Gravestone Up & Down Test and Digital Display Test", **CHECKED),
 ]
 
@@ -1179,7 +1207,7 @@ sources = [
     {
         "id": MANUAL, "kind": "manual",
         "uri": f"external:manuals/by-machine/{KEY}/{MANUAL_NAME}",
-        "locator": f"{MANUAL_NAME}; printed pages 27-39 (PDF 31-43); GameEx-hosted scan of Data East Pinball, Inc.'s 1993 manual, 122 pages, image-only",
+        "locator": f"{MANUAL_NAME}; CPU Jumper Table (PDF 2), printed pages 27-39 (PDF 31-43), 62-65 (PDF 73-78) and 69-70 (PDF 87-89); GameEx-hosted scan of Data East Pinball, Inc.'s 1993 manual, 122 pages, image-only",
         "sha256": MANUAL_SHA256, "original_filename": MANUAL_NAME,
         "acquired_at": "2026-09-30T10:25:47Z",
         "excerpts": EXCERPTS_MANUAL,
@@ -1240,6 +1268,18 @@ sources = [
         "sha256": EXTRACTION_MANIFEST_SHA256, "license": "NOASSERTION", "rights": "NOASSERTION",
         "attribution": "freneticamnesic, 32assassin and the VPW team credited in the script header",
     },
+    {
+        "id": measured.SCAN, "kind": "vpx_table",
+        "uri": "external:vpx-sources/data-east/tales-from-the-crypt/bigus-1.3/" + measured.GAME.table.filename.replace(" ", "%20"),
+        "locator": "images/Playfield.jpg, a flat scan of a bare board that the table lays over its 952 x 2162 playfield edge to edge. Only the picture is used; the table's objects share the VPW table's ancestry",
+        "sha256": measured.GAME.table.sha256, "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Bigus (MOD); freneticamnesic and 32assassin",
+    },
+    {
+        "id": measured.PHOTOS, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{measured.FOLDER.as_posix()}", "sha256": measured.FOLDER_MANIFEST, "acquired_at": "2027-01-01T18:47:00Z",
+        "locator": "Photographs of bare boards and of several machines from above and below. The digest is that of the folder's manifest; sources.json gives every picture's address",
+        "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Pinside members and the contributors of the Internet Pinball Database",
+        "excerpts": [excerpt_record("spatial-method.md", "How the remaining places were measured, and what the photographs show at each of them", method="manual", transcribed_by="curator, read from the retained photographs", reviewed=True)],
+    },
     *([{
         "id": CALLOUTS, "kind": "human_review", "uri": "internal:" + CALLOUT_SEED.relative_to(ROOT).as_posix(),
         "sha256": file_sha256(CALLOUT_SEED),
@@ -1258,10 +1298,8 @@ sources = [
 ]
 
 # --- Coverage ---------------------------------------------------------------------------------------------------------
-# Every requirement whose evidence is not complete, each with the device or record that keeps it open:
-# input_semantics, the W7 jumper whose meaning no retained source states; polarity, the Green FORWARD/REVERSE button (-6);
-# spatial_placement, every placement observed from one recreation lineage.
-MISSING = ["input_semantics", "polarity", "spatial_placement"]
+# spatial_placement stays open: the spatial report's blockers name every device that keeps it so.
+MISSING = ["spatial_placement"]
 DIMENSIONS = {
     "catalog_identity": "validated",
     "address_enumeration": "validated",
@@ -1308,6 +1346,9 @@ definition = {
 # Factory location-drawing callouts promote the placements they confirm.
 CALLOUT_DECISIONS = drawing_callouts.apply_to_definition(definition, CALLOUT_DATA, CALLOUTS) if CALLOUT_DATA else None
 
+# The photo register measures places that the drawings do not settle; it replaces the table's.
+REGISTER_ROWS = measured.apply(definition, ROOT)
+
 # --- Spatial report ------------------------------------------------------------------------------------------------------
 _placed = sum(len(d.get("spatial", {}).get("placements", [])) for d in inputs + outputs)
 _no_spatial_key = sorted(d["id"] for d in inputs + outputs if "spatial" not in d and d["availability"] in ("used", "unknown"))
@@ -1328,37 +1369,50 @@ spatial_report = {
     "source": {"table": TABLE, "extraction": EXTRACTION, "extraction_file_count": EXTRACTION_FILE_COUNT, "extraction_manifest_sha256": EXTRACTION_MANIFEST_SHA256},
     "blockers": [
         {
-            "id": "single-retained-recreation",
+            "id": "ramp-and-subway-switches",
             "severity": "major",
             "detail": (
-                "Exactly one known-working recreation is admitted as spatial evidence: the VPW 1.01 table. A second retained table, Bigus MOD 1.3, credits the same freneticamnesic and 32assassin "
-                "lineage and carries the author's own 'not verified yet' header, so it is one derivative chain, not independent geometry. The factory location drawings on manual pages 29, 31 and 32 "
-                "validate the placements whose own callouts land within the limit (drawing_callout_check); every other placement stays `observed`. Those location drawings leave out the "
-                "general illumination. The Lamp Bulbs & Sockets drawing on printed page 39 (PDF 43) marks every playfield bulb, G.I. included, but only by bulb type, not by circuit, "
-                "so the G.I. emitters need a reproducible measurement of that drawing reconciled against the lamp and flash-lamp sockets, or an independent table."
+                "Only the table's objects place the two ramp exits (47, 57), which stand on the wire ramps, and the large trough switch (54), which hangs in the subway below the board; the manual's location drawing ends "
+                "their callouts elsewhere. Resolution path for 47 and 57: two sharp photographs of one machine from different sides that show the switch with a dozen parts of the board around it. For 54: a photograph "
+                "of the Trough Assembly from straight below."
             ),
+            "devices": ["switch.right-ramp-exit", "switch.left-ramp-exit", "switch.large-trough"],
         },
         {
-            "id": "devices-without-a-retained-object",
+            "id": "diverter",
             "severity": "major",
-            "detail": "These used or unresolved devices have no honest coordinate in the retained recreation, so their spatial key is omitted rather than fabricated.",
+            "detail": "Only the table's object places the diverter, and the location drawing ends callout 9 elsewhere. Resolution path: a photograph of the rear right corner without its ramp and plastics.",
+            "devices": ["coil.diverter"],
+        },
+        {
+            "id": "devices-without-a-position",
+            "severity": "major",
+            "detail": (
+                "No retained source shows where the knocker is mounted or the lockout coil at the trough. Resolution path: a photograph of the open cabinet that shows the knocker, and one of the trough from straight below "
+                "with the board's front edge."
+            ),
             "omitted_spatial_key_devices": _no_spatial_key,
         },
         {
-            "id": "flasher-effects-are-not-a-socket-survey",
+            "id": "lamps-above-the-board",
             "severity": "major",
             "detail": (
-                "The retained table binds visual Light effects, not surveyed physical bulb sockets, and the manual's own flash-lamp bulb counts disagree by one (32 drawn, 31 listed). "
-                "Flasher placements are presentation effects, not a complete socket survey."
+                "The manual's bulb drawing (printed page 39) marks three No. 44 reflector lamps on brackets above the board, near (0.976, 0.056), (0.965, 0.256) and (0.474, 0.187), that no opening of the board places. "
+                "The flash lamps of 7R and 8R in the Crypt Jam wheel stand on tall brackets, and two photographs put the same holder 0.035 apart. Resolution path: two sharp photographs of one machine from different "
+                "sides for the former, a sharp photograph of the wheel's lamp board from straight below for the latter."
             ),
+            "devices": ["gi.general-illumination", "flasher.7r", "flasher.8r"],
         },
     ],
+    "photo_register": measured.report(REGISTER_ROWS, ROOT),
     "unresolved": PLACES.get("unplaced", []),
 }
 if CALLOUT_DECISIONS:
     spatial_report["drawing_callout_check"] = drawing_callouts.summary(
         CALLOUT_DATA, CALLOUT_DECISIONS, CALLOUT_SEED.relative_to(ROOT).as_posix(), file_sha256(CALLOUT_SEED)
     )
+
+    spatial_report["drawing_callout_check"]["replaced_by_the_photo_register"] = sorted({row["placement_id"] for row in REGISTER_ROWS} & set(spatial_report["drawing_callout_check"]["not_validated"]))
 
 # --- Knowledge note ------------------------------------------------------------------------------------------------------
 _KNOWLEDGE_TEMPLATE = ROOT / "tools/tales_from_the_crypt_knowledge.md"

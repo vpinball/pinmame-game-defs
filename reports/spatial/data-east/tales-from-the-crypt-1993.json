@@ -1,24 +1,40 @@
 {
 	"blockers": [
 		{
-			"detail": "Exactly one known-working recreation is admitted as spatial evidence: the VPW 1.01 table. A second retained table, Bigus MOD 1.3, credits the same freneticamnesic and 32assassin lineage and carries the author's own 'not verified yet' header, so it is one derivative chain, not independent geometry. The factory location drawings on manual pages 29, 31 and 32 validate the placements whose own callouts land within the limit (drawing_callout_check); every other placement stays `observed`. Those location drawings leave out the general illumination. The Lamp Bulbs & Sockets drawing on printed page 39 (PDF 43) marks every playfield bulb, G.I. included, but only by bulb type, not by circuit, so the G.I. emitters need a reproducible measurement of that drawing reconciled against the lamp and flash-lamp sockets, or an independent table.",
-			"id": "single-retained-recreation",
+			"detail": "Only the table's objects place the two ramp exits (47, 57), which stand on the wire ramps, and the large trough switch (54), which hangs in the subway below the board; the manual's location drawing ends their callouts elsewhere. Resolution path for 47 and 57: two sharp photographs of one machine from different sides that show the switch with a dozen parts of the board around it. For 54: a photograph of the Trough Assembly from straight below.",
+			"devices": [
+				"switch.right-ramp-exit",
+				"switch.left-ramp-exit",
+				"switch.large-trough"
+			],
+			"id": "ramp-and-subway-switches",
 			"severity": "major"
 		},
 		{
-			"detail": "These used or unresolved devices have no honest coordinate in the retained recreation, so their spatial key is omitted rather than fabricated.",
-			"id": "devices-without-a-retained-object",
+			"detail": "Only the table's object places the diverter, and the location drawing ends callout 9 elsewhere. Resolution path: a photograph of the rear right corner without its ramp and plastics.",
+			"devices": [
+				"coil.diverter"
+			],
+			"id": "diverter",
+			"severity": "major"
+		},
+		{
+			"detail": "No retained source shows where the knocker is mounted or the lockout coil at the trough. Resolution path: a photograph of the open cabinet that shows the knocker, and one of the trough from straight below with the board's front edge.",
+			"id": "devices-without-a-position",
 			"omitted_spatial_key_devices": [
 				"coil.knocker",
-				"coil.six-ball-lockout",
-				"switch.tombstone-down-limit",
-				"switch.tombstone-up-limit"
+				"coil.six-ball-lockout"
 			],
 			"severity": "major"
 		},
 		{
-			"detail": "The retained table binds visual Light effects, not surveyed physical bulb sockets, and the manual's own flash-lamp bulb counts disagree by one (32 drawn, 31 listed). Flasher placements are presentation effects, not a complete socket survey.",
-			"id": "flasher-effects-are-not-a-socket-survey",
+			"detail": "The manual's bulb drawing (printed page 39) marks three No. 44 reflector lamps on brackets above the board, near (0.976, 0.056), (0.965, 0.256) and (0.474, 0.187), that no opening of the board places. The flash lamps of 7R and 8R in the Crypt Jam wheel stand on tall brackets, and two photographs put the same holder 0.035 apart. Resolution path: two sharp photographs of one machine from different sides for the former, a sharp photograph of the wheel's lamp board from straight below for the latter.",
+			"devices": [
+				"gi.general-illumination",
+				"flasher.7r",
+				"flasher.8r"
+			],
+			"id": "lamps-above-the-board",
 			"severity": "major"
 		}
 	],
@@ -161,6 +177,15 @@
 			"transcription": "independent readers working only from the page renders, without table data",
 			"verification": "the curator overlaid every page; each read it corrected or dropped carries a verifier_note or a recorded reason"
 		},
+		"replaced_by_the_photo_register": [
+			"coil.scoop.effect",
+			"flasher.1r.effect.1",
+			"flasher.1r.effect.2",
+			"flasher.2r.effect.2",
+			"motor.tombstone-motor.effect",
+			"switch.left-top-orbit.sensor",
+			"switch.tombstone-score.sensor"
+		],
 		"retained_artifacts": {
 			"directory": "data-east.tales-from-the-crypt.1993/session-20261009/callout-check",
 			"manifest_sha256": "19518ff14efe762ba674a83238f3c5f1e24bf72da84999d20923066056440026"
@@ -172,7 +197,1488 @@
 	},
 	"format": "pinmame-spatial-blockers",
 	"machine_id": "data-east.tales-from-the-crypt.1993",
-	"placement_count": 165,
+	"photo_register": {
+		"frame": {
+			"bounds": {
+				"bottom": 2162.0,
+				"left": 0.0,
+				"right": 952.0,
+				"top": 0.0
+			},
+			"table": "vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+			"transformation": "x = raw_x / 952, y = raw_y / 2162. No table object supplies or checks a coordinate of the register."
+		},
+		"limit": 0.02,
+		"pages": {
+			"board-above": {
+				"controls": 55,
+				"image": "data-east.tales-from-the-crypt.1993/photos-20270101/pinside_archive_477_a6928436fb8a.jpg",
+				"leave_one_out_max": 0.0058,
+				"locator": "Pinside machine gallery: a bare board from above",
+				"residual_max": 0.0053,
+				"sha256": "f5aa1d2421eca6b4d77d024cf1a0db288fb437bc9a5e89b48bf94396a783baed"
+			},
+			"board-scan": {
+				"controls": 0,
+				"image": "data-east.tales-from-the-crypt.1993/photos-20270101/frame-playfield-picture.jpg",
+				"locator": "images/Playfield.jpg of the retained table Bigus (MOD) 1.3: a flat scan of a bare board",
+				"sha256": "df4a40011e4d2aaad49da143ff6990c0a470fbc7468fb4410184a3d4cb860035"
+			},
+			"underside-new": {
+				"controls": 70,
+				"image": "data-east.tales-from-the-crypt.1993/photos-20270101/pinside_market_214102_2_f5c9318766dc.jpg",
+				"leave_one_out_max": 0.0056,
+				"locator": "Pinside advertisement 214102, picture 2: the underside of a new, never populated board",
+				"residual_max": 0.0052,
+				"sha256": "3ff4b025ae52a53d6b0693bb3924b369707adbf57dcef366a6b61472f048b359"
+			},
+			"underside-other": {
+				"controls": 67,
+				"image": "data-east.tales-from-the-crypt.1993/photos-20270101/pinside_market_223694_1_551f68bab9ff.jpg",
+				"leave_one_out_max": 0.0063,
+				"locator": "Pinside advertisement 223694, picture 1: the underside of another new board",
+				"residual_max": 0.0055,
+				"sha256": "3dbfae6ba357a3b3b17ef002fd9984ef48a1584bfe31d6007f4a586a6db57b69"
+			}
+		},
+		"picture_folders": {
+			"data-east.tales-from-the-crypt.1993/photos-20270101": "5bb4f27cd44b2a532ab354838d9d8515dd5cd75aa63e02fb5f80f39c7b6734e7"
+		},
+		"placements": [
+			{
+				"address": 5,
+				"basis": "measured in the photo register",
+				"device_id": "coil.scoop",
+				"group": "solenoid",
+				"placement_id": "coil.scoop.effect",
+				"position": "scoop",
+				"projection": "the scoop's opening in the board; the coil hangs below",
+				"role": "effect",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.342,
+				"y": 0.313
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.3",
+				"position": "gi-3",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.108,
+				"y": 0.043
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.4",
+				"position": "gi-4",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.077,
+				"y": 0.055
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.5",
+				"position": "gi-5",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.232,
+				"y": 0.103
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.6",
+				"position": "gi-6",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.23,
+				"y": 0.13
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.7",
+				"position": "gi-7",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.185,
+				"y": 0.146
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.8",
+				"position": "gi-8",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.171,
+				"y": 0.195
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"extrapolation": {
+					"disagreement": 0.0018,
+					"pages": {
+						"underside-new": {
+							"beyond_hull": 0.0067,
+							"held_out": 2,
+							"hold_out_distance": 0.0307,
+							"worst_held_out_error": 0.0049
+						},
+						"underside-other": {
+							"beyond_hull": 0.0067,
+							"held_out": 2,
+							"hold_out_distance": 0.0307,
+							"worst_held_out_error": 0.0038
+						}
+					}
+				},
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.10",
+				"position": "gi-10",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.029,
+				"y": 0.3
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.11",
+				"position": "gi-11",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.944,
+				"y": 0.346
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.12",
+				"position": "gi-12",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.918,
+				"y": 0.36
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.13",
+				"position": "gi-13",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.043,
+				"y": 0.384
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.14",
+				"position": "gi-14",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.926,
+				"y": 0.468
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"extrapolation": {
+					"disagreement": 0.0014,
+					"pages": {
+						"underside-new": {
+							"beyond_hull": 0.0205,
+							"held_out": 2,
+							"hold_out_distance": 0.087,
+							"worst_held_out_error": 0.0017
+						},
+						"underside-other": {
+							"beyond_hull": 0.0195,
+							"held_out": 2,
+							"hold_out_distance": 0.087,
+							"worst_held_out_error": 0.0024
+						}
+					}
+				},
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.15",
+				"position": "gi-15",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.949,
+				"y": 0.505
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.16",
+				"position": "gi-16",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.843,
+				"y": 0.562
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"extrapolation": {
+					"disagreement": 0.0017,
+					"pages": {
+						"underside-new": {
+							"beyond_hull": 0.0134,
+							"held_out": 2,
+							"hold_out_distance": 0.0682,
+							"worst_held_out_error": 0.0036
+						},
+						"underside-other": {
+							"beyond_hull": 0.0134,
+							"held_out": 2,
+							"hold_out_distance": 0.0769,
+							"worst_held_out_error": 0.003
+						}
+					}
+				},
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.18",
+				"position": "gi-18",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.032,
+				"y": 0.615
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.19",
+				"position": "gi-19",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.714,
+				"y": 0.719
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.20",
+				"position": "gi-20",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.192,
+				"y": 0.718
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.21",
+				"position": "gi-21",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.684,
+				"y": 0.761
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.22",
+				"position": "gi-22",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.221,
+				"y": 0.761
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.23",
+				"position": "gi-23",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.751,
+				"y": 0.801
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.24",
+				"position": "gi-24",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.157,
+				"y": 0.803
+			},
+			{
+				"address": 11,
+				"basis": "measured in the photo register",
+				"device_id": "gi.general-illumination",
+				"extrapolation": {
+					"disagreement": 0.0018,
+					"pages": {
+						"underside-new": {
+							"beyond_hull": 0.0021,
+							"held_out": 2,
+							"hold_out_distance": 0.0146,
+							"worst_held_out_error": 0.0031
+						},
+						"underside-other": {
+							"beyond_hull": 0.0021,
+							"held_out": 2,
+							"hold_out_distance": 0.0146,
+							"worst_held_out_error": 0.003
+						}
+					}
+				},
+				"group": "solenoid",
+				"placement_id": "gi.general-illumination.emitter.25",
+				"position": "gi-25",
+				"projection": "the holes of the illumination sockets in the board; the relay is on the power supply board",
+				"role": "emitter",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.029,
+				"y": 0.537
+			},
+			{
+				"address": 15,
+				"basis": "measured in the photo register",
+				"device_id": "motor.tombstone-motor",
+				"group": "solenoid",
+				"placement_id": "motor.tombstone-motor.effect",
+				"position": "tombstone-opening",
+				"projection": "the opening in the board through which the tombstone rises; the motor is below it. The part that the drawing numbers 15 is the relay board 520-5010-00 on the right of the underside",
+				"role": "effect",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.336,
+				"y": 0.225
+			},
+			{
+				"address": 25,
+				"basis": "measured in the photo register",
+				"device_id": "flasher.1r",
+				"group": "solenoid",
+				"placement_id": "flasher.1r.effect.1",
+				"position": "flash-1r-left",
+				"projection": "the upper round lobe of the left target bank's opening and the large hole behind the right target bank, in which the two flash lamps stand",
+				"role": "effect",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.035,
+				"y": 0.512
+			},
+			{
+				"address": 25,
+				"basis": "measured in the photo register",
+				"device_id": "flasher.1r",
+				"group": "solenoid",
+				"placement_id": "flasher.1r.effect.2",
+				"position": "flash-1r-right",
+				"projection": "the upper round lobe of the left target bank's opening and the large hole behind the right target bank, in which the two flash lamps stand",
+				"role": "effect",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.87,
+				"y": 0.589
+			},
+			{
+				"address": 26,
+				"basis": "measured in the photo register",
+				"device_id": "flasher.2r",
+				"group": "solenoid",
+				"placement_id": "flasher.2r.effect.2",
+				"position": "flash-2r-right",
+				"role": "effect",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.94,
+				"y": 0.449
+			},
+			{
+				"address": 24,
+				"basis": "measured in the photo register",
+				"device_id": "switch.left-top-orbit",
+				"group": "switch",
+				"placement_id": "switch.left-top-orbit.sensor",
+				"position": "orbit-slot",
+				"projection": "the slot in the board in which the rollover's wire stands",
+				"role": "sensor",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.171,
+				"y": 0.056
+			},
+			{
+				"address": 33,
+				"basis": "measured in the photo register",
+				"device_id": "switch.tombstone-up-limit",
+				"group": "switch",
+				"placement_id": "switch.tombstone-up-limit.sensor",
+				"position": "tombstone-opening",
+				"projection": "the opening in the board through which the tombstone rises; the limit switch is on the motor's cam below it",
+				"role": "sensor",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.336,
+				"y": 0.225
+			},
+			{
+				"address": 36,
+				"basis": "measured in the photo register",
+				"device_id": "switch.tombstone-down-limit",
+				"group": "switch",
+				"placement_id": "switch.tombstone-down-limit.sensor",
+				"position": "tombstone-opening",
+				"projection": "the opening in the board through which the tombstone rises; the limit switch is on the motor's cam below it",
+				"role": "sensor",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.336,
+				"y": 0.225
+			},
+			{
+				"address": 37,
+				"basis": "measured in the photo register",
+				"device_id": "switch.tombstone-score",
+				"group": "switch",
+				"placement_id": "switch.tombstone-score.sensor",
+				"position": "tombstone-opening",
+				"projection": "the opening in the board through which the tombstone rises; the ball strikes the target there",
+				"role": "sensor",
+				"source_refs": [
+					"vpx-table.tales-from-the-crypt-bigus-mod-1-3",
+					"photos.tales-from-the-crypt-owners",
+					"manual.data-east.tales-from-the-crypt.1993"
+				],
+				"status": "validated",
+				"x": 0.336,
+				"y": 0.225
+			}
+		],
+		"positions": {
+			"flash-1r-left": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0009,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0022,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.0028,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.035,
+					"y": 0.512
+				},
+				"status": "validated",
+				"x": 0.035,
+				"y": 0.512
+			},
+			"flash-1r-right": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.002,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0026,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0033,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.87,
+					"y": 0.589
+				},
+				"status": "validated",
+				"x": 0.87,
+				"y": 0.589
+			},
+			"flash-2r-right": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0012,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0006,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.001,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.94,
+					"y": 0.449
+				},
+				"status": "validated",
+				"x": 0.94,
+				"y": 0.449
+			},
+			"gi-10": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0032,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.003,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.0033,
+						"page": "board-above"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0018,
+					"pages": {
+						"underside-new": {
+							"beyond_hull": 0.0067,
+							"held_out": 2,
+							"hold_out_distance": 0.0307,
+							"worst_held_out_error": 0.0049
+						},
+						"underside-other": {
+							"beyond_hull": 0.0067,
+							"held_out": 2,
+							"hold_out_distance": 0.0307,
+							"worst_held_out_error": 0.0038
+						}
+					}
+				},
+				"measured": {
+					"page": "board-scan",
+					"x": 0.029,
+					"y": 0.3
+				},
+				"status": "validated",
+				"x": 0.029,
+				"y": 0.3
+			},
+			"gi-11": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0017,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0005,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0008,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.944,
+					"y": 0.346
+				},
+				"status": "validated",
+				"x": 0.944,
+				"y": 0.346
+			},
+			"gi-12": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0018,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0017,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0005,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.918,
+					"y": 0.36
+				},
+				"status": "validated",
+				"x": 0.918,
+				"y": 0.36
+			},
+			"gi-13": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0037,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0037,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0042,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.043,
+					"y": 0.384
+				},
+				"status": "validated",
+				"x": 0.043,
+				"y": 0.384
+			},
+			"gi-14": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0014,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0007,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0007,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.926,
+					"y": 0.468
+				},
+				"status": "validated",
+				"x": 0.926,
+				"y": 0.468
+			},
+			"gi-15": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0014,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.0001,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.0017,
+						"page": "board-above"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0014,
+					"pages": {
+						"underside-new": {
+							"beyond_hull": 0.0205,
+							"held_out": 2,
+							"hold_out_distance": 0.087,
+							"worst_held_out_error": 0.0017
+						},
+						"underside-other": {
+							"beyond_hull": 0.0195,
+							"held_out": 2,
+							"hold_out_distance": 0.087,
+							"worst_held_out_error": 0.0024
+						}
+					}
+				},
+				"measured": {
+					"page": "board-scan",
+					"x": 0.949,
+					"y": 0.505
+				},
+				"status": "validated",
+				"x": 0.949,
+				"y": 0.505
+			},
+			"gi-16": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0006,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0005,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0016,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.843,
+					"y": 0.562
+				},
+				"status": "validated",
+				"x": 0.843,
+				"y": 0.562
+			},
+			"gi-18": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0019,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.0003,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.003,
+						"page": "board-above"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0017,
+					"pages": {
+						"underside-new": {
+							"beyond_hull": 0.0134,
+							"held_out": 2,
+							"hold_out_distance": 0.0682,
+							"worst_held_out_error": 0.0036
+						},
+						"underside-other": {
+							"beyond_hull": 0.0134,
+							"held_out": 2,
+							"hold_out_distance": 0.0769,
+							"worst_held_out_error": 0.003
+						}
+					}
+				},
+				"measured": {
+					"page": "board-scan",
+					"x": 0.032,
+					"y": 0.615
+				},
+				"status": "validated",
+				"x": 0.032,
+				"y": 0.615
+			},
+			"gi-19": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0019,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0009,
+						"page": "underside-other"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.714,
+					"y": 0.719
+				},
+				"status": "validated",
+				"x": 0.714,
+				"y": 0.719
+			},
+			"gi-20": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0024,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0016,
+						"page": "underside-other"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.192,
+					"y": 0.718
+				},
+				"status": "validated",
+				"x": 0.192,
+				"y": 0.718
+			},
+			"gi-21": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0017,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0018,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0121,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.684,
+					"y": 0.761
+				},
+				"status": "validated",
+				"x": 0.684,
+				"y": 0.761
+			},
+			"gi-22": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0028,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.003,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0134,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.221,
+					"y": 0.761
+				},
+				"status": "validated",
+				"x": 0.221,
+				"y": 0.761
+			},
+			"gi-23": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0004,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.001,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0009,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.751,
+					"y": 0.801
+				},
+				"status": "validated",
+				"x": 0.751,
+				"y": 0.801
+			},
+			"gi-24": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0002,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0008,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0015,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.157,
+					"y": 0.803
+				},
+				"status": "validated",
+				"x": 0.157,
+				"y": 0.803
+			},
+			"gi-25": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": false,
+						"offset": 0.0026,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.0018,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": false,
+						"offset": 0.0041,
+						"page": "board-above"
+					}
+				],
+				"extrapolation": {
+					"disagreement": 0.0018,
+					"pages": {
+						"underside-new": {
+							"beyond_hull": 0.0021,
+							"held_out": 2,
+							"hold_out_distance": 0.0146,
+							"worst_held_out_error": 0.0031
+						},
+						"underside-other": {
+							"beyond_hull": 0.0021,
+							"held_out": 2,
+							"hold_out_distance": 0.0146,
+							"worst_held_out_error": 0.003
+						}
+					}
+				},
+				"measured": {
+					"page": "board-scan",
+					"x": 0.029,
+					"y": 0.537
+				},
+				"status": "validated",
+				"x": 0.029,
+				"y": 0.537
+			},
+			"gi-3": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0041,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0042,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0039,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.108,
+					"y": 0.043
+				},
+				"status": "validated",
+				"x": 0.108,
+				"y": 0.043
+			},
+			"gi-4": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0039,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0041,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0041,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.077,
+					"y": 0.055
+				},
+				"status": "validated",
+				"x": 0.077,
+				"y": 0.055
+			},
+			"gi-5": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0028,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0015,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0023,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.232,
+					"y": 0.103
+				},
+				"status": "validated",
+				"x": 0.232,
+				"y": 0.103
+			},
+			"gi-6": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0023,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0006,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0024,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.23,
+					"y": 0.13
+				},
+				"status": "validated",
+				"x": 0.23,
+				"y": 0.13
+			},
+			"gi-7": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0022,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0014,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0025,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.185,
+					"y": 0.146
+				},
+				"status": "validated",
+				"x": 0.185,
+				"y": 0.146
+			},
+			"gi-8": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0014,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0013,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0015,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.171,
+					"y": 0.195
+				},
+				"status": "validated",
+				"x": 0.171,
+				"y": 0.195
+			},
+			"orbit-slot": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0046,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0026,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.002,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.171,
+					"y": 0.056
+				},
+				"status": "validated",
+				"x": 0.171,
+				"y": 0.056
+			},
+			"scoop": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0009,
+						"page": "underside-new"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0026,
+						"page": "underside-other"
+					},
+					{
+						"enclosed": true,
+						"offset": 0.0027,
+						"page": "board-above"
+					}
+				],
+				"measured": {
+					"page": "board-scan",
+					"x": 0.342,
+					"y": 0.313
+				},
+				"status": "validated",
+				"x": 0.342,
+				"y": 0.313
+			},
+			"tombstone-opening": {
+				"basis": "measured in the photo register",
+				"checks": [
+					{
+						"enclosed": true,
+						"offset": 0.0011,
+						"page": "underside-other"
+					}
+				],
+				"measured": {
+					"page": "underside-new",
+					"x": 0.336,
+					"y": 0.225
+				},
+				"status": "validated",
+				"x": 0.336,
+				"y": 0.225
+			}
+		},
+		"read_by": {
+			"method": "Independent readers listed every opening of the scan and of three photographs of bare boards on enlarged, randomly shifted tiles with a pixel grid. They were given descriptions of the kinds of parts to look for, no coordinates, no definition and no other reader's result.",
+			"verification": "The curator paired the openings of the pictures through rough first fits and left out controls that the others miss by more than 0.008. Checks left out because the pages disagree: none."
+		},
+		"retained_reads": {
+			"directory": "data-east.tales-from-the-crypt.1993/photo-reads-20270101",
+			"manifest_sha256": "a78eb9acb483994638a36b9ca1d60c50429cc5af95a4887bf8e46a1b12a0f5d3"
+		},
+		"seeds": {
+			"tools/seeds/data-east/tales-from-the-crypt-1993-geometry.json": "d033e8429cc7e07e5babceff8ad486e4d4c7cb0ea93b274388d6b72653240273",
+			"tools/seeds/data-east/tales-from-the-crypt-1993-photo-register.json": "ccdcb94b235eeb944a73c6b59285ebd20f89d50fc2db9b9d8cd3a621f0c89e18"
+		},
+		"withdrawn_placements": [
+			"gi.general-illumination.emitter.1",
+			"gi.general-illumination.emitter.2",
+			"gi.general-illumination.emitter.9",
+			"gi.general-illumination.emitter.17"
+		]
+	},
+	"placement_count": 164,
 	"source": {
 		"extraction": "vpx-extraction.tales-from-the-crypt-vpw-1-01",
 		"extraction_file_count": 1620,

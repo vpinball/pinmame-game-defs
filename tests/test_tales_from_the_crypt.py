@@ -119,13 +119,14 @@ class DefinitionTests(unittest.TestCase):
             self.assertIs(False, self.inputs[address]["normally_closed"], address)
         for address in UNUSED_SWITCHES:
             self.assertNotIn("normally_closed", self.inputs[address], address)
-        # The Black STEP button and both flipper buttons rest open; the Green FORWARD/REVERSE button is
-        # left undeclared, which keeps polarity in coverage.missing, and the unreadable column bits carry none.
+        # The Black STEP button and both flipper buttons rest open, the Green button's contact is closed in
+        # FORWARD (public 0), and the unreadable column bits carry no polarity.
         for address in (-7, 82, 84):
             self.assertIs(False, self.inputs[address]["normally_closed"], address)
-        for address in (-6, 81, 83, 85, 86, 87, 88):
+        self.assertIs(True, self.inputs[-6]["normally_closed"])
+        for address in (81, 83, 85, 86, 87, 88):
             self.assertNotIn("normally_closed", self.inputs[address], address)
-        self.assertIn("left undeclared", self.inputs[-6]["physical"]["notes"])
+        self.assertIn("closed in FORWARD, with the button up (public 0)", self.inputs[-6]["physical"]["notes"])
         for address in (82, 84):
             self.assertIn("in series with the flipper's ground", self.inputs[address]["physical"]["notes"], address)
 
@@ -174,7 +175,8 @@ class DefinitionTests(unittest.TestCase):
         for address, (plfd, back, insert) in FLASHER_BULBS.items():
             flasher = self.solenoids[address]
             self.assertEqual("flasher", flasher["kind"])
-            self.assertEqual(4, flasher["physical"]["quantity"])
+            # The third playfield lamp that the drawings give 2R is not fitted.
+            self.assertEqual(3 if address == 26 else 4, flasher["physical"]["quantity"])
             self.assertEqual(4, plfd + back + insert)
             self.assertEqual(f"flasher.{address - 24}r", flasher["id"])
         self.assertEqual(32, sum(sum(v) for v in FLASHER_BULBS.values()))
@@ -204,7 +206,7 @@ class DefinitionTests(unittest.TestCase):
             self.assertEqual(lamp_wires[drive], lamps["control_wire"], drive)
             self.assertTrue(lamps["control_connection"].startswith("PPB J9-"), drive)
             self.assertEqual(("ORG", "PPB J6-4,5", 32), (lamps["power_wire"], lamps["power_connection"], lamps["nominal_voltage_v"]), drive)
-            self.assertEqual(50 if drive in (3, 6) else 32, coil["nominal_voltage_v"], drive)
+            self.assertEqual(50 if drive in (3, 6, 7) else 32, coil["nominal_voltage_v"], drive)
             self.assertNotIn("return_wire", coil, drive)
             connections |= {(coil["board"], coil["control_connection"]), (lamps["board"], lamps["control_connection"])}
         self.assertEqual(16, len(connections))
@@ -242,9 +244,11 @@ class DefinitionTests(unittest.TestCase):
     def test_coverage_gate(self) -> None:
         coverage = self.definition["coverage"]
         self.assertEqual("partial", coverage["status"])
-        self.assertEqual(["input_semantics", "polarity", "spatial_placement"], coverage["missing"])
+        self.assertEqual(["spatial_placement"], coverage["missing"])
         self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
-        self.assertEqual("unknown", {item["id"]: item for item in self.definition["inputs"]}["dip.jumper-w7"]["availability"])
+        jumper = {item["id"]: item for item in self.definition["inputs"]}["dip.jumper-w7"]
+        self.assertEqual(("used", "validated"), (jumper["availability"], jumper["provenance"]["status"]))
+        self.assertIn("labelled J8", jumper["physical"]["notes"])
         self.assertEqual("complete", self.definition["knowledge"]["status"])
         for mechanism in self.definition["mechanisms"]:
             self.assertEqual("validated", mechanism["provenance"]["status"], mechanism["id"])
@@ -336,7 +340,7 @@ class ExcerptTests(unittest.TestCase):
                 self.assertEqual(excerpt["sha256"], sha256_file(ROOT / excerpt["path"]), excerpt["path"])
                 if "image" in excerpt:
                     self.assertEqual(excerpt["image_sha256"], sha256_file(ROOT / excerpt["image"]), excerpt["image"])
-        self.assertEqual(6, recorded)
+        self.assertEqual(9, recorded)
 
     def test_excerpts_say_how_they_were_read(self) -> None:
         text = (EXCERPTS / "switch-matrix.md").read_text(encoding="utf-8")
@@ -377,24 +381,19 @@ class SpatialTests(unittest.TestCase):
         import curate_tales_from_the_crypt as curator
 
         seed = load_json(ROOT / "tools/seeds/data-east/tales-from-the-crypt-1993-callouts.json")
-        decisions = curator.drawing_callouts.evaluate(seed, curator.drawing_callouts.placements_of(self.definition))
+        decisions = curator.CALLOUT_DECISIONS
+        measured = {row["placement_id"]: row for row in curator.REGISTER_ROWS}
         statuses = {
             placement["id"]: placement["provenance"]["status"]
             for group in ("inputs", "outputs") for device in self.definition[group]
             for placement in device.get("spatial", {}).get("placements", [])
         }
-        for pid, decision in decisions["placements"].items():
-            self.assertEqual("validated" if decision["agrees"] else "observed", statuses[pid], pid)
-        # Nothing the drawings did not check is validated: the G.I. is not drawn at all.
         for pid, status in statuses.items():
-            if pid not in decisions["placements"]:
-                self.assertEqual("observed", status, pid)
-                self.assertTrue(pid.startswith("gi."), pid)
+            expected = measured[pid]["status"] if pid in measured else "validated" if decisions["placements"][pid]["agrees"] else "observed"
+            self.assertEqual(expected, status, pid)
         self.assertEqual({
-            "switch.left-top-orbit.sensor", "switch.tombstone-score.sensor", "switch.right-ramp-exit.sensor", "switch.large-trough.sensor",
-            "switch.left-ramp-exit.sensor", "motor.tombstone-motor.effect", "flasher.1r.effect.1", "flasher.1r.effect.2", "flasher.2r.effect.2",
-            "coil.scoop.effect", "coil.diverter.effect", "flasher.7r.effect.3", "flasher.8r.effect.2",
-        }, {pid for pid, d in decisions["placements"].items() if not d["agrees"]})
+            "switch.right-ramp-exit.sensor", "switch.large-trough.sensor", "switch.left-ramp-exit.sensor", "coil.diverter.effect", "flasher.7r.effect.3", "flasher.8r.effect.2",
+        }, {pid for pid, status in statuses.items() if status != "validated"})
         self.assertEqual(curator.spatial_report["drawing_callout_check"], self.report["drawing_callout_check"])
         for page in seed["pages"].values():
             self.assertGreaterEqual(len(page["controls"]), 4, page["locator"])
@@ -428,9 +427,37 @@ class SpatialTests(unittest.TestCase):
 
     def test_the_report_names_what_is_unplaced(self) -> None:
         omitted = {item for blocker in self.report["blockers"] for item in blocker.get("omitted_spatial_key_devices", [])}
-        for identifier in ("coil.six-ball-lockout", "coil.knocker", "switch.tombstone-up-limit", "switch.tombstone-down-limit"):
+        for identifier in ("coil.six-ball-lockout", "coil.knocker"):
             self.assertIn(identifier, omitted)
         self.assertEqual("pinmame-spatial-blockers", self.report["format"])
+
+    def test_the_photo_register_places_what_the_drawings_do_not(self) -> None:
+        import curate_tales_from_the_crypt as curator
+        import tales_from_the_crypt_spatial as measured
+
+        rows = {row["placement_id"]: row for row in curator.REGISTER_ROWS}
+        self.assertEqual(30, len(rows))
+        self.assertEqual({"validated"}, {row["status"] for row in rows.values()})
+        devices = {device["id"]: device for group in ("inputs", "outputs") for device in self.definition[group]}
+        illumination = {p["id"].rsplit(".", 1)[1]: p for p in devices["gi.general-illumination"]["spatial"]["placements"]}
+        self.assertEqual({str(n) for n in range(3, 26)} - {"9", "17"}, set(illumination))
+        # Pixels of the board scan at which a reader sees the holes, typed from the picture.
+        for name, pixel in {"3": (197, 177), "10": (53, 1228), "16": (1540, 2301), "18": (58, 2520), "25": (53, 2199)}.items():
+            self.assertLess(abs(illumination[name]["x"] - pixel[0] / 1826), 0.003, name)
+            self.assertLess(abs(illumination[name]["y"] - pixel[1] / 4096), 0.003, name)
+        # The table's own lights stand at the same sockets; the last one is missing there.
+        table = self.places["placements"]["solenoid.11"]
+        for number, place in illumination.items():
+            if number != "25":
+                hit = table[int(number) - 1]
+                self.assertLess(((hit["x"] - place["x"]) ** 2 + (hit["y"] - place["y"]) ** 2) ** 0.5, 0.005, number)
+        tomb = [devices[name]["spatial"]["placements"][0] for name in ("switch.tombstone-up-limit", "switch.tombstone-down-limit", "switch.tombstone-score", "motor.tombstone-motor")]
+        self.assertEqual(1, len({(p["x"], p["y"]) for p in tomb}))
+        for name in ("coil.knocker", "coil.six-ball-lockout"):
+            self.assertNotIn("spatial", devices[name])
+            self.assertIn("Resolution path", devices[name]["physical"]["notes"])
+        self.assertEqual(["coil.knocker", "coil.six-ball-lockout"], next(b for b in self.report["blockers"] if b["id"] == "devices-without-a-position")["omitted_spatial_key_devices"])
+        self.assertEqual(list(measured.NOT_A_SOCKET), [int(name.rsplit(".", 1)[1]) for name in self.report["photo_register"]["withdrawn_placements"]])
 
 
 class RuntimeEvidenceTests(unittest.TestCase):
@@ -691,6 +718,14 @@ class RetainedEvidenceTests(unittest.TestCase):
                 else:
                     points = body["drag_points"]
                     self.assertAlmostEqual(sum(p["x"] for p in points) / len(points), hit["raw"]["x"], places=5, msg=key)
+
+    def test_retained_pictures_and_table_are_unchanged(self) -> None:
+        import tales_from_the_crypt_spatial as measured
+
+        roots = {name: Path(value) for name in ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT") if (value := os.environ.get(name))}
+        if not roots:
+            self.skipTest("no evidence root is configured")
+        measured.verify_external(ROOT, roots.get)
 
 
 if __name__ == "__main__":
