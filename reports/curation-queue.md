@@ -234,7 +234,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 228 | 1991 | SlugFest (First Model) | Williams | partial | 69% |
 | 229 | 1991 | Terminator 2: Judgment Day | Williams | author_ready | 100% |
 | 230 | 1991 | The Machine: Bride of Pinbot | Williams | author_ready | 100% |
-| 231 | 1990 | Bugs Bunny's Birthday Ball | Bally | partial | 13% |
+| 231 | 1990 | Bugs Bunny's Birthday Ball | Bally | partial | 94% |
 | 232 | 1990 | Dr. Dude And His Excellent Ray | Bally | partial | 94% |
 | 233 | 1990 | Dr. Dude And His Excellent Ray (WPC) | Bally | partial | 63% |
 | 234 | 1990 | Pool Sharks | Bally | partial | 13% |

@@ -1,0 +1,30 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Bugs Bunny's Birthday Ball booted from the retained initialized NVRAM with both balls in the trough (11, 12). The run shows which coils the ROM fires by itself.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    12
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "observe the power-up"
+    }
+  ]
+}

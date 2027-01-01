@@ -1,0 +1,338 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Bugs Bunny's Birthday Ball, the three standup targets of the mini playfield: in a started game each of the switches 60, 61 and 62 is closed while each of the lamps 17, 18 and 19 is lit in turn, to see which closure the ROM counts as a hit of the lit target.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    60,
+    61,
+    62
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 10,
+      "label": "attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "max_pulses": 1,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "Start raises game-on (23)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "shooter lane feeder fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough right switch opens as the ball leaves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.6,
+      "label": "top right 10 points"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights before 17"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        17
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 17 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 60 while lamp 17 is lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        17
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 17 lights before 18"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 60 while lamp 18 is lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights before 19"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        19
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 19 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 60 while lamp 19 is lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights before 17"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        17
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 17 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 61 while lamp 17 is lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        17
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 17 lights before 18"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 61 while lamp 18 is lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights before 19"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        19
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 19 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 61 while lamp 19 is lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights before 17"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        17
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 17 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 62 while lamp 17 is lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        17
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 17 lights before 18"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 62 while lamp 18 is lit"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        18
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 18 lights before 19"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "lamp",
+      "addresses": [
+        19
+      ],
+      "active_only": true,
+      "timeout_s": 8,
+      "label": "lamp 19 lights"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 100,
+      "settle_s": 3.0,
+      "label": "close 62 while lamp 19 is lit"
+    }
+  ]
+}

@@ -60,6 +60,12 @@ UPPER_LOWER_TOKENS = (("upper", "lower"), ("top", "bottom"))
 # assert a coordinate no source observed. Each must point at a recorded conflict or a named open
 # question. See TO_BE_FIXED.md section 2 for the full write-ups.
 KNOWN_INVERSIONS: dict[str, dict[tuple[str, str], str]] = {
+	"bally.bugs-bunny-s-birthday-ball.1990": {
+		("device.left-kicker-sling", "device.right-kicker-sling"):
+			"conflict.slingshot-sides: the manual's tables and the ROM call 18 the left kicker and 20 the right one, "
+			"while both location drawings (PDF pages 97 and 99) and the retained script put 18 at the right slingshot "
+			"and 20 at the left. Both placements stay observed.",
+	},
 	# --- Verified CORRECT on 2026-08-08. Real geometry, not defects. Do not "fix" these. ---
 	"stern.the-walking-dead-pro.2014": {
 		("switch.left-ramp-exit", "switch.right-ramp-exit"):
