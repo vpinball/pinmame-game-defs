@@ -1,0 +1,4732 @@
+{
+  "drivers": {
+    "spaceinb": {
+      "rom_archive_sha256": "c1a2f334c12b6de0994677496d7e94a6e06397b204408f9c55430fde4a2fa9d1",
+      "score_digits": 7
+    },
+    "spaceinv": {
+      "rom_archive_sha256": "cc82d6a7cb4fd643a56e886aa03561ea01edced11600506dc26c7ed63c74a895",
+      "score_digits": 6
+    }
+  },
+  "format": "by35-runtime-claims",
+  "game": "spaceinv",
+  "idle_after_power_on": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    16,
+    17,
+    20
+  ],
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "bally.space-invaders.1980",
+  "observed_runs": [
+    "spaceinv-gameplay",
+    "spaceinv-hoop"
+  ],
+  "output": "evidence/runtime/by35/space-invaders-1980-harness.json",
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "until_s": 7.0
+  },
+  "reset_runs": [
+    "spaceinv-gameplay",
+    "spaceinb-gameplay"
+  ],
+  "retained_root": "external:pinmame-review-artifacts/space-invaders-1980/harness",
+  "runs": {
+    "spaceinb-blue-invaders": {
+      "driver": "spaceinb",
+      "file": "spaceinb-blue-invaders.json",
+      "note": "The top center rollover 23 before any other lane scores 500. Once 22, 23 and 24 are out it scores the clone chamber value as well and, with S24 off, does not raise it: 10,000, then 20,000 and 30,000 after hits on 15. All five lanes light the extra ball lane (63), the arrow of target 5 (42), which then scores 5,000 and three bonus steps, and the lanes again. Each lit extra ball lane scores 25,500 and stays lit; the other scores 500. Two more rounds did the same. Six further hits of the clone chamber target score 30,000, 40,000 and 50,000 four times. The label 'extra ball' of this run is a misnomer: no extra ball was given with S6 and S7 off, so its three balls are 1, 2 and 3. At the end of the game the production ROM fired the knocker once for the high score to date, with S21 on; the seven-digit set did not.",
+      "scenario": "spaceinv-blue-invaders.json",
+      "sha256": "95596e11e43dc9faec38a62a8ff4416b18f382659e269249851cfa5edb0d24cd"
+    },
+    "spaceinb-bonus": {
+      "driver": "spaceinb",
+      "file": "spaceinb-bonus.json",
+      "note": "Twenty-five turns of the spinner score 100 each and do not step the bonus; neither do the slingshots, thumper bumpers, 50-point contacts and outlanes, closed three times each. Ten hits of the clone chamber target score 10,000, 20,000, 30,000, 40,000 and then 50,000 each, and step the bonus by three. The 20,000 of the bonus (35) is kept for balls 2 and 3.",
+      "scenario": "spaceinv-bonus.json",
+      "sha256": "94e8f0739f782541d32cfd0d8ad2c5c37d052eef338a3ba7eae98c673727e2f6"
+    },
+    "spaceinb-drop-targets": {
+      "driver": "spaceinb",
+      "file": "spaceinb-drop-targets.json",
+      "note": "Six rounds of the three drop targets in the order 3, 2, 1. Each scores 500 and a bonus step; the third of a round adds 10,000, 15,000, 20,000 and 25,000 (lamps 14, 30, 46, 62) and pulses 8. Then the special 15 is lit, which gave nothing more with S6 and S7 off. The single drop target 34 and the rollover 31 behind it: with the target down, 31 pays the whole bonus and pulses 9. It pays nothing with the target up. The bonus's 20,000 (35) is kept for the next ball.",
+      "scenario": "spaceinv-drop-targets.json",
+      "sha256": "302ed8de792951bb0813e60dc4e15ae0a7bb30f2b5082ffcbc1b2d37c8977e6d"
+    },
+    "spaceinb-gameplay": {
+      "driver": "spaceinb",
+      "file": "spaceinb-gameplay.json",
+      "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start pulses 8 and 9, raises 19 and pulses 7. In play the slingshots 37 and 36 fire 14 and 15 for 50 points, the thumper bumpers 40, 39 and 38 fire 11, 12 and 13 for 100, address 5 scores 50 and the spinner 100. The clone chamber target scores its 10,000, lights 20,000 (25) and walks the bonus three steps. The collect rollover 31 pays nothing while the single target stands. The hoop scores 5,000 and 2X. The red invaders 17 to 21 score 1,000 each; only 17 steps the bonus. The five together light the 20,000 bonus (5). The blue invaders 22, 23, 24, 27 and 28 score 500 and put out their lamps; the top center one lights the spinner's 1,000 (60), all three top lanes light the clone value above them (58), and all five light them again with the extra ball lane 63 and the arrow 42. The lit left extra ball lane scores 25,500 with S6 and S7 off, the unlit right one 500, the outlanes 5,000. The drop targets score 500 each; the third adds 10,000, lights 15,000 (30) and pulses 8. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; the end contacts 35 and 33 change nothing. The drain adds the bonus and pulses 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20.",
+      "scenario": "spaceinv-gameplay.json",
+      "sha256": "a602df40cf304e58e92b868bc05102d917a2c4d3152d2601bef277057115d381"
+    },
+    "spaceinb-hoop": {
+      "driver": "spaceinb",
+      "file": "spaceinb-hoop.json",
+      "note": "Ten passes of the hoop rollover 32 in one ball with 3 balls per game: 5,000 each, with 2X, 3X, 4X and 5X in turn (lamps 4, then 20, 36, 52 and 51), then 25,000 (6) and the special (28 and 44 flashing together over 5,000, 12) alternately. With S6 and S7 off the special gave no points and fired no knocker. The drain paid the bonus of 11,000 five times. The next ball starts with 2X again.",
+      "scenario": "spaceinv-hoop.json",
+      "sha256": "2f27cde884b96f059d0c13d3707588275c02bb65bd53e980ac7a5b79d16f621f"
+    },
+    "spaceinb-mystery-ship": {
+      "driver": "spaceinb",
+      "file": "spaceinb-mystery-ship.json",
+      "note": "The single drop target 34 and the rollover 31 behind it, forty times each, to settle the two arrows, which light at random for some seconds: 24 only while the target is down, 26 only while it stands up. Pass 6 of the rollover with 24 lit scored the bonus of 7,000 and 50,000 more and put 24 out, and so did pass 19. Hits 13, 26, 32 and 38 of the target with 26 lit scored 500 and 50,000 more. No other pass or hit scored the 50,000. So 24 is the bonus increase and 26 the target increase, as the manual's lamp list prints them. The bonus walked to its end at 39,000. At 1,000,000 points the production ROM's six digits start again at 0 and it fires the knocker; the seven-digit set goes on counting and fired none.",
+      "scenario": "spaceinv-mystery-ship.json",
+      "sha256": "43e80563ba398eb4b003f34318b9d29453a8c5809c35f0cdd28272ee8adddbd2"
+    },
+    "spaceinb-no-coin": {
+      "driver": "spaceinb",
+      "file": "spaceinb-no-coin.json",
+      "note": "The credit button without a coin: nothing starts and 19 stays down. The seven-digit set behaves the same.",
+      "scenario": "spaceinv-no-coin.json",
+      "sha256": "7239172338048212d291446cdc9470f8d95e8225ce2a79fc6cb31ef6fef92c0a"
+    },
+    "spaceinb-players": {
+      "driver": "spaceinb",
+      "file": "spaceinb-players.json",
+      "note": "Four players on credits: the credit button adds them one at a time. Each player has an own clone chamber value, which the next ball keeps: player 1 scores 10,000 on ball 1 and 20,000 on ball 2.",
+      "scenario": "spaceinv-players.json",
+      "sha256": "295183fc2315839eef98f08fb5014eaefa23a8a2e72ef114caffa715196efefa"
+    },
+    "spaceinb-red-invaders": {
+      "driver": "spaceinb",
+      "file": "spaceinb-red-invaders.json",
+      "note": "Five rounds of the targets 21, 20, 19, 18 and 17, each 1,000. A round lights the bonus 20,000 (5), then 40,000 (21), then 60,000 with the special (37 and 53). Rounds four and five with the special lit gave nothing more with S6 and S7 off. The lamps of the targets still to hit blink together, faster in each round; a hit puts its lamp out. Only 17 steps the bonus. The drain adds 60,000 to the bonus, and the 60,000 stays lit for the next balls.",
+      "scenario": "spaceinv-red-invaders.json",
+      "sha256": "46e6b444d091a29a452e3a806c9841f64e37b1b0559877329fbbeac00486a672"
+    },
+    "spaceinb-solenoid-test": {
+      "driver": "spaceinb",
+      "file": "spaceinb-solenoid-test.json",
+      "note": "Self-test pressed until the solenoid test runs. It fires one output at a time and shows its number on the score displays: 1 outhole kicker (7), 2 knocker (6), 3 left (14) and 4 right slingshot (15), 5 left (11), 6 right (12) and 7 bottom thumper bumper (13), 8 reset of the three drop targets (8), 9 single drop target (9), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses 8 and 9 and raises 18.",
+      "scenario": "spaceinv-solenoid-test.json",
+      "sha256": "6e54e33194e2cfac6d185da10e0d8d27da0a42eee3ac7a7bbaf3e3fa668adbd7"
+    },
+    "spaceinb-switch-test": {
+      "driver": "spaceinb",
+      "file": "spaceinb-switch-test.json",
+      "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. As the identification page says, the slingshot and thumper bumper coils work in it: 36 fires 15, 37 fires 14, 38 fires 13, 39 fires 12 and 40 fires 11. No other switch fires a coil.",
+      "scenario": "spaceinv-switch-test.json",
+      "sha256": "c7e950c8f40d1eb988e5c27bfea6ce4ce8b3f55b885b1216a4bb4693900ba13a"
+    },
+    "spaceinv-blue-invaders": {
+      "driver": "spaceinv",
+      "file": "spaceinv-blue-invaders.json",
+      "note": "The top center rollover 23 before any other lane scores 500. Once 22, 23 and 24 are out it scores the clone chamber value as well and, with S24 off, does not raise it: 10,000, then 20,000 and 30,000 after hits on 15. All five lanes light the extra ball lane (63), the arrow of target 5 (42), which then scores 5,000 and three bonus steps, and the lanes again. Each lit extra ball lane scores 25,500 and stays lit; the other scores 500. Two more rounds did the same. Six further hits of the clone chamber target score 30,000, 40,000 and 50,000 four times. The label 'extra ball' of this run is a misnomer: no extra ball was given with S6 and S7 off, so its three balls are 1, 2 and 3. At the end of the game the production ROM fired the knocker once for the high score to date, with S21 on; the seven-digit set did not.",
+      "scenario": "spaceinv-blue-invaders.json",
+      "sha256": "1efed35fa3e7e5f618bc8ba08d7f94bad9a7c41f1c77492d56d6185a2fd107c7"
+    },
+    "spaceinv-bonus": {
+      "driver": "spaceinv",
+      "file": "spaceinv-bonus.json",
+      "note": "Twenty-five turns of the spinner score 100 each and do not step the bonus; neither do the slingshots, thumper bumpers, 50-point contacts and outlanes, closed three times each. Ten hits of the clone chamber target score 10,000, 20,000, 30,000, 40,000 and then 50,000 each, and step the bonus by three. The 20,000 of the bonus (35) is kept for balls 2 and 3.",
+      "scenario": "spaceinv-bonus.json",
+      "sha256": "fdd80a481b53f1a031e9897c1a911590445156c674ccb990a15933e205421de1"
+    },
+    "spaceinv-drop-targets": {
+      "driver": "spaceinv",
+      "file": "spaceinv-drop-targets.json",
+      "note": "Six rounds of the three drop targets in the order 3, 2, 1. Each scores 500 and a bonus step; the third of a round adds 10,000, 15,000, 20,000 and 25,000 (lamps 14, 30, 46, 62) and pulses 8. Then the special 15 is lit, which gave nothing more with S6 and S7 off. The single drop target 34 and the rollover 31 behind it: with the target down, 31 pays the whole bonus and pulses 9. It pays nothing with the target up. The bonus's 20,000 (35) is kept for the next ball.",
+      "scenario": "spaceinv-drop-targets.json",
+      "sha256": "b0ed09881b3dfbb440fb47574ad827f11d0d33271b81d52173b2216939d75f05"
+    },
+    "spaceinv-gameplay": {
+      "driver": "spaceinv",
+      "file": "spaceinv-gameplay.json",
+      "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start pulses 8 and 9, raises 19 and pulses 7. In play the slingshots 37 and 36 fire 14 and 15 for 50 points, the thumper bumpers 40, 39 and 38 fire 11, 12 and 13 for 100, address 5 scores 50 and the spinner 100. The clone chamber target scores its 10,000, lights 20,000 (25) and walks the bonus three steps. The collect rollover 31 pays nothing while the single target stands. The hoop scores 5,000 and 2X. The red invaders 17 to 21 score 1,000 each; only 17 steps the bonus. The five together light the 20,000 bonus (5). The blue invaders 22, 23, 24, 27 and 28 score 500 and put out their lamps; the top center one lights the spinner's 1,000 (60), all three top lanes light the clone value above them (58), and all five light them again with the extra ball lane 63 and the arrow 42. The lit left extra ball lane scores 25,500 with S6 and S7 off, the unlit right one 500, the outlanes 5,000. The drop targets score 500 each; the third adds 10,000, lights 15,000 (30) and pulses 8. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; the end contacts 35 and 33 change nothing. The drain adds the bonus and pulses 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20.",
+      "scenario": "spaceinv-gameplay.json",
+      "sha256": "ce0b4d8f61362349d1ea0d818773f0814f8aa285b06c9cf000091db2090d9d39"
+    },
+    "spaceinv-hoop": {
+      "driver": "spaceinv",
+      "file": "spaceinv-hoop.json",
+      "note": "Ten passes of the hoop rollover 32 in one ball with 3 balls per game: 5,000 each, with 2X, 3X, 4X and 5X in turn (lamps 4, then 20, 36, 52 and 51), then 25,000 (6) and the special (28 and 44 flashing together over 5,000, 12) alternately. With S6 and S7 off the special gave no points and fired no knocker. The drain paid the bonus of 11,000 five times. The next ball starts with 2X again.",
+      "scenario": "spaceinv-hoop.json",
+      "sha256": "50a8924adfc3a25739211c0445c332dcb12839e04a07895ef1c5dabe85efa1b9"
+    },
+    "spaceinv-mystery-ship": {
+      "driver": "spaceinv",
+      "file": "spaceinv-mystery-ship.json",
+      "note": "The single drop target 34 and the rollover 31 behind it, forty times each, to settle the two arrows, which light at random for some seconds: 24 only while the target is down, 26 only while it stands up. Pass 6 of the rollover with 24 lit scored the bonus of 7,000 and 50,000 more and put 24 out, and so did pass 19. Hits 13, 26, 32 and 38 of the target with 26 lit scored 500 and 50,000 more. No other pass or hit scored the 50,000. So 24 is the bonus increase and 26 the target increase, as the manual's lamp list prints them. The bonus walked to its end at 39,000. At 1,000,000 points the production ROM's six digits start again at 0 and it fires the knocker; the seven-digit set goes on counting and fired none.",
+      "scenario": "spaceinv-mystery-ship.json",
+      "sha256": "38bc8034cec947658429a2b90e20ca23d6de0cbfd353de0a0c55c4c133021b9a"
+    },
+    "spaceinv-no-coin": {
+      "driver": "spaceinv",
+      "file": "spaceinv-no-coin.json",
+      "note": "The credit button without a coin: nothing starts and 19 stays down. The seven-digit set behaves the same.",
+      "scenario": "spaceinv-no-coin.json",
+      "sha256": "bd59fc9369f32e2a2e28a3a5e9d0e319ae34c0a12e1b71ebc7e0fe4e0b438336"
+    },
+    "spaceinv-players": {
+      "driver": "spaceinv",
+      "file": "spaceinv-players.json",
+      "note": "Four players on credits: the credit button adds them one at a time. Each player has an own clone chamber value, which the next ball keeps: player 1 scores 10,000 on ball 1 and 20,000 on ball 2.",
+      "scenario": "spaceinv-players.json",
+      "sha256": "b2c4c49230069f9ff8948dc34fd3f1642d7494161ca08a8b2e3b01698c10e54a"
+    },
+    "spaceinv-red-invaders": {
+      "driver": "spaceinv",
+      "file": "spaceinv-red-invaders.json",
+      "note": "Five rounds of the targets 21, 20, 19, 18 and 17, each 1,000. A round lights the bonus 20,000 (5), then 40,000 (21), then 60,000 with the special (37 and 53). Rounds four and five with the special lit gave nothing more with S6 and S7 off. The lamps of the targets still to hit blink together, faster in each round; a hit puts its lamp out. Only 17 steps the bonus. The drain adds 60,000 to the bonus, and the 60,000 stays lit for the next balls.",
+      "scenario": "spaceinv-red-invaders.json",
+      "sha256": "b99b0e5c8eb624a78ef3ccdef38a82c69c96f22ef1e550ea4c29d44b5a91301a"
+    },
+    "spaceinv-solenoid-test": {
+      "driver": "spaceinv",
+      "file": "spaceinv-solenoid-test.json",
+      "note": "Self-test pressed until the solenoid test runs. It fires one output at a time and shows its number on the score displays: 1 outhole kicker (7), 2 knocker (6), 3 left (14) and 4 right slingshot (15), 5 left (11), 6 right (12) and 7 bottom thumper bumper (13), 8 reset of the three drop targets (8), 9 single drop target (9), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses 8 and 9 and raises 18.",
+      "scenario": "spaceinv-solenoid-test.json",
+      "sha256": "3582617e2ee688ff1d48efb51bc429c1047a818b5715d1e7dbb371c7a4199eb4"
+    },
+    "spaceinv-switch-test": {
+      "driver": "spaceinv",
+      "file": "spaceinv-switch-test.json",
+      "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. As the identification page says, the slingshot and thumper bumper coils work in it: 36 fires 15, 37 fires 14, 38 fires 13, 39 fires 12 and 40 fires 11. No other switch fires a coil.",
+      "scenario": "spaceinv-switch-test.json",
+      "sha256": "f5859c05af697753cc4a70ce8565872b4f8682b4cf384ce70e2e55509b6fcc21"
+    }
+  },
+  "solenoid_test": {
+    "pairs": {
+      "1": 7,
+      "10": 18,
+      "11": 19,
+      "2": 6,
+      "3": 14,
+      "4": 15,
+      "5": 11,
+      "6": 12,
+      "7": 13,
+      "8": 8,
+      "9": 9
+    },
+    "runs": [
+      "spaceinv-solenoid-test",
+      "spaceinb-solenoid-test"
+    ]
+  },
+  "steps": [
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 50,
+      "step": "public 37 left slingshot"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 100,
+      "step": "public 36 right slingshot"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 200,
+      "step": "public 40 left thumper bumper"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 300,
+      "step": "public 39 right thumper bumper"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 400,
+      "step": "public 38 bottom thumper bumper"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 450,
+      "step": "public 5 50-point contact"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 550,
+      "step": "public 4 spinner"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        9
+      ],
+      "on": [
+        25,
+        49
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 10550,
+      "step": "public 15 clone chamber target"
+    },
+    {
+      "coils": [],
+      "off": [
+        4,
+        49
+      ],
+      "on": [
+        2,
+        20
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 15550,
+      "step": "public 32 hoop rollover button"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 16550,
+      "step": "public 17 no. 5 hoop target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 17550,
+      "step": "public 18 no. 4 target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 18550,
+      "step": "public 19 no. 3 target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 19550,
+      "step": "public 20 no. 2 target"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 20550,
+      "step": "public 21 no. 1 target"
+    },
+    {
+      "coils": [],
+      "off": [
+        22
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 21050,
+      "step": "public 24 top left rollover"
+    },
+    {
+      "coils": [],
+      "off": [
+        38
+      ],
+      "on": [
+        60
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 21550,
+      "step": "public 23 top center rollover"
+    },
+    {
+      "coils": [],
+      "off": [
+        54
+      ],
+      "on": [
+        58
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 22050,
+      "step": "public 22 top right rollover"
+    },
+    {
+      "coils": [],
+      "off": [
+        18,
+        56
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 22550,
+      "step": "public 28 left small flipper feed lane"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        22,
+        38,
+        42,
+        50,
+        54,
+        56,
+        63
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 23050,
+      "step": "public 27 right small flipper feed lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 48550,
+      "step": "public 29 left extra ball lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 49050,
+      "step": "public 26 right extra ball lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 54050,
+      "step": "public 30 left outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 59050,
+      "step": "public 25 right outlane"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 59550,
+      "step": "public 34 single drop target falls"
+    },
+    {
+      "coils": [],
+      "off": [
+        3
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 60050,
+      "step": "public 3 top drop target falls"
+    },
+    {
+      "coils": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 60550,
+      "step": "public 2 middle drop target falls"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        1,
+        14
+      ],
+      "on": [
+        17,
+        30
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 71050,
+      "step": "public 1 bottom drop target falls"
+    },
+    {
+      "coils": [
+        47,
+        48
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "step": "public 84 left flipper button held"
+    },
+    {
+      "coils": [
+        45,
+        46
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "step": "public 82 right flipper button held"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-gameplay"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinb-gameplay"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 135050,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "dropped": [
+        19
+      ],
+      "on": [
+        61
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "score": 135050,
+      "step": "public 7 tilt"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "runs": [
+        "spaceinv-gameplay"
+      ],
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        7,
+        18,
+        19
+      ],
+      "runs": [
+        "spaceinb-gameplay"
+      ],
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "off": [
+        61
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "coils": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "dropped": [
+        19
+      ],
+      "off": [
+        4,
+        5,
+        12,
+        13,
+        22,
+        25,
+        30,
+        38,
+        40,
+        42,
+        54,
+        56,
+        58,
+        59,
+        63
+      ],
+      "runs": [
+        "spaceinv-gameplay",
+        "spaceinb-gameplay"
+      ],
+      "step": "public 16 slam"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        4
+      ],
+      "on": [
+        17,
+        20
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 5000,
+      "step": "public 32 hoop rollover button, pass 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        20
+      ],
+      "on": [
+        33,
+        36
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 10000,
+      "step": "public 32 hoop rollover button, pass 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        36
+      ],
+      "on": [
+        49,
+        52
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 15000,
+      "step": "public 32 hoop rollover button, pass 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        12,
+        49,
+        52
+      ],
+      "on": [
+        2,
+        6,
+        51
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 20000,
+      "step": "public 32 hoop rollover button, pass 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        6
+      ],
+      "on": [
+        12,
+        18
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 45000,
+      "step": "public 32 hoop rollover button, pass 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        12,
+        18
+      ],
+      "on": [
+        6,
+        34
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 50000,
+      "step": "public 32 hoop rollover button, pass 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        6,
+        34
+      ],
+      "on": [
+        12,
+        50
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 75000,
+      "step": "public 32 hoop rollover button, pass 7"
+    },
+    {
+      "coils": [],
+      "off": [
+        12,
+        50
+      ],
+      "on": [
+        3,
+        6
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 80000,
+      "step": "public 32 hoop rollover button, pass 8"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        6
+      ],
+      "on": [
+        12,
+        19
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 105000,
+      "step": "public 32 hoop rollover button, pass 9"
+    },
+    {
+      "coils": [],
+      "off": [
+        12
+      ],
+      "on": [
+        1,
+        6
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 110000,
+      "step": "public 32 hoop rollover button, pass 10"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 165000,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 165000,
+      "step": "public 8 next ball leaves the outhole"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        4
+      ],
+      "on": [
+        17,
+        20
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 170000,
+      "step": "public 32 hoop rollover button on the next ball"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-hoop",
+        "spaceinb-hoop"
+      ],
+      "score": 174000,
+      "step": "public 8 next ball drains"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 1000,
+      "step": "public 21 no. 1 target, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 2000,
+      "step": "public 20 no. 2 target, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 3000,
+      "step": "public 19 no. 3 target, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 4000,
+      "step": "public 18 no. 4 target, round 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        5,
+        17
+      ],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 5000,
+      "step": "public 17 no. 5 hoop target, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 6000,
+      "step": "public 21 no. 1 target, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 7000,
+      "step": "public 20 no. 2 target, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 8000,
+      "step": "public 19 no. 3 target, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 9000,
+      "step": "public 18 no. 4 target, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        5,
+        17
+      ],
+      "on": [
+        21,
+        33
+      ],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 10000,
+      "step": "public 17 no. 5 hoop target, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 11000,
+      "step": "public 21 no. 1 target, round 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 12000,
+      "step": "public 20 no. 2 target, round 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 13000,
+      "step": "public 19 no. 3 target, round 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 14000,
+      "step": "public 18 no. 4 target, round 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        21,
+        33
+      ],
+      "on": [
+        37,
+        49,
+        53
+      ],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 15000,
+      "step": "public 17 no. 5 hoop target, round 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 16000,
+      "step": "public 21 no. 1 target, round 4"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 17000,
+      "step": "public 20 no. 2 target, round 4"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 18000,
+      "step": "public 19 no. 3 target, round 4"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 19000,
+      "step": "public 18 no. 4 target, round 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 20000,
+      "step": "public 17 no. 5 hoop target, round 4"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 21000,
+      "step": "public 21 no. 1 target, round 5"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 22000,
+      "step": "public 20 no. 2 target, round 5"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 23000,
+      "step": "public 19 no. 3 target, round 5"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 24000,
+      "step": "public 18 no. 4 target, round 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 25000,
+      "step": "public 17 no. 5 hoop target, round 5"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinv-red-invaders"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinb-red-invaders"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 91000,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 91000,
+      "step": "public 8 next ball leaves the outhole"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 92000,
+      "step": "public 21 no. 1 target on the next ball"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinv-red-invaders"
+      ],
+      "step": "public 8 next ball drains"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinb-red-invaders"
+      ],
+      "step": "public 8 next ball drains"
+    },
+    {
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 153000,
+      "step": "public 8 next ball drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 153000,
+      "step": "public 8 following ball leaves the outhole"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinv-red-invaders"
+      ],
+      "step": "public 8 following ball drains"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinb-red-invaders"
+      ],
+      "step": "public 8 following ball drains"
+    },
+    {
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "score": 153000,
+      "step": "public 8 following ball drains"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "off": [
+        38
+      ],
+      "on": [
+        60
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 500,
+      "step": "public 23 top center rollover before any blue invader"
+    },
+    {
+      "coils": [],
+      "off": [
+        54
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 1000,
+      "step": "public 22 top right rollover"
+    },
+    {
+      "coils": [],
+      "off": [
+        22
+      ],
+      "on": [
+        58
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 1500,
+      "step": "public 24 top left rollover"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 12000,
+      "step": "public 23 top center rollover with the top three out"
+    },
+    {
+      "coils": [],
+      "off": [
+        9,
+        49
+      ],
+      "on": [
+        25,
+        34
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 22000,
+      "step": "public 15 clone chamber target"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 42500,
+      "step": "public 23 top center rollover again"
+    },
+    {
+      "coils": [],
+      "on": [
+        33,
+        41
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 62500,
+      "step": "public 15 clone chamber target again"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 93000,
+      "step": "public 23 top center rollover a third time"
+    },
+    {
+      "coils": [],
+      "off": [
+        18,
+        56
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 93500,
+      "step": "public 28 left small flipper feed lane"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        22,
+        38,
+        42,
+        50,
+        54,
+        56,
+        63
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 94000,
+      "step": "public 27 right small flipper feed lane completes the five"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 95000,
+      "step": "public 20 no. 2 target with the five complete"
+    },
+    {
+      "coils": [],
+      "off": [
+        19,
+        50
+      ],
+      "on": [
+        1,
+        35
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 100000,
+      "step": "public 17 no. 5 hoop target with its arrow"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 100500,
+      "step": "public 26 right extra ball lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 126000,
+      "step": "public 29 left extra ball lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 126500,
+      "step": "public 26 right extra ball lane again"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 152000,
+      "step": "public 29 left extra ball lane again"
+    },
+    {
+      "coils": [],
+      "off": [
+        22
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 152500,
+      "step": "public 24 top left rollover, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        38
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 183000,
+      "step": "public 23 top center rollover, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        54
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 183500,
+      "step": "public 22 top right rollover, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        49,
+        56
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 184000,
+      "step": "public 28 left small flipper feed lane, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18,
+        22,
+        38,
+        54,
+        56
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 184500,
+      "step": "public 27 right small flipper feed lane, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        22
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 185000,
+      "step": "public 24 top left rollover, round 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        18,
+        38
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 215500,
+      "step": "public 23 top center rollover, round 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        54
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 216000,
+      "step": "public 22 top right rollover, round 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        56
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 216500,
+      "step": "public 28 left small flipper feed lane, round 3"
+    },
+    {
+      "coils": [],
+      "on": [
+        1,
+        22,
+        38,
+        54,
+        56
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 217000,
+      "step": "public 27 right small flipper feed lane, round 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 242500,
+      "step": "public 29 left extra ball lane after round 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 243000,
+      "step": "public 26 right extra ball lane after round 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        49,
+        57
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 273000,
+      "step": "public 15 clone chamber target, further hit 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        10,
+        34
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 313000,
+      "step": "public 15 clone chamber target, further hit 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 363000,
+      "step": "public 15 clone chamber target, further hit 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 413000,
+      "step": "public 15 clone chamber target, further hit 4"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 463000,
+      "step": "public 15 clone chamber target, further hit 5"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 513000,
+      "step": "public 15 clone chamber target, further hit 6"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 552000,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 552000,
+      "step": "public 8 extra ball leaves the outhole"
+    },
+    {
+      "coils": [],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 602000,
+      "step": "public 15 clone chamber target on the extra ball"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-blue-invaders"
+      ],
+      "step": "public 8 extra ball drains"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinb-blue-invaders"
+      ],
+      "step": "public 8 extra ball drains"
+    },
+    {
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 625000,
+      "step": "public 8 extra ball drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 625000,
+      "step": "public 8 ball 2 leaves the outhole"
+    },
+    {
+      "coils": [],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 675000,
+      "step": "public 15 clone chamber target on ball 2"
+    },
+    {
+      "coils": [
+        18,
+        6
+      ],
+      "runs": [
+        "spaceinv-blue-invaders"
+      ],
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "spaceinb-blue-invaders"
+      ],
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "dropped": [
+        19
+      ],
+      "off": [
+        13
+      ],
+      "on": [
+        45
+      ],
+      "runs": [
+        "spaceinv-blue-invaders",
+        "spaceinb-blue-invaders"
+      ],
+      "score": 698000,
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 500,
+      "step": "public 3 top drop target falls, round 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 1000,
+      "step": "public 2 middle drop target falls, round 1"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        14,
+        33
+      ],
+      "on": [
+        30,
+        49
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 11000,
+      "step": "public 1 bottom drop target falls, round 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 12000,
+      "step": "public 3 top drop target falls, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 12500,
+      "step": "public 2 middle drop target falls, round 2"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        18,
+        30
+      ],
+      "on": [
+        34,
+        46
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "step": "public 1 bottom drop target falls, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 28500,
+      "step": "public 3 top drop target falls, round 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 29000,
+      "step": "public 2 middle drop target falls, round 3"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        3
+      ],
+      "on": [
+        19,
+        62
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 48000,
+      "step": "public 1 bottom drop target falls, round 3"
+    },
+    {
+      "coils": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 50000,
+      "step": "public 3 top drop target falls, round 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 50500,
+      "step": "public 2 middle drop target falls, round 4"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "step": "public 1 bottom drop target falls, round 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 76500,
+      "step": "public 3 top drop target falls, round 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 77000,
+      "step": "public 2 middle drop target falls, round 5"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 77200,
+      "step": "public 1 bottom drop target falls, round 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 78000,
+      "step": "public 3 top drop target falls, round 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 78500,
+      "step": "public 2 middle drop target falls, round 6"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 78800,
+      "step": "public 1 bottom drop target falls, round 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        19
+      ],
+      "on": [
+        35
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 79500,
+      "step": "public 34 single drop target falls, hit 1"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 99500,
+      "step": "public 31 collect bonus rollover behind it, pass 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 100000,
+      "step": "public 34 single drop target falls, hit 2"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 121000,
+      "step": "public 31 collect bonus rollover behind it, pass 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 121500,
+      "step": "public 34 single drop target falls, hit 3"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 143500,
+      "step": "public 31 collect bonus rollover behind it, pass 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 144000,
+      "step": "public 34 single drop target falls, hit 4"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 167000,
+      "step": "public 31 collect bonus rollover behind it, pass 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 167500,
+      "step": "public 34 single drop target falls, hit 5"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 191500,
+      "step": "public 31 collect bonus rollover behind it, pass 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 192000,
+      "step": "public 34 single drop target falls, hit 6"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 217000,
+      "step": "public 31 collect bonus rollover behind it, pass 6"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinb-drop-targets"
+      ],
+      "step": "public 8 ball drains"
+    },
+    {
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 242000,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 242500,
+      "step": "public 34 single drop target falls on the next ball"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-drop-targets",
+        "spaceinb-drop-targets"
+      ],
+      "score": 263500,
+      "step": "public 8 next ball drains with the single target down"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 100,
+      "step": "public 4 spinner turn 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 200,
+      "step": "public 4 spinner turn 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 300,
+      "step": "public 4 spinner turn 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 400,
+      "step": "public 4 spinner turn 4"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 500,
+      "step": "public 4 spinner turn 5"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 600,
+      "step": "public 4 spinner turn 6"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 700,
+      "step": "public 4 spinner turn 7"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 800,
+      "step": "public 4 spinner turn 8"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 900,
+      "step": "public 4 spinner turn 9"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1000,
+      "step": "public 4 spinner turn 10"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1100,
+      "step": "public 4 spinner turn 11"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1200,
+      "step": "public 4 spinner turn 12"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1300,
+      "step": "public 4 spinner turn 13"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1400,
+      "step": "public 4 spinner turn 14"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1500,
+      "step": "public 4 spinner turn 15"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1600,
+      "step": "public 4 spinner turn 16"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1700,
+      "step": "public 4 spinner turn 17"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1800,
+      "step": "public 4 spinner turn 18"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 1900,
+      "step": "public 4 spinner turn 19"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2000,
+      "step": "public 4 spinner turn 20"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2100,
+      "step": "public 4 spinner turn 21"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2200,
+      "step": "public 4 spinner turn 22"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2300,
+      "step": "public 4 spinner turn 23"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2400,
+      "step": "public 4 spinner turn 24"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2500,
+      "step": "public 4 spinner turn 25"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2600,
+      "step": "public 40 left thumper bumper 1"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2700,
+      "step": "public 39 right thumper bumper 1"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2800,
+      "step": "public 38 bottom thumper bumper 1"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2850,
+      "step": "public 37 left slingshot 1"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2900,
+      "step": "public 36 right slingshot 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 2950,
+      "step": "public 5 50-point contact 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 7950,
+      "step": "public 30 left outlane 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 12950,
+      "step": "public 25 right outlane 1"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 13050,
+      "step": "public 40 left thumper bumper 2"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 13150,
+      "step": "public 39 right thumper bumper 2"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 13250,
+      "step": "public 38 bottom thumper bumper 2"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 13300,
+      "step": "public 37 left slingshot 2"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 13350,
+      "step": "public 36 right slingshot 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 13400,
+      "step": "public 5 50-point contact 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 18400,
+      "step": "public 30 left outlane 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 23400,
+      "step": "public 25 right outlane 2"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 23500,
+      "step": "public 40 left thumper bumper 3"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 23600,
+      "step": "public 39 right thumper bumper 3"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 23700,
+      "step": "public 38 bottom thumper bumper 3"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 23750,
+      "step": "public 37 left slingshot 3"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 23800,
+      "step": "public 36 right slingshot 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 23850,
+      "step": "public 5 50-point contact 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 28850,
+      "step": "public 30 left outlane 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 33850,
+      "step": "public 25 right outlane 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        9
+      ],
+      "on": [
+        25,
+        49
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 43850,
+      "step": "public 15 clone chamber target 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        34,
+        41
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 63850,
+      "step": "public 15 clone chamber target 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        19,
+        57
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 93850,
+      "step": "public 15 clone chamber target 3"
+    },
+    {
+      "coils": [],
+      "on": [
+        10,
+        33
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 133850,
+      "step": "public 15 clone chamber target 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 183850,
+      "step": "public 15 clone chamber target 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 233850,
+      "step": "public 15 clone chamber target 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        19
+      ],
+      "on": [
+        17,
+        35
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 283850,
+      "step": "public 15 clone chamber target 7"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 333850,
+      "step": "public 15 clone chamber target 8"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 383850,
+      "step": "public 15 clone chamber target 9"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        1,
+        19
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 433850,
+      "step": "public 15 clone chamber target 10"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 464850,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 464850,
+      "step": "public 8 ball 2 leaves the outhole"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 464950,
+      "step": "public 4 spinner turn 1 on ball 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 465050,
+      "step": "public 4 spinner turn 2 on ball 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 465150,
+      "step": "public 4 spinner turn 3 on ball 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 465250,
+      "step": "public 4 spinner turn 4 on ball 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 465350,
+      "step": "public 4 spinner turn 5 on ball 2"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 485350,
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 485350,
+      "step": "public 8 ball 3 leaves the outhole"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 485450,
+      "step": "public 4 spinner on ball 3"
+    },
+    {
+      "coils": [
+        18,
+        6
+      ],
+      "runs": [
+        "spaceinv-bonus"
+      ],
+      "step": "public 8 ball 3 drains"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "spaceinb-bonus"
+      ],
+      "step": "public 8 ball 3 drains"
+    },
+    {
+      "dropped": [
+        19
+      ],
+      "off": [
+        13
+      ],
+      "on": [
+        45
+      ],
+      "runs": [
+        "spaceinv-bonus",
+        "spaceinb-bonus"
+      ],
+      "score": 505450,
+      "step": "public 8 ball 3 drains"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "step": "public 6 credit button, player 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        9
+      ],
+      "on": [
+        25,
+        49
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 10000,
+      "step": "public 15 clone chamber target, player 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 11000,
+      "step": "public 21 no. 1 target, player 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 12000,
+      "step": "public 20 no. 2 target, player 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 13000,
+      "step": "public 19 no. 3 target, player 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        22
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 13500,
+      "step": "public 24 top left rollover, player 1"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        18,
+        7
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 17500,
+      "step": "public 8 ball drains, player 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        9
+      ],
+      "on": [
+        25,
+        49
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "step": "public 15 clone chamber target, player 2"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "step": "public 8 ball drains, player 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        9
+      ],
+      "on": [
+        25,
+        49
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "step": "public 15 clone chamber target, player 3"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "step": "public 8 ball drains, player 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        9
+      ],
+      "on": [
+        25,
+        49
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "step": "public 15 clone chamber target, player 4"
+    },
+    {
+      "coils": [
+        18,
+        8,
+        9,
+        7,
+        18
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 17500,
+      "step": "public 8 ball drains, player 4"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 17500,
+      "step": "public 8 ball leaves the outhole, player 1 again"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        41,
+        49
+      ],
+      "runs": [
+        "spaceinv-players",
+        "spaceinb-players"
+      ],
+      "score": 37500,
+      "step": "public 15 clone chamber target, player 1 again"
+    },
+    {
+      "coils": [
+        8,
+        9,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 500,
+      "step": "public 34 single drop target falls, hit 1"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 2500,
+      "step": "public 31 collect bonus rollover behind it, pass 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 3000,
+      "step": "public 34 single drop target falls, hit 2"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 6000,
+      "step": "public 31 collect bonus rollover behind it, pass 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 6500,
+      "step": "public 34 single drop target falls, hit 3"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 10500,
+      "step": "public 31 collect bonus rollover behind it, pass 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 11000,
+      "step": "public 34 single drop target falls, hit 4"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 16000,
+      "step": "public 31 collect bonus rollover behind it, pass 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 16500,
+      "step": "public 34 single drop target falls, hit 5"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 22500,
+      "step": "public 31 collect bonus rollover behind it, pass 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 23000,
+      "step": "public 34 single drop target falls, hit 6"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 80000,
+      "step": "public 31 collect bonus rollover behind it, pass 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 80500,
+      "step": "public 34 single drop target falls, hit 7"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 88500,
+      "step": "public 31 collect bonus rollover behind it, pass 7"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 89000,
+      "step": "public 34 single drop target falls, hit 8"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 98000,
+      "step": "public 31 collect bonus rollover behind it, pass 8"
+    },
+    {
+      "coils": [],
+      "off": [
+        3
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 98500,
+      "step": "public 34 single drop target falls, hit 9"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 108500,
+      "step": "public 31 collect bonus rollover behind it, pass 9"
+    },
+    {
+      "coils": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 109000,
+      "step": "public 34 single drop target falls, hit 10"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 120000,
+      "step": "public 31 collect bonus rollover behind it, pass 10"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 120500,
+      "step": "public 34 single drop target falls, hit 11"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 132500,
+      "step": "public 31 collect bonus rollover behind it, pass 11"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 133000,
+      "step": "public 34 single drop target falls, hit 12"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 146000,
+      "step": "public 31 collect bonus rollover behind it, pass 12"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 34 single drop target falls, hit 13"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 210500,
+      "step": "public 31 collect bonus rollover behind it, pass 13"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 211000,
+      "step": "public 34 single drop target falls, hit 14"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 226000,
+      "step": "public 31 collect bonus rollover behind it, pass 14"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 226500,
+      "step": "public 34 single drop target falls, hit 15"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 242500,
+      "step": "public 31 collect bonus rollover behind it, pass 15"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 243000,
+      "step": "public 34 single drop target falls, hit 16"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 260000,
+      "step": "public 31 collect bonus rollover behind it, pass 16"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 260500,
+      "step": "public 34 single drop target falls, hit 17"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 278500,
+      "step": "public 31 collect bonus rollover behind it, pass 17"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 279000,
+      "step": "public 34 single drop target falls, hit 18"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 298000,
+      "step": "public 31 collect bonus rollover behind it, pass 18"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        19
+      ],
+      "on": [
+        35
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 298500,
+      "step": "public 34 single drop target falls, hit 19"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 368500,
+      "step": "public 31 collect bonus rollover behind it, pass 19"
+    },
+    {
+      "coils": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 369000,
+      "step": "public 34 single drop target falls, hit 20"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 390000,
+      "step": "public 31 collect bonus rollover behind it, pass 20"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 390500,
+      "step": "public 34 single drop target falls, hit 21"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 412500,
+      "step": "public 31 collect bonus rollover behind it, pass 21"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 413000,
+      "step": "public 34 single drop target falls, hit 22"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 436000,
+      "step": "public 31 collect bonus rollover behind it, pass 22"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 436500,
+      "step": "public 34 single drop target falls, hit 23"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 460500,
+      "step": "public 31 collect bonus rollover behind it, pass 23"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 461000,
+      "step": "public 34 single drop target falls, hit 24"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 486000,
+      "step": "public 31 collect bonus rollover behind it, pass 24"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 486500,
+      "step": "public 34 single drop target falls, hit 25"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 512500,
+      "step": "public 31 collect bonus rollover behind it, pass 25"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 34 single drop target falls, hit 26"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 590000,
+      "step": "public 31 collect bonus rollover behind it, pass 26"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 590500,
+      "step": "public 34 single drop target falls, hit 27"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 618500,
+      "step": "public 31 collect bonus rollover behind it, pass 27"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 619000,
+      "step": "public 34 single drop target falls, hit 28"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 648000,
+      "step": "public 31 collect bonus rollover behind it, pass 28"
+    },
+    {
+      "coils": [],
+      "off": [
+        3
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 648500,
+      "step": "public 34 single drop target falls, hit 29"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 678500,
+      "step": "public 31 collect bonus rollover behind it, pass 29"
+    },
+    {
+      "coils": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 679000,
+      "step": "public 34 single drop target falls, hit 30"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 710000,
+      "step": "public 31 collect bonus rollover behind it, pass 30"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 710500,
+      "step": "public 34 single drop target falls, hit 31"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 742500,
+      "step": "public 31 collect bonus rollover behind it, pass 31"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 34 single drop target falls, hit 32"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 826000,
+      "step": "public 31 collect bonus rollover behind it, pass 32"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 826500,
+      "step": "public 34 single drop target falls, hit 33"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 860500,
+      "step": "public 31 collect bonus rollover behind it, pass 33"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 861000,
+      "step": "public 34 single drop target falls, hit 34"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 896000,
+      "step": "public 31 collect bonus rollover behind it, pass 34"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 896500,
+      "step": "public 34 single drop target falls, hit 35"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 932500,
+      "step": "public 31 collect bonus rollover behind it, pass 35"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 933000,
+      "step": "public 34 single drop target falls, hit 36"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 970000,
+      "step": "public 31 collect bonus rollover behind it, pass 36"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 970500,
+      "step": "public 34 single drop target falls, hit 37"
+    },
+    {
+      "coils": [
+        9,
+        6,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship"
+      ],
+      "step": "public 31 collect bonus rollover behind it, pass 37"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 31 collect bonus rollover behind it, pass 37"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 34 single drop target falls, hit 38"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 31 collect bonus rollover behind it, pass 38"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 31 collect bonus rollover behind it, pass 39"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "step": "public 31 collect bonus rollover behind it, pass 40"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-no-coin",
+        "spaceinb-no-coin"
+      ],
+      "step": "public 6 credit button without a coin"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "spaceinv-no-coin",
+        "spaceinb-no-coin"
+      ],
+      "step": "public 6 credit button again"
+    },
+    {
+      "flashing": [
+        8,
+        23,
+        39,
+        55
+      ],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "step": "public 21 no. 1 target, round 1",
+      "unchanged": [
+        7
+      ]
+    },
+    {
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "step": "public 18 no. 4 target, round 1",
+      "unchanged": [
+        7,
+        23,
+        39
+      ]
+    },
+    {
+      "flashing": [
+        7,
+        8,
+        23,
+        39,
+        55
+      ],
+      "runs": [
+        "spaceinv-red-invaders",
+        "spaceinb-red-invaders"
+      ],
+      "step": "public 17 no. 5 hoop target, round 1"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "off": [
+        24
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 80000,
+      "score_before": 23000,
+      "step": "public 31 collect bonus rollover behind it, pass 6"
+    },
+    {
+      "coils": [
+        9,
+        18
+      ],
+      "off": [
+        24
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score": 368500,
+      "score_before": 298500,
+      "step": "public 31 collect bonus rollover behind it, pass 19"
+    },
+    {
+      "off_after": [
+        26
+      ],
+      "runs": [
+        "spaceinv-mystery-ship",
+        "spaceinb-mystery-ship"
+      ],
+      "score_before": 146000,
+      "step": "public 34 single drop target falls, hit 13"
+    },
+    {
+      "runs": [
+        "spaceinv-mystery-ship"
+      ],
+      "score": 196500,
+      "score_before": 146000,
+      "step": "public 34 single drop target falls, hit 13"
+    },
+    {
+      "runs": [
+        "spaceinv-mystery-ship"
+      ],
+      "score": 563000,
+      "score_before": 512500,
+      "step": "public 34 single drop target falls, hit 26"
+    },
+    {
+      "runs": [
+        "spaceinv-mystery-ship"
+      ],
+      "score": 793000,
+      "score_before": 742500,
+      "step": "public 34 single drop target falls, hit 32"
+    }
+  ],
+  "switch_test": {
+    "coils": {
+      "36": [
+        15
+      ],
+      "37": [
+        14
+      ],
+      "38": [
+        13
+      ],
+      "39": [
+        12
+      ],
+      "40": [
+        11
+      ]
+    },
+    "runs": [
+      "spaceinv-switch-test",
+      "spaceinb-switch-test"
+    ],
+    "shown": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "silent": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ]
+  }
+}

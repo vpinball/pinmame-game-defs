@@ -1,0 +1,154 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I again",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 1",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 2",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 3",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 4",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 5",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 6",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 7",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 8",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 9",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button, pass 10",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 31 collect bonus rollover with the multiplier",
+      "settle_s": 15.0,
+      "switch": 31,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball drains",
+      "settle_s": 70.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 next ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 32 hoop rollover button on the next ball",
+      "settle_s": 3.0,
+      "switch": 32,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 next ball drains",
+      "settle_s": 50.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Hoop probe from empty NVRAM: a game is started, the hoop rollover button is closed ten times, then the collect bonus rollover and two drains. Every closure is a host stimulus.",
+  "version": 1,
+  "watch_switches": [
+    8
+  ]
+}

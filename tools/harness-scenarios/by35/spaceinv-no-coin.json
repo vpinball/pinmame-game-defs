@@ -1,0 +1,35 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button without a coin",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button again",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Credit button probe from empty NVRAM without a coin: the credit button is pressed twice after the power-up. Every closure is a host stimulus.",
+  "version": 1,
+  "watch_switches": [
+    8
+  ]
+}

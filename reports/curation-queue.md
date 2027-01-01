@@ -595,7 +595,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 589 | 1980 | Nitro Ground Shaker | Bally | partial | 19% |
 | 590 | 1980 | Silverball Mania | Bally | author_ready | 100% |
 | 591 | 1980 | Skateball | Bally | author_ready | 100% |
-| 592 | 1980 | Space Invaders | Bally | partial | 19% |
+| 592 | 1980 | Space Invaders | Bally | author_ready | 100% |
 | 593 | 1980 | Viking | Bally | author_ready | 100% |
 | 594 | 1980 | Xenon | Bally | partial | 94% |
 | 595 | 1980 | Pinball Lizard | Game Plan | partial | 13% |
