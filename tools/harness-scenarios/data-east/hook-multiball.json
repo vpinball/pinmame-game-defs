@@ -1,0 +1,334 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Hook (Data East 1992), the way to three-ball multiball: credits, Start, the first ball served and plunged, all nine targets, a ball locked in the upper left hole, the second and the third ball through the lit hole of the skill shot, then both ramps and the upper left hole with three balls in play.",
+  "watch_switches": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    31,
+    32,
+    48,
+    51,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 11 (left)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 12 (center)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 13 (right)"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "attract mode with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "left coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "left coin switch 6 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "right coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "center coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "Start button 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "the ROM serves the first ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 11 opens: two balls left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2,
+      "label": "first ball reaches the shooter lane, switch 14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the first ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "the first ball falls into the middle hole of the skill shot, switch 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 41"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 45"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 120,
+      "settle_s": 0.6,
+      "label": "standup target 46"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 4,
+      "label": "the first ball is locked in the upper left hole, switch 51"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 12 opens: one ball left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 3,
+      "label": "second ball reaches the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "the second ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "the second ball falls through the middle hole, which is lit, onto switch 30"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 3,
+      "label": "the second ball rolls on to switch 31"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "the second ball leaves switch 31"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "the ROM serves the third ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 13 opens: no ball left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 3,
+      "label": "third ball reaches the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "the third ball is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "the third ball falls through the rear hole, which is lit, onto switch 29"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 3,
+      "label": "the third ball rolls on to switch 31"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 6,
+      "label": "the third ball leaves switch 31"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 5,
+      "label": "the locked ball leaves the upper left hole"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "left ramp entrance 36, three balls in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "left ramp switch 37, three balls in play"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "after the left ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "right ramp entrance 39, three balls in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "right ramp switch 40, three balls in play"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "after the right ramp"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 4,
+      "label": "three balls in play: a ball rests in the upper left hole, switch 51"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 2,
+      "label": "that ball leaves the upper left hole"
+    }
+  ]
+}

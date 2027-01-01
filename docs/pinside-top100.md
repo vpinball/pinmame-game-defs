@@ -249,7 +249,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 298 | The Six Million Dollar Man | `bally.six-million-dollar-man.1977` | 100% |
 | 299 | Lost World | `bally.lost-world.1978` | 100% |
 | 300 | Space Invaders | `bally.space-invaders.1980` | 100% |
-| 301 | Hook | `data-east.hook.1992` | 19% |
+| 301 | Hook | `data-east.hook.1992` | 94% |
 | 302 | 24 | `stern.twenty-four.2009` | 94% |
 | 304 | Street Fighter II | `gottlieb.street-fighter-ii.1993` | 94% |
 | 306 | Rescue 911 | `gottlieb.rescue-911.1994` | 13% |

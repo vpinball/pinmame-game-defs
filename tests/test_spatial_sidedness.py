@@ -90,6 +90,18 @@ KNOWN_INVERSIONS: dict[str, dict[tuple[str, str], str]] = {
 			"physics ramp (Ramp342) crosses to the left side past the BM_RDiv blade, which "
 			"SolRightRampDiverter rotates.",
 	},
+	"data-east.hook.1992": {
+		("switch.left-return-lane", "switch.right-return-lane"):
+			"CORRECT: (verified 2027-01-01) the IDs were published with another game's names and stay. Switch 22 is the "
+			"right return lane and 23 the left outlane, by the manual's switch table and location drawing and the ROM's "
+			"switch test.",
+		("switch.left-orbit-left-loop", "switch.right-orbit-right-loop"):
+			"CORRECT: (verified 2027-01-01) the IDs were published with another game's names and stay. They are the rear "
+			"and the middle switch of the skill shot, 29 and 30, which stand in one line in the groove beside the shooter lane.",
+		("switch.pop-bumper-top-left-stand-up-target", "switch.pop-bumper-top-right-stand-up-target"):
+			"CORRECT: (verified 2027-01-01) the IDs were published with another game's names and stay. They are the top and "
+			"the bottom target of the slanted right bank, 33 and 35.",
+	},
 	"data-east.tales-from-the-crypt.1993": {
 		("switch.left-ramp-exit", "switch.right-ramp-exit"):
 			"CORRECT: Tales from the Crypt's two ramps are named for their entrances and their exits "
@@ -239,9 +251,8 @@ class SidednessTests(unittest.TestCase):
 			for (smaller, larger), reason in pairs.items():
 				self.assertIn(smaller, points, f"{machine_id}: {smaller} has no placement any more")
 				self.assertIn(larger, points, f"{machine_id}: {larger} has no placement any more")
-				axis = 1 if any(
-					re.search(r"(?<![a-z])%s(?![a-z])" % t, smaller) for t, _ in UPPER_LOWER_TOKENS
-				) else 0
+				# By the word in which the two ids differ; both may also hold a word of the other kind.
+				axis = 1 if (smaller, larger) in token_pairs((smaller, larger), UPPER_LOWER_TOKENS) else 0
 				self.assertGreater(
 					points[smaller][axis], points[larger][axis],
 					f"{machine_id}: {smaller}/{larger} no longer inverts - delete the "

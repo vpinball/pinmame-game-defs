@@ -1,0 +1,165 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Hook (Data East 1992), the kickers in single-ball play: credits, Start, the first ball served and plunged, then a ball held on each switch of the first hole of the shooter ramp, in the upper left hole and in the left outlane. No lock is lit.",
+  "watch_switches": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    31,
+    32,
+    48,
+    51,
+    82,
+    84
+  ],
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 11 (left)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 12 (center)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "ball rests on trough switch 13 (right)"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "attract mode with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "left coin switch 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "left coin switch 6 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "right coin switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 0.5,
+      "label": "center coin switch 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "Start button 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "the ROM serves the first ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 11 opens: two balls left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2,
+      "label": "first ball reaches the shooter lane, switch 14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1,
+      "label": "the first ball is plunged"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "single-ball play: a ball rests on the upper switch 31 of the first hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "single-ball play: the first hole is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "single-ball play: a ball rests on the lower switch 32 of the first hole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "single-ball play: the shooter ramp is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 4.0,
+      "label": "single-ball play: a ball rests in the upper left hole, switch 51, without a lock"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "single-ball play: the upper left hole is empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "single-ball play: a ball rolls into the left outlane, switch 23"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "single-ball play: the left outlane is empty"
+    }
+  ]
+}

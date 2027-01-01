@@ -877,7 +877,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Batman (Data East) moved from partial to author_ready.
 		# Strange Science moved from partial to author_ready.
 		# The Lost World: Jurassic Park moved from partial to author_ready.
-		self.assertEqual(657, report["missing_requirement_counts"]["spatial_placement"])
+		# Hook names its open places now.
+		self.assertEqual(658, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just

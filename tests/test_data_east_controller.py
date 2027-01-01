@@ -115,7 +115,9 @@ class DataEastControllerTests(unittest.TestCase):
 		self.assertIn("data-east.last-action-hero.1993", checked)
 		# Maverick adds its source-verified pinmame.dataeast controller declaration.
 		self.assertIn("data-east.maverick.1994", checked)
-		self.assertEqual(29, len(checked))
+		# Hook's curation resolves its physical identity.
+		self.assertIn("data-east.hook.1992", checked)
+		self.assertEqual(30, len(checked))
 
 
 if __name__ == "__main__":

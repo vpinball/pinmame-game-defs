@@ -199,7 +199,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 193 | 1992 | Doctor Who | Bally | partial | 94% |
 | 194 | 1992 | The Addams Family | Bally | author_ready | 100% |
 | 195 | 1992 | Aaron Spelling (1.01) | Data East | partial | 13% |
-| 196 | 1992 | Hook | Data East | partial | 19% |
+| 196 | 1992 | Hook | Data East | partial | 94% |
 | 197 | 1992 | Lethal Weapon 3 | Data East | partial | 94% |
 | 198 | 1992 | Michael Jordan | Data East | partial | 19% |
 | 199 | 1992 | Star Wars | Data East | partial | 81% |
