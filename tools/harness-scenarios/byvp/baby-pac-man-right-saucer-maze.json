@@ -1,0 +1,176 @@
+{
+  "actions": [
+    {
+      "label": "ball in the outhole",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 30,
+      "type": "set_switch"
+    },
+    {
+      "label": "boot",
+      "seconds": 18.0,
+      "type": "wait"
+    },
+    {
+      "label": "loop ball rests at the left end",
+      "settle_s": 0,
+      "state": 1,
+      "switch": 20,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin",
+      "settle_s": 2.0,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "player 1 start",
+      "settle_s": 1.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "maze",
+      "seconds": 5.0,
+      "type": "wait"
+    },
+    {
+      "label": "joystick down",
+      "settle_s": 0.45,
+      "state": 1,
+      "switch": -1,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick down released",
+      "settle_s": 0,
+      "state": 0,
+      "switch": -1,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick right",
+      "settle_s": 0.6,
+      "state": 1,
+      "switch": -3,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick right released",
+      "settle_s": 0,
+      "state": 0,
+      "switch": -3,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick down into the left escape",
+      "settle_s": 2.2,
+      "state": 1,
+      "switch": -1,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick released",
+      "settle_s": 0,
+      "state": 0,
+      "switch": -1,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 1 pulled down",
+      "settle_s": 0,
+      "state": 1,
+      "switch": 29,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "right flipper button, ball 1",
+      "settle_s": 0.3,
+      "switch": 82,
+      "type": "pulse"
+    },
+    {
+      "label": "ball 1 leaves the outhole",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 30,
+      "type": "set_switch"
+    },
+    {
+      "label": "loop ball leaves the left end 1",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 20,
+      "type": "set_switch"
+    },
+    {
+      "label": "loop ball reaches the right end 1",
+      "settle_s": 1.3,
+      "state": 1,
+      "switch": 17,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 1 reset 1",
+      "settle_s": 0,
+      "state": 0,
+      "switch": 29,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 5 pulled down 1",
+      "settle_s": 0.9,
+      "state": 1,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "label": "loop ball leaves the right end 1",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 17,
+      "type": "set_switch"
+    },
+    {
+      "label": "loop ball reaches the left end 1",
+      "settle_s": 1.3,
+      "state": 1,
+      "switch": 20,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 5 reset 1",
+      "settle_s": 0,
+      "state": 0,
+      "switch": 25,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 1 pulled down 1",
+      "settle_s": 0.9,
+      "state": 1,
+      "switch": 29,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball in the right saucer, arrow flashing",
+      "settle_s": 3,
+      "state": 1,
+      "switch": 31,
+      "type": "set_switch"
+    },
+    {
+      "label": "maze from the right escape",
+      "seconds": 3,
+      "type": "wait"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "notes": "With energizer 4 qualified the right saucer arrow flashes; the saucer then holds the ball and the maze starts from the right escape.",
+  "version": 1
+}

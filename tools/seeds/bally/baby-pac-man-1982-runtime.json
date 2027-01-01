@@ -1,0 +1,1813 @@
+{
+  "drivers": {
+    "babypac": {
+      "rom_archive_sha256": "c2889df8b401923e76345b18e1d71b331160bf3c067bf5a3e85a562a57d02411"
+    },
+    "babypacn": {
+      "rom_archive_sha256": "39a0a24ecfee3e9ac933b2b33d563c2dedd9be1307b71fb2cf469e3bbe7066c9"
+    }
+  },
+  "format": "byvp-runtime-claims",
+  "game": "babypac",
+  "glyphs": {
+    "004b8737021d": "B",
+    "05acdf4191e1": "J",
+    "0cad9a48e9b2": "M",
+    "1788c3694315": "H",
+    "1e591bf7683c": "X",
+    "2ccdffff1d6c": "1",
+    "335161391502": "V",
+    "3504ac8aba1f": "2",
+    "4f9cbc1f8ad5": "4",
+    "50764a7568ac": "W",
+    "5b5085ee5328": "7",
+    "6487ca304fa4": "L",
+    "6720bd29e6a8": "3",
+    "6cbdec60a4df": "N",
+    "6da54b156f50": "5",
+    "7007eafa7d11": "D",
+    "74948cee46f4": "A",
+    "78859caf6ec8": "T",
+    "88dabb760976": "P",
+    "9cbd21c8f9d8": "U",
+    "a06789cffbec": "K",
+    "a2d57848cc77": "C",
+    "bcda7b4be7d0": "S",
+    "c03e343da32b": "G",
+    "c4707818dcfb": "6",
+    "c4ae6d819cd8": "8",
+    "d7f349028cc0": "E",
+    "d9f339fa9bbd": "I",
+    "db6be288aeb5": "F",
+    "df57504c2e2b": "Y",
+    "e8340d345160": "9",
+    "ea7d6ac69aa2": "O",
+    "f1b4d84d3c44": "0",
+    "f52adfa4b44a": "R"
+  },
+  "idle_in_play": [
+    4,
+    6
+  ],
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "bally.baby-pac-man.1982",
+  "observed_runs": [
+    "baby-pac-man-saucers-tilt",
+    "baby-pac-man-loop-ball",
+    "baby-pac-man-center-target"
+  ],
+  "output": "evidence/runtime/byvp/baby-pac-man-1982-harness.json",
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "until_s": 9.5
+  },
+  "retained_root": "external:pinmame-review-artifacts/baby-pac-man-1982/harness",
+  "runs": {
+    "baby-pac-man-center-target": {
+      "driver": "babypac",
+      "file": "baby-pac-man-center-target.json",
+      "note": "The center target lights the 2K, 4K, 6K, 8K and extra baby arrows in turn; the sixth hit wins the extra baby. The timer ends with coil 5, which pulls the target down.",
+      "scenario": "baby-pac-man-center-target.json",
+      "sha256": "7681f8da5ace6d838a0206dae47b58eae6ef01295bb0dbaef7eff8899ed3aa50"
+    },
+    "baby-pac-man-coin-options": {
+      "driver": "babypac",
+      "file": "baby-pac-man-coin-options.json",
+      "note": "With S1 and S10 on, a coin in the left chute (10) gives the 2 credits of S1-S5 and a coin in the right chute (9) the 3 credits of S9-S13.",
+      "option_switch_banks": {
+        "0": 193,
+        "1": 2,
+        "2": 0,
+        "3": 4
+      },
+      "scenario": "baby-pac-man-coin-options.json",
+      "sha256": "249c5f5a17e609c11800bc6e961fd78b03bda16ce02453eda4bf4de158ba3415"
+    },
+    "baby-pac-man-drop-targets": {
+      "driver": "babypac",
+      "file": "baby-pac-man-drop-targets.json",
+      "note": "Targets 2, 4 and 5 light rows 2, 3 and 4 in the order P, A, C, M, A, N. The seventh hit clears the row and starts its energizer, and the saucer arrows flash.",
+      "scenario": "baby-pac-man-drop-targets.json",
+      "sha256": "e3116656da6937322bc339c4b3c745773327db081d8f8bf938bec8ddcb0597e8"
+    },
+    "baby-pac-man-left-saucer-maze": {
+      "driver": "babypac",
+      "file": "baby-pac-man-left-saucer-maze.json",
+      "note": "With energizer 1 qualified the left saucer does not kick; the flipper relay opens and the maze starts from the left escape.",
+      "scenario": "baby-pac-man-left-saucer-maze.json",
+      "sha256": "6abd058f2eb41445f0e5a902a72f8765416569c0c07dfdaae72d1609d73ce885"
+    },
+    "baby-pac-man-loop-ball": {
+      "driver": "babypac",
+      "file": "baby-pac-man-loop-ball.json",
+      "note": "Each pass from one loop switch to the other scores 1,000 and resets the bank. The ROM pulls down target 5 when the ball rests at the right end and target 1 when it rests at the left end. The first pass to the right starts energizer 1 and its later passes light row 1 two letters at a time; passes to the left do the same for energizer 4 and row 4.",
+      "scenario": "baby-pac-man-loop-ball.json",
+      "sha256": "f3f8a22a7910c9156b7c5128e5cf62eeefd7686de92ecbde73e0665ce841665c"
+    },
+    "baby-pac-man-right-saucer-maze": {
+      "driver": "babypac",
+      "file": "baby-pac-man-right-saucer-maze.json",
+      "note": "With energizer 4 qualified the right saucer does not kick; the flipper relay opens and the maze starts from the right escape.",
+      "scenario": "baby-pac-man-right-saucer-maze.json",
+      "sha256": "df0b6404527c227784799fc320f7c6c7365aabb396c8f11de46e0c30c81f6ab8"
+    },
+    "baby-pac-man-saucers-tilt": {
+      "driver": "babypac",
+      "file": "baby-pac-man-saucers-tilt.json",
+      "note": "A saucer whose arrow is dark kicks the ball out after a third of a second, lights its spinner and the inside lane on its side, and adds a letter, the left one of FRUITS, the right one of TUNNEL. A lit spinner scores 100 instead of 10. A lit inside lane scores 1,000 and lights two rows. The tilt opens the flipper relay.",
+      "scenario": "baby-pac-man-saucers-tilt.json",
+      "sha256": "eb6cef6ca2884ca53f09df4c6cea08256150ce0740eef1ea9c7ebe3c63758fe2"
+    },
+    "baby-pac-man-self-test": {
+      "driver": "babypac",
+      "file": "baby-pac-man-self-test.json",
+      "note": "Seventeen presses walk communications, lamps, solenoids, sound, switches and the twelve bookkeeping pages; the last press restarts the game.",
+      "scenario": "baby-pac-man-self-test.json",
+      "sha256": "16b223b5c5cee0a87508f2e7a5774577e7068948dbe98104349fa93786995663"
+    },
+    "baby-pac-man-serve-drain-slam": {
+      "driver": "babypac",
+      "file": "baby-pac-man-serve-drain-slam.json",
+      "note": "Pac-Man leaves the maze through the left escape, which closes the flipper relay, resets the bank and pulls target 1 down. The right flipper button fires the outhole kicker within 0.2 s. The drain opens the relay and starts the maze; the slam switch ends the game.",
+      "scenario": "baby-pac-man-serve-drain-slam.json",
+      "sha256": "1bc3642dd9db0f696870329bc6c0fc79116dac7dd60feea01808b880e0646f17"
+    },
+    "baby-pac-man-serve-timeout": {
+      "driver": "babypac",
+      "file": "baby-pac-man-serve-timeout.json",
+      "note": "Lamps 14 and 30 flash while the ball waits. The left flipper button does nothing; the kicker fires by itself.",
+      "scenario": "baby-pac-man-serve-timeout.json",
+      "sha256": "2c18d7fa97178c12ffdf5b7cc5686cfdd03ee32cff35e22ae2421913509c642c"
+    },
+    "baby-pac-man-side-lanes": {
+      "driver": "babypac",
+      "file": "baby-pac-man-side-lanes.json",
+      "note": "The fruits outlane lights F, R, U, I, T, S and the tunnel outlane T, U, N, N, E, L. The sixth letter clears the word and lights a center arrow.",
+      "scenario": "baby-pac-man-side-lanes.json",
+      "sha256": "ca576aa24e95ecd5da6f9c81739c9cd987adaca9bc7cf34392240fd06148d9e0"
+    },
+    "baby-pac-man-solenoid-test": {
+      "driver": "babypac",
+      "file": "baby-pac-man-solenoid-test.json",
+      "note": "Printed numbers 01-10 are public 1-10 in order. 04 and 06 pulse in the test only.",
+      "scenario": "baby-pac-man-solenoid-test.json",
+      "sha256": "8f94b0cf2733a3f62d20daea8f5f06da7e7ca00fe207fc10395e57497f49051c"
+    },
+    "baby-pac-man-switch-test": {
+      "driver": "babypac",
+      "file": "baby-pac-man-switch-test.json",
+      "note": "The right flipper button (82) shows 1, because PinMAME copies it to matrix address 1 and overwrites a direct write there; the left one (84) shows nothing. Every other matrix address 2-40 shows its own number when closed alone. Joystick inputs 0, -1, -2 and -3 show UP, DOWN, LEFT and RIGHT.",
+      "scenario": "baby-pac-man-switch-test.json",
+      "sha256": "ceded22782133b3d439493d4476fa0937abcf3beb893191b3f6b287771760815"
+    },
+    "baby-pac-man-two-players": {
+      "driver": "babypac",
+      "file": "baby-pac-man-two-players.json",
+      "note": "Both coin chutes give a credit and the two-player button starts two players. SHOOT AGAIN goes out when the first Pac-Man of a player is lost early and returns.",
+      "scenario": "baby-pac-man-two-players.json",
+      "sha256": "e1a06dfec25f9761b8a0898f029cc139365e6abb102421eb037201b5c5394682"
+    },
+    "babypacn-home-rom-game": {
+      "driver": "babypacn",
+      "file": "babypacn-home-rom-game.json",
+      "note": "The home set waits at its player screen until the joystick moves. The escape, the serve and the target bank then answer as in the production set.",
+      "scenario": "baby-pac-man-home-rom-game.json",
+      "sha256": "ee302b7fcd07110a251286360563ad99c4b54a4d42479c95cc40ac89891b1a40"
+    },
+    "babypacn-solenoid-test": {
+      "driver": "babypacn",
+      "file": "babypacn-solenoid-test.json",
+      "note": "The same pairing with the 2006 home set.",
+      "scenario": "baby-pac-man-solenoid-test.json",
+      "sha256": "fd0e187341d76a36a70af121e9269a69b54a926b357fe5c5ef42d9928d56ba20"
+    },
+    "babypacn-switch-test": {
+      "driver": "babypacn",
+      "file": "babypacn-switch-test.json",
+      "note": "The same numbers, buttons and directions with the 2006 home set.",
+      "scenario": "baby-pac-man-switch-test.json",
+      "sha256": "5616ba0819f881a31712880ed1aa38f5dad1d8c9187497987ae8f32a45806e2f"
+    }
+  },
+  "solenoid_test": {
+    "pairs": {
+      "1": 1,
+      "10": 10,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9
+    },
+    "runs": [
+      "baby-pac-man-solenoid-test",
+      "babypacn-solenoid-test"
+    ],
+    "samples": "solenoid test sample"
+  },
+  "steps": [
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "COMMUNICATIONS",
+        "80 80"
+      ],
+      "step": "self-test button press 1"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "LAMPS TEST"
+      ],
+      "step": "self-test button press 2"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "SOLENOID TEST"
+      ],
+      "step": "self-test button press 3"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "SOUND TEST"
+      ],
+      "step": "self-test button press 4"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "SWITCH TEST"
+      ],
+      "step": "self-test button press 5"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "HIGH SCORES"
+      ],
+      "step": "self-test button press 6"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "COIN CREDITS"
+      ],
+      "step": "self-test button press 7"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "TOTAL PLAYS"
+      ],
+      "step": "self-test button press 8"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "HIGH SCORE BEATS"
+      ],
+      "step": "self-test button press 9"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "COIN CHUTE 1"
+      ],
+      "step": "self-test button press 10"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "COIN CHUTE 2"
+      ],
+      "step": "self-test button press 11"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "GAME MINUTES"
+      ],
+      "step": "self-test button press 12"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "TOTAL SPECIALS"
+      ],
+      "step": "self-test button press 13"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "SERVICE CREDITS"
+      ],
+      "step": "self-test button press 14"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "HIGH SCORE MODE"
+      ],
+      "step": "self-test button press 15"
+    },
+    {
+      "runs": [
+        "baby-pac-man-self-test"
+      ],
+      "screen": [
+        "SPECIAL MODE"
+      ],
+      "step": "self-test button press 16"
+    },
+    {
+      "runs": [
+        "baby-pac-man-coin-options"
+      ],
+      "screen": [
+        "CREDIT 2"
+      ],
+      "step": "coin in the left chute"
+    },
+    {
+      "runs": [
+        "baby-pac-man-coin-options"
+      ],
+      "screen": [
+        "CREDIT 5"
+      ],
+      "step": "coin in the right chute"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "runs": [
+        "baby-pac-man-serve-drain-slam"
+      ],
+      "screen": [
+        "PLAYER 1",
+        "USE ESCAPES TO PLAY PIN"
+      ],
+      "step": "player 1 start"
+    },
+    {
+      "coils": [
+        8,
+        2,
+        3
+      ],
+      "flashing": [
+        14,
+        30
+      ],
+      "runs": [
+        "baby-pac-man-serve-drain-slam"
+      ],
+      "screen": [
+        "USE RIGHT FLIPPER"
+      ],
+      "step": "joystick down into the left escape"
+    },
+    {
+      "coils": [
+        45,
+        46,
+        1
+      ],
+      "first_coil_within_s": 0.2,
+      "runs": [
+        "baby-pac-man-serve-drain-slam"
+      ],
+      "step": "right flipper button, ball 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "baby-pac-man-serve-drain-slam"
+      ],
+      "score": 1500,
+      "step": "ball 1 leaves the outhole"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "baby-pac-man-serve-drain-slam"
+      ],
+      "score": 1510,
+      "step": "rebound behind a slingshot rubber"
+    },
+    {
+      "coils": [],
+      "dropped": [
+        8
+      ],
+      "not_on_screen": [
+        "TUNNEL SPEED PAC"
+      ],
+      "runs": [
+        "baby-pac-man-serve-drain-slam"
+      ],
+      "score": 1510,
+      "step": "ball drains into the outhole"
+    },
+    {
+      "coils": [],
+      "off": [
+        26
+      ],
+      "runs": [
+        "baby-pac-man-serve-drain-slam"
+      ],
+      "step": "slam switch"
+    },
+    {
+      "runs": [
+        "baby-pac-man-serve-drain-slam"
+      ],
+      "screen": [
+        "GAME OVER"
+      ],
+      "step": "back in attract mode"
+    },
+    {
+      "coils": [
+        47,
+        48
+      ],
+      "flashing": [
+        14,
+        30
+      ],
+      "runs": [
+        "baby-pac-man-serve-timeout"
+      ],
+      "step": "left flipper button while the outhole flashers flash"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off_after": [
+        14,
+        30
+      ],
+      "runs": [
+        "baby-pac-man-serve-timeout"
+      ],
+      "step": "no right flipper button"
+    },
+    {
+      "coils": [
+        7,
+        2,
+        7
+      ],
+      "flashing": [
+        6,
+        22
+      ],
+      "on": [],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 2500,
+      "step": "loop ball reaches the right end 1"
+    },
+    {
+      "coils": [
+        3,
+        2,
+        3
+      ],
+      "flashing": [
+        12,
+        24
+      ],
+      "on": [],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 3500,
+      "step": "loop ball reaches the left end 1"
+    },
+    {
+      "coils": [
+        7,
+        2,
+        7
+      ],
+      "flashing": [
+        6,
+        22
+      ],
+      "on": [
+        37,
+        53
+      ],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 4500,
+      "step": "loop ball reaches the right end 2"
+    },
+    {
+      "coils": [
+        3,
+        2,
+        3
+      ],
+      "flashing": [
+        12,
+        24
+      ],
+      "on": [
+        43,
+        59
+      ],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 5500,
+      "step": "loop ball reaches the left end 2"
+    },
+    {
+      "coils": [
+        7,
+        2,
+        7
+      ],
+      "flashing": [
+        6,
+        22
+      ],
+      "on": [
+        5,
+        21
+      ],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 6500,
+      "step": "loop ball reaches the right end 3"
+    },
+    {
+      "coils": [
+        3,
+        2,
+        3
+      ],
+      "flashing": [
+        12,
+        24
+      ],
+      "on": [
+        11,
+        27
+      ],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 7500,
+      "step": "loop ball reaches the left end 3"
+    },
+    {
+      "coils": [
+        7,
+        2,
+        7
+      ],
+      "flashing": [
+        6,
+        22
+      ],
+      "on": [
+        38,
+        54
+      ],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 8500,
+      "step": "loop ball reaches the right end 4"
+    },
+    {
+      "coils": [
+        3,
+        2,
+        3
+      ],
+      "flashing": [
+        12,
+        24
+      ],
+      "on": [
+        44,
+        60
+      ],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 9500,
+      "step": "loop ball reaches the left end 4"
+    },
+    {
+      "coils": [
+        7,
+        2,
+        7
+      ],
+      "off": [
+        5,
+        21,
+        38,
+        54
+      ],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 10500,
+      "step": "loop ball reaches the right end 5"
+    },
+    {
+      "coils": [
+        3,
+        2,
+        3
+      ],
+      "off": [
+        11,
+        27,
+        44,
+        60
+      ],
+      "runs": [
+        "baby-pac-man-loop-ball"
+      ],
+      "score": 11500,
+      "step": "loop ball reaches the left end 5"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        39
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 2000,
+      "step": "drop target 2 down 1"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        41
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 2500,
+      "step": "drop target 4 down 1"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        43
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 3000,
+      "step": "drop target 5 down 1"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        55
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 3500,
+      "step": "drop target 2 down 2"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        57
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 4000,
+      "step": "drop target 4 down 2"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        59
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 4500,
+      "step": "drop target 5 down 2"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        7
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 5000,
+      "step": "drop target 2 down 3"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        9
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 5500,
+      "step": "drop target 4 down 3"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        11
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 6000,
+      "step": "drop target 5 down 3"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        23
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 6500,
+      "step": "drop target 2 down 4"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        25
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 7000,
+      "step": "drop target 4 down 4"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        27
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 7500,
+      "step": "drop target 5 down 4"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        40
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 8000,
+      "step": "drop target 2 down 5"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        42
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 8500,
+      "step": "drop target 4 down 5"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        44
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 9000,
+      "step": "drop target 5 down 5"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        56
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 9500,
+      "step": "drop target 2 down 6"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        58
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 10000,
+      "step": "drop target 4 down 6"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        60
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 10500,
+      "step": "drop target 5 down 6"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "flashing": [
+        8,
+        22
+      ],
+      "off": [
+        39,
+        55,
+        7,
+        23
+      ],
+      "off_after": [
+        39,
+        55,
+        7,
+        23,
+        40,
+        56
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 11000,
+      "step": "drop target 2 down 7"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "flashing": [
+        10,
+        24
+      ],
+      "off": [
+        41,
+        57,
+        9,
+        25
+      ],
+      "off_after": [
+        41,
+        57,
+        9,
+        25,
+        42,
+        58
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 11500,
+      "step": "drop target 4 down 7"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "flashing": [
+        12,
+        24
+      ],
+      "off": [
+        43,
+        59,
+        11,
+        27
+      ],
+      "off_after": [
+        43,
+        59,
+        11,
+        27,
+        44,
+        60
+      ],
+      "runs": [
+        "baby-pac-man-drop-targets"
+      ],
+      "score": 12000,
+      "step": "drop target 5 down 7"
+    },
+    {
+      "flashing": [
+        49
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 2000,
+      "step": "fruits outlane 1"
+    },
+    {
+      "flashing": [
+        51
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 2500,
+      "step": "tunnel outlane 1"
+    },
+    {
+      "flashing": [
+        1
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 3000,
+      "step": "fruits outlane 2"
+    },
+    {
+      "flashing": [
+        3
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 3500,
+      "step": "tunnel outlane 2"
+    },
+    {
+      "flashing": [
+        17
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 4000,
+      "step": "fruits outlane 3"
+    },
+    {
+      "flashing": [
+        19
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 4500,
+      "step": "tunnel outlane 3"
+    },
+    {
+      "flashing": [
+        34
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 5000,
+      "step": "fruits outlane 4"
+    },
+    {
+      "flashing": [
+        36
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 5500,
+      "step": "tunnel outlane 4"
+    },
+    {
+      "flashing": [
+        50
+      ],
+      "on": [
+        28
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 6000,
+      "step": "fruits outlane 5"
+    },
+    {
+      "flashing": [
+        52
+      ],
+      "on": [
+        62
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 6500,
+      "step": "tunnel outlane 5"
+    },
+    {
+      "flashing": [
+        33
+      ],
+      "off": [
+        28
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 7000,
+      "step": "fruits outlane 6"
+    },
+    {
+      "flashing": [
+        35
+      ],
+      "off": [
+        62
+      ],
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 7500,
+      "step": "tunnel outlane 6"
+    },
+    {
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 8000,
+      "step": "fruits outlane 7"
+    },
+    {
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 8500,
+      "screen": [
+        "TUNNEL SPEED PAC 2"
+      ],
+      "step": "tunnel outlane 7"
+    },
+    {
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 9000,
+      "step": "left inside lane"
+    },
+    {
+      "runs": [
+        "baby-pac-man-side-lanes"
+      ],
+      "score": 9500,
+      "step": "right inside lane"
+    },
+    {
+      "coils": [],
+      "on": [
+        45
+      ],
+      "runs": [
+        "baby-pac-man-center-target"
+      ],
+      "score": 2000,
+      "step": "center target down 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        61
+      ],
+      "runs": [
+        "baby-pac-man-center-target"
+      ],
+      "score": 4500,
+      "step": "center target down 2"
+    },
+    {
+      "coils": [],
+      "on": [
+        13
+      ],
+      "runs": [
+        "baby-pac-man-center-target"
+      ],
+      "score": 9000,
+      "step": "center target down 3"
+    },
+    {
+      "coils": [],
+      "on": [
+        29
+      ],
+      "runs": [
+        "baby-pac-man-center-target"
+      ],
+      "score": 15500,
+      "step": "center target down 4"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "flashing": [
+        46
+      ],
+      "runs": [
+        "baby-pac-man-center-target"
+      ],
+      "step": "drop target 2 down 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        13,
+        29,
+        45,
+        61
+      ],
+      "off_after": [
+        46
+      ],
+      "runs": [
+        "baby-pac-man-center-target"
+      ],
+      "screen": [
+        "AN EXTRA BABY"
+      ],
+      "step": "center target down 6"
+    },
+    {
+      "coils": [
+        5
+      ],
+      "runs": [
+        "baby-pac-man-center-target"
+      ],
+      "step": "center target timer"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "score": 1510,
+      "step": "left spinner unlit"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "score": 1520,
+      "step": "right spinner unlit"
+    },
+    {
+      "coils": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "on": [
+        18,
+        20
+      ],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "score": 2020,
+      "step": "ball in the left saucer"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        49
+      ],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "score": 2120,
+      "step": "left spinner lit"
+    },
+    {
+      "coils": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "on": [
+        2,
+        4
+      ],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "score": 2620,
+      "step": "ball in the right saucer"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        51
+      ],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "score": 2720,
+      "step": "right spinner lit"
+    },
+    {
+      "coils": [],
+      "on": [
+        37,
+        39
+      ],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "score": 3720,
+      "step": "left inside lane lit"
+    },
+    {
+      "coils": [],
+      "on": [
+        41,
+        43
+      ],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "score": 4720,
+      "step": "right inside lane lit"
+    },
+    {
+      "coils": [],
+      "dropped": [
+        8
+      ],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "screen": [
+        "USE JOYSTICK"
+      ],
+      "step": "tilt"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "baby-pac-man-saucers-tilt"
+      ],
+      "step": "right flipper button after the tilt"
+    },
+    {
+      "coils": [
+        7,
+        2,
+        7
+      ],
+      "flashing": [
+        6,
+        22
+      ],
+      "runs": [
+        "baby-pac-man-left-saucer-maze"
+      ],
+      "step": "loop ball reaches the right end 1"
+    },
+    {
+      "coils": [],
+      "dropped": [
+        8
+      ],
+      "not_on_screen": [
+        "TUNNEL SPEED PAC"
+      ],
+      "on": [
+        18,
+        20
+      ],
+      "runs": [
+        "baby-pac-man-left-saucer-maze"
+      ],
+      "score": 3000,
+      "step": "ball in the left saucer, arrow flashing"
+    },
+    {
+      "coils": [
+        3,
+        2,
+        3
+      ],
+      "flashing": [
+        12,
+        24
+      ],
+      "runs": [
+        "baby-pac-man-right-saucer-maze"
+      ],
+      "step": "loop ball reaches the left end 1"
+    },
+    {
+      "coils": [],
+      "dropped": [
+        8
+      ],
+      "not_on_screen": [
+        "TUNNEL SPEED PAC"
+      ],
+      "on": [
+        2,
+        4
+      ],
+      "runs": [
+        "baby-pac-man-right-saucer-maze"
+      ],
+      "score": 4000,
+      "step": "ball in the right saucer, arrow flashing"
+    },
+    {
+      "runs": [
+        "baby-pac-man-two-players"
+      ],
+      "screen": [
+        "CREDIT 1"
+      ],
+      "step": "coin in the right chute"
+    },
+    {
+      "runs": [
+        "baby-pac-man-two-players"
+      ],
+      "screen": [
+        "CREDIT 2"
+      ],
+      "step": "coin in the left chute"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "runs": [
+        "baby-pac-man-two-players"
+      ],
+      "screen": [
+        "00 00"
+      ],
+      "step": "player 2 start"
+    },
+    {
+      "on": [
+        26
+      ],
+      "runs": [
+        "baby-pac-man-two-players"
+      ],
+      "step": "maze left alone 2"
+    },
+    {
+      "off": [
+        26
+      ],
+      "runs": [
+        "baby-pac-man-two-players"
+      ],
+      "step": "maze left alone 6"
+    },
+    {
+      "runs": [
+        "baby-pac-man-two-players"
+      ],
+      "screen": [
+        "PLAYER 2"
+      ],
+      "step": "maze left alone 10"
+    },
+    {
+      "on": [
+        26
+      ],
+      "runs": [
+        "baby-pac-man-two-players"
+      ],
+      "step": "maze left alone 12"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "screen": [
+        "USE JOYSTICK"
+      ],
+      "step": "player screen waits for the joystick"
+    },
+    {
+      "coils": [
+        8,
+        2,
+        3
+      ],
+      "flashing": [
+        14,
+        30
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "screen": [
+        "USE RIGHT FLIPPER"
+      ],
+      "step": "joystick down into the left escape"
+    },
+    {
+      "coils": [
+        45,
+        46,
+        1
+      ],
+      "first_coil_within_s": 0.2,
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "right flipper button, ball 1"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        39
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 2 down 1"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        41
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 4 down 1"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        43
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 5 down 1"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        55
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 2 down 2"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        57
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 4 down 2"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        59
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 5 down 2"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        7
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 2 down 3"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        9
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 4 down 3"
+    },
+    {
+      "coils": [
+        2,
+        3
+      ],
+      "on": [
+        11
+      ],
+      "runs": [
+        "babypacn-home-rom-game"
+      ],
+      "step": "drop target 5 down 3"
+    }
+  ],
+  "switch_test": {
+    "buttons": {
+      "left flipper button held": "0",
+      "right flipper button held": "1",
+      "right flipper button released": "0",
+      "switch 1 closed": "0"
+    },
+    "joystick": [
+      "up",
+      "down",
+      "left",
+      "right"
+    ],
+    "runs": [
+      "baby-pac-man-switch-test",
+      "babypacn-switch-test"
+    ],
+    "shown": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "test_runs": [
+    "baby-pac-man-self-test",
+    "baby-pac-man-switch-test",
+    "babypacn-switch-test"
+  ],
+  "version": 1
+}

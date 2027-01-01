@@ -1,0 +1,199 @@
+{
+  "actions": [
+    {
+      "label": "ball in the outhole",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 30,
+      "type": "set_switch"
+    },
+    {
+      "label": "boot",
+      "seconds": 18.0,
+      "type": "wait"
+    },
+    {
+      "label": "loop ball rests at the left end",
+      "settle_s": 0,
+      "state": 1,
+      "switch": 20,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin",
+      "settle_s": 2.0,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "player 1 start",
+      "settle_s": 1.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "maze",
+      "seconds": 5.0,
+      "type": "wait"
+    },
+    {
+      "label": "joystick down",
+      "settle_s": 0.45,
+      "state": 1,
+      "switch": -1,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick down released",
+      "settle_s": 0,
+      "state": 0,
+      "switch": -1,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick right",
+      "settle_s": 0.6,
+      "state": 1,
+      "switch": -3,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick right released",
+      "settle_s": 0,
+      "state": 0,
+      "switch": -3,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick down into the left escape",
+      "settle_s": 2.2,
+      "state": 1,
+      "switch": -1,
+      "type": "set_switch"
+    },
+    {
+      "label": "joystick released",
+      "settle_s": 0,
+      "state": 0,
+      "switch": -1,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 1 pulled down",
+      "settle_s": 0,
+      "state": 1,
+      "switch": 29,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "right flipper button, ball 1",
+      "settle_s": 0.3,
+      "switch": 82,
+      "type": "pulse"
+    },
+    {
+      "label": "ball 1 leaves the outhole",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 30,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 80,
+      "label": "left spinner unlit",
+      "settle_s": 1.2,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "right spinner unlit",
+      "settle_s": 1.2,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "label": "ball in the left saucer",
+      "settle_s": 0.8,
+      "state": 1,
+      "switch": 32,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball leaves the left saucer",
+      "settle_s": 1,
+      "state": 0,
+      "switch": 32,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 80,
+      "label": "left spinner lit",
+      "settle_s": 1.2,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "label": "ball in the right saucer",
+      "settle_s": 0.8,
+      "state": 1,
+      "switch": 31,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball leaves the right saucer",
+      "settle_s": 1,
+      "state": 0,
+      "switch": 31,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 80,
+      "label": "right spinner lit",
+      "settle_s": 1.2,
+      "switch": 7,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "left inside lane lit",
+      "settle_s": 1.2,
+      "switch": 24,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "right inside lane lit",
+      "settle_s": 1.2,
+      "switch": 23,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 80,
+      "label": "tilt",
+      "settle_s": 4,
+      "switch": 15,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "right flipper button after the tilt",
+      "settle_s": 0.5,
+      "switch": 82,
+      "type": "pulse"
+    },
+    {
+      "label": "tilted ball in the outhole",
+      "settle_s": 4,
+      "state": 1,
+      "switch": 30,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "notes": "Each saucer kicks the ball out while its arrow is dark, lights its spinner and the inside lane on its side, and the lit spinners and lanes score more. The tilt drops the flipper relay.",
+  "version": 1
+}

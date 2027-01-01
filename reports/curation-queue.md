@@ -508,7 +508,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 502 | 1983 | Farfalla | Zaccaria | partial | 13% |
 | 503 | 1983 | Pinball Champ | Zaccaria | partial | 13% |
 | 504 | 1983 | Time Machine | Zaccaria | partial | 13% |
-| 505 | 1982 | Baby Pac-Man | Bally | partial | 13% |
+| 505 | 1982 | Baby Pac-Man | Bally | author_ready | 100% |
 | 506 | 1982 | BMX | Bally | partial | 19% |
 | 507 | 1982 | Mr. & Mrs. Pac-Man | Bally | author_ready | 100% |
 | 508 | 1982 | Mysterian (Prototype) | Bally | partial | 13% |

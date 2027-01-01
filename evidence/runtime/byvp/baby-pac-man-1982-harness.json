@@ -1,0 +1,2080 @@
+{
+  "driver_ids": [
+    "babypac",
+    "babypacn"
+  ],
+  "extractor": {
+    "id": "tools/byvp_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.baby-pac-man.1982"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/byvp/<scenario>.json --dmd-dir <external-run> --output <external-run.json>. ROM archives of the other drivers, SHA-256: babypacn 39a0a24ecfee3e9ac933b2b33d563c2dedd9be1307b71fb2cf469e3bbe7066c9. Every closure is a host stimulus. A run whose claims name option_switch_banks was started with tools/frontier_dip_harness.py and those banks. The claims each run is checked against are in tools/seeds/bally/baby-pac-man-1982-runtime.json (SHA-256 40591f50ef2fc919ffc7092ba71597e9ad96186f49122a088311394e2caba41e).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "babypac",
+    "observations": {
+      "display_indices_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "lamp_decoder_holes_not_seen": [
+        16,
+        32,
+        48,
+        64
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: ball in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: loop ball rests at the left end",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: coin",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: player 1 start",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: joystick down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: joystick down released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -3
+          ],
+          "input_address": -3,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: joystick right",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -3
+          ],
+          "input_address": -3,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: joystick right released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: joystick down into the left escape",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3,
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: joystick released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: drop target 1 pulled down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: right flipper button, ball 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: ball 1 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: left spinner unlit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: right spinner unlit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8,
+            9
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: ball in the left saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: ball leaves the left saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: left spinner lit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8,
+            10
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: ball in the right saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: ball leaves the right saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: right spinner lit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: left inside lane lit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: right inside lane lit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: right flipper button after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "baby-pac-man-saucers-tilt: tilted ball in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: ball in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball rests at the left end",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: coin",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: player 1 start",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: joystick down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: joystick down released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -3
+          ],
+          "input_address": -3,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: joystick right",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -3
+          ],
+          "input_address": -3,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: joystick right released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: joystick down into the left escape",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3,
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: joystick released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 pulled down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: right flipper button, ball 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: ball 1 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the left end 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the right end 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 reset 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 pulled down 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the right end 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the left end 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 reset 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 pulled down 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the left end 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the right end 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 reset 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 pulled down 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the right end 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the left end 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 reset 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 pulled down 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the left end 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the right end 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 reset 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 pulled down 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the right end 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the left end 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 reset 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 pulled down 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the left end 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the right end 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 reset 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 pulled down 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the right end 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the left end 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 reset 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 pulled down 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the left end 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the right end 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 reset 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 pulled down 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball leaves the right end 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: loop ball reaches the left end 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 5 reset 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-loop-ball: drop target 1 pulled down 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: ball in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: loop ball rests at the left end",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: coin",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: player 1 start",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: joystick down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: joystick down released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -3
+          ],
+          "input_address": -3,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: joystick right",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            -3
+          ],
+          "input_address": -3,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: joystick right released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: joystick down into the left escape",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3,
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            -1
+          ],
+          "input_address": -1,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: joystick released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 1 pulled down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: right flipper button, ball 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: ball 1 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target down 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 down 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 reset 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target reset 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target down 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 down 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 reset 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target reset 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target down 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 down 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 reset 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target reset 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target down 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 down 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 reset 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target reset 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target down 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 down 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 reset 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target reset 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target down 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 down 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: drop target 2 reset 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target reset 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: center target pulled down",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "baby-pac-man-center-target: ball drains into the outhole",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 1,
+        "10": 10,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9
+      },
+      "runs": {
+        "baby-pac-man-center-target": {
+          "note": "The center target lights the 2K, 4K, 6K, 8K and extra baby arrows in turn; the sixth hit wins the extra baby. The timer ends with coil 5, which pulls the target down."
+        },
+        "baby-pac-man-coin-options": {
+          "note": "With S1 and S10 on, a coin in the left chute (10) gives the 2 credits of S1-S5 and a coin in the right chute (9) the 3 credits of S9-S13."
+        },
+        "baby-pac-man-drop-targets": {
+          "note": "Targets 2, 4 and 5 light rows 2, 3 and 4 in the order P, A, C, M, A, N. The seventh hit clears the row and starts its energizer, and the saucer arrows flash."
+        },
+        "baby-pac-man-left-saucer-maze": {
+          "note": "With energizer 1 qualified the left saucer does not kick; the flipper relay opens and the maze starts from the left escape."
+        },
+        "baby-pac-man-loop-ball": {
+          "note": "Each pass from one loop switch to the other scores 1,000 and resets the bank. The ROM pulls down target 5 when the ball rests at the right end and target 1 when it rests at the left end. The first pass to the right starts energizer 1 and its later passes light row 1 two letters at a time; passes to the left do the same for energizer 4 and row 4."
+        },
+        "baby-pac-man-right-saucer-maze": {
+          "note": "With energizer 4 qualified the right saucer does not kick; the flipper relay opens and the maze starts from the right escape."
+        },
+        "baby-pac-man-saucers-tilt": {
+          "note": "A saucer whose arrow is dark kicks the ball out after a third of a second, lights its spinner and the inside lane on its side, and adds a letter, the left one of FRUITS, the right one of TUNNEL. A lit spinner scores 100 instead of 10. A lit inside lane scores 1,000 and lights two rows. The tilt opens the flipper relay."
+        },
+        "baby-pac-man-self-test": {
+          "note": "Seventeen presses walk communications, lamps, solenoids, sound, switches and the twelve bookkeeping pages; the last press restarts the game."
+        },
+        "baby-pac-man-serve-drain-slam": {
+          "note": "Pac-Man leaves the maze through the left escape, which closes the flipper relay, resets the bank and pulls target 1 down. The right flipper button fires the outhole kicker within 0.2 s. The drain opens the relay and starts the maze; the slam switch ends the game."
+        },
+        "baby-pac-man-serve-timeout": {
+          "note": "Lamps 14 and 30 flash while the ball waits. The left flipper button does nothing; the kicker fires by itself."
+        },
+        "baby-pac-man-side-lanes": {
+          "note": "The fruits outlane lights F, R, U, I, T, S and the tunnel outlane T, U, N, N, E, L. The sixth letter clears the word and lights a center arrow."
+        },
+        "baby-pac-man-solenoid-test": {
+          "note": "Printed numbers 01-10 are public 1-10 in order. 04 and 06 pulse in the test only."
+        },
+        "baby-pac-man-switch-test": {
+          "note": "The right flipper button (82) shows 1, because PinMAME copies it to matrix address 1 and overwrites a direct write there; the left one (84) shows nothing. Every other matrix address 2-40 shows its own number when closed alone. Joystick inputs 0, -1, -2 and -3 show UP, DOWN, LEFT and RIGHT."
+        },
+        "baby-pac-man-two-players": {
+          "note": "Both coin chutes give a credit and the two-player button starts two players. SHOOT AGAIN goes out when the first Pac-Man of a player is lost early and returns."
+        },
+        "babypacn-home-rom-game": {
+          "note": "The home set waits at its player screen until the joystick moves. The escape, the serve and the target bank then answer as in the production set."
+        },
+        "babypacn-solenoid-test": {
+          "note": "The same pairing with the 2006 home set."
+        },
+        "babypacn-switch-test": {
+          "note": "The same numbers, buttons and directions with the 2006 home set."
+        }
+      },
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 42,
+        "name": "baby-pac-man-center-target",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-center-target.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-center-target.json",
+        "scenario_sha256": "15d835b59997a7f66357409a8e63d2d31c36f2c377582c10c06a42ddb677fb11",
+        "self_test_pulses": 0,
+        "sha256": "7681f8da5ace6d838a0206dae47b58eae6ef01295bb0dbaef7eff8899ed3aa50",
+        "snapshot_count": 43
+      },
+      {
+        "action_count": 4,
+        "name": "baby-pac-man-coin-options",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-coin-options.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-coin-options.json",
+        "scenario_sha256": "5daad8e66ef433a5430abbd6674a8b8bd094886774adc8f305a82c99d72d1ae1",
+        "self_test_pulses": 0,
+        "sha256": "249c5f5a17e609c11800bc6e961fd78b03bda16ce02453eda4bf4de158ba3415",
+        "snapshot_count": 5
+      },
+      {
+        "action_count": 57,
+        "name": "baby-pac-man-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-drop-targets.json",
+        "scenario_sha256": "f537e1c9786a1dc805d2f7590d6faf1c40a27dadd0aa44870f2d480e872ec04a",
+        "self_test_pulses": 0,
+        "sha256": "e3116656da6937322bc339c4b3c745773327db081d8f8bf938bec8ddcb0597e8",
+        "snapshot_count": 58
+      },
+      {
+        "action_count": 21,
+        "name": "baby-pac-man-left-saucer-maze",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-left-saucer-maze.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-left-saucer-maze.json",
+        "scenario_sha256": "8bd4cee6eeb786d0c2c2d3cc16e980e810281f646939d1fc745714cae267eb96",
+        "self_test_pulses": 0,
+        "sha256": "6abd058f2eb41445f0e5a902a72f8765416569c0c07dfdaae72d1609d73ce885",
+        "snapshot_count": 22
+      },
+      {
+        "action_count": 55,
+        "name": "baby-pac-man-loop-ball",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-loop-ball.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-loop-ball.json",
+        "scenario_sha256": "c271528bc7bdbc22ae21b3879ee3fb03525cebb0473bec04d233bd2610227c05",
+        "self_test_pulses": 0,
+        "sha256": "f3f8a22a7910c9156b7c5128e5cf62eeefd7686de92ecbde73e0665ce841665c",
+        "snapshot_count": 56
+      },
+      {
+        "action_count": 25,
+        "name": "baby-pac-man-right-saucer-maze",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-right-saucer-maze.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-right-saucer-maze.json",
+        "scenario_sha256": "3fa780bf4c200d510bc762e303e68205cd8acc800e13c7b4dd3de3e1b1ffcf90",
+        "self_test_pulses": 0,
+        "sha256": "df0b6404527c227784799fc320f7c6c7365aabb396c8f11de46e0c30c81f6ab8",
+        "snapshot_count": 26
+      },
+      {
+        "action_count": 28,
+        "name": "baby-pac-man-saucers-tilt",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-saucers-tilt.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-saucers-tilt.json",
+        "scenario_sha256": "938d3027dba5449db3286464b2cc08cddb94a97e7e56a6ae339bb99656c3a87d",
+        "self_test_pulses": 0,
+        "sha256": "eb6cef6ca2884ca53f09df4c6cea08256150ce0740eef1ea9c7ebe3c63758fe2",
+        "snapshot_count": 29
+      },
+      {
+        "action_count": 18,
+        "name": "baby-pac-man-self-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-self-test.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-self-test.json",
+        "scenario_sha256": "b9fda35b91f8c35f99c5e081e1a80904d21936b9a77372153c21c9f9d306731e",
+        "self_test_pulses": 17,
+        "sha256": "16b223b5c5cee0a87508f2e7a5774577e7068948dbe98104349fa93786995663",
+        "snapshot_count": 19
+      },
+      {
+        "action_count": 21,
+        "name": "baby-pac-man-serve-drain-slam",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-serve-drain-slam.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-serve-drain-slam.json",
+        "scenario_sha256": "eb635b07646114ddbed95f283cdee7175f1e84bc38c4d2b3da34175dfece9507",
+        "self_test_pulses": 0,
+        "sha256": "1bc3642dd9db0f696870329bc6c0fc79116dac7dd60feea01808b880e0646f17",
+        "snapshot_count": 22
+      },
+      {
+        "action_count": 15,
+        "name": "baby-pac-man-serve-timeout",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-serve-timeout.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-serve-timeout.json",
+        "scenario_sha256": "a90445a4ca3791c91ccd2bd91188b37fb5e2b408295773851c6dab9536243dc4",
+        "self_test_pulses": 0,
+        "sha256": "2c18d7fa97178c12ffdf5b7cc5686cfdd03ee32cff35e22ae2421913509c642c",
+        "snapshot_count": 16
+      },
+      {
+        "action_count": 31,
+        "name": "baby-pac-man-side-lanes",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-side-lanes.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-side-lanes.json",
+        "scenario_sha256": "d5173258287b13bbde5adc9509c39c1b31fda530d7774efe95f2e0750734d978",
+        "self_test_pulses": 0,
+        "sha256": "ca576aa24e95ecd5da6f9c81739c9cd987adaca9bc7cf34392240fd06148d9e0",
+        "snapshot_count": 32
+      },
+      {
+        "action_count": 64,
+        "name": "baby-pac-man-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-solenoid-test.json",
+        "scenario_sha256": "8996c42d2bf038f71aea568f7c70bcc3d0ea8f0a77fd089243f0e74115ca32d7",
+        "self_test_pulses": 3,
+        "sha256": "8f94b0cf2733a3f62d20daea8f5f06da7e7ca00fe207fc10395e57497f49051c",
+        "snapshot_count": 65
+      },
+      {
+        "action_count": 98,
+        "name": "baby-pac-man-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-switch-test.json",
+        "scenario_sha256": "486e225780432ec5dbee3c17e307fa00ecc0ee94549cb1545eb8e52d7d642cce",
+        "self_test_pulses": 5,
+        "sha256": "ceded22782133b3d439493d4476fa0937abcf3beb893191b3f6b287771760815",
+        "snapshot_count": 99
+      },
+      {
+        "action_count": 20,
+        "name": "baby-pac-man-two-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/baby-pac-man-two-players.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-two-players.json",
+        "scenario_sha256": "115a5ee39935e6cb6e95e94be3cf3f11d0c55fcc1e783f1bffb8108c1ab66ebf",
+        "self_test_pulses": 0,
+        "sha256": "e1a06dfec25f9761b8a0898f029cc139365e6abb102421eb037201b5c5394682",
+        "snapshot_count": 21
+      },
+      {
+        "action_count": 34,
+        "name": "babypacn-home-rom-game",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/babypacn-home-rom-game.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-home-rom-game.json",
+        "scenario_sha256": "c3e2db99f3ebb617746ff9410a33f49c681248f71331f10abf4633376cdc6583",
+        "self_test_pulses": 0,
+        "sha256": "ee302b7fcd07110a251286360563ad99c4b54a4d42479c95cc40ac89891b1a40",
+        "snapshot_count": 35
+      },
+      {
+        "action_count": 64,
+        "name": "babypacn-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/babypacn-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-solenoid-test.json",
+        "scenario_sha256": "8996c42d2bf038f71aea568f7c70bcc3d0ea8f0a77fd089243f0e74115ca32d7",
+        "self_test_pulses": 3,
+        "sha256": "fd0e187341d76a36a70af121e9269a69b54a926b357fe5c5ef42d9928d56ba20",
+        "snapshot_count": 65
+      },
+      {
+        "action_count": 98,
+        "name": "babypacn-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/baby-pac-man-1982/harness/babypacn-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/byvp/baby-pac-man-switch-test.json",
+        "scenario_sha256": "486e225780432ec5dbee3c17e307fa00ecc0ee94549cb1545eb8e52d7d642cce",
+        "self_test_pulses": 5,
+        "sha256": "5616ba0819f881a31712880ed1aa38f5dad1d8c9187497987ae8f32a45806e2f",
+        "snapshot_count": 99
+      }
+    ],
+    "rom_archive_sha256": "c2889df8b401923e76345b18e1d71b331160bf3c067bf5a3e85a562a57d02411"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path, the captured screens included. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/baby-pac-man-1982/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "09e9533ecb989cf3a16c28810b44b9ea9ca5d759b1c5e68c838f1f31f1373cd4"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

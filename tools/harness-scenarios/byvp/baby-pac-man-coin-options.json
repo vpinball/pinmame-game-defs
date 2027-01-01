@@ -1,0 +1,33 @@
+{
+  "actions": [
+    {
+      "label": "ball in the outhole",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 30,
+      "type": "set_switch"
+    },
+    {
+      "label": "boot",
+      "seconds": 18.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin in the left chute",
+      "settle_s": 2.0,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin in the right chute",
+      "settle_s": 2.0,
+      "switch": 9,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "notes": "Option switches S1 and S10 are on, which the manual's table prices at 2 credits per coin for S1-S5 and 3 for S9-S13. One coin in each chute shows which bank belongs to which chute.",
+  "version": 1
+}

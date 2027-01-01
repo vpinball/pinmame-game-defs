@@ -1,0 +1,153 @@
+{
+  "format": "pinmame-controller-profile",
+  "version": 1,
+  "id": "pinmame.byvp",
+  "authority": "pinmame",
+  "hardware_family": "Bally MPU AS-2518-133 with the Vidiot video board",
+  "inversion_applied_by_emulator": true,
+  "groups": [
+    {
+      "id": "pinmame.input.switch",
+      "direction": "input",
+      "kind": "switch",
+      "label": "Diagnostic buttons, joystick, switch matrix and flipper column",
+      "address_rules": [
+        {
+          "minimum": -7,
+          "maximum": 0
+        },
+        {
+          "minimum": 1,
+          "maximum": 41
+        },
+        {
+          "minimum": 81,
+          "maximum": 88
+        }
+      ],
+      "transports": {
+        "libpinmame": {
+          "channel": "switch"
+        },
+        "controller_plugin": {
+          "group_id": 1,
+          "contract_revision": "a6f6d7266d301249ed09c1b0123f8476513a2228"
+        }
+      },
+      "notes": "#### Matrix\n\nPublic switches are sequential: `address = strobe * 8 + return + 1`. Strobes `0-4` come from `PIA0:A` bits `0-4` and give `1-40`. `PIA1:B` bit `7` is a sixth strobe for which the driver source names no switch. Granny and the Gators uses `41` for its power button, which the Vidiot reads and not the matrix.\n\n#### Column 0\n\n| Address | Input | Read by |\n| --- | --- | --- |\n| `-7` | Self-test button in the coin door | main CPU, `PIA0:CA1` |\n| `-6` | Button on the MPU module | main CPU, NMI |\n| `-5` | Sound diagnostic button on the Vidiot | sound CPU |\n| `-4` | Video diagnostic button on the Vidiot | video CPU, NMI |\n| `-3` | Joystick right | video CPU, `PIA2:B` |\n| `-2` | Joystick left | video CPU, `PIA2:B` |\n| `-1` | Joystick down | video CPU, `PIA2:B` |\n| `0` | Joystick up | video CPU, `PIA2:B` |\n\nThe joystick is not part of the switch matrix, and address `0` is a real input.\n\n#### Flipper column\n\n`81-88` is PinMAME's flipper column: `82` is the right button, `84` the left one. Baby Pac-Man is declared with `FLIP_SWNO(0,1)`, so PinMAME copies `82` to matrix address `1` on every update. A host writes `82`; what it writes to `1` is overwritten.",
+      "notes_format": "markdown"
+    },
+    {
+      "id": "pinmame.input.dip",
+      "direction": "configuration",
+      "kind": "dip_switch",
+      "label": "MPU option-switch banks S1-S32",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 32
+        }
+      ],
+      "transports": {
+        "libpinmame": {
+          "channel": "dip"
+        }
+      },
+      "notes": "#### Banks\n\n`1-8` are `S1-S8`, `9-16` are `S9-S16`, `17-24` are `S17-S24` and `25-32` are `S25-S32`. The ROM reads them through the switch returns. The functions belong to the game.",
+      "notes_format": "markdown"
+    },
+    {
+      "id": "pinmame.output.solenoid",
+      "direction": "controlled_device",
+      "kind": "solenoid",
+      "label": "Decoded momentary outputs, continuous outputs and synthetic flipper outputs",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 10
+        },
+        {
+          "values": [
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "transports": {
+        "libpinmame": {
+          "channel": "solenoid"
+        },
+        "controller_plugin": {
+          "group_id": 1,
+          "contract_revision": "a6f6d7266d301249ed09c1b0123f8476513a2228"
+        }
+      },
+      "notes": "#### Momentary outputs\n\n`PIA1:B` bits `0-2` select one of seven outputs while `PIA1:CB2` is low: `address = selector + 1`, `1-7`. Selector `7` drives nothing.\n\n#### Continuous outputs\n\n`PIA1:B` bits `4-7` are active low and published in reverse order:\n\n| Bit | Address | Use |\n| --- | --- | --- |\n| `6` | `8` | flipper-enable relay |\n| `5` | `9` | continuous driver |\n| `4` | `10` | continuous driver |\n| `7` | `7` | the sixth switch strobe, not a driver |\n\nAddress `7` is therefore shared by momentary selector `6` and the sixth strobe. At power-on and after a slam the port is low for a moment, and `7`, `8`, `9` and `10` come on together for about 60 ms. That is no coil pulse of the game.\n\n#### Flippers\n\nNo CPU output drives the flippers. While `8` is on, PinMAME raises `45` and `46` with the right button and `47` and `48` with the left one.",
+      "notes_format": "markdown"
+    },
+    {
+      "id": "pinmame.output.lamp",
+      "direction": "controlled_device",
+      "kind": "lamp",
+      "label": "Lamp outputs of the combined lamp and solenoid driver",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 15
+        },
+        {
+          "minimum": 17,
+          "maximum": 31
+        },
+        {
+          "minimum": 33,
+          "maximum": 47
+        },
+        {
+          "minimum": 49,
+          "maximum": 63
+        }
+      ],
+      "transports": {
+        "libpinmame": {
+          "channel": "lamp"
+        },
+        "controller_plugin": {
+          "group_id": 512,
+          "contract_revision": "a6f6d7266d301249ed09c1b0123f8476513a2228"
+        }
+      },
+      "notes": "#### Decoders and phases\n\nThe combined driver board has two 1-of-16 decoders with fifteen SCRs each. Each SCR feeds two lamps, one per half of the alternating supply. So thirty SCRs give sixty outputs:\n\n| Addresses | Decoder | Phase |\n| --- | --- | --- |\n| `1-15` | U1 | A |\n| `17-31` | U2 | A |\n| `33-47` | U1 | B |\n| `49-63` | U2 | B |\n\nTwo addresses that are `32` apart share an SCR, a wire and a connector pin. `16`, `32`, `48` and `64` do not exist, since PinMAME ignores selector `15`.",
+      "notes_format": "markdown"
+    },
+    {
+      "id": "physical.output.gi",
+      "direction": "controlled_device",
+      "kind": "gi",
+      "label": "Uncontrolled physical illumination",
+      "address_rules": [
+        {
+          "minimum": 1,
+          "maximum": 3
+        }
+      ],
+      "transports": {},
+      "notes": "#### Identity\n\nLighting strings that no output of the controller switches. They have no PinMAME channel, so this group has no transport. The numbers are the profile's own:\n\n| Binding | String |\n| --- | --- |\n| `1` | playfield general illumination |\n| `2` | coin door |\n| `3` | fluorescent lamp of an upright cabinet |\n\nThe strings are on whenever the machine is on.",
+      "notes_format": "markdown"
+    }
+  ],
+  "sources": [
+    {
+      "uri": "https://github.com/vpinball/pinmame",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "locator": "src/wpc/byvidpin.c byVP_lampStrobe, pia0b_r, pia1b_w, pia2b_r, byVP_vblank, SWITCH_UPDATE(byVP) and the display layouts; src/wpc/byvidpin.h BYVP_babypac_PORT, BYVP_granny_PORT and the BYVP switch numbers; src/wpc/byvidgames.c INITGAMEVP and the driver declarations; src/wpc/core.c core_updateSw flipper column and synthetic flipper outputs"
+    },
+    {
+      "uri": "https://github.com/vpinball/pinmame",
+      "revision": "a6f6d7266d301249ed09c1b0123f8476513a2228",
+      "locator": "src/libpinmame/libpinmame.cpp SetupMsgApi group definitions"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ const PLATFORM_BRANDS: Record<string, string> = {
 	'pinmame.bally': 'bally',
 	'pinmame.bally-by35': 'bally',
 	'pinmame.by35': 'bally',
+	'pinmame.byvp': 'bally',
 	'pinmame.dataeast': 'data-east',
 	'pinmame.de': 'data-east',
 	'pinmame.sega': 'sega',
