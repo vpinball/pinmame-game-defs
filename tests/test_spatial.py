@@ -397,7 +397,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Police Force moved from partial to author_ready.
 		# Genesis moved from partial to author_ready.
 		# Banzai Run moved from partial to author_ready.
-		self.assertEqual(119, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# Time Machine (Data East) moved from partial to author_ready.
+		self.assertEqual(120, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -448,7 +449,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Police Force moved from partial to author_ready.
 		# Genesis moved from partial to author_ready.
 		# Banzai Run moved from partial to author_ready.
-		self.assertEqual(119, report["author_ready_count"])
+		# Time Machine (Data East) moved from partial to author_ready.
+		self.assertEqual(120, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -559,7 +561,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Police Force moved from partial to author_ready.
 		# Genesis moved from partial to author_ready.
 		# Banzai Run moved from partial to author_ready.
-		self.assertEqual(686, report["partial_count"])
+		# Time Machine (Data East) moved from partial to author_ready.
+		self.assertEqual(685, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(845, report["catalog_record_count"])
@@ -801,7 +804,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Pinball Magic moved from partial to author_ready.
 		# Genesis moved from partial to author_ready.
 		# Banzai Run moved from partial to author_ready.
-		self.assertEqual(674, report["missing_requirement_counts"]["spatial_placement"])
+		# Time Machine (Data East) moved from partial to author_ready.
+		self.assertEqual(673, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -921,7 +925,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Last Action Hero's settled captive-ball lamp and tar-pit flash lamps, and its harmless supply conflict, remove one.
 		# Laser War's eight conflicts are settled.
 		# Big Buck Hunter Pro's conflict about public 85 is settled.
-		self.assertEqual(16, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Time Machine's three conflicts are settled.
+		self.assertEqual(15, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
@@ -960,7 +965,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Police Force moved from partial to author_ready.
 		# Genesis moved from partial to author_ready.
 		# Banzai Run moved from partial to author_ready.
-		self.assertEqual(119, catalog["summary"]["author_ready_count"])
+		# Time Machine (Data East) moved from partial to author_ready.
+		self.assertEqual(120, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -1057,7 +1063,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Police Force moved from partial to author_ready.
 		# Genesis moved from partial to author_ready.
 		# Banzai Run moved from partial to author_ready.
-		self.assertEqual(700, catalog["summary"]["partial_count"])
+		# Time Machine (Data East) moved from partial to author_ready.
+		self.assertEqual(699, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(2, len(note_paths))

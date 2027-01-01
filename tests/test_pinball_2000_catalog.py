@@ -139,6 +139,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# The X Files moved from partial to author_ready.
 		# Jokerz! moved from partial to author_ready.
 		# Police Force moved from partial to author_ready.
+		# Time Machine (Data East) moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
@@ -150,7 +151,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Jokerz! moved from partial to author_ready.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"author_ready_count": 119,
+				"author_ready_count": 120,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
@@ -158,7 +159,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# World Poker Tour's likewise.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"partial_count": 700,
+				"partial_count": 699,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

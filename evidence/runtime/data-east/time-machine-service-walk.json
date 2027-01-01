@@ -1,0 +1,6116 @@
+{
+  "driver_ids": [
+    "tmac_a24",
+    "tmac_a18",
+    "tmac_g18"
+  ],
+  "extractor": {
+    "id": "tools/build_time_machine_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "data-east.time-machine.1988"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game <driver> --rom-path <legal-ROM-root> --work-dir <fresh-state> --scenario <scenario> --boot-wait 2 --output <external-run>; ROM archives: tmac_a24 051502cafb6471c238a56a5fc4ef956883b4609e5e5156b03a0f24705f465975, tmac_a18 2158d33a012543ce4e7b99f7f865ef91392cf2ad17e4613cd561d225e61438d4, tmac_g18 d40b75f8c536bb2c555d9774dfe89f80f0db7a65caa35581c72133f3144e12a4.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "tmac_a24",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        3
+      ],
+      "runs": {
+        "tmac-a18": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 8,
+              "matched_text": "SWITCH TEST"
+            },
+            {
+              "after_service_pulses": 1,
+              "matched_text": "ACTIVE SWITCH"
+            },
+            {
+              "after_service_pulses": 2,
+              "matched_text": "LAMPS ALL"
+            },
+            {
+              "after_service_pulses": 3,
+              "matched_text": "LAMP TEST"
+            },
+            {
+              "after_service_pulses": 1,
+              "matched_text": "COIL TEST"
+            }
+          ],
+          "note": "Every name of tmac_a24 appeared with the same number in this run.",
+          "ordered_solenoid_on_sequence": [
+            1,
+            10,
+            25,
+            2,
+            10,
+            26,
+            3,
+            10,
+            27,
+            4,
+            10,
+            28,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        "tmac-a24": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 8,
+              "matched_text": "SWITCH TEST"
+            },
+            {
+              "after_service_pulses": 1,
+              "matched_text": "ACTIVE SWITCH"
+            },
+            {
+              "after_service_pulses": 2,
+              "matched_text": "LAMPS ALL"
+            },
+            {
+              "after_service_pulses": 3,
+              "matched_text": "LAMP TEST"
+            },
+            {
+              "after_service_pulses": 1,
+              "matched_text": "COIL TEST"
+            }
+          ],
+          "limitation": "A name tells which feature the program assigns to an address. It does not prove that the feature is fitted, its polarity or its place.",
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 0,
+                  "interpreted_text": "PLUMB TILT",
+                  "segments": [
+                    0,
+                    2163,
+                    56,
+                    62,
+                    1334,
+                    10767,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 24.391s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 1,
+                  "interpreted_text": "PLUMB TILT",
+                  "segments": [
+                    0,
+                    8705,
+                    8713,
+                    56,
+                    8705,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 24.391s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 0,
+                  "interpreted_text": "CREDITS BUTTON",
+                  "segments": [
+                    57,
+                    6259,
+                    121,
+                    8719,
+                    8713,
+                    8705,
+                    2157
+                  ],
+                  "snapshot_label": "display 0 event at 29.407s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 1,
+                  "interpreted_text": "CREDITS BUTTON",
+                  "segments": [
+                    0,
+                    10767,
+                    62,
+                    8705,
+                    8705,
+                    63,
+                    4406
+                  ],
+                  "snapshot_label": "display 1 event at 29.407s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT COIN",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 31.938s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT COIN",
+                  "segments": [
+                    0,
+                    57,
+                    63,
+                    8713,
+                    4406,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 31.938s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER COIN",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 34.391s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER COIN",
+                  "segments": [
+                    0,
+                    57,
+                    63,
+                    8713,
+                    4406,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 34.391s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT COIN",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 36.891s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT COIN",
+                  "segments": [
+                    0,
+                    57,
+                    63,
+                    8713,
+                    4406,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 36.891s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 0,
+                  "interpreted_text": "SLAM TILT",
+                  "segments": [
+                    0,
+                    0,
+                    2157,
+                    56,
+                    2167,
+                    1334,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 39.422s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 1,
+                  "interpreted_text": "SLAM TILT",
+                  "segments": [
+                    0,
+                    8705,
+                    8713,
+                    56,
+                    8705,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 39.422s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 0,
+                  "interpreted_text": "HSRESET",
+                  "segments": [
+                    2166,
+                    2157,
+                    6259,
+                    121,
+                    2157,
+                    121,
+                    8705
+                  ],
+                  "snapshot_label": "display 0 event at 41.891s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 0,
+                  "interpreted_text": "OUTHOLE SWITCH",
+                  "segments": [
+                    63,
+                    62,
+                    8705,
+                    2166,
+                    63,
+                    56,
+                    121
+                  ],
+                  "snapshot_label": "display 0 event at 46.907s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 1,
+                  "interpreted_text": "OUTHOLE SWITCH",
+                  "segments": [
+                    2157,
+                    20534,
+                    8713,
+                    8705,
+                    57,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 46.907s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 0,
+                  "interpreted_text": "TROUGH 1",
+                  "segments": [
+                    0,
+                    8705,
+                    6259,
+                    63,
+                    62,
+                    2109,
+                    2166
+                  ],
+                  "snapshot_label": "display 0 event at 49.688s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 1,
+                  "interpreted_text": "TROUGH 1",
+                  "segments": [
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 49.688s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 0,
+                  "interpreted_text": "TROUGH 2",
+                  "segments": [
+                    0,
+                    8705,
+                    6259,
+                    63,
+                    62,
+                    2109,
+                    2166
+                  ],
+                  "snapshot_label": "display 0 event at 52.188s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 1,
+                  "interpreted_text": "TROUGH 2",
+                  "segments": [
+                    0,
+                    2139,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 52.188s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 0,
+                  "interpreted_text": "TROUGH 3",
+                  "segments": [
+                    0,
+                    8705,
+                    6259,
+                    63,
+                    62,
+                    2109,
+                    2166
+                  ],
+                  "snapshot_label": "display 0 event at 54.719s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 1,
+                  "interpreted_text": "TROUGH 3",
+                  "segments": [
+                    0,
+                    2127,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 54.719s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 0,
+                  "interpreted_text": "SHOOTER LANE",
+                  "segments": [
+                    2157,
+                    2166,
+                    63,
+                    63,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 56.938s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 1,
+                  "interpreted_text": "SHOOTER LANE",
+                  "segments": [
+                    0,
+                    56,
+                    2167,
+                    4406,
+                    121,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 56.907s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 17,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT OUTLANE",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 59.438s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 17,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT OUTLANE",
+                  "segments": [
+                    63,
+                    62,
+                    8705,
+                    56,
+                    2167,
+                    4406,
+                    121
+                  ],
+                  "snapshot_label": "display 1 event at 59.438s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 18,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT RETURN",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 61.922s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 18,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT RETURN",
+                  "segments": [
+                    0,
+                    6259,
+                    121,
+                    8705,
+                    62,
+                    6259,
+                    4406
+                  ],
+                  "snapshot_label": "display 1 event at 61.922s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 19,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT OUTLANE",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 64.391s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 19,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT OUTLANE",
+                  "segments": [
+                    63,
+                    62,
+                    8705,
+                    56,
+                    2167,
+                    4406,
+                    121
+                  ],
+                  "snapshot_label": "display 1 event at 64.391s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 20,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT RETURN",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 66.922s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 20,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT RETURN",
+                  "segments": [
+                    0,
+                    6259,
+                    121,
+                    8705,
+                    62,
+                    6259,
+                    4406
+                  ],
+                  "snapshot_label": "display 1 event at 66.922s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 21,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT SLING",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 69.438s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 21,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT SLING",
+                  "segments": [
+                    0,
+                    2157,
+                    56,
+                    8713,
+                    4406,
+                    2109,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 69.438s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 22,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT SLING",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 71.953s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 22,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT SLING",
+                  "segments": [
+                    0,
+                    2157,
+                    56,
+                    8713,
+                    4406,
+                    2109,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 71.938s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 0,
+                  "interpreted_text": "1 LANE",
+                  "segments": [
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 79.422s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 1,
+                  "interpreted_text": "1 LANE",
+                  "segments": [
+                    0,
+                    56,
+                    2167,
+                    4406,
+                    121,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 79.422s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 26,
+                  "display_index": 0,
+                  "interpreted_text": "2 LANE",
+                  "segments": [
+                    0,
+                    2139,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 81.891s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 26,
+                  "display_index": 1,
+                  "interpreted_text": "2 LANE",
+                  "segments": [
+                    0,
+                    56,
+                    2167,
+                    4406,
+                    121,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 81.891s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 27,
+                  "display_index": 0,
+                  "interpreted_text": "3 LANE",
+                  "segments": [
+                    0,
+                    2127,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 84.422s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 27,
+                  "display_index": 1,
+                  "interpreted_text": "3 LANE",
+                  "segments": [
+                    0,
+                    56,
+                    2167,
+                    4406,
+                    121,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 84.422s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 28,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT RAMP",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 86.907s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 28,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT RAMP",
+                  "segments": [
+                    0,
+                    6259,
+                    2167,
+                    1334,
+                    2163,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 86.907s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 29,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER RAMP",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 89.453s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 29,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER RAMP",
+                  "segments": [
+                    0,
+                    6259,
+                    2167,
+                    1334,
+                    2163,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 89.453s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 30,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT RAMP",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 92.000s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 30,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT RAMP",
+                  "segments": [
+                    0,
+                    6259,
+                    2167,
+                    1334,
+                    2163,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 92.000s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 31,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT ROLLOVR",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 94.516s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 31,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT ROLLOVR",
+                  "segments": [
+                    6259,
+                    63,
+                    56,
+                    56,
+                    63,
+                    17456,
+                    6259
+                  ],
+                  "snapshot_label": "display 1 event at 94.516s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 32,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT ROLLOVR",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 97.000s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 32,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT ROLLOVR",
+                  "segments": [
+                    6259,
+                    63,
+                    56,
+                    56,
+                    63,
+                    17456,
+                    6259
+                  ],
+                  "snapshot_label": "display 1 event at 97.000s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 33,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT BANK 1",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 99.500s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 33,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT BANK 1",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    6
+                  ],
+                  "snapshot_label": "display 1 event at 99.500s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 34,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT BANK 2",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 102.016s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 34,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT BANK 2",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    2139
+                  ],
+                  "snapshot_label": "display 1 event at 102.016s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 35,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT BANK 3",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 104.532s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 35,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT BANK 3",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    2127
+                  ],
+                  "snapshot_label": "display 1 event at 104.532s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 36,
+                  "display_index": 0,
+                  "interpreted_text": "WIREFRM 1",
+                  "segments": [
+                    20534,
+                    8713,
+                    6259,
+                    121,
+                    113,
+                    6259,
+                    1334
+                  ],
+                  "snapshot_label": "display 0 event at 106.985s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 36,
+                  "display_index": 1,
+                  "interpreted_text": "WIREFRM 1",
+                  "segments": [
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 106.985s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 37,
+                  "display_index": 0,
+                  "interpreted_text": "WIREFRM 2",
+                  "segments": [
+                    20534,
+                    8713,
+                    6259,
+                    121,
+                    113,
+                    6259,
+                    1334
+                  ],
+                  "snapshot_label": "display 0 event at 109.516s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 37,
+                  "display_index": 1,
+                  "interpreted_text": "WIREFRM 2",
+                  "segments": [
+                    0,
+                    2139,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 109.516s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 38,
+                  "display_index": 0,
+                  "interpreted_text": "WIREFRM 3",
+                  "segments": [
+                    20534,
+                    8713,
+                    6259,
+                    121,
+                    113,
+                    6259,
+                    1334
+                  ],
+                  "snapshot_label": "display 0 event at 112.032s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 38,
+                  "display_index": 1,
+                  "interpreted_text": "WIREFRM 3",
+                  "segments": [
+                    0,
+                    2127,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 112.032s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 41,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER BANK 1",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 119.641s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 41,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER BANK 1",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    6
+                  ],
+                  "snapshot_label": "display 1 event at 119.641s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 42,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER BANK 2",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 122.141s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 42,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER BANK 2",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    2139
+                  ],
+                  "snapshot_label": "display 1 event at 122.157s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 43,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER BANK 3",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 124.641s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 43,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER BANK 3",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    2127
+                  ],
+                  "snapshot_label": "display 1 event at 124.641s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 44,
+                  "display_index": 0,
+                  "interpreted_text": "WIREFRM 4",
+                  "segments": [
+                    20534,
+                    8713,
+                    6259,
+                    121,
+                    113,
+                    6259,
+                    1334
+                  ],
+                  "snapshot_label": "display 0 event at 127.188s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 44,
+                  "display_index": 1,
+                  "interpreted_text": "WIREFRM 4",
+                  "segments": [
+                    0,
+                    2150,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 127.188s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 45,
+                  "display_index": 0,
+                  "interpreted_text": "SUP VUK",
+                  "segments": [
+                    2157,
+                    62,
+                    2163,
+                    0,
+                    17456,
+                    62,
+                    5232
+                  ],
+                  "snapshot_label": "display 0 event at 129.703s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 46,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT POP",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 132.157s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 46,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT POP",
+                  "segments": [
+                    0,
+                    2163,
+                    63,
+                    2163,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 132.157s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 47,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER POP",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 134.703s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 47,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER POP",
+                  "segments": [
+                    0,
+                    2163,
+                    63,
+                    2163,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 134.657s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 48,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT POP",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 137.266s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 48,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT POP",
+                  "segments": [
+                    0,
+                    2163,
+                    63,
+                    2163,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 137.297s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 49,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT BANK 1",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 139.797s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 49,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT BANK 1",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    6
+                  ],
+                  "snapshot_label": "display 1 event at 139.797s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 50,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT BANK 2",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 142.282s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 50,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT BANK 2",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    2139
+                  ],
+                  "snapshot_label": "display 1 event at 142.282s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 51,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT BANK 3",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 144.782s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    6
+                  ],
+                  "diagnostic_address": 51,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT BANK 3",
+                  "segments": [
+                    10767,
+                    2167,
+                    4406,
+                    5232,
+                    0,
+                    0,
+                    2127
+                  ],
+                  "snapshot_label": "display 1 event at 144.782s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT EOS",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 179.907s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT EOS",
+                  "segments": [
+                    0,
+                    121,
+                    63,
+                    2157,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 179.907s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 16,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT EOS",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 182.407s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 16,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT EOS",
+                  "segments": [
+                    0,
+                    121,
+                    63,
+                    2157,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 182.407s"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "Switch Test: the host closes each matrix address and holds each flipper key, and the program names it",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP 1",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 1,
+                  "interpreted_text": "STARWRP 1",
+                  "segments": [
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 2,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP 2",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 2,
+                  "display_index": 1,
+                  "interpreted_text": "STARWRP 2",
+                  "segments": [
+                    0,
+                    2139,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 206.297s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP 3",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 1,
+                  "interpreted_text": "STARWRP 3",
+                  "segments": [
+                    0,
+                    2127,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 207.532s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP 4",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 1,
+                  "interpreted_text": "STARWRP 4",
+                  "segments": [
+                    0,
+                    2150,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 208.797s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP 5",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 1,
+                  "interpreted_text": "STARWRP 5",
+                  "segments": [
+                    0,
+                    2157,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 210.063s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP 6",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 1,
+                  "interpreted_text": "STARWRP 6",
+                  "segments": [
+                    0,
+                    2173,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 211.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP 7",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 1,
+                  "interpreted_text": "STARWRP 7",
+                  "segments": [
+                    0,
+                    7,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 212.563s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP 8",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 205.344s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 1,
+                  "interpreted_text": "STARWRP 8",
+                  "segments": [
+                    0,
+                    2175,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 212.641s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 9,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER SQUARE",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 215.328s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 9,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER SQUARE",
+                  "segments": [
+                    2157,
+                    4159,
+                    62,
+                    2167,
+                    6259,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 215.328s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER CIRCLE",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 282.828s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER CIRCLE",
+                  "segments": [
+                    57,
+                    8713,
+                    6259,
+                    57,
+                    56,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 284.078s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER TRIANGL",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 215.328s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER TRIANGL",
+                  "segments": [
+                    8705,
+                    6259,
+                    8713,
+                    2167,
+                    4406,
+                    2109,
+                    56
+                  ],
+                  "snapshot_label": "display 1 event at 216.672s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT 1970",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 217.969s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT 1970",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    7,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 217.938s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT 1960",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 286.657s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT 1960",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    2173,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 287.875s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT 1950",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 217.969s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT 1950",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    2157,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 219.188s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 0,
+                  "interpreted_text": "5X",
+                  "segments": [
+                    0,
+                    2157,
+                    21760,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 220.469s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2
+                  ],
+                  "diagnostic_address": 16,
+                  "display_index": 0,
+                  "interpreted_text": "4X",
+                  "segments": [
+                    0,
+                    2150,
+                    21760,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 221.719s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 17,
+                  "display_index": 0,
+                  "interpreted_text": "SPECIAL",
+                  "segments": [
+                    2157,
+                    2163,
+                    121,
+                    57,
+                    8713,
+                    2167,
+                    56
+                  ],
+                  "snapshot_label": "display 0 event at 222.985s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 18,
+                  "display_index": 0,
+                  "interpreted_text": "3 BALL JACKPOT",
+                  "segments": [
+                    0,
+                    2127,
+                    0,
+                    10767,
+                    2167,
+                    56,
+                    56
+                  ],
+                  "snapshot_label": "display 0 event at 294.219s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 18,
+                  "display_index": 1,
+                  "interpreted_text": "3 BALL JACKPOT",
+                  "segments": [
+                    30,
+                    2167,
+                    57,
+                    5232,
+                    2163,
+                    63,
+                    8705
+                  ],
+                  "snapshot_label": "display 1 event at 294.188s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 19,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT EMCSQR",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 224.266s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 19,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT EMCSQR",
+                  "segments": [
+                    121,
+                    1334,
+                    57,
+                    2157,
+                    4159,
+                    6259,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 224.266s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 20,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT MINIJAK",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 224.266s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 20,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT MINIJAK",
+                  "segments": [
+                    1334,
+                    8713,
+                    4406,
+                    8713,
+                    30,
+                    2167,
+                    5232
+                  ],
+                  "snapshot_label": "display 1 event at 225.547s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 21,
+                  "display_index": 0,
+                  "interpreted_text": "CENTER MINIJAK",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 226.797s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 21,
+                  "display_index": 1,
+                  "interpreted_text": "CENTER MINIJAK",
+                  "segments": [
+                    1334,
+                    8713,
+                    4406,
+                    8713,
+                    30,
+                    2167,
+                    5232
+                  ],
+                  "snapshot_label": "display 1 event at 225.547s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 22,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT MINIJAK",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 228.047s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 22,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT MINIJAK",
+                  "segments": [
+                    1334,
+                    8713,
+                    4406,
+                    8713,
+                    30,
+                    2167,
+                    5232
+                  ],
+                  "snapshot_label": "display 1 event at 225.547s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2
+                  ],
+                  "diagnostic_address": 23,
+                  "display_index": 0,
+                  "interpreted_text": "3X",
+                  "segments": [
+                    0,
+                    2127,
+                    21760,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 229.328s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2
+                  ],
+                  "diagnostic_address": 24,
+                  "display_index": 0,
+                  "interpreted_text": "2X",
+                  "segments": [
+                    0,
+                    2139,
+                    21760,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 300.532s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 0,
+                  "interpreted_text": "2X SCORES",
+                  "segments": [
+                    0,
+                    2139,
+                    21760,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 230.688s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 1,
+                  "interpreted_text": "2X SCORES",
+                  "segments": [
+                    2157,
+                    57,
+                    63,
+                    6259,
+                    121,
+                    2157,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 230.719s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 26,
+                  "display_index": 0,
+                  "interpreted_text": "EX BALL",
+                  "segments": [
+                    121,
+                    21760,
+                    0,
+                    10767,
+                    2167,
+                    56,
+                    56
+                  ],
+                  "snapshot_label": "display 0 event at 231.985s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 27,
+                  "display_index": 0,
+                  "interpreted_text": "BONUS HOLD",
+                  "segments": [
+                    0,
+                    10767,
+                    63,
+                    4406,
+                    62,
+                    2157,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 233.266s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 27,
+                  "display_index": 1,
+                  "interpreted_text": "BONUS HOLD",
+                  "segments": [
+                    0,
+                    2166,
+                    63,
+                    56,
+                    8719,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 233.235s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 28,
+                  "display_index": 0,
+                  "interpreted_text": "100K",
+                  "segments": [
+                    0,
+                    6,
+                    63,
+                    63,
+                    5232,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 234.547s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "diagnostic_address": 29,
+                  "display_index": 0,
+                  "interpreted_text": "50K",
+                  "segments": [
+                    2157,
+                    63,
+                    5232,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 235.828s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "diagnostic_address": 30,
+                  "display_index": 0,
+                  "interpreted_text": "25K",
+                  "segments": [
+                    2139,
+                    2157,
+                    5232,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 237.063s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 31,
+                  "display_index": 0,
+                  "interpreted_text": "TO LITE SPECIAL",
+                  "segments": [
+                    8705,
+                    63,
+                    0,
+                    56,
+                    8713,
+                    8705,
+                    121
+                  ],
+                  "snapshot_label": "display 0 event at 238.328s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 31,
+                  "display_index": 1,
+                  "interpreted_text": "TO LITE SPECIAL",
+                  "segments": [
+                    2157,
+                    2163,
+                    121,
+                    57,
+                    8713,
+                    2167,
+                    56
+                  ],
+                  "snapshot_label": "display 1 event at 238.297s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 32,
+                  "display_index": 0,
+                  "interpreted_text": "ALL 2X",
+                  "segments": [
+                    0,
+                    2167,
+                    56,
+                    56,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 239.594s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2
+                  ],
+                  "diagnostic_address": 32,
+                  "display_index": 1,
+                  "interpreted_text": "ALL 2X",
+                  "segments": [
+                    0,
+                    2139,
+                    21760,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 239.594s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 33,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT TRIANGL",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 240.860s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 33,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT TRIANGL",
+                  "segments": [
+                    8705,
+                    6259,
+                    8713,
+                    2167,
+                    4406,
+                    2109,
+                    56
+                  ],
+                  "snapshot_label": "display 1 event at 240.828s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 34,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT CIRCLE",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 240.860s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 34,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT CIRCLE",
+                  "segments": [
+                    57,
+                    8713,
+                    6259,
+                    57,
+                    56,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 242.110s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 35,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT SQUARE",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 240.860s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 35,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT SQUARE",
+                  "segments": [
+                    2157,
+                    4159,
+                    62,
+                    2167,
+                    6259,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 243.375s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 36,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT EX BALL",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 240.860s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 36,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT EX BALL",
+                  "segments": [
+                    121,
+                    21760,
+                    0,
+                    10767,
+                    2167,
+                    56,
+                    56
+                  ],
+                  "snapshot_label": "display 1 event at 244.657s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 37,
+                  "display_index": 0,
+                  "interpreted_text": "LS KICK",
+                  "segments": [
+                    56,
+                    2157,
+                    0,
+                    5232,
+                    8713,
+                    57,
+                    5232
+                  ],
+                  "snapshot_label": "display 0 event at 245.907s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 38,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT RETURN",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 247.172s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 38,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT RETURN",
+                  "segments": [
+                    0,
+                    6259,
+                    121,
+                    8705,
+                    62,
+                    6259,
+                    4406
+                  ],
+                  "snapshot_label": "display 1 event at 247.141s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 39,
+                  "display_index": 0,
+                  "interpreted_text": "EX BALL",
+                  "segments": [
+                    121,
+                    21760,
+                    0,
+                    10767,
+                    2167,
+                    56,
+                    56
+                  ],
+                  "snapshot_label": "display 0 event at 248.485s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 40,
+                  "display_index": 0,
+                  "interpreted_text": "BONUS HOLD",
+                  "segments": [
+                    0,
+                    10767,
+                    63,
+                    4406,
+                    62,
+                    2157,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 320.813s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 40,
+                  "display_index": 1,
+                  "interpreted_text": "BONUS HOLD",
+                  "segments": [
+                    0,
+                    2166,
+                    63,
+                    56,
+                    8719,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 320.782s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 41,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT SQUARE",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 249.766s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 41,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT SQUARE",
+                  "segments": [
+                    2157,
+                    4159,
+                    62,
+                    2167,
+                    6259,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 249.766s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 42,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT CIRCLE",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 249.766s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 42,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT CIRCLE",
+                  "segments": [
+                    57,
+                    8713,
+                    6259,
+                    57,
+                    56,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 251.032s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 43,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT TRIANGL",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 249.766s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 43,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT TRIANGL",
+                  "segments": [
+                    8705,
+                    6259,
+                    8713,
+                    2167,
+                    4406,
+                    2109,
+                    56
+                  ],
+                  "snapshot_label": "display 1 event at 252.313s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 44,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT HOTDOG",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 249.766s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 44,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT HOTDOG",
+                  "segments": [
+                    0,
+                    2166,
+                    63,
+                    8705,
+                    8719,
+                    63,
+                    2109
+                  ],
+                  "snapshot_label": "display 1 event at 253.547s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 45,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT RETURN",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 249.766s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 45,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT RETURN",
+                  "segments": [
+                    0,
+                    6259,
+                    121,
+                    8705,
+                    62,
+                    6259,
+                    4406
+                  ],
+                  "snapshot_label": "display 1 event at 254.813s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 46,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT EX BALL",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 322.078s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 46,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT EX BALL",
+                  "segments": [
+                    121,
+                    21760,
+                    0,
+                    10767,
+                    2167,
+                    56,
+                    56
+                  ],
+                  "snapshot_label": "display 1 event at 328.391s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 47,
+                  "display_index": 0,
+                  "interpreted_text": "LEFT HOTDOG",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 256.094s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 47,
+                  "display_index": 1,
+                  "interpreted_text": "LEFT HOTDOG",
+                  "segments": [
+                    0,
+                    2166,
+                    63,
+                    8705,
+                    8719,
+                    63,
+                    2109
+                  ],
+                  "snapshot_label": "display 1 event at 256.094s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 48,
+                  "display_index": 0,
+                  "interpreted_text": "STARWRP",
+                  "segments": [
+                    2157,
+                    8705,
+                    2167,
+                    6259,
+                    20534,
+                    6259,
+                    2163
+                  ],
+                  "snapshot_label": "display 0 event at 257.375s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 49,
+                  "display_index": 0,
+                  "interpreted_text": "LANE 1",
+                  "segments": [
+                    0,
+                    56,
+                    2167,
+                    4406,
+                    121,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 258.641s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 49,
+                  "display_index": 1,
+                  "interpreted_text": "LANE 1",
+                  "segments": [
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 258.610s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 50,
+                  "display_index": 0,
+                  "interpreted_text": "LANE 2",
+                  "segments": [
+                    0,
+                    56,
+                    2167,
+                    4406,
+                    121,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 332.235s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 50,
+                  "display_index": 1,
+                  "interpreted_text": "LANE 2",
+                  "segments": [
+                    0,
+                    2139,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 333.438s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 51,
+                  "display_index": 0,
+                  "interpreted_text": "LANE 3",
+                  "segments": [
+                    0,
+                    56,
+                    2167,
+                    4406,
+                    121,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 258.641s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 51,
+                  "display_index": 1,
+                  "interpreted_text": "LANE 3",
+                  "segments": [
+                    0,
+                    2127,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 259.891s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 52,
+                  "display_index": 0,
+                  "interpreted_text": "POP LEFT",
+                  "segments": [
+                    0,
+                    2163,
+                    63,
+                    2163,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 336.000s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 52,
+                  "display_index": 1,
+                  "interpreted_text": "POP LEFT",
+                  "segments": [
+                    0,
+                    0,
+                    56,
+                    121,
+                    113,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 336.000s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 53,
+                  "display_index": 0,
+                  "interpreted_text": "POP CENTER",
+                  "segments": [
+                    0,
+                    2163,
+                    63,
+                    2163,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 261.125s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 53,
+                  "display_index": 1,
+                  "interpreted_text": "POP CENTER",
+                  "segments": [
+                    0,
+                    57,
+                    121,
+                    4406,
+                    8705,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 1 event at 261.172s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "diagnostic_address": 54,
+                  "display_index": 0,
+                  "interpreted_text": "POP RIGHT",
+                  "segments": [
+                    0,
+                    2163,
+                    63,
+                    2163,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 261.125s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 54,
+                  "display_index": 1,
+                  "interpreted_text": "POP RIGHT",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 262.422s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 55,
+                  "display_index": 0,
+                  "interpreted_text": "1980",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    2175,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 339.782s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 56,
+                  "display_index": 0,
+                  "interpreted_text": "1970",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    7,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 263.688s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 57,
+                  "display_index": 0,
+                  "interpreted_text": "TPRIGHT ARROW",
+                  "segments": [
+                    8705,
+                    2163,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705
+                  ],
+                  "snapshot_label": "display 0 event at 342.297s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 57,
+                  "display_index": 1,
+                  "interpreted_text": "TPRIGHT ARROW",
+                  "segments": [
+                    2167,
+                    6259,
+                    6259,
+                    63,
+                    20534,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 342.297s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 58,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT EMCSQR",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 264.953s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 58,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT EMCSQR",
+                  "segments": [
+                    121,
+                    1334,
+                    57,
+                    2157,
+                    4159,
+                    6259,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 264.953s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 59,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT 1950",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 264.953s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 59,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT 1950",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    2157,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 266.219s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 60,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT 1960",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 264.953s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 60,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT 1960",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    2173,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 267.453s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 61,
+                  "display_index": 0,
+                  "interpreted_text": "RIGHT 1970",
+                  "segments": [
+                    0,
+                    6259,
+                    8713,
+                    2109,
+                    2166,
+                    8705,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 264.953s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 61,
+                  "display_index": 1,
+                  "interpreted_text": "RIGHT 1970",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    7,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 268.750s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 62,
+                  "display_index": 0,
+                  "interpreted_text": "INSERT",
+                  "segments": [
+                    0,
+                    8713,
+                    4406,
+                    2157,
+                    121,
+                    6259,
+                    8705
+                  ],
+                  "snapshot_label": "display 0 event at 270.000s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 63,
+                  "display_index": 0,
+                  "interpreted_text": "1960",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    2173,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 271.407s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 64,
+                  "display_index": 0,
+                  "interpreted_text": "1950",
+                  "segments": [
+                    0,
+                    6,
+                    2151,
+                    2157,
+                    63,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 272.657s"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "Lamp Test: each press of Start steps one lamp, and the program names it",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                25,
+                26,
+                27,
+                28
+              ],
+              "display_responses": [
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 1,
+                  "display_index": 0,
+                  "interpreted_text": "KLACKER",
+                  "segments": [
+                    5232,
+                    56,
+                    2167,
+                    57,
+                    5232,
+                    121,
+                    6259
+                  ],
+                  "snapshot_label": "display 0 event at 372.750s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 2,
+                  "display_index": 0,
+                  "interpreted_text": "CHIME 1",
+                  "segments": [
+                    0,
+                    57,
+                    2166,
+                    8713,
+                    1334,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 377.750s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 2,
+                  "display_index": 1,
+                  "interpreted_text": "CHIME 1",
+                  "segments": [
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 377.703s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 0,
+                  "interpreted_text": "CHIME 2",
+                  "segments": [
+                    0,
+                    57,
+                    2166,
+                    8713,
+                    1334,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 382.750s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 3,
+                  "display_index": 1,
+                  "interpreted_text": "CHIME 2",
+                  "segments": [
+                    0,
+                    2139,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 382.719s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 0,
+                  "interpreted_text": "CHIME 3",
+                  "segments": [
+                    0,
+                    57,
+                    2166,
+                    8713,
+                    1334,
+                    121,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 387.688s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 4,
+                  "display_index": 1,
+                  "interpreted_text": "CHIME 3",
+                  "segments": [
+                    0,
+                    2127,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 387.657s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 1",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 392.610s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 5,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 1",
+                  "segments": [
+                    0,
+                    6,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 392.610s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 2",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 392.610s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 6,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 2",
+                  "segments": [
+                    0,
+                    2139,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 395.078s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 3",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 392.610s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 7,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 3",
+                  "segments": [
+                    0,
+                    2127,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 397.547s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 4",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 392.610s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 8,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 4",
+                  "segments": [
+                    0,
+                    2150,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 400.032s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 9,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 5",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 392.610s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 9,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 5",
+                  "segments": [
+                    0,
+                    2157,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 402.547s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    5
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 0,
+                  "interpreted_text": "SOL B RELAY",
+                  "segments": [
+                    0,
+                    2157,
+                    63,
+                    56,
+                    0,
+                    10767,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 405.078s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 10,
+                  "display_index": 1,
+                  "interpreted_text": "SOL B RELAY",
+                  "segments": [
+                    0,
+                    6259,
+                    121,
+                    56,
+                    2167,
+                    9472,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 405.078s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 0,
+                  "interpreted_text": "GEN ILL RELAY",
+                  "segments": [
+                    2109,
+                    121,
+                    4406,
+                    0,
+                    8713,
+                    56,
+                    56
+                  ],
+                  "snapshot_label": "display 0 event at 407.563s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 11,
+                  "display_index": 1,
+                  "interpreted_text": "GEN ILL RELAY",
+                  "segments": [
+                    0,
+                    6259,
+                    121,
+                    56,
+                    2167,
+                    9472,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 405.078s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 6",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 410.110s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 12,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 6",
+                  "segments": [
+                    0,
+                    2173,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 410.078s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 7",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 410.110s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 13,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 7",
+                  "segments": [
+                    0,
+                    7,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 412.594s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 8",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 410.110s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 14,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 8",
+                  "segments": [
+                    0,
+                    2175,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 415.047s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 0,
+                  "interpreted_text": "FLASH 9",
+                  "segments": [
+                    0,
+                    113,
+                    56,
+                    2167,
+                    2157,
+                    2166,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 410.110s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1
+                  ],
+                  "diagnostic_address": 15,
+                  "display_index": 1,
+                  "interpreted_text": "FLASH 9",
+                  "segments": [
+                    0,
+                    2151,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 1 event at 417.578s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 16,
+                  "display_index": 0,
+                  "interpreted_text": "LS KICK",
+                  "segments": [
+                    56,
+                    2157,
+                    0,
+                    5232,
+                    8713,
+                    57,
+                    5232
+                  ],
+                  "snapshot_label": "display 0 event at 420.094s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 25,
+                  "display_index": 0,
+                  "interpreted_text": "OUTHOLE",
+                  "segments": [
+                    63,
+                    62,
+                    8705,
+                    2166,
+                    63,
+                    56,
+                    121
+                  ],
+                  "snapshot_label": "display 0 event at 375.266s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "diagnostic_address": 26,
+                  "display_index": 0,
+                  "interpreted_text": "BALL TROUGH",
+                  "segments": [
+                    0,
+                    10767,
+                    2167,
+                    56,
+                    56,
+                    0,
+                    0
+                  ],
+                  "snapshot_label": "display 0 event at 380.235s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 26,
+                  "display_index": 1,
+                  "interpreted_text": "BALL TROUGH",
+                  "segments": [
+                    0,
+                    8705,
+                    6259,
+                    63,
+                    62,
+                    2109,
+                    2166
+                  ],
+                  "snapshot_label": "display 1 event at 380.235s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 27,
+                  "display_index": 0,
+                  "interpreted_text": "SUP VUK",
+                  "segments": [
+                    2157,
+                    62,
+                    2163,
+                    0,
+                    17456,
+                    62,
+                    5232
+                  ],
+                  "snapshot_label": "display 0 event at 385.219s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 28,
+                  "display_index": 0,
+                  "interpreted_text": "WIREFRM LK BALL",
+                  "segments": [
+                    20534,
+                    8713,
+                    6259,
+                    121,
+                    113,
+                    6259,
+                    1334
+                  ],
+                  "snapshot_label": "display 0 event at 390.141s"
+                },
+                {
+                  "decoded_segment_positions": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "diagnostic_address": 28,
+                  "display_index": 1,
+                  "interpreted_text": "WIREFRM LK BALL",
+                  "segments": [
+                    56,
+                    5232,
+                    0,
+                    10767,
+                    2167,
+                    56,
+                    56
+                  ],
+                  "snapshot_label": "display 1 event at 390.141s"
+                }
+              ],
+              "host_stimulus_switch_addresses": [
+                -7
+              ],
+              "input_address": -7,
+              "input_kind": "switch",
+              "label": "Coil Test: the program fires each output in turn and names it",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                25,
+                26,
+                27,
+                28
+              ]
+            }
+          ],
+          "ordered_solenoid_on_sequence": [
+            1,
+            10,
+            25,
+            2,
+            10,
+            26,
+            3,
+            10,
+            27,
+            4,
+            10,
+            28,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        "tmac-a24-gameplay": {
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [
+                23,
+                26
+              ],
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "Start pressed with balls on 11, 12 and 13: output 26 serves ball 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                23,
+                26
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                10,
+                11,
+                16
+              ],
+              "host_stimulus_switch_addresses": [
+                17
+              ],
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "Ball 1 crosses the left outlane with lamp 37 lit: output 16 fires the kickback",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                11,
+                16
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                8,
+                9,
+                12,
+                13,
+                14,
+                15
+              ],
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "The third Triangle target completes the set: outputs 8, 9 and 12 to 15 flash, and lamps 12 and 61 (1970) come on",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                9,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                10,
+                26
+              ],
+              "host_stimulus_switch_addresses": [
+                36
+              ],
+              "input_address": 36,
+              "input_kind": "switch",
+              "label": "Ball 1 rests in the lock on switch 36: output 26 serves ball 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                26
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                8,
+                9,
+                12,
+                13,
+                14,
+                15
+              ],
+              "host_stimulus_switch_addresses": [
+                50
+              ],
+              "input_address": 50,
+              "input_kind": "switch",
+              "label": "The third Circle target completes the set: lamps 13 and 60 (1960) come on",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                9,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                10,
+                26
+              ],
+              "host_stimulus_switch_addresses": [
+                37
+              ],
+              "input_address": 37,
+              "input_kind": "switch",
+              "label": "Ball 2 rests in the lock on switch 37: output 26 serves ball 3",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                26
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                8,
+                9,
+                12,
+                13,
+                14,
+                15
+              ],
+              "host_stimulus_switch_addresses": [
+                51
+              ],
+              "input_address": 51,
+              "input_kind": "switch",
+              "label": "The third Square target completes the set: lamps 14 and 59 (1950) come on",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                9,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                4,
+                10,
+                28
+              ],
+              "host_stimulus_switch_addresses": [
+                38
+              ],
+              "input_address": 38,
+              "input_kind": "switch",
+              "label": "Ball 3 rests in the lock on switch 38: output 28 opens the lock",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4,
+                10,
+                28
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                3,
+                4,
+                10,
+                27
+              ],
+              "host_stimulus_switch_addresses": [
+                45
+              ],
+              "input_address": 45,
+              "input_kind": "switch",
+              "label": "A ball rests in the Super VUK on switch 45: output 27 lifts it",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3,
+                4,
+                10,
+                27
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                10,
+                25
+              ],
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "The first ball rests in the outhole on switch 10: output 25 kicks it into the trough",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                10,
+                25
+              ]
+            },
+            {
+              "active_solenoid_addresses": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                26
+              ],
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "After the last ball has reached the trough, output 26 serves the next one",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                26
+              ]
+            }
+          ],
+          "note": "When multiball begins, outputs 1 to 4 sound the klacker and the three chimes. Outputs 17 to 22 and 29 to 32 never appear.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            23,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        "tmac-a24-top-lanes": {
+          "named_action_observations": [
+            {
+              "active_solenoid_addresses": [],
+              "host_stimulus_switch_addresses": [
+                25,
+                26,
+                27
+              ],
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "Round 1: lamp 26 flashes on the back panel, and the third lane lights lamp 39 on the playfield",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [],
+              "host_stimulus_switch_addresses": [
+                25,
+                26,
+                27
+              ],
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "Round 4: lamp 25 flashes on the back panel, and the third lane lights lamp 32 on the playfield",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "active_solenoid_addresses": [],
+              "host_stimulus_switch_addresses": [
+                25,
+                26,
+                27
+              ],
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "Round 6: lamp 27 flashes on the back panel, and the third lane lights lamp 40 on the playfield",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            }
+          ],
+          "note": "The top lanes score the value whose lamp of the group 25 to 30 flashes. So lamp 25 belongs to that row on the back panel, and lamp 32 is the one on the playfield.",
+          "solenoid_addresses_seen": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            23,
+            26,
+            27
+          ]
+        },
+        "tmac-g18": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 8,
+              "matched_text": "SCHLTR TEST"
+            },
+            {
+              "after_service_pulses": 1,
+              "matched_text": "AKTIV SCHLTR"
+            },
+            {
+              "after_service_pulses": 2,
+              "matched_text": "LAMPEN ALLE"
+            },
+            {
+              "after_service_pulses": 3,
+              "matched_text": "LAMPE TEST"
+            },
+            {
+              "after_service_pulses": 1,
+              "matched_text": "SPULE TEST"
+            }
+          ],
+          "note": "This program prints German names. Every one in the readings seed appeared with its number.",
+          "ordered_solenoid_on_sequence": [
+            1,
+            10,
+            25,
+            2,
+            10,
+            26,
+            3,
+            10,
+            27,
+            4,
+            10,
+            28,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            25,
+            26,
+            27,
+            28
+          ]
+        }
+      },
+      "service_language": "English on tmac_a24 and tmac_a18, German on tmac_g18"
+    },
+    "raw_runs": [
+      {
+        "action_count": 206,
+        "boot_wait_s": 2.0,
+        "name": "tmac_a24",
+        "nvram_initialization": "new empty isolated state directory; no NVRAM inherited",
+        "retained_from": "data-east.time-machine.1988/final-20270101/tmac_a24/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/tmac-service-walk.json",
+        "scenario_sha256": "0219a675fb0d8143bcf680333d0905d0eb9531d44c9d5e57dbce4d0aa1d5d985",
+        "self_test_pulses": 15,
+        "sha256": "4ee1933635f647a3c3c49a1a1fe9738f5072e558c69c59bf38d22ea6b1378683",
+        "snapshot_count": 271,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "action_count": 206,
+        "boot_wait_s": 2.0,
+        "name": "tmac_a18",
+        "nvram_initialization": "new empty isolated state directory; no NVRAM inherited",
+        "retained_from": "data-east.time-machine.1988/final-20270101/tmac_a18/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/tmac-service-walk.json",
+        "scenario_sha256": "0219a675fb0d8143bcf680333d0905d0eb9531d44c9d5e57dbce4d0aa1d5d985",
+        "self_test_pulses": 15,
+        "sha256": "a3dbe47d4ef3fb7cb09241eef963e5d3f280c2eafc1ca3d25e7926a75228c0ba",
+        "snapshot_count": 271,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "action_count": 206,
+        "boot_wait_s": 2.0,
+        "name": "tmac_g18",
+        "nvram_initialization": "new empty isolated state directory; no NVRAM inherited",
+        "retained_from": "data-east.time-machine.1988/final-20270101/tmac_g18/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/tmac-service-walk.json",
+        "scenario_sha256": "0219a675fb0d8143bcf680333d0905d0eb9531d44c9d5e57dbce4d0aa1d5d985",
+        "self_test_pulses": 15,
+        "sha256": "acbcdf034884e2b3ec3e2dfc284fa1788b9811c54328d8978f9a0adc2560cdd9",
+        "snapshot_count": 271,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "action_count": 69,
+        "boot_wait_s": 2.0,
+        "name": "tmac_a24-gameplay",
+        "nvram_initialization": "new empty isolated state directory; no NVRAM inherited",
+        "retained_from": "data-east.time-machine.1988/final-20270101/tmac_a24-gameplay/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/tmac-gameplay.json",
+        "scenario_sha256": "8b0cc7e0530674dfd2e8294a1e778a59caca299828ba4e612fe4b94c62ca53de",
+        "self_test_pulses": 0,
+        "sha256": "9aec0fe6a284b2c6db32de8afeca4984e62a5e9ee1807863e38f28d05bd66bcc",
+        "snapshot_count": 70,
+        "watch_switches": [
+          -7,
+          -6,
+          3,
+          4,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17,
+          28,
+          29,
+          30,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          45,
+          49,
+          50,
+          51
+        ]
+      },
+      {
+        "action_count": 36,
+        "boot_wait_s": 2.0,
+        "name": "tmac_a24-top-lanes",
+        "nvram_initialization": "new empty isolated state directory; no NVRAM inherited",
+        "retained_from": "data-east.time-machine.1988/final-20270101/tmac_a24-top-lanes/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/tmac-top-lanes.json",
+        "scenario_sha256": "73fdac0ba5579bffbc2d646547894c466e7da94c3d5e27260464f499572c9415",
+        "self_test_pulses": 0,
+        "sha256": "35f01e3bc5da4aa311aee6bcc2a066ec1b513877b99a7972c32fd38044e1ff65",
+        "snapshot_count": 37,
+        "watch_switches": [
+          -7,
+          -6,
+          3,
+          4,
+          11,
+          12,
+          13,
+          14,
+          25,
+          26,
+          27
+        ]
+      }
+    ],
+    "rom_archive_sha256": "051502cafb6471c238a56a5fc4ef956883b4609e5e5156b03a0f24705f465975"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of tmac_a24/manifest.json. The manifests of the other runs have tmac_a18 c755d5449a63f0c84935465d4fbee7b4798ea98ad78b263990c18a521f295d0c, tmac_g18 6db7b8e99464d6d32650e062c6d8109b9d3a7f0663ae49ca4108a913a247dd09, tmac_a24-gameplay 6d072f960ee5a517f4ee734a2cfb49febeccf342a87fe1b1042e4621bd8ad406, tmac_a24-top-lanes 63c724fdfbcb056b6918f333bebd0f7b2b5b2b4bbf35abd880f852292d5a3353. Each is compact canonical JSON with sorted keys and one LF that lists every other file below its run directory as {path, sha256, size}.",
+    "path": "external:pinmame-review-artifacts/data-east.time-machine.1988/final-20270101",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "39e5be7cff34cf9e717a6b39a60d98b71180c35696922c8695311b3fec3e8972"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

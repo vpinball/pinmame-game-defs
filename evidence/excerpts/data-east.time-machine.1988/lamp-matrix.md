@@ -1,8 +1,10 @@
-# Time Machine lamp matrix transcription
+# Time Machine lamp matrix, lamp list and lamp wiring
 
-Source: PDF pages 28-29, printed pages 24-25. Render-decided from retained Archive.org PDF pages; OCR was locator-only.
+Source: the English manual of 64 pages from IPDB (SHA-256 `93b6594b…`, recorded with the manual's source). Read from renders of the pages. A PDF page is the printed page plus 6. Lamp chart on PDF page 30 (printed 24), list and location drawing on 31 (25), lamp wiring on 41 (35).
 
-The first table preserves the matrix sheet. The second list preserves the adjacent printed description list, including capitalization, quoting, `Lite`, `EMC²SR`, `E=MC²`, and abbreviated location text.
+## Lamp chart (PDF page 30)
+
+A column of the table is a drive, a row a return.
 
 | Row / return | YEL-BRN | YEL-RED | YEL-ORN | YEL-BLK | YEL-GRN | YEL-BLU | YEL-VIO | YEL-GRY |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,7 +17,7 @@ The first table preserves the matrix sheet. The second list preserves the adjace
 | RED-VIO | 7 Starwarp #7 | 15 5x | 23 3x | 31 Targets Lite Special | 39 Extra Ball | 47 Left Hotdog | 55 1980 | 63 1960 |
 | RED-GRY | 8 Starwarp #8 | 16 4x | 24 2x | 32 All Scores 2x | 40 Bonus Hold Over | 48 Starwarp | 56 1970 | 64 1950 |
 
-## Printed lamp-description list
+## Lamp list (PDF pages 31 and 41, alike)
 
 - 1: "S"tarwarp *
 - 2: s"T"arwarp *
@@ -82,4 +84,21 @@ The first table preserves the matrix sheet. The second list preserves the adjace
 - 63: 1960
 - 64: 1950
 
-Printed footnote: `* Indicates Insert Lamp`.
+Footnote of page 31: `*Indicates Insert Lamp`; of page 41: `* Indicates insert board lamps.` The insert board is the one behind the back glass.
+
+The location drawing of page 31 has no callout for 25 to 30. In the middle of the board it has 48, and in front of it a row of four round inserts: 31, 32, 39 and 40. So the lamp `2X All Scores` on the board is 32, and 25 is the one that the list does not place where it stands: the chart calls it `2x Scores`, and the words `Cntr Plyfld` belong to the other lamp of the pair, as `Extra Ball Back Panel` 26 and `Extra Ball Center Playfield` 39 show. The program lights 25 in turn with 26 to 30 and answers it with 32 (runtime evidence), and photographs show ALL SCORES DOUBLE as the sixth legend of the back panel.
+
+## Lamp wiring (PDF page 41)
+
+| Drive | Transistor | CPU connector | Wire | Return | Transistor | CPU connector | Wire |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Q71 | CN7-1 | YEL-BRN | 1 | Q72 | CN6-1 | RED-BRN |
+| 2 | Q70 | CN7-2 | YEL-RED | 2 | Q73 | CN6-2 | RED-BLK |
+| 3 | Q69 | CN7-3 | YEL-ORN | 3 | Q74 | CN6-3 | RED-ORN |
+| 4 | Q68 | CN7-4 | YEL-BLK | 4 | Q75 | CN6-5 | RED-YEL |
+| 5 | Q67 | CN7-6 | YEL-GRN | 5 | Q76 | CN6-6 | RED-GRN |
+| 6 | Q66 | CN7-7 | YEL-BLU | 6 | Q77 | CN6-7 | RED-BLU |
+| 7 | Q65 | CN7-8 | YEL-VIO | 7 | Q78 | CN6-8 | RED-VIO |
+| 8 | Q64 | CN7-9 | YEL-GRY | 8 | Q79 | CN6-9 | RED-GRY |
+
+The general illumination of the playfield is drawn as two strings at plug 4M/F6: YEL (1) and WHT-YEL (2), VIO (3) and WHT-VIO (4), `TO G.I. FUSES`.

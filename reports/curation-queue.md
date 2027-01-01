@@ -287,7 +287,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 281 | 1988 | Truck Stop | Bally | partial | 13% |
 | 282 | 1988 | Sport 2000 | Cirsa | partial | 6% |
 | 283 | 1988 | Secret Service | Data East | partial | 69% |
-| 284 | 1988 | Time Machine | Data East | partial | 69% |
+| 284 | 1988 | Time Machine | Data East | author_ready | 100% |
 | 285 | 1988 | Torpedo Alley | Data East | partial | 63% |
 | 286 | 1988 | Bad Girls | Gottlieb | partial | 13% |
 | 287 | 1988 | Diamond Lady | Gottlieb | partial | 13% |

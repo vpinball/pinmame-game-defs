@@ -1,0 +1,1538 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Time Machine service walk for tmac_a24, tmac_a18 and the German-language tmac_g18. Green latches Reverse, so the first Black press enters the service tests; Switch Test closes every matrix address except 15 and 16 and holds each flipper key for those two; Active Switch can be left only while a switch is closed, so switch 13 is held there; the discrete Lamp Test is stepped twice round with Start; Coil Test then cycles by itself.",
+  "watch_switches": [
+    -7,
+    -6,
+    15,
+    16
+  ],
+  "actions": [
+    {
+      "type": "pulse_key",
+      "key": "service_green",
+      "hold_ms": 250,
+      "settle_s": 0.5,
+      "label": "pulse the toggled Green service input once to select Reverse"
+    },
+    {
+      "type": "pulse_until_display",
+      "key": "service_black",
+      "texts": [
+        "SWITCH TEST",
+        "SCHLTR TEST"
+      ],
+      "max_pulses": 40,
+      "hold_ms": 250,
+      "settle_s": 2.5,
+      "label": "advance through the sound and display tests to Switch Test"
+    },
+    {
+      "type": "wait",
+      "seconds": 2.0,
+      "label": "let the Switch Test title settle"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 1 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 2 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 3 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 4 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 5 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 6 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 7 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 8 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 9 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 10 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 11 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 12 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 13 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 14 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 17 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 18 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 19 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 20 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 21 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 22 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 23 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 24 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 25 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 26 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 27 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 28 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 29 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 30 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 31 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 32 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 33 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 34 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 35 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 36 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 37 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 38 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 39 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 40 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 41 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 42 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 43 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 44 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 45 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 46 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 47 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 48 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 49 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 50 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 51 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 52 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 53 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 54 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 55 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 56 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 57 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 58 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 59 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 60 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 61 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 62 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 63 in Switch Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "close matrix switch 64 in Switch Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "left_flipper",
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "hold the left flipper key in Switch Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "right_flipper",
+      "hold_ms": 1500,
+      "settle_s": 1.0,
+      "snapshot_while_held": true,
+      "label": "hold the right flipper key in Switch Test"
+    },
+    {
+      "type": "pulse_until_display",
+      "key": "service_black",
+      "texts": [
+        "ACTIVE SWITCH",
+        "AKTIV SCHLTR"
+      ],
+      "max_pulses": 4,
+      "hold_ms": 250,
+      "settle_s": 2.5,
+      "label": "advance to Active Switch"
+    },
+    {
+      "type": "wait",
+      "seconds": 6.0,
+      "label": "Active Switch with every public switch at 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "close switch 13 so that Active Switch has one to name; the test leaves only while a switch is closed"
+    },
+    {
+      "type": "pulse_until_display",
+      "key": "service_black",
+      "texts": [
+        "LAMPS ALL",
+        "LAMPEN ALLE"
+      ],
+      "max_pulses": 4,
+      "hold_ms": 400,
+      "settle_s": 2.0,
+      "label": "advance to All Lamps"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "open switch 13 again"
+    },
+    {
+      "type": "pulse_until_display",
+      "key": "service_black",
+      "texts": [
+        "LAMP TEST",
+        "LAMPE TEST"
+      ],
+      "max_pulses": 6,
+      "hold_ms": 400,
+      "settle_s": 2.5,
+      "label": "advance through Lamp Rows and Lamp Columns to the discrete Lamp Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_green",
+      "hold_ms": 250,
+      "settle_s": 1.5,
+      "label": "toggle Green back to Forward so Start selects higher-numbered lamps"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 1 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 2 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 3 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 4 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 5 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 6 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 7 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 8 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 9 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 10 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 11 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 12 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 13 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 14 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 15 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 16 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 17 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 18 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 19 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 20 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 21 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 22 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 23 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 24 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 25 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 26 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 27 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 28 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 29 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 30 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 31 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 32 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 33 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 34 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 35 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 36 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 37 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 38 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 39 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 40 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 41 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 42 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 43 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 44 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 45 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 46 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 47 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 48 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 49 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 50 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 51 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 52 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 53 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 54 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 55 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 56 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 57 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 58 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 59 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 60 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 61 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 62 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 63 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 64 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 65 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 66 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 67 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 68 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 69 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 70 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 71 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 72 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 73 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 74 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 75 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 76 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 77 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 78 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 79 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 80 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 81 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 82 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 83 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 84 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 85 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 86 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 87 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 88 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 89 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 90 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 91 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 92 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 93 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 94 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 95 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 96 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 97 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 98 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 99 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 100 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 101 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 102 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 103 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 104 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 105 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 106 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 107 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 108 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 109 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 110 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 111 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 112 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 113 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 114 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 115 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 116 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 117 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 118 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 119 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 120 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 121 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 122 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 123 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 124 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 125 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 126 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 127 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 128 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 129 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 50,
+      "settle_s": 1.2,
+      "label": "Start step 130 in the discrete Lamp Test"
+    },
+    {
+      "type": "pulse_until_display",
+      "key": "service_black",
+      "texts": [
+        "COIL TEST",
+        "SPULE TEST"
+      ],
+      "max_pulses": 4,
+      "hold_ms": 400,
+      "settle_s": 1.0,
+      "label": "advance to the automatic Coil Test"
+    },
+    {
+      "type": "wait",
+      "seconds": 60.0,
+      "label": "observe a complete automatic Coil Test cycle with each output's name"
+    }
+  ]
+}

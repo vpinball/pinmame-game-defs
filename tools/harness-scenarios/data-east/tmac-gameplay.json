@@ -1,0 +1,519 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Time Machine three-ball game on tmac_a24 with the balls on trough switches 11, 12 and 13. It completes the Triangles, Circles and Squares, locks a ball on the wireform after each, and plays into multiball. Every ball movement follows the ROM output that causes it on the machine: output 26 sends a ball out of the trough, 28 opens the lock, 27 fires the super VUK and 25 empties the outhole. It also shows that the left outlane switch 17 fires output 16 while lamp 37 is lit, and the chimes and the klacker.",
+  "watch_switches": [
+    -7,
+    -6
+  ],
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "power-up and attract mode with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 1 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 2 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 3 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 100,
+      "settle_s": 0.2,
+      "label": "start a game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "ball 1: the ROM fires the ball trough coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 1 leaves the trough at switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the balls behind it roll forward"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "the next ball reaches switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 1 rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "ball 1 is plunged"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ball 1: lamps at the start of play"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 60,
+      "settle_s": 2.0,
+      "label": "ball 1 crosses the left outlane switch while lamp 37 is lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Triangles for the 1970s: target switch 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Triangles for the 1970s: target switch 41"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Triangles for the 1970s: target switch 49"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "Triangles for the 1970s: complete"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Triangles for the 1970s: ball 1 goes up the right ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 60,
+      "settle_s": 0.1,
+      "label": "Triangles for the 1970s: ball 1 rolls over wireform switch 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.1,
+      "label": "Triangles for the 1970s: ball 1 rolls over wireform switch 37"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "Triangles for the 1970s: ball 1 rests on wireform switch 36"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "ball 2: the ROM fires the ball trough coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 2 leaves the trough at switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the balls behind it roll forward"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "the next ball reaches switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 2 rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "ball 2 is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Circles for the 1960s: target switch 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Circles for the 1960s: target switch 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Circles for the 1960s: target switch 50"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "Circles for the 1960s: complete"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Circles for the 1960s: ball 2 goes up the left ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 60,
+      "settle_s": 0.1,
+      "label": "Circles for the 1960s: ball 2 rolls over wireform switch 38"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "Circles for the 1960s: ball 2 rests on wireform switch 37"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "ball 3: the ROM fires the ball trough coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 3 leaves the trough at switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 3 rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "ball 3 is plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Squares for the 1950s: target switch 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Squares for the 1950s: target switch 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Squares for the 1950s: target switch 51"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "Squares for the 1950s: complete"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "Squares for the 1950s: ball 3 goes up the right ramp"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "Squares for the 1950s: ball 3 rests on wireform switch 38"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM fires the lock release coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the ball on wireform switch 36 leaves the lock"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the ball on wireform switch 37 leaves the lock"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the ball on wireform switch 38 leaves the lock"
+    },
+    {
+      "type": "wait",
+      "seconds": 10,
+      "label": "multiball begins"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 60,
+      "settle_s": 0.5,
+      "label": "a ball goes up the centre ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 60,
+      "settle_s": 0.3,
+      "label": "it rolls over wireform switch 4 under the playfield"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "it rests in the super VUK"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        27
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the ROM fires the super VUK coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 5,
+      "label": "the ball leaves the super VUK"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "the first ball rests in the outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        25
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the first ball: the ROM fires the outhole coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "the first ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the first ball reaches trough switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "the second ball rests in the outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        25
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the second ball: the ROM fires the outhole coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "the second ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the second ball reaches trough switch 12"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "one ball in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "the last ball rests in the outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        25
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the last ball: the ROM fires the outhole coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.4,
+      "label": "the last ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "the last ball reaches trough switch 11"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "the next ball: the ROM fires the ball trough coil"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "the next ball leaves"
+    }
+  ]
+}

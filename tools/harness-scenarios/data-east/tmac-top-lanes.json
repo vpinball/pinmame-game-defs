@@ -1,0 +1,264 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Time Machine on tmac_a24: the ball completes the three top lanes six times. The top lanes score the value that flashes on the back panel, so the run shows which of lamps 25 to 30 belong to that row and which playfield lamps the values light.",
+  "watch_switches": [
+    -7,
+    -6
+  ],
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "power-up and attract mode with three balls in the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 1 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 2 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 1.0,
+      "label": "coin 3 at the right coin switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 100,
+      "settle_s": 0.2,
+      "label": "start a game"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "ball 1: the ROM fires the ball trough coil"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.15,
+      "label": "ball 1 leaves the trough at switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the balls behind it roll forward"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.2,
+      "label": "the next ball reaches switch 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 2.0,
+      "label": "ball 1 rests in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "ball 1 is plunged"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ball 1: lamps at the start of play"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 1: top lane 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 1: top lane 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 1: top lane 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "round 1: after the three lanes"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 2: top lane 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 2: top lane 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 2: top lane 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "round 2: after the three lanes"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 3: top lane 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 3: top lane 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 3: top lane 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "round 3: after the three lanes"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 4: top lane 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 4: top lane 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 4: top lane 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "round 4: after the three lanes"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 5: top lane 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 5: top lane 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 5: top lane 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "round 5: after the three lanes"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 6: top lane 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 6: top lane 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "round 6: top lane 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "round 6: after the three lanes"
+    }
+  ]
+}

@@ -1,58 +1,89 @@
 # Data East Time Machine (1988)
 
-Machine definition: `machines/partial/data-east/time-machine-1988.json`
+Machine definition: `machines/author-ready/data-east/time-machine-1988.json`
 
-## Identity and controller contract
+## Identity
 
-Pinned PinMAME defines `tmac_a24` as the clone-tree parent, with `tmac_a18` and `tmac_g18` cloning it. All three catalog rows are dated 12/88. The physical declaration is `INITGAMES11(tmac, GEN_DE, de_dispAlpha2, FLIP1516, SNDBRD_DE1S, 0, 0)`. The parent is the highest revision because that is what the macro says; no revision-order rule was inferred.
+Time Machine is a Data East game of December 1988, 2,896 units, model 500-5504-01 (IPDB 2565). PinMAME has three programs for it: `tmac_a24` (the root, version 2.4), `tmac_a18` and the German `tmac_g18`. They share the hardware block, the display layout and the sound ROMs, and their service tests name the same device at every address.
 
-`de_dispAlpha2` supplies two seven-character alphanumeric and two seven-character numeric displays. They are controlled backbox devices and have explicit `not_applicable` playfield-spatial records. The machine is correctly bound to the reviewed `pinmame.dataeast` profile and no longer carries a controller-platform blocker. The machine-level `inversion_applied_by_emulator` flag is true because consumers receive normalized public states and must not invert them again. Independently, `INITGAMES11` leaves Time Machine's per-game `wpc.invSw` array all zeroes.
+`INITGAMES11(tmac, GEN_DE, de_dispAlpha2, FLIP1516, SNDBRD_DE1S, 0, 0)` sets generation `0x1000` and relay output 10. The display board has two rows of seven letters and two rows of seven digits.
 
-## Address coverage
+## What a recreation drives and reads
 
-- Inputs: service switches -7/-6, DIP/jumper address 0, and every matrix address 1-64.
-- Outputs: every lamp address 1-64 and every Data East public solenoid address 1-50.
-- Solenoid 23 is the Game On/control signal; 24 is unused; 33-44 are inert; 45-48 are synthetic lower-flipper winding states; 49 is a simulation-only shooter state; 50 is reserved.
-- Solenoid 10 is the left/right mux relay. Its public right bank is 25-32. The manual says the complete left/right arrangement effectively provides 23 regular coils, while its device chart names only SIDE R 01-04. Manual and script resolve mechanisms only at 25-28; pinned source configures four distinct emulator-published mux states at 29-32, but no retained runtime trace proves their per-address activity and no retained source identifies fitted physical circuits for SIDE R 05-08.
+- **Flippers:** drive 82 (right) and 84 (left), never 15 and 16. PinMAME copies the buttons into 15 and 16 on every update and makes 45/46 and 47/48 from them.
+- **Pop bumpers and slingshots:** fire them from their own switches. Public 17 to 22 always read 0 (see below).
+- **Relay 10** moves the eight shared drives from 1-8 to 25-32. PinMAME has already applied it. Nothing is connected to 29, 30, 31 and 32, but they can come on for a moment when output 5, 6, 7 or 8 overlaps the relay: ignore them.
+- **General illumination:** output 11 turns it **off** while it is on.
+- **Kickback:** output 16 fires it. The program decides, from switch 17 and lamp 37.
+- **Klacker and chimes:** outputs 1 to 4 are a knocking solenoid and three real chime bars in the cabinet. Sound them from the outputs. With adjustment 47 OFF the speakers play the chimes.
+- **Trough:** start with 11, 12 and 13 closed.
+- **Service:** the Forward/Reverse button (-6) stays up or down. Forward is a closed contact and reads 0; Reverse reads 1. The diagnostics need 1. Step (-7) is 1 while pressed.
 
-## Lamp mapping and the 65th object
+## The switched coils
 
-The active script calls `vpmMapLights AllLamps`. Shared VPM uses each Light's `TimerInterval` as its ROM lamp index. The collection contains 134 Light members and covers TimerInterval 1-65. Addresses 1-64 are the complete hardware matrix. The sole TimerInterval-65 member is `l65`, an `is_backglass=true` presentation helper on `hSpacewarpLights`; the controller never publishes lamp 65, so it is deliberately excluded rather than counted as an output.
+| Public | Coil | Transistor | Fires from switch | Printed |
+| ---: | --- | --- | ---: | --- |
+| 17 | Left pop bumper | Q11 | 46 | SP4 |
+| 18 | Center pop bumper | Q9 | 47 | SP2 |
+| 19 | Right pop bumper | Q8 | 48 | SP1 |
+| 20 | Left slingshot | Q10 | 21 | SP3 |
+| 21 | Right slingshot | Q12 | 22 | SP5 |
+| 22 | not fitted | Q13 | | SP6 |
 
-Lamp 25 remains conflicted: the manual explicitly prints `2X All Scores Cntr Plyfld`, but the collection's sole TimerInterval-25 object is marked backglass. No coordinate is selected. Backbox/back-panel lamps are also kept off the playfield coordinate plane even when the retained table uses in-bounds presentation proxies.
+Transistor, switch and printed number are this game's. The public number is a convention of this project. On this CPU board only the trigger contact and the enable line reach a coil's gate, so the wiring gives the coils no public address. Data East's later REV.B CPU board, as in The Simpsons and Back to the Future, leads six PIA lines to the same six transistors, and PinMAME then publishes Q11, Q9, Q8, Q10, Q12 and Q13 at 17 to 22. This record uses that order.
 
-## Mechanism topology
+Here all three programs set the six lines high at start-up and never let one fall, so nothing ever appears at 17 to 22.
 
-The script supplies causality and the manual supplies construction. Together they establish a serial three-ball trough, an outhole feeder, a three-position visible lock released by one cam/coil assembly, a separate super VUK reached from an under-playfield path, the Laser Kick outlane kickback, two flippers, two slingshots, three pop bumpers, three independent fixed three-target standup banks, a manual shooter, and fixed ramp/wireform paths. The standup banks are not drop-target banks: the manual assembly shows switch/bracket targets and no reset coil.
+## Playfield and ball paths
 
-The special-solenoid table and location drawing swap SP1/SP2 between the right and center pop bumpers. Pinned `s11.c` PIA comments identify handlers 0-5 as SP6, SP5, SP2, SP3, SP1 and SP4; applying `setSSSol`'s Data East offsets `(3, 4, 5, 1, 0, 2)` derives SP1, SP3, SP4, SP6, SP5 and SP2 at public addresses 17-22. This is not inferred by treating printed SP numbers as handler indices. The right/center mechanisms keep empty actuator lists until an original-machine capture settles the disagreement; SP3, SP4, and SP5 agree as left sling, left pop, and right sling, while SP6 is unfitted.
+- **Top lanes:** 25, 26 and 27 from left to right, with lamps 49, 50 and 51. The plunger sends the ball there.
+- **Pop bumpers:** left (46, red cap), centre (47, yellow), right (48, blue). Lamps 52, 53 and 54 are below their caps.
+- **Left and right ramp:** switches 28 and 30. Both lead to one wire ramp along the left edge, which holds the lock.
+- **Lock:** balls come to rest on 36, then 37, then 38, one behind the other. One coil (28) pulls one cam and lets the whole row go.
+- **Centre ramp:** switch 29. The ball drops below the board onto a wire ramp, crosses 44 and lies in the cup of the Super Vertical Up Kicker on 45. Output 27 throws it up, and it comes out at the right edge.
+- **Targets:** three banks of three fixed targets, each with a triangle (33, 41, 49), a circle (34, 42, 50) and a square (35, 43, 51). Nothing drops.
+- **Star rollovers:** 31 and 32.
+- **Left outlane:** switch 17 and the kickback.
+- There is no diverter, motor or magnet.
 
-## Manual transcription policy
+## Flash lamps
 
-The retained Archive.org manual is a 78-page, 4,542,921-byte scan with SHA-256 `f232f8114ea31776a9d49e274b5ebed32cb3805acb4e719785fe48d43ddd719c`. Only visible rendered-page content is used: PDF 26-27 = printed 22-23 (switches), 28-29 = printed 24-25 (lamps), 30-31 = printed 26-27 (coils), 67 = printed 47 (parts list), 74 = printed 54 (three-bank standups), 76 = printed 56 (lock bracket), and 77 = printed 57 (super VUK). PDF 78 is blank.
+| Output | Lamps |
+| ---: | --- |
+| 5, 6, 7 | the ten lamps in a row below the centre ramp, from the rear 7, 6, 5, 7, 6, 5, 7, 6, 5, 7; 5 and 6 have their fourth lamp below the large STARWARP insert |
+| 8 | two below the left hot dog insert; the red dome in the rear left corner; the green dome at the left edge |
+| 9 | two below the right hot dog insert; the yellow dome in the rear right corner; the blue dome at the right edge |
+| 12 | below the inserts 1960 and Extra Ball (lamps 63 and 39), and two behind the back glass |
+| 13 | below 1950 and Bonus Hold (64 and 40), and two behind the back glass |
+| 14 | below 1970 and 2X All Scores (56 and 32), and two behind the back glass |
+| 15 | below 1980 and Targets Light Special (55 and 31), and two behind the back glass |
 
-## Retained table and geometry
+## The back panel
 
-The retained table SHA-256 is `b6c4b39bc7a672c1914b25e19192ec4cde8432aae00f9a5cd913c9b2f3c3c4f4` and binds the correct parent with `Const cGameName = "tmac_a24"`. Its exact bounds are 1000 by 1910. Both values are asserted before normalization. Whole-line VBScript comments are removed before any callback or mapping claim; inline executable code remains.
+Six legends stand in a row above the rear edge: 25K (lamp 30), 50K (29), 100K (28), BONUS HOLD (27), EXTRA BALL (26) and ALL SCORES DOUBLE (25). The program lights them in turn. Completing the top lanes gives the one that is lit; for the last three it lights the matching insert on the board, 40, 39 and 32.
 
-## Runtime diagnostic evidence
+## Where the sources differ
 
-The manifest-pinned evidence bundle retains one successful automatic LibPinMAME run carried forward byte-for-byte from the final-v4 capture and one successful final-v5 switch/flipper run. Both used ROM archive SHA-256 `051502cafb6471c238a56a5fc4ef956883b4609e5e5156b03a0f24705f465975`, library SHA-256 `ca33d8fd92ff8f797db2628604db50ae02c8d6b95cd0d6718ce74833980d145d`, and isolated state directories. Hash-pinned raw-run checkpoints matched the English `SWITCH TEST` and `COIL TEST` titles. The complete automatic output cycle was `1, 10, 25, 2, 10, 26, 3, 10, 27, 4, 10, 28, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16`; three pre-window ON events (10, 27, 23) preceded that repeating window. This proves that the selected ROM drives public 25-28 during the K1-interleaved test, while watched public 29-32 were not present in this captured cycle. Their absence is not proof of dead or unfitted addresses; the existing output-semantics blocker remains.
+- SP1 and SP2: the coil table and the wiring page give SP1 to the right and SP2 to the centre pop bumper. Only the location drawing has them the other way round.
+- Lamp 25: the list prints `2X All Scores Cntr Plyfld`, but the lamp is on the back panel. The one on the board is 32.
+- Switch 2: PinMAME's shared ports have a ball roll tilt here. The manual says that the game has none.
+- Switches 15 and 16: the manual prints the flippers' end-of-stroke and Instant Info contacts. PinMAME delivers the cabinet buttons there.
+- The coils of the klacker and the chimes: the wiring page prints 29-900 and 27-1400, the tables of their assemblies 24-9000 and 29-2000.
+- CN10 and CN14: the wiring pages number some pins differently. Wires and functions agree.
 
-Named flipper actions with held-state readback confirmed the emulator-facing contract: public button address 15 accompanies synthetic 47/48, and 16 accompanies 45/46. This does not distinguish the manual's physical EOS interpretation and therefore resolves neither flipper conflict.
+## Rules that a table author meets
 
-The button state comes from PinMAME's flipper column, `CORE_FLIPPERSWCOL` (internal column 11), which `core_swSeq2m(n) = n + 7` publishes at switches 81-88. With keyboard handling off `core_updateSw` copies the right button (82) into 16 and the left button (84) into 15 on every update, and fabricates 45/46 from 82 and 47/48 from 84, so **a recreation drives 82/84, never 15/16**. The other six column positions are end-of-stroke and upper-button bits this driver does not use and the ROM cannot read, so they are recorded unused. The retained table's `SolLFlipper`/`SolRFlipper` callbacks also write `Controller.Switch(15)`/`(16)` directly; those writes are overwritten and have no effect. Its flipper keys reach `DE.VBS` `vpmKeyDown`/`vpmKeyUp` through `KeyDownHandler`/`KeyUpHandler`, which write `swLRFlip = 82` and `swLLFlip = 84`. The remaining direct pulses were observed closed and released, but ran while the ROM's automatic Coil Test continued. Time Machine's `INITGAMES11` initializer leaves `ssSw` empty, and `s11.c` only publishes 17-22 from switch closures when an `ssSw` entry exists; otherwise ROM PIA writes call `setSSSol`. The switch sweep therefore could not exercise 17-22. Resolving the SP1/SP2 identity requires observing `setSSSol` during gameplay or static ROM analysis, not another diagnostic switch sweep.
+- The program serves a ball with output 26 and takes a drained one with 25 as soon as switch 10 closes.
+- Three triangles light 1970 on both ramps (lamps 12 and 61), three circles 1960 (13 and 60), three squares 1950 (14 and 59). The left or right ramp then takes the player back. In the retained game the program kept a ball in the lock after each of these shots and served the next one; the third opened the lock and began multiball, with the klacker and the chimes sounding.
+- The centre ramp three times in a row scores the Mini Jackpot (lamps 20, 21 and 22). STARWARP, spelt with the top lanes and the ramps, starts a timed million shot there. In multiball it scores the jackpot.
+- The pop bumpers raise an energy value. A return lane and then the opposite ramp collect it (lamps 19 and 58).
+- The lit top lane moves with the right flipper.
+- The program also fires output 27 when it looks for a ball.
 
-## Coverage and blockers
+## The retained table
 
-Status remains `partial`. `coverage.missing` is [`output_semantics`, `mechanism_behavior`, `polarity`, `spatial_placement`, `unresolved_conflicts`].
+Its script writes 15 and 16 itself, without effect, since PinMAME overwrites them. It fires the bumpers and slingshots from their switches. Its triggers for the lock stand about 0.05 to the right of the switches, where the ball is, and its trigger for switch 44 is not where the wire ramp has the switch. The light with index 65 is a helper of the table; PinMAME has no such lamp.
 
-- `output_semantics`: public 29-32 are distinct emulator-published mux states whose runtime activity, physical quantity, and circuit identity are untraced.
-- `mechanism_behavior`: hardware-triggered special-coil timing is not exposed, and SP1/SP2 assignment conflicts.
-- `polarity`: no bench capture maps the synthetic power/hold states 45-48 onto the flipper windings. The controller-facing level of switches 15/16 is settled: `core_updateSw` copies the cabinet-button bits at 82/84 into them.
-- `spatial_placement`: lamp coordinates are table candidates, flash groups lack socket surveys, and the conflicted outputs have no selected position.
-- `unresolved_conflicts`: three source disagreements remain recorded in the definition and spatial report. Two further records, the flipper end-of-stroke naming pair, are kept as ignored and do not block.
+## Placements
 
-## Recreation boundary
-
-Recreate only the explicitly mapped addresses and topologies. Do not invent activity, physical quantities, or feature names for public mux states 29-32. Also do not treat presentation helpers as extra hardware, convert the fixed target banks into drop targets, or infer physical switch/coil polarity from controller-normalized public state.
+All placements are `validated`. Those on the board come from photographs of bare boards and undersides; those above and below the board and on the back panel from photographs of assembled machines through cameras. The spatial report has the measure of each. Flash lamps and matrix lamps that stand below one insert share its place.

@@ -1,8 +1,10 @@
-# Time Machine switch matrix transcription
+# Time Machine switch matrix, switch list and switch wiring
 
-Source: PDF pages 26-27, printed pages 22-23. Render-decided from retained Archive.org PDF pages; OCR was locator-only.
+Source: the English manual of 64 pages from IPDB (SHA-256 `93b6594b…`, recorded with the manual's source). Read from renders of the pages. A PDF page is the printed page plus 6. Switch chart on PDF page 28 (printed 22), list and location drawing on 29 (23), switch wiring on 40 (34).
 
-The matrix is transcribed column-major. Printed labels and `Not Used` cells are preserved.
+## Switch chart (PDF page 28)
+
+A column of the table is a drive, a row a return. Labels and `Not Used` cells are as printed.
 
 | Row / return | GRN-BRN | GRN-RED | GRN-ORN | GRN-YEL | GRN-BLK | GRN-BLU | GRN-VIO | GRN-GRY |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,9 +17,7 @@ The matrix is transcribed column-major. Printed labels and `Not Used` cells are 
 | WHT-VIO | 7 Slam Tilt | 15 Left EOS | 23 Not Used | 31 Left Rollover | 39 Not Used | 47 Center Pop Bumper | 55 Not Used | 63 Not Used |
 | WHT-GRY | 8 Not Used | 16 Right EOS | 24 Not Used | 32 Right Rollover | 40 Not Used | 48 Right Pop Bumper | 56 Not Used | 64 Not Used |
 
-## Printed description-list details
-
-The adjacent list prints these more specific descriptions:
+## Switch list (PDF page 29)
 
 - 1: Plumb Tilt — `500-5023-00`
 - 2: Not Used
@@ -28,13 +28,13 @@ The adjacent list prints these more specific descriptions:
 - 7: Slam Tilt — `180-5022-00`
 - 8: Not Used
 - 9: Not Used
-- 10: Outhole — `180-5011-00`
+- 10: Out Hole — `180-5011-00`
 - 11: Trough #1 — `180-5009-00`
 - 12: Trough #2 — `180-5009-00`
 - 13: Trough #3 — `180-5010-00`
 - 14: Shooter Lane — `500-5143-00`
-- 15: Left Flip. Instant Info.; Left EOS — `180-5018-00`
-- 16: Right Flip. Instant Info.; Right EOS — `180-5018-00`
+- 15: Left Flip. Instant Info. — `180-5026-00`; Left EOS — `180-5018-00`
+- 16: Right Flip. Instant Info. — `180-5026-00`; Right EOS — `180-5018-00`
 - 17: Left Outlane — `500-5144-00`
 - 18: Left Return Lane — `180-5003-00`
 - 19: Right Outlane — `500-5142-00`
@@ -70,16 +70,23 @@ The adjacent list prints these more specific descriptions:
 - 49: Right 3 Bank Top — `515-5161-02`
 - 50: Right 3 Bank Center — `515-5124-06`
 - 51: Right 3 Bank Bottom — `515-5162-05`
-- 52: Not Used
-- 53: Not Used
-- 54: Not Used
-- 55: Not Used
-- 56: Not Used
-- 57: Not Used
-- 58: Not Used
-- 59: Not Used
-- 60: Not Used
-- 61: Not Used
-- 62: Not Used
-- 63: Not Used
-- 64: Not Used
+- 52: Not Used Thru 64
+
+The list marks 1, 4, 5, 6 and 7 with a star: `*INDICATES CABINET SWITCHES.`
+
+The location drawing has 10, 11, 12 and 13 in front of the board from left to right, with 10 at the front edge below the middle, 11 and 12 to its right and 13 at the shooter lane. 36, 37 and 38 stand at the left edge, 36 in front. 44 stands on the dashed wire ramp below the board, between the drain of the centre ramp and the Super VUK, 45.
+
+## Switch wiring (PDF page 40)
+
+| Drive | Transistor | CPU connector | Wire | Return | CPU connector | Wire |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Q55 | CN8-1 (cabinet page) | GRN-BRN | 1 | CN10-9 | WHT-BRN |
+| 2 | Q54 | CN8-2 | GRN-RED | 2 | CN10-8 | WHT-RED |
+| 3 | Q53 | CN8-3 | GRN-ORG | 3 | CN10-7 | WHT-ORN |
+| 4 | Q52 | CN8-4 | GRN-YEL | 4 | CN10-6 | WHT-YEL |
+| 5 | Q51 | CN8-5 | GRN-BLK | 5 | CN10-5 | WHT-GRN |
+| 6 | Q50 | CN8-7 | GRN-BLU | 6 | CN10-3 | WHT-BLU |
+| 7 | Q49 | CN8-8 | GRN-VIO | 7 | CN10-2 | WHT-VIO |
+| 8 | Q48 | CN8-9 | GRN-GRY | 8 | CN10-1 | WHT-GRY |
+
+Every switch from 9 to 64 is drawn as an open contact with a diode, also the ones that the list calls Not Used. The cabinet page (excerpt cabinet-and-power) numbers the pins of CN10 the other way round; wires and functions agree.
