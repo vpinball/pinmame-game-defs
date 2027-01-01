@@ -1,755 +1,282 @@
-"""Gates for the Data East Batman (1991) definition.
+"""Batman (Data East 1991): identity, addresses, mechanisms, places and evidence.
 
-These lock down the facts that were expensive to establish and cheap to lose: the column-major
-address arithmetic, the two addresses PinMAME owns outright, the Left/Right relay pairing, and
-the boundary between what the retained recreation measured and what it did not.
+The fixtures are typed from the manual's pages and kept apart from the curator.
 """
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
+import math
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from pinmame_game_defs.jsonio import load_json  # noqa: E402
+import build_external_evidence_manifest as manifest_tool  # noqa: E402
+import batman_1991_spatial as spatial  # noqa: E402
+import build_batman_1991_runtime_evidence as runtime  # noqa: E402
+import curate_batman as curator  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines/partial/data-east/batman-1991.json"
-SEED_PATH = ROOT / "tools/seeds/data-east/batman-1991.json"
-SPATIAL_REPORT_PATH = ROOT / "reports/spatial/data-east/batman-1991.json"
-KNOWLEDGE_PATH = ROOT / "knowledge/data-east/batman-1991.md"
-CATALOG_PATH = ROOT / "catalog/pinmame.json"
+from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
+from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
+MACHINE_ID = "data-east.batman.1991"
+SLUG = "batman-1991"
+DEFINITION = ROOT / f"machines/author-ready/data-east/{SLUG}.json"
+SEED = ROOT / f"tools/seeds/data-east/{SLUG}.json"
+REPORT = ROOT / f"reports/spatial/data-east/{SLUG}.json"
+KNOWLEDGE = ROOT / f"knowledge/data-east/{SLUG}.md"
+EXCERPTS = ROOT / "evidence/excerpts" / MACHINE_ID
+VPX_ROOT = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
+REVIEW_ROOT = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
 
-# An independently maintained fixture, keyed by address, transcribed from the printed Switch
-# Matrix Chart on manual page 24. This is deliberately NOT read from the curator or its embedded
-# transcription: a test that checks the generator against its own output only proves the generator
-# is self-consistent. Every address the manual prints NOT USED is listed here explicitly, so a
-# definition that quietly promoted one to `used` and gave it an invented coordinate fails.
-MANUAL_SWITCHES = {
-    1: "Plumb Tilt", 2: None, 3: "Credit Button", 4: "Right Coin", 5: "Center Coin",
-    6: "Left Coin", 7: "Slam Tilt", 8: None,
-    9: None, 10: "Outhole", 11: "Trough #1 Left", 12: "Trough #2 Center", 13: "Trough #3 Right",
-    14: "Shooter Lane", 15: "Left EOS", 16: "Right EOS",
-    17: "Left Top Lane", 18: "Center Top Lane", 19: "Right Top Lane", 20: None,
-    21: "Left Return", 22: "Right Return", 23: "Left Outlane", 24: "Right Outlane",
-    25: None, 26: None, 27: None, 28: "Ramp Entrance", 29: "Ramp Exit", 30: None, 31: None, 32: None,
-    33: "Left 3 Bank Top", 34: "Left 3 Bank Middle", 35: "Left 3 Bank Bottom",
-    36: "Joker Left Eye", 37: "Joker Right Eye", 38: "Joker Mouth", 39: "Left VUK", 40: None,
-    41: "Right 3 Bank Top", 42: "Right 3 Bank Middle", 43: "Right 3 Bank Bottom",
-    44: None, 45: None, 46: None, 47: "Left Slingshot", 48: "Right Slingshot",
-    49: "Bat Bar Standup", 50: "Museum Motor Up", 51: "Museum Motor Down",
-    52: "Right VUK Top", 53: "Right VUK Bottom", 54: "Left Turbo Bumper",
-    55: "Center Turbo Bumper", 56: "Right Turbo Bumper",
-    57: None, 58: None, 59: None, 60: None, 61: None, 62: None, 63: None, 64: None,
+UNUSED_SWITCHES = {2, 8, 9, 20, 25, 26, 27, 30, 31, 32, 40, 44, 45, 46, *range(57, 65)}
+SWITCHES = {
+    1: "Plumb Tilt", 3: "Credit Button", 4: "Right Coin", 7: "Slam Tilt", 10: "Outhole", 13: "Trough #3 Right", 14: "Shooter Lane", 17: "Left Top Lane", 19: "Right Top Lane", 21: "Left Return", 24: "Right Outlane", 28: "Ramp Entrance", 29: "Ramp Exit",
+    33: "Left 3 Bank Top", 36: "Joker Left Eye", 38: "Joker Mouth", 39: "Left VUK", 43: "Right 3 Bank Bottom", 47: "Left Slingshot", 48: "Right Slingshot", 49: "Bat Bar Standup", 50: "Museum Motor Up", 51: "Museum Motor Down", 54: "Left Turbo Bumper", 55: "Center Turbo Bumper", 56: "Right Turbo Bumper",
 }
-# The printed Special Coil Wiring Diagram, page 29: the left half of these two drives reads
-# "NO COIL AT THIS LOCATION (NOT USED)" while their right halves still drive flash lamps.
-MANUAL_UNFITTED_LEFT_DRIVES = {5, 7}
-
-
-# The right-side bulb composition, transcribed from the printed Special Coil Wiring Diagram on
-# manual page 29 and maintained here separately from the curator. PinMAME types the whole 25-32
-# block uniformly as No. 89; the machine does not, and four of these eight carry No. 906 bulbs.
-MANUAL_RIGHT_SIDE_BULBS = {
-    1: "(4) No. 89", 2: "(3) No. 906 + No. 89", 3: "(2) No. 89 + (2) No. 906",
-    4: "(2) No. 906 + (2) No. 89", 5: "(4) No. 89", 6: "(4) No. 89",
-    7: "(4) No. 89", 8: "(2) No. 89 + (2) No. 906",
+LAMPS = {1: "1 Million", 8: "Spot Fast Money", 9: "Bottom 2X", 15: "Batman's Head", 17: "Left Toplane", 25: "Backpanel Left", 32: "3 Million", 38: "Joker Insert", 48: "Right 3 Bank Done", 49: "Ramp Diverter", 54: "Cab.-Start Button", 56: "Jackpot Lit", 57: "BATMAN, Letter 1 (B)", 62: "BATMAN, Letter 6 (N)"}
+# Column wire, pin and transistor of a switch column; row wire and pin of a switch row.
+SWITCH_COLUMNS = ["GRN-BRN CN8-1 Q55", "GRN-RED CN8-2 Q54", "GRN-ORN CN8-3 Q53", "GRN-YEL CN8-4 Q52", "GRN-BLK CN8-5 Q51", "GRN-BLU CN8-7 Q50", "GRN-VIO CN8-8 Q49", "GRN-GRY CN8-9 Q48"]
+SWITCH_ROWS = ["WHT-BRN CN10-9", "WHT-RED CN10-8", "WHT-ORN CN10-7", "WHT-YEL CN10-6", "WHT-GRN CN10-5", "WHT-BLU CN10-3", "WHT-VIO CN10-2", "WHT-GRY CN10-1"]
+LAMP_COLUMNS = ["YEL-BRN CN7-1 Q71", "YEL-RED CN7-2 Q70", "YEL-ORN CN7-3 Q69", "YEL-BLK CN7-4 Q68", "YEL-GRN CN7-6 Q67", "YEL-BLU CN7-7 Q66", "YEL-VIO CN7-8 Q65", "YEL-GRY CN7-9 Q64"]
+LAMP_ROWS = ["RED-BRN CN6-1 Q72", "RED-BLK CN6-2 Q73", "RED-ORN CN6-3 Q74", "RED-YEL CN6-5 Q75", "RED-GRN CN6-6 Q76", "RED-BLU CN6-7 Q77", "RED-VIO CN6-8 Q78", "RED-GRY CN6-9 Q79"]
+COILS = {
+    1: ("Outhole", "OUTHOLE", "VIO-BRN"), 2: ("Trough Eject", "SHOOTER EJECT", "VIO-RED"), 3: ("Left VUK", "LEFT VUK", "VIO-ORN"), 4: ("Ball Launch", "BALL LAUNCHER", "VIO-YEL"), 6: ("Museum VUK", "MUSEUM VUK", "VIO-BLU"), 8: ("Knocker", "KNOCKER", "VIO-GRY"), 16: ("Bat Bar Motor Relay", "RELAY: FOR BAR MOTOR", "BRN-GRY"),
+    17: ("Left Turbo Bumper", "LEFT BUMPER", "BLU-BRN"), 18: ("Center Turbo Bumper", "CENTER BUMPER", "BLU-RED"), 19: ("Right Turbo Bumper", "RIGHT BUMPER", "BLU-ORN"), 20: ("Left Slingshot", "LEFT SLING", "BLU-YEL"), 21: ("Right Slingshot", "RIGHT SLING", "BLU-GRN"), 22: ("Ramp Diverter", "RAMP DIVERTER", "BLU-BLK"),
 }
-
-# Lamp labels for the addresses whose identity a fabricated coordinate would have to survive.
-# Sampled across all eight printed columns rather than exhaustively, because the point is to be an
-# independent check on the generator, not a second copy of it. A review demonstrated that an
-# invented lamp.matrix-1 coordinate passed the whole suite while only switches had a fixture.
-MANUAL_LAMPS = {
-    1: "1 Million", 8: "Spot Fast Money", 9: "Bottom 2X", 15: "Batman's Head",
-    16: "Batman's Chest", 17: "Left Toplane", 24: "Right Outlane", 25: "Backpanel Left",
-    32: "3 Million", 33: "Left 3 Bank Top", 40: "Left 3 Bank Done", 41: "Right 3 Bank Top",
-    48: "Right 3 Bank Done", 49: "Ramp Diverter", 54: "Cab.-Start Button",
-    56: "Jackpot Lit", 57: "BATMAN (B)", 62: "BATMAN (N)", 63: "Lockball #1", 64: "Lockball #2",
-}
-# Backpanel lamps and the start-button lamp are outside playfield coordinate space.
-MANUAL_CABINET_LAMPS = {25, 26, 27, 28, 29, 54}
+SPECIAL = {17: ("SP4", "Q11", "CN19-7"), 18: ("SP2", "Q9", "CN19-4"), 19: ("SP1", "Q8", "CN19-3"), 20: ("SP3", "Q10", "CN19-6"), 21: ("SP5", "Q12", "CN19-8"), 22: ("SP6", "Q13", "CN19-9")}
+FLASH_WIRES = {9: "BRN-BLK", 12: "BRN-YEL", 13: "BRN-GRN", 14: "BRN-BLU", **{25 + i: f"BLK-{wire}" for i, wire in enumerate(("BRN", "RED", "ORN", "YEL", "GRN", "BLU", "VIO", "GRY"))}}
+# Bulbs behind the backglass, by the PPB board of the backbox wiring diagram.
+INSERT_BULBS = {9: 2, 12: 3, 13: 2, 14: 3, 25: 1, 26: 1, 27: 2, 28: 2, 29: 0, 30: 1, 31: 1, 32: 2}
+# The CPU ROM at C5 and the display ROM of each set; a set's note names the ones that the parent does not have.
+SET_ROMS = {"btmn_101": ("batcpub5.101", "batcpuc5.101"), "btmn_106": ("b5_a106.128", "c5_a106.256"), "btmn_f13": ("batccpuf.103", "bat_dspf.103"), "btmn_g13": ("batccpug.103", "bat_dspg.104"), "btmn_103": ("batcpub5.103", "batcpuc5.103", "batdsp.102")}
 
 
-def bindings(definition: dict, collection: str, group: str) -> dict[int, dict]:
-    return {int(d["binding"]["device"]): d for d in definition[collection]
-            if d["binding"]["group"] == group}
-
-
-class BatmanDefinitionTests(unittest.TestCase):
+class Batman1991Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.definition = load_json(DEFINITION_PATH)
-        cls.switches = bindings(cls.definition, "inputs", "pinmame.input.switch")
-        cls.solenoids = bindings(cls.definition, "outputs", "pinmame.output.solenoid")
-        cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
+        cls.definition = load_json(DEFINITION)
+        cls.devices = {(row["binding"]["group"].rsplit(".", 1)[1], row["binding"]["device"]): row for row in cls.definition["inputs"] + cls.definition["outputs"]}
 
-    def test_machine_identity(self) -> None:
+    def group(self, name: str) -> dict[int, dict]:
+        return {number: row for (group, number), row in self.devices.items() if group == name}
+
+    def names(self, group: str, number: int, namespace: str) -> list[str]:
+        return [row["value"] for row in self.devices[group, number]["aliases"] if row["namespace"] == namespace]
+
+    def test_identity_drivers_and_coverage(self) -> None:
+        self.assertEqual([], validate_machine(self.definition, ROOT))
         machine = self.definition["machine"]
-        self.assertEqual("data-east.batman.1991", machine["id"])
-        self.assertEqual("Data East", machine["manufacturer"])
-        self.assertEqual(1991, machine["year"])
-        self.assertEqual(195, machine["ipdb_id"])
-        self.assertNotIn("model_number", machine)
-        ipdb = next(source for source in self.definition["sources"] if source["id"] == "ipdb.machine.195")
-        self.assertEqual("https://www.ipdb.org/machine.cgi?id=195", ipdb["uri"])
-        self.assertEqual(2, self.definition["schema_version"])
+        self.assertEqual((MACHINE_ID, 1991, 195, "GrOpb-MQ7w1"), tuple(machine[key] for key in ("id", "year", "ipdb_id", "opdb_id")))
+        drivers = {row["id"]: row for row in self.definition["drivers"]}
+        self.assertEqual(set(SET_ROMS), set(drivers))
+        self.assertEqual({None, "btmn_103"}, {row.get("clone_of") for row in drivers.values()})
+        for name, files in SET_ROMS.items():
+            self.assertEqual([], [file for file in files if file not in drivers[name]["variant_notes"]], name)
+        self.assertEqual({"identical"}, {row["physical_compatibility"] for row in drivers.values()})
+        self.assertEqual(("author_ready", []), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
+        self.assertEqual([], self.definition["conflicts"])
+        [display] = self.definition["displays"]
+        self.assertEqual(("dmd", 128, 16), (display["kind"], display["width"], display["height"]))
+        self.assertFalse((ROOT / f"machines/partial/data-east/{SLUG}.json").exists())
 
-    def test_catalog_retains_the_pinned_pinmame_baseline(self) -> None:
-        self.assertEqual(
-            {
-				"library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
-                "library_version": "3.7.0",
-				"pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
-            },
-            load_json(CATALOG_PATH)["source"],
-        )
+    def test_batman_forever_is_another_machine(self) -> None:
+        owners = {row["id"]: row["machine_id"] for row in load_json(ROOT / "catalog/pinmame.json")["drivers"]}
+        self.assertEqual({MACHINE_ID}, {owners[name] for name in SET_ROMS})
+        self.assertEqual("sega.batman-forever.1995", owners["batmanf"])
 
-    def test_batman_forever_is_not_grouped_into_this_machine(self) -> None:
-        """`batmanf` is Batman Forever, Sega 1995, GEN_DEDMD64 - a different physical machine.
+    def test_every_address_has_a_disposition(self) -> None:
+        switches, lamps, solenoids = self.group("switch"), self.group("lamp"), self.group("solenoid")
+        self.assertEqual({-7, -6, *range(1, 65), *range(81, 89)}, set(switches))
+        self.assertEqual(UNUSED_SWITCHES | {81, 83, 85, 86, 87, 88}, {n for n, row in switches.items() if row["availability"] == "unused"})
+        self.assertEqual(set(range(1, 65)), set(lamps))
+        self.assertEqual(set(), {n for n, row in lamps.items() if row["availability"] == "unused"})
+        self.assertEqual(set(range(1, 51)), set(solenoids))
+        self.assertEqual({5, 7, 15, 24, *range(33, 45), 49, 50}, {n for n, row in solenoids.items() if row["availability"] == "unused"})
+        self.assertEqual([0], list(self.group("dip")))
 
-        It shares a PinMAME name prefix and lives in the same game-table file, which is exactly
-        why this is asserted rather than assumed.
-        """
-        driver_ids = {driver["id"] for driver in self.definition["drivers"]}
-        self.assertEqual({"btmn_101", "btmn_103", "btmn_106", "btmn_f13", "btmn_g13"}, driver_ids)
-        for driver_id in driver_ids:
-            self.assertFalse(driver_id.startswith("batmanf"), driver_id)
+    def test_switches(self) -> None:
+        for number, label in SWITCHES.items():
+            self.assertEqual(label, self.devices["switch", number]["label"], number)
+        for number, row in self.group("switch").items():
+            self.assertEqual(None if row["availability"] == "unused" else number == -6, row.get("normally_closed"), number)
+        self.assertEqual({11, 12, 13}, {n for n, row in self.group("switch").items() if row.get("initial_active")})
+        for number, button in ((15, 84), (16, 82)):
+            self.assertIn(f"Write {button}, never this address", self.devices["switch", number]["physical"]["notes"])
 
-    def test_matrices_are_column_major_and_full_width(self) -> None:
-        """address = (column - 1) * 8 + row, for both matrices.
+    def test_matrix_wiring_and_the_roms_own_wire_codes(self) -> None:
+        for number in range(1, 65):
+            column, row = divmod(number - 1, 8)
+            wiring = self.devices["switch", number]["wiring"]
+            self.assertEqual(SWITCH_COLUMNS[column], f"{wiring['drive_wire']} {wiring['drive_connection']} {wiring['driver_transistor']}", number)
+            self.assertEqual(SWITCH_ROWS[row], f"{wiring['return_wire']} {wiring['return_connection']}", number)
+            self.assertEqual([f"{wiring['drive_wire']} {wiring['return_wire']}"], self.names("switch", number, "rom.diagnostic.wires"), number)
+            wiring = self.devices["lamp", number]["wiring"]
+            drive, back = wiring["driver_transistor"].split(" / ")
+            self.assertEqual((LAMP_COLUMNS[column], LAMP_ROWS[row]), (f"{wiring['drive_wire']} {wiring['drive_connection']} {drive}", f"{wiring['return_wire']} {wiring['return_connection']} {back}"), number)
+            self.assertEqual([f"{wiring['drive_wire']} {wiring['return_wire']}"], self.names("lamp", number, "rom.diagnostic.wires"), number)
 
-        Data East inherits PinMAME's sequential conversion (`core_m2swSeq(col,row) = col*8+row-7`)
-        because s11.c installs no MDRV_SWITCH_CONV of its own. This is emphatically not the
-        col*10+row that WPC games use, and both printed charts confirm it cell by cell.
-        """
-        # The two negative addresses are coin-door diagnostic buttons in switch column 0, not
-        # matrix positions; everything from 1 to 64 is the matrix itself.
-        # 81-88 are PinMAME's flipper column (CORE_FLIPPERSWCOL), not matrix positions either.
-        self.assertEqual(set(range(1, 65)) | {-7, -6} | set(range(81, 89)), set(self.switches))
-        self.assertEqual(set(range(1, 65)), set(self.lamps))
-        for address in range(1, 65):
-            column, row = (address - 1) // 8 + 1, (address - 1) % 8 + 1
-            for device in (self.switches[address], self.lamps[address]):
-                notes = device["physical"]["notes"]
-                self.assertIn(f"column {column}, row {row}", notes, f"address {address}")
+    def test_coils_follow_the_rom_and_the_wiring_diagram(self) -> None:
+        for number, (label, name, wire) in COILS.items():
+            row = self.devices["solenoid", number]
+            self.assertEqual((label, "motor" if number == 16 else "coil"), (row["label"], row["kind"]), number)
+            self.assertEqual([name], self.names("solenoid", number, "rom.diagnostic.name"), number)
+            self.assertEqual(wire, row["wiring"].get("drive_wire", row["wiring"]["control_wire"]), number)
+            self.assertEqual([wire.replace("ORN", "ORG") if number < 9 else wire], [code.split()[1] for code in self.names("solenoid", number, "rom.diagnostic.wires")], number)
+        for number, (drive, transistor, connector) in SPECIAL.items():
+            self.assertEqual([drive], self.names("solenoid", number, "manual.address"), number)
+            self.assertEqual((transistor, f"CPU {connector}"), tuple(self.devices["solenoid", number]["wiring"][key] for key in ("driver_transistor", "control_connection")), number)
+        self.assertEqual(("relay", "gi", "control_signal"), tuple(self.devices["solenoid", n]["kind"] for n in (10, 11, 23)))
 
-    def test_data_east_publishes_only_two_diagnostic_buttons(self) -> None:
-        """s11.h defines DE_SWADVANCE -7 and DE_SWUPDN -6 and stops.
+    def test_flash_lamps_are_on_side_b(self) -> None:
+        for number, wire in FLASH_WIRES.items():
+            row = self.devices["solenoid", number]
+            self.assertEqual(("flasher", 4), (row["kind"], row["physical"]["quantity"]), number)
+            self.assertEqual(wire, row["wiring"].get("drive_wire", row["wiring"]["control_wire"]), number)
+            self.assertEqual(["ORG " + wire.replace("ORN", "ORG")], self.names("solenoid", number, "rom.diagnostic.wires"), number)
+            self.assertIn(f"{INSERT_BULBS[number]} insert" if INSERT_BULBS[number] else "4 playfield", row["physical"]["notes"], number)
+            playfield = len(row["spatial"]["placements"])
+            self.assertEqual({25: 2, 27: 1, 28: 1, 32: 1}.get(number, 4 - INSERT_BULBS[number]), playfield, number)
+        gated = {(row["source"], row["destination"]) for row in self.definition["relationships"] if row["kind"] == "relay_gated"}
+        self.assertEqual({(self.devices["solenoid", 10]["id"], self.devices["solenoid", n]["id"]) for n in FLASH_WIRES}, gated)
 
-        The -5 and -4 addresses beside them are S11_SWCPUDIAG and S11_SWSOUNDDIAG, which belong
-        to Williams System 11 and not to Data East. Batman runs on the shared System 11 core
-        source, which is exactly why the difference is worth a gate rather than an assumption.
-        """
-        negatives = {a for a in self.switches if a < 1}
-        self.assertEqual({-7, -6}, negatives)
-        for address in negatives:
-            self.assertEqual("cabinet_or_service", self.switches[address]["spatial"]["reason"])
+    def test_lamps(self) -> None:
+        for number, label in LAMPS.items():
+            self.assertEqual(label, self.devices["lamp", number]["label"], number)
+        self.assertEqual(set(range(50, 55)), {n for n, row in self.group("lamp").items() if row["spatial"].get("reason") == "cabinet_or_service"})
+        self.assertEqual({38: 2, 50: 2}, {n: row["physical"]["quantity"] for n, row in self.group("lamp").items() if row["physical"].get("quantity", 1) != 1})
 
-    def test_general_illumination_uses_the_gi_output_kind(self) -> None:
-        """This platform has no GI channel, so a GI device is an ordinary solenoid address typed
-        `gi` - the convention the System 11 profile states and the Whirlwind record follows."""
-        self.assertEqual("gi", self.solenoids[11]["kind"])
+    def test_mechanisms_name_the_coils_that_the_rom_fires(self) -> None:
+        rows = {row["id"].removeprefix("mechanism."): row for row in self.definition["mechanisms"]}
+        for name, coils, switches in (("ball-trough", (1, 2), (10, 11, 12, 13)), ("turbo-boost-kicker", (4,), (14,)), ("museum", (6,), (52, 53)), ("bar-motor", (16,), (49, 50, 51)), ("ramp-diverter", (22,), (29,)), ("joker-face", (), (36, 37, 38)), ("left-vuk", (3,), (39,)), ("turbo-bumpers", (17, 18, 19), (54, 55, 56)), ("slingshots", (20, 21), (47, 48))):
+            self.assertEqual([self.devices["solenoid", n]["id"] for n in coils], rows[name]["actuators"], name)
+            self.assertEqual([self.devices["switch", n]["id"] for n in switches], rows[name]["sensors"], name)
+        with self.assertRaisesRegex(ValueError, "does not show"):
+            curator._kicks("first ball is served", 4)
 
-    def test_synthetic_flipper_addresses_are_virtual_and_unused(self) -> None:
-        """45-48 have no driver-board output behind them on this platform: real hardware fires
-        the coils straight from the cabinet button. The coil itself is real and its part number
-        and wiring are recorded, but the ADDRESS is synthetic."""
-        for address in (45, 46, 47, 48):
-            self.assertEqual("virtual", self.solenoids[address]["kind"], address)
-            self.assertEqual("used", self.solenoids[address]["availability"], address)
-            self.assertIn("Synthetic", self.solenoids[address]["label"], address)
+    def test_runtime_evidence(self) -> None:
+        names, played = curator.readings("btmn_103")
+        self.assertEqual((64, 64), (len(names["switch"]), len(names["lamp"])))
+        for driver in ("btmn_101", "btmn_106"):
+            self.assertEqual((names, played), curator.readings(driver), driver)
+        self.assertEqual(({"switch": {}, "lamp": {}, "coil": {}}, played), curator.readings("btmn_g13"))
+        for step, coils in (("left turbo bumper, switch 54", [17]), ("center turbo bumper, switch 55", [18]), ("right turbo bumper, switch 56", [19]), ("left slingshot, switch 47", [20]), ("right slingshot, switch 48", [21]), ("the museum kicker kicks its ball up", [6, 16])):
+            self.assertEqual(coils, played[step], step)
+        self.assertEqual([("RIGHT VUK BOTTOM", "GRN-VIO WHT-YEL"), ("RIGHT VUK TOP", "GRN-VIO WHT-GRN")], [(name, code.rsplit(" ", 1)[0]) for name, code in (names["switch"][52], names["switch"][53])])
+        for source in self.definition["sources"]:
+            if source["kind"] == "runtime_scenario":
+                self.assertEqual(curator.sha(ROOT / source["uri"].removeprefix("internal:")), source["sha256"])
 
-    def test_lamp_labels_match_the_printed_chart(self) -> None:
-        """An independent check on lamp identity, not a second copy of the generator.
+    def test_excerpts(self) -> None:
+        recorded = [row for source in self.definition["sources"] for row in source.get("excerpts", [])]
+        self.assertEqual(sorted(path.name for path in EXCERPTS.iterdir()), sorted(Path(row[key]).name for row in recorded for key in ("path", "image") if key in row))
+        for row in recorded:
+            self.assertEqual(curator.sha(ROOT / row["path"]), row["sha256"], row["id"])
 
-        A review showed that an invented `lamp.matrix-1` coordinate passed the entire suite,
-        because only switches had a manual-derived fixture. Labels are what a fabricated or
-        misbound lamp cannot fake without also contradicting the printed chart.
-        """
-        for address, expected in MANUAL_LAMPS.items():
-            self.assertEqual(expected, self.lamps[address]["label"], address)
+    def test_the_targets_of_the_right_bank_agree_with_the_table(self) -> None:
+        [place] = self.devices["switch", 43]["spatial"]["placements"]
+        self.assertEqual(("Wall.Sw43", 0.014), spatial.table_target(spatial.camera_seed(ROOT), "target-43", place))
 
-    def test_the_cabinet_lamp_is_not_placed_on_the_playfield(self) -> None:
-        for address in MANUAL_CABINET_LAMPS:
-            spatial = self.lamps[address]["spatial"]
-            self.assertEqual("not_applicable", spatial["status"], address)
-            self.assertEqual("cabinet_or_service", spatial["reason"], address)
-        for address, lamp in self.lamps.items():
-            if address in MANUAL_CABINET_LAMPS:
-                continue
-            self.assertNotEqual("cabinet_or_service", (lamp.get("spatial") or {}).get("reason"), address)
+    def test_every_machine_shows_the_domes_at_one_place_along_the_panel(self) -> None:
+        found = spatial.panel_machines(ROOT)
+        self.assertEqual([f"dome-{n}" for n in range(25, 30)], sorted(found))
+        for dome, item in found.items():
+            self.assertGreaterEqual(len(item["machines"]), 6, dome)
+            self.assertEqual([5] if dome != "dome-29" else [4], [row["photos"] for row in item["machines"].values() if row["photos"] > 1], dome)
+            self.assertLessEqual(item["apart"], 0.02, dome)
 
-    def test_right_side_bulb_composition_matches_the_printed_diagram(self) -> None:
-        """PinMAME types 25-32 uniformly as No. 89; the machine does not.
+    def test_places(self) -> None:
+        placed = {key: row["spatial"]["placements"] for key, row in self.devices.items() if row["spatial"].get("placements")}
+        self.assertEqual({"validated"}, {row["provenance"]["status"] for rows in placed.values() for row in rows})
+        self.assertEqual({("solenoid", 11): 24, ("solenoid", 29): 4, **{("solenoid", n): 3 for n in (26, 30, 31)}, **{("solenoid", n): 2 for n in (9, 13, 25)}, ("lamp", 38): 2, ("switch", 47): 2, ("switch", 48): 2}, {key: len(rows) for key, rows in placed.items() if len(rows) != 1})
+        at = {key: (rows[0]["x"], rows[0]["y"]) for key, rows in placed.items()}
+        for left, right in ((11, 12), (12, 13), (17, 18), (18, 19), (23, 21), (22, 24), (54, 55), (55, 56), (36, 37), (51, 50), (47, 48), (33, 41)):
+            self.assertLess(at["switch", left][0], at["switch", right][0], (left, right))
+        for rear, front in ((54, 55), (56, 55), (33, 34), (34, 35), (41, 42), (42, 43), (36, 39), (29, 22)):
+            self.assertLess(at["switch", rear][1], at["switch", front][1], (rear, front))
+        # BAT stands behind MAN.
+        for word in ((57, 58, 59), (60, 61, 62)):
+            self.assertEqual(list(word), sorted(word, key=lambda n: at["lamp", n][0]))
+        self.assertTrue(all(at["lamp", n][1] < at["lamp", n + 3][1] for n in (57, 58, 59)))
+        self.assertEqual([25, 26, 27], sorted((25, 26, 27), key=lambda n: at["lamp", n][0]))
+        for switch, coil in ((39, 3), (52, 6), (53, 6), (49, 16), (54, 17), (55, 18), (56, 19), (10, 1), (13, 2)):
+            self.assertEqual(at["switch", switch], at["solenoid", coil], switch)
+        for lamp, coil, index in ((15, 25, 0), (16, 25, 1), (20, 26, 0), (40, 27, 0), (48, 28, 0), (32, 9, 0), (47, 12, 0), (56, 14, 0), (55, 32, 0)):
+            self.assertEqual(at["lamp", lamp], tuple(placed["solenoid", coil][index][axis] for axis in "xy"), lamp)
+        with self.assertRaises((RuntimeError, ValueError)):
+            spatial.apply(copy.deepcopy(self.definition), ROOT)
 
-        An earlier draft said the printed diagram showed No. 89 "on every one of the eight
-        drives" in the same sentence that listed No. 906 bulbs for that drive - a claim its own
-        committed excerpt contradicted.
-        """
-        for drive, bulbs in MANUAL_RIGHT_SIDE_BULBS.items():
-            notes = self.solenoids[drive + 24]["physical"]["notes"]
-            self.assertIn(bulbs, notes, drive)
-            self.assertNotIn("every one of the eight drives", notes, drive)
-
-    def test_every_lamp_address_is_populated(self) -> None:
-        """Unusual, and worth a gate: the printed lamp matrix has no 'Not Used' cell at all."""
-        self.assertEqual(64, len(self.lamps))
-        for address, lamp in self.lamps.items():
-            self.assertEqual("used", lamp["availability"], address)
-            self.assertNotEqual("Not Used", lamp["label"], address)
-
-    def test_no_lamp_address_above_the_hardware_ceiling(self) -> None:
-        """`nLamps` is 64 on this hardware. The superseded legacy record listed 109 and 111-132,
-        and the retained script binds 71 Lampz slots; both are recreation-side fictions."""
-        self.assertEqual(64, max(self.lamps))
-
-    def test_pinmame_owns_switches_15_and_16(self) -> None:
-        """The manual prints them as flipper EOS; PinMAME publishes button state there instead.
-
-        core.c:1740-1741 writes the flipper button bits into the addresses named by
-        FLIP_SWNO(15,16), and because this game declares no FLIP_SOL the EOS simulation never
-        runs. A consumer that drives these addresses will be overwritten every frame, so the
-        record has to say so.
-        """
-        for address in (15, 16):
-            notes = self.switches[address]["physical"]["notes"]
-            self.assertIn("must NOT drive this address", notes, address)
-            self.assertIn("FLIP_SWNO(15,16)", notes, address)
-            self.assertIn(f"public {84 if address == 15 else 82}", notes, address)
-            self.assertEqual("not_applicable", self.switches[address]["spatial"]["status"])
-
-    def test_the_flipper_column_is_where_a_consumer_drives_the_buttons(self) -> None:
-        """core_updateSw copies 84 into 15 and 82 into 16 on every update; the rest are unused."""
-        self.assertEqual({82, 84}, {a for a in range(81, 89) if self.switches[a]["availability"] == "used"})
-        copies = {(r["source"], r["destination"]) for r in self.definition["relationships"] if r["source"].startswith("switch.flipper-column-")}
-        self.assertEqual({("switch.flipper-column-82", "switch.matrix-16"), ("switch.flipper-column-84", "switch.matrix-15")}, copies)
-        # DE.VBS names the staged upper keys 86/88 (not S11.VBS's 81/83).
-        for address in (86, 88):
-            self.assertIn("DE.VBS names this address", self.switches[address]["physical"]["notes"], address)
-            # The table defines cSingleLFlip/cSingleRFlip = 0, so core.vbs clears the upper flipper numbers.
-            self.assertIn("cSingle", self.switches[address]["physical"]["notes"], address)
-            self.assertIn("never writes the address", self.switches[address]["physical"]["notes"], address)
-        for address in (81, 83):
-            self.assertNotIn("VBS names this address", self.switches[address]["physical"]["notes"], address)
-
-    def test_general_illumination_is_solenoid_11_and_there_is_no_gi_group(self) -> None:
-        """Three sources agree: s11.c's own '// GI output' comment, the manual's printed
-        'General Illumination Relay', and the retained script's own 'GI Relay callback."""
-        self.assertEqual("General Illumination Relay", self.solenoids[11]["label"])
-        self.assertIn("playfield.general-illumination", self.solenoids[11].get("roles", []))
-        notes = self.solenoids[11]["physical"]["notes"]
-        self.assertIn("asserted therefore means GI off", notes)
-        self.assertIn("deasserted means GI on", notes)
-        self.assertIn("does not resolve address 9", notes)
-        self.assertIn("vpx-script.batman-vpw-1-1", self.solenoids[11]["provenance"]["source_refs"])
-        self.assertIn("legacy.game.batman", self.solenoids[11]["provenance"]["source_refs"])
-        groups = {d["binding"]["group"] for d in self.definition["outputs"]}
-        self.assertNotIn("pinmame.output.gi", groups,
-                         "Data East publishes no GI channel; nGI is never assigned in s11.c")
-
-    def test_trough_positions_preserve_the_known_working_script_order(self) -> None:
-        trough = next(mechanism for mechanism in self.definition["mechanisms"]
-                      if mechanism["id"] == "mechanism.ball-trough")
-        self.assertEqual(
-            ["switch.matrix-11", "switch.matrix-12", "switch.matrix-13"],
-            [position["sensors"][0] for position in trough["positions"]],
-        )
-        self.assertIn("InitSwitches Array(13,12,11)", trough["behavior"])
-
-    def test_retained_manual_matches_its_pinned_digest(self) -> None:
-        manuals_root = os.environ.get("PINMAME_MANUALS_ROOT")
-        if not manuals_root:
-            self.skipTest("manuals root is not configured")
-        import curate_batman as curator
-
-        manual = (Path(manuals_root) / "by-machine" / "data-east.batman.1991" / "archive-org"
-                  / "Data_East_1991_Batman_Manual.pdf")
-        self.assertTrue(manual.is_file(), manual)
-        self.assertEqual(curator.TRANSCRIPTION["document_sha256"], curator._file_sha256(manual))
-
-    def test_the_relay_gates_all_eight_right_side_outputs(self) -> None:
-        """The prose says solenoid 10 gates the whole 25-32 block, so all eight are stated.
-
-        An earlier draft declared the relationship for drive 1 only while claiming the block, and
-        paired it with a coil.driver-11 to coil.driver-11 self-loop that asserted nothing.
-        """
-        gated = {r["destination"] for r in self.definition["relationships"]
-                 if r["kind"] == "relay_gated" and r["source"] == "coil.driver-10"}
-        self.assertEqual({"flasher.driver-%d-right" % d for d in range(1, 9)}, gated)
-        ids = {d["id"] for collection in ("inputs", "outputs") for d in self.definition[collection]}
-        for relationship in self.definition["relationships"]:
-            self.assertIn(relationship["source"], ids, relationship["id"])
-            self.assertIn(relationship["destination"], ids, relationship["id"])
-            self.assertNotEqual(relationship["source"], relationship["destination"], relationship["id"])
-
-    def test_manual_page_count_comes_from_recorded_metadata(self) -> None:
-        """A draft interpolated the switch-matrix PDF page NUMBER where the page COUNT belonged and
-        published "28 pages" for a 70-page document, in prose the ledger then contradicted."""
-        import curate_batman as curator
-
-        self.assertEqual(70, curator.TRANSCRIPTION["document"]["page_count"])
-        self.assertEqual(0, curator.TRANSCRIPTION["document"]["character_count"])
-        self.assertIn("70 pages", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
-
-    def test_evidence_excerpts_exist_and_match_their_recorded_digests(self) -> None:
-        """A hash proves the local copy has not changed; it says nothing about what the document
-        said. This manual is a 70-page image-only scan, so the regions actually read are committed
-        beside the definition and digest-checked here."""
-        import hashlib
-
-        manual = next(s for s in self.definition["sources"] if s["id"].startswith("manual."))
-        self.assertGreaterEqual(len(manual["excerpts"]), 3)
-        for excerpt in manual["excerpts"]:
-            path = ROOT / excerpt["path"]
-            self.assertTrue(path.is_file(), excerpt["path"])
-            self.assertEqual(excerpt["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), excerpt["id"])
-            if "image" in excerpt:
-                image = ROOT / excerpt["image"]
-                self.assertTrue(image.is_file(), excerpt["image"])
-                self.assertEqual(excerpt["image_sha256"], hashlib.sha256(image.read_bytes()).hexdigest(), excerpt["id"])
-
-    def test_retained_table_and_extraction_are_hash_pinned(self) -> None:
-        """A coordinate is only reproducible if the extraction it came from is pinned."""
-        by_id = {s["id"]: s for s in self.definition["sources"]}
-        for source_id in ("vpx-table.batman-vpw-1-1", "vpx-script.batman-vpw-1-1",
-                          "vpx-extraction.batman-vpw-1-1"):
-            self.assertIn(source_id, by_id, source_id)
-            self.assertRegex(by_id[source_id]["sha256"], r"^[0-9a-f]{64}$", source_id)
-
-    def test_left_right_relay_pairs_drives_1_to_8_with_25_to_32(self) -> None:
-        """The relay switches +32 V between a coil and a flash-lamp group on the same drive.
-
-        s11.c:564-574 re-routes outputs 1-8 to 25-32 when the mux solenoid is energised, and the
-        manual describes the identical mechanism in prose. Every right half on this machine is
-        flash lamps, which is why 22 drivers yield the manual's "29 regular coils".
-        """
-        self.assertEqual("Left/Right Coil Relay", self.solenoids[10]["label"])
-        for drive in range(1, 9):
-            right = self.solenoids[drive + 24]
-            self.assertEqual("flasher", right["kind"], drive)
-            self.assertIn(f"left half is published at address {drive}", right["physical"]["notes"])
-            self.assertIn(f"right half is published at address {drive + 24}",
-                          self.solenoids[drive]["physical"]["notes"])
-
-    def test_unfitted_left_halves_are_declared_unused(self) -> None:
-        """Printed drives 5 and 7 carry 'NO COIL AT THIS LOCATION (NOT USED)' on the left half
-        while their right halves still drive flash lamps."""
-        for drive in (5, 7):
-            self.assertEqual("unused", self.solenoids[drive]["availability"], drive)
-            self.assertEqual("used", self.solenoids[drive + 24]["availability"], drive)
-
-    def test_addresses_33_to_44_are_inert(self) -> None:
-        """core_getSol only serves 33-36 for GEN_ALLWPC/GEN_SAM, and the S11 extra block at 37-44
-        is written only under S11_SNDOVERLAY or S11_PRINTERLINE, neither of which this game sets."""
-        for address in range(33, 45):
-            device = self.solenoids[address]
-            self.assertEqual("virtual", device["kind"], address)
-            self.assertEqual("unused", device["availability"], address)
-
-    def test_flipper_coils_are_synthesised_in_pairs(self) -> None:
-        """No FLIP_SOL, so core.c fabricates 45-48 from Game On plus button state; power and hold
-        assert together and must not be modelled as independent coils."""
-        for address in (45, 46, 47, 48):
-            notes = self.solenoids[address]["physical"]["notes"]
-            self.assertIn("synthesis", notes.lower(), address)
-            self.assertIn("not independently controllable", notes, address)
-
-    def test_no_custom_solenoids_are_published(self) -> None:
-        """btmnGameData declares custSol = 0, so CORE_FIRSTCUSTSOL (51) upward is empty."""
-        self.assertEqual(50, max(self.solenoids))
-
-    def test_cabinet_column_is_not_placed_on_the_playfield(self) -> None:
-        """Matrix column 1 is the dedicated cabinet/coin column per DE_COMPORTS."""
-        for address in (1, 3, 4, 5, 6, 7):
-            spatial = self.switches[address]["spatial"]
-            self.assertEqual("not_applicable", spatial["status"], address)
-            self.assertEqual("cabinet_or_service", spatial["reason"], address)
-
-    def test_switch_labels_and_availability_match_the_printed_chart(self) -> None:
-        """Checked against the independent fixture, not the curator's own transcription.
-
-        This is what stops a wrong definition from regenerating cleanly: the address set, every
-        label, and every NOT USED position have to agree with the manual as transcribed here
-        separately from the generator.
-        """
-        for address, expected in MANUAL_SWITCHES.items():
-            switch = self.switches[address]
-            if expected is None:
-                self.assertEqual("unused", switch["availability"], f"switch {address} is printed NOT USED")
-            else:
-                self.assertEqual("used", switch["availability"], address)
-                self.assertEqual(expected, switch["label"], address)
-
-    def test_no_placement_exists_for_an_address_the_manual_prints_not_used(self) -> None:
-        """The check that would catch an invented binding.
-
-        Driven by the independent fixture rather than by the definition's own `availability`,
-        because a wrong definition that flipped an address to `used` would otherwise be skipped by
-        this guard entirely - which is exactly how it could smuggle in a fabricated coordinate.
-        """
-        for address, expected in MANUAL_SWITCHES.items():
-            if expected is not None:
-                continue
-            switch = self.switches[address]
-            self.assertNotIn("placements", switch.get("spatial", {}), address)
-            self.assertEqual("not_applicable", switch["spatial"]["status"], address)
-
-    def test_unfitted_left_halves_match_the_printed_wiring_diagram(self) -> None:
-        for drive in range(1, 9):
-            expected = "unused" if drive in MANUAL_UNFITTED_LEFT_DRIVES else "used"
-            self.assertEqual(expected, self.solenoids[drive]["availability"], drive)
-            self.assertEqual("used", self.solenoids[drive + 24]["availability"], drive)
-
-    def test_every_driver_note_names_every_rom_that_differs(self) -> None:
-        """The ROM-composition rule checked as data, not trusted to the builder's guard."""
-        import curate_batman as curator
-
-        root_roms = curator.ROM_SETS["btmn_103"]["roms"]
-        notes = {d["id"]: d["variant_notes"] for d in self.definition["drivers"]}
-        self.assertEqual(set(notes), set(curator.ROM_SETS))
-        for driver_id, entry in curator.ROM_SETS.items():
-            if driver_id == "btmn_103":
-                continue
-            for role, mine, theirs in zip(("CPU B5", "CPU C5", "display"), entry["roms"], root_roms):
-                if mine != theirs:
-                    self.assertIn(mine, notes[driver_id], f"{driver_id}: {role} ROM {mine}")
-
-    def test_sound_roms_are_identical_across_the_clone_tree(self) -> None:
-        import curate_batman as curator
-
-        sound = {tuple(entry["roms"][3:]) for entry in curator.ROM_SETS.values()}
-        self.assertEqual(1, len(sound), "the definition claims the sound ROMs never differ")
-
-    def test_mechanism_topology_follows_the_known_working_script(self) -> None:
-        """The script is authoritative for runtime causality, and an earlier draft ignored it.
-
-        That draft asserted a "Museum Motor" actuated by solenoid 22 and sensed by switches 50/51.
-        The retained script binds 50 and 51 as the two travel limits of a cvpmMech whose Sol1 is
-        solenoid 16, and binds 22 to a callback named SolDiv commented "Ramp Diverter". No source
-        supported the original topology. The banks were likewise called drop targets when nothing
-        resets them and the script only nudges the target object.
-        """
-        by_id = {m["id"]: m for m in self.definition["mechanisms"]}
-
-        bar = by_id["mechanism.bar-motor"]
-        self.assertEqual(["coil.driver-16"], bar["actuators"])
-        self.assertEqual(["switch.matrix-50", "switch.matrix-51"], sorted(bar["sensors"]))
-        self.assertNotIn("switch.matrix-49", bar["sensors"], "49 is occluded by the bar, not a sensor of it")
-
-        diverter = by_id["mechanism.ramp-diverter"]
-        self.assertEqual("diverter", diverter["kind"])
-        self.assertEqual(["coil.driver-22"], diverter["actuators"])
-        self.assertEqual("control_signal", self.solenoids[22]["kind"])
-        self.assertIn("downstream actuator", self.solenoids[22]["physical"]["notes"])
-
-        for mechanism_id in ("mechanism.left-three-bank", "mechanism.right-three-bank"):
-            self.assertNotEqual("drop_target_bank", by_id[mechanism_id]["kind"], mechanism_id)
-
-        self.assertNotIn("mechanism.museum-motor", by_id)
-        ids = {d["id"] for collection in ("inputs", "outputs") for d in self.definition[collection]}
-        for mechanism in self.definition["mechanisms"]:
-            for reference in mechanism["actuators"] + mechanism["sensors"]:
-                self.assertIn(reference, ids, mechanism["id"])
-
-    def test_visible_grouped_outputs_do_not_claim_a_false_spatial_disposition(self) -> None:
-        """They drive visible lamps or a playfield mechanism, so internal_nonvisual is wrong.
-
-        The retained table binds no object to them, so there is no coordinate either. The schema
-        offers only located or not_applicable and neither is honest, so the key is omitted and the
-        gap is carried in the blocker report instead.
-        """
-        for address in (9, 11, 12, 13, 14, 16, *range(25, 33)):
-            flasher = self.solenoids[address]
-            self.assertIn(flasher["kind"], {"flasher", "gi", "motor"}, address)
-            self.assertNotIn("spatial", flasher, f"address {address} must not claim a disposition")
-
-    def test_effect_coordinates_are_only_assigned_to_scripted_playfield_assemblies(self) -> None:
-        expected = {1, 2, 3, 4, 6, 17, 18, 19, 20, 21, 22}
-        located = {
-            address for address, output in self.solenoids.items()
-            if output.get("spatial", {}).get("status") == "observed"
-        }
-        self.assertEqual(expected, located)
-        for address in expected:
-            placement = self.solenoids[address]["spatial"]["placements"][0]
-            self.assertEqual("effect", placement["role"])
-            self.assertEqual("observed", placement["provenance"]["status"])
-
-    def test_turbo_bumper_positions_follow_the_manual_identity_order(self) -> None:
-        """The retained script crosses its Center/Right callbacks; the manual and lamp trio do not."""
-        positions = {}
-        for label, devices in (
-            ("switch", self.switches), ("coil", self.solenoids), ("lamp", self.lamps)
+    def test_a_camera_seed_that_fails_its_limits_is_refused(self) -> None:
+        seed = spatial.camera_seed(ROOT)
+        original = spatial.camera_seed
+        for change, message in (
+            (lambda s: s["stability"]["parts"]["target-33"].update(mixed=0.03), "target-33"),
+            (lambda s: s["drawing"]["reads"].update({"strip-29-corner": [value + 60 for value in s["drawing"]["reads"]["strip-29-corner"]]}), "clear ramp"),
+            (lambda s: s["drawing"].update(controls=[name for name in s["drawing"]["controls"] if name != "gate-screw-left"]), "do not enclose"),
+            (lambda s: s["table_points"]["target-43"].update(drag_points=[[x + 40, y] for x, y in s["table_points"]["target-43"]["drag_points"]]), "target-43"),
+            (lambda s: s["photos"]["ipdb-46893"]["reads"].update({"dome-26": [value + 12 for value in s["photos"]["ipdb-46893"]["reads"]["dome-26"]]}), "dome-26"),
         ):
-            addresses = (54, 55, 56) if label == "switch" else ((17, 18, 19) if label == "coil" else (44, 45, 46))
-            positions[label] = [devices[address]["spatial"]["placements"][0]["x"] for address in addresses]
-            self.assertEqual(sorted(positions[label]), positions[label], label)
-        conflict_ids = {conflict["id"] for conflict in self.definition["conflicts"]}
-        self.assertIn("conflict.turbo-bumper-center-right-routing", conflict_ids)
+            changed = copy.deepcopy(seed)
+            change(changed)
+            try:
+                spatial.camera_seed = lambda root, changed=changed: changed
+                with self.assertRaisesRegex(RuntimeError, message):
+                    spatial.raised_rows(ROOT)
+            finally:
+                spatial.camera_seed = original
 
-    def test_synthetic_flipper_outputs_publish_meaningful_state_but_no_physical_device(self) -> None:
-        for address in range(45, 49):
-            output = self.solenoids[address]
-            self.assertEqual("used", output["availability"], address)
-            self.assertEqual("virtual", output["kind"], address)
-            self.assertEqual("not_applicable", output["spatial"]["status"], address)
-            self.assertEqual("virtual", output["spatial"]["reason"], address)
+    def test_artifacts_are_reproduced_and_drift_is_refused(self) -> None:
+        expected = curator.desired()
+        self.assertEqual([], curator.drift(expected))
+        self.assertEqual(DEFINITION.read_bytes(), SEED.read_bytes())
+        changed = {**expected, curator.MACHINE: expected[curator.MACHINE].replace('"Left Outlane"', '"Left Outlane X"', 1)}
+        self.assertEqual([str(curator.MACHINE)], curator.drift(changed))
+        report = load_json(REPORT)
+        self.assertEqual(("author_ready", True), (report["promotion_decision"]["status"], report["promotion_decision"]["author_ready"]))
+        self.assertEqual(sum(len(row["spatial"].get("placements", [])) for row in self.devices.values()), report["placement_count"] + len(report["raised"]["placements"]))
+        self.assertIn("| 22 | ramp diverter | SP6 | BLU-BLK | Q13 |", KNOWLEDGE.read_text(encoding="utf-8"))
 
-    def test_conflicts_are_declared_and_counted(self) -> None:
-        ids = {c["id"] for c in self.definition["conflicts"]}
-        self.assertEqual({"conflict.solenoid-9-bulb-type", "conflict.matrix-position-2-naming",
-                          "conflict.motor-circuit-identity",
-                          "conflict.turbo-bumper-center-right-routing"}, ids)
-        self.assertIn("unresolved_conflicts", self.definition["coverage"]["missing"])
+    def test_a_changed_reading_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            evidence = json.loads((ROOT / runtime.OUTPUTS["btmn_101"]).read_text(encoding="utf-8"))
+            evidence["runtime"]["observations"]["diagnostic_snapshots"][10]["interpreted_text"] = "KNOCKER | RED"
+            path = Path(temporary) / "evidence.json"
+            path.write_text(json.dumps(evidence), encoding="utf-8")
+            outputs = dict(runtime.OUTPUTS)
+            try:
+                runtime.OUTPUTS["btmn_101"] = path
+                with self.assertRaisesRegex(ValueError, "the evidence of the ROMs differs"):
+                    curator.build_machine()
+            finally:
+                runtime.OUTPUTS.update(outputs)
 
-    def test_promotion_state_is_partial(self) -> None:
-        coverage = self.definition["coverage"]
-        self.assertEqual("partial", coverage["status"])
-        self.assertEqual(["input_semantics", "mechanism_behavior", "polarity",
-                          "recreation_notes", "spatial_placement", "unresolved_conflicts"],
-                         coverage["missing"])
+    @unittest.skipUnless(VPX_ROOT and REVIEW_ROOT and os.environ.get("PINMAME_MANUALS_ROOT"), "the evidence roots are not set")
+    def test_retained_sources(self) -> None:
+        curator.verify_external()
 
+    @unittest.skipUnless(REVIEW_ROOT, "PINMAME_REVIEW_ARTIFACTS_ROOT is not set")
+    def test_runtime_evidence_is_rebuilt_from_the_raw_runs(self) -> None:
+        for driver, data in runtime.build(Path(REVIEW_ROOT), None).items():
+            self.assertEqual(canonical_bytes(data), (ROOT / runtime.OUTPUTS[driver]).read_bytes(), driver)
 
-class BatmanSpatialTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.definition = load_json(DEFINITION_PATH)
-        cls.report = load_json(SPATIAL_REPORT_PATH)
+    @unittest.skipUnless(REVIEW_ROOT, "PINMAME_REVIEW_ARTIFACTS_ROOT is not set")
+    def test_the_recorded_stability_is_recomputed(self) -> None:
+        seed = spatial.camera_seed(ROOT)
+        recorded = seed["stability"]
+        self.assertEqual(recorded["parts"], spatial.stable(seed))
 
-    def test_playfield_is_the_retained_tables_own_extent(self) -> None:
-        """952 x 1974, NOT the 2162 most WPC-era tables use.
-
-        Normalizing y by 2162 would compress every coordinate by about nine percent. This is the
-        same class of trap the Indiana Jones (1093 wide) and Theatre of Magic (2594.1 tall)
-        passes had to catch, so it gets a gate rather than a comment.
-        """
-        playfield = self.definition["machine"]["playfield"]
-        self.assertEqual(952.0, playfield["width"])
-        self.assertEqual(1974.0, playfield["height"])
-        self.assertEqual("vpx", playfield["units"])
-        self.assertNotEqual(2162, playfield["height"])
-
-    def test_report_is_a_blocker_report_for_a_partial_machine(self) -> None:
-        self.assertEqual("pinmame-spatial-blockers", self.report["format"])
-        self.assertEqual("data-east.batman.1991", self.report["machine_id"])
-
-    def test_placement_count_matches_the_definition(self) -> None:
-        placements = sum(
-            len(device.get("spatial", {}).get("placements", []))
-            for collection in ("inputs", "outputs")
-            for device in self.definition[collection])
-        self.assertEqual(placements, self.report["placement_count"])
-        self.assertGreater(placements, 0)
-
-    def test_computed_centroids_are_reported_separately_from_measurements(self) -> None:
-        """A centroid of an extended object's drag points is a derivation, not an observation.
-
-        Walls, ramps and rubbers carry no center at all, so their coordinate is computed. Letting
-        that pass as a measurement is precisely the error that demoted Bally Centaur.
-        """
-        origins = self.report["coordinate_origins"]
-        self.assertGreater(origins["computed_centroid"], 0)
-        self.assertEqual(self.report["placement_count"],
-                         origins["measured_center"] + origins["computed_centroid"])
-        # Devices are named by canonical id, never by bare address: switch 17 and lamp 17 are
-        # different devices and a numeric-only audit cannot tell them apart.
-        devices = origins["computed_devices"]
-        self.assertEqual(origins["computed_centroid"], len(devices))
-        self.assertEqual(sorted(set(devices)), sorted(devices), "duplicate device in the centroid audit")
-        ids = {d["id"] for collection in ("inputs", "outputs") for d in self.definition[collection]}
-        for device_id in devices:
-            self.assertRegex(device_id, r"^(switch|lamp)[.]matrix-[0-9]+$", device_id)
-            self.assertIn(device_id, ids, device_id + " is audited but absent from the definition")
-
-    def test_every_placement_is_observed_because_only_one_table_was_retained(self) -> None:
-        for collection in ("inputs", "outputs"):
-            for device in self.definition[collection]:
-                for placement in device.get("spatial", {}).get("placements", []):
-                    self.assertEqual("observed", placement["provenance"]["status"], device["id"])
-
-    def test_single_recreation_is_declared_a_blocker(self) -> None:
-        blockers = {blocker["id"]: blocker for blocker in self.report["blockers"]}
-        self.assertIn("single-retained-recreation", blockers)
-        detail = blockers["single-retained-recreation"]["detail"]
-        self.assertIn("page-28 Coil and Flash Lamp Locations", detail)
-        self.assertIn("1A-8A and 1B-8B", detail)
-        self.assertIn("neither one point nor cabinet_or_service", detail)
-
-    def test_report_distinguishes_resolver_misses_from_real_spatial_gaps(self) -> None:
-        self.assertEqual([], self.report["unresolved"]["switches"])
-        lamps = self.report["unresolved"]["lamps"]
-        self.assertEqual([50, 51, 52, 53], [entry["address"] for entry in lamps])
-        self.assertEqual(
-            [f"lamp.matrix-{address}" for address in (50, 51, 52, 53)],
-            [entry["device_id"] for entry in lamps],
-        )
-        for entry in lamps:
-            self.assertIn("physical coordinate", entry["reason"])
-
-
-class BatmanCuratorTests(unittest.TestCase):
-    def test_seed_is_byte_identical_to_the_definition(self) -> None:
-        self.assertEqual(SEED_PATH.read_bytes(), DEFINITION_PATH.read_bytes())
-
-    def test_curator_check_is_idempotent(self) -> None:
-        import curate_batman as curator
-
-        curator._check(ROOT)
-        curator._check(ROOT)
-
-    def test_curator_check_rejects_edited_artifacts(self) -> None:
-        import shutil
-        import tempfile
-
-        import curate_batman as curator
-
-        owned = {path.relative_to(ROOT) for path, _ in curator._artifacts()}
-        self.assertGreaterEqual(len(owned), 4)
-        with tempfile.TemporaryDirectory() as scratch:
-            root = Path(scratch)
-            for relative in owned:
-                target = root / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(ROOT / relative, target)
-            curator._check(root)
-            for relative in owned:
-                target = root / relative
-                original = target.read_bytes()
-                target.write_bytes(original + b"\n")
-                with self.assertRaises(RuntimeError, msg=f"editing {relative} was not detected"):
-                    curator._check(root)
-                target.write_bytes(original)
-            curator._check(root)
-
-    def test_curator_check_survives_a_crlf_checkout_but_still_refuses_a_reformat(self) -> None:
-        """The gate forgives line endings and nothing else.
-
-        Git's Windows default core.autocrlf=true rewrites every LF in the working tree, so an
-        untouched clone would otherwise fail this gate for a reason unrelated to curation. A
-        normalisation loose enough to also forgive reformatting would undo the byte-exactness the
-        comparison exists for, so both halves are asserted.
-        """
-        import shutil
-        import tempfile
-
-        import curate_batman as curator
-
-        owned = {path.relative_to(ROOT) for path, _ in curator._artifacts()}
-        with tempfile.TemporaryDirectory() as scratch:
-            root = Path(scratch)
-            for relative in owned:
-                target = root / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(ROOT / relative, target)
-                target.write_bytes(target.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
-            curator._check(root)
-            definition = root / DEFINITION_PATH.relative_to(ROOT)
-            definition.write_bytes(
-                (json.dumps(load_json(definition), indent=4, sort_keys=True) + "\n").encode("utf-8"))
-            with self.assertRaises(RuntimeError, msg="a reformatted definition must still be refused"):
-                curator._check(root)
-
-    def test_curator_requires_an_explicit_mode(self) -> None:
-        import curate_batman as curator
-
-        argv = sys.argv
-        sys.argv = ["curate_batman.py"]
-        try:
-            with self.assertRaises(SystemExit):
-                curator.main()
-        finally:
-            sys.argv = argv
-
-    def test_knowledge_note_states_the_platform_differences(self) -> None:
-        text = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-        for phrase in ("no GI channel", "952 x 1974", "batmanf", "Left/Right relay"):
-            self.assertIn(phrase, text, phrase)
-        conflicts = load_json(DEFINITION_PATH)["conflicts"]
-        self.assertEqual(2, text.count(f"{len(conflicts)} source disagreements"))
-        for conflict in conflicts:
-            self.assertIn(f"`{conflict['id']}`", text, conflict["id"])
-
-
-def _evidence_root() -> Path | None:
-    """The retained VPX sources root, or None when it is not available."""
-    import os
-
-    override = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
-    if override:
-        base = Path(override) / "data-east" / "batman-1991"
-        return base if base.is_dir() else None
-    for parent in ROOT.resolve().parents:
-        candidate = parent / "pinmame-game-defs-working-dir" / "vpx-sources"
-        if candidate.is_dir():
-            base = candidate / "data-east" / "batman-1991"
-            return base if base.is_dir() else None
-    return None
-
-
-class BatmanRetainedEvidenceTests(unittest.TestCase):
-    """Prove the recorded hashes describe the artifacts actually retained.
-
-    These skip cleanly when the external evidence root is absent, so the no-evidence run stays
-    green without weakening the canonical checks. A recorded digest that nothing recomputes is
-    a digest nobody has ever checked.
-    """
-
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.definition = load_json(DEFINITION_PATH)
-        cls.sources = {s["id"]: s for s in cls.definition["sources"]}
-        cls.base = _evidence_root()
-
-    @staticmethod
-    def _sha256(path: Path) -> str:
-        import hashlib
-
-        digest = hashlib.sha256()
-        with path.open("rb") as stream:
-            for block in iter(lambda: stream.read(1 << 20), b""):
-                digest.update(block)
-        return digest.hexdigest()
-
-    def test_retained_table_and_script_match_their_recorded_hashes(self) -> None:
-        if self.base is None:
-            self.skipTest("retained VPX sources are not available")
-        for source_id, name in (
-            ("vpx-table.batman-vpw-1-1", "Batman (Data East 1991) VPW v1.1.vpx"),
-            ("vpx-script.batman-vpw-1-1", "Batman (Data East 1991) VPW v1.1.vbs"),
-        ):
-            path = self.base / name
-            self.assertTrue(path.is_file(), str(path))
-            self.assertEqual(self.sources[source_id]["sha256"], self._sha256(path), source_id)
-
-    def test_extraction_manifest_recomputes_over_every_retained_file(self) -> None:
-        """Not just the manifest's own hash: every entry is re-hashed against the extraction."""
-        if self.base is None:
-            self.skipTest("retained VPX sources are not available")
-        import hashlib
-        import json as _json
-
-        manifest_path = self.base / "extraction-manifest.json"
-        self.assertTrue(manifest_path.is_file(), str(manifest_path))
-        self.assertEqual(self.sources["vpx-extraction.batman-vpw-1-1"]["sha256"],
-                         self._sha256(manifest_path))
-        recorded = _json.loads(manifest_path.read_text(encoding="utf-8"))
-        body = {k: v for k, v in recorded.items() if k != "manifest_sha256"}
-        canonical = _json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-        self.assertEqual(recorded["manifest_sha256"], hashlib.sha256(canonical).hexdigest())
-
-        extraction = self.base / "vpxtool-extract"
-        present = sorted(p.relative_to(extraction).as_posix() for p in extraction.rglob("*") if p.is_file())
-        self.assertEqual(sorted(e["path"] for e in recorded["files"]), present,
-                         "the manifest and the retained extraction disagree about which files exist")
-        for entry in recorded["files"]:
-            path = extraction / entry["path"]
-            self.assertEqual(entry["bytes"], path.stat().st_size, entry["path"])
-            self.assertEqual(entry["sha256"], self._sha256(path), entry["path"])
+    @unittest.skipUnless(VPX_ROOT, "PINMAME_VPX_SOURCES_ROOT is not set")
+    def test_the_extraction_is_recomputed(self) -> None:
+        folder = Path(VPX_ROOT) / spatial.GAME.table.folder / "vpxtool-extract"
+        payload = manifest_tool.canonical_bytes(manifest_tool.build_manifest(folder, "btmn_103")) + b"\n"
+        self.assertEqual(spatial.GAME.table.manifest_sha256, hashlib.sha256(payload).hexdigest())
 
 
 if __name__ == "__main__":

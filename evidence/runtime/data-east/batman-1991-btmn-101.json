@@ -1,0 +1,3028 @@
+{
+  "driver_ids": [
+    "btmn_101"
+  ],
+  "extractor": {
+    "id": "tools/build_batman_1991_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "data-east.batman.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/data_east_dmd16_1991_harness.py --library <pinned pinmame64.dll> --game btmn_101 --rom-path <ROM library> --work-dir <new state directory> --scenario <scenario_path> --boot-wait 6 --output <run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "btmn_101",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            16,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MUSEUM MOTOR UP OFF | MUSEUM MOTOR DOWN OFF",
+          "label": "museum motor test, both limit switches open",
+          "pixel_sha256": "9379329a7ebec59d8e7b2d26c66c1dda5af2bc43b2c9f9ea6b5e83cf79846fd8"
+        },
+        {
+          "active_solenoid_addresses": [
+            16,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MUSEUM MOTOR UP ON | MUSEUM MOTOR DOWN OFF",
+          "label": "museum motor test, switch 50 closed",
+          "pixel_sha256": "98f7ec4a1278d030c922bbfa50c722ad1c4b9bb0f8501dd71aabd2f143787acf"
+        },
+        {
+          "active_solenoid_addresses": [
+            16,
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MUSEUM MOTOR UP OFF | MUSEUM MOTOR DOWN ON",
+          "label": "museum motor test, switch 51 closed",
+          "pixel_sha256": "34576554129dbaac1e5abb3049ebfe0b747545dc2ddfe9eff102eea1d7e0e190"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "PLUMB TILT | GRN-BRN WHT-BRN #O1",
+          "label": "switch test, address 1",
+          "pixel_sha256": "a8897fd263bf2f3816ad50988c5f02dafc57c16311dc73dd0db9e267600ddf6e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-BRN WHT-RED #O2",
+          "label": "switch test, address 2",
+          "pixel_sha256": "053a61712ef7ac7451f97d064653e5be63e9fd17111d00be4000979dfde433ca"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CREDIT BUTTON | GRN-BRN WHT-ORN #O3",
+          "label": "switch test, address 3",
+          "pixel_sha256": "8a6d8204bbfddb657d1b2139b52e5926bbb1eaf8b6015dbc7f30871e0a0ed340"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT COIN | GRN-BRN WHT-YEL #O4",
+          "label": "switch test, address 4",
+          "pixel_sha256": "690b5b3d61e9988596cc07b52ff469ac6937c5cd3f31bded1ba2bbaddb7386d9"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER COIN | GRN-BRN WHT-GRN #O5",
+          "label": "switch test, address 5",
+          "pixel_sha256": "a3ddfdd11ec69955466add9df5d2a1e632d2e5cda8ffcc03b330ae68b3982bf8"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT COIN | GRN-BRN WHT-BLU #O6",
+          "label": "switch test, address 6",
+          "pixel_sha256": "fadeacf8503cd66889fa611cc989c5b3c4cfb99729dd732d6d08ccd2d1a428e9"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SLAM TILT | GRN-BRN WHT-VIO #O7",
+          "label": "switch test, address 7",
+          "pixel_sha256": "87661ec4e00199c434736aee57e5f69dd123e4a8fcbaeef7cf09d5545e71a9af"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TICKET DISPENSER | GRN-BRN WHT-GRY #O8",
+          "label": "switch test, address 8",
+          "pixel_sha256": "2b8fcdcbff497287e284fd82f23ec827d2e4f48683cc53514ed6a70193bf3f1e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-RED WHT-BRN #O9",
+          "label": "switch test, address 9",
+          "pixel_sha256": "b9f6b30e757d795942785425421a92c24d9389d0b1abf0731e6d0f02c680d159"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "OUTHOLE | GRN-RED WHT-RED #1O",
+          "label": "switch test, address 10",
+          "pixel_sha256": "d35d03e8d4ac1e952f57580adcc69af0f36e4112bfa1ab197510f53ba9860b50"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH LEFT | GRN-RED WHT-ORN #11",
+          "label": "switch test, address 11",
+          "pixel_sha256": "23ea2f366cdf82cede1ca414d96140381d164f12218d280bae83dd11ec0033a5"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH CENTER | GRN-RED WHT-YEL #12",
+          "label": "switch test, address 12",
+          "pixel_sha256": "aba3a8cbf278b14afa4fb28f25a4403a304fbefffcb5d77de87f33b95a016c99"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "TROUGH RIGHT | GRN-RED WHT-GRN #13",
+          "label": "switch test, address 13",
+          "pixel_sha256": "d7a5b7b62597b31011b79048da6ab474f998b830f683705d43b5dcbc180f6b40"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHOOTER LANE | GRN-RED WHT-BLU #14",
+          "label": "switch test, address 14",
+          "pixel_sha256": "85e2ef2597885c6113cd8e29507977cac91786cae2c61097c1393a0837bfa86e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23,
+            47,
+            48
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT FLIPPER | GRN-RED WHT-VIO #15",
+          "label": "switch test, address 15",
+          "pixel_sha256": "f9686e12963d45252adb1fcb5a1d8a2506f7617f2378215c1608b8d0f38ce1a3"
+        },
+        {
+          "active_solenoid_addresses": [
+            23,
+            45,
+            46
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT FLIPPER | GRN-RED WHT-GRY #16",
+          "label": "switch test, address 16",
+          "pixel_sha256": "205a04a721617ca833cd1e48a42fa998265aad30925581b2d6297abd7c812196"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT TOPLANE | GRN-ORN WHT-BRN #17",
+          "label": "switch test, address 17",
+          "pixel_sha256": "95c0c0a35353d8ce63f6d3b459d704463f6026f2fc4aba10e94519c4bfb174a2"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER TOPLANE | GRN-ORN WHT-RED #18",
+          "label": "switch test, address 18",
+          "pixel_sha256": "54c8818de3d5e37b68a2fc8ddf543ad47ac40c45b073b7a142978f940111bb87"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT TOPLANE | GRN-ORN WHT-ORN #19",
+          "label": "switch test, address 19",
+          "pixel_sha256": "b43578c866cdb64dfd343087b75da1b5f7feb725e8b9ff52bcd6af23791bb472"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-ORN WHT-YEL #2O",
+          "label": "switch test, address 20",
+          "pixel_sha256": "3e974fa46359dfc6b6b1618e2cc988b8da2a2074e4c6af1fa8153e4d17bfc442"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT RETURN LANE | GRN-ORN WHT-GRN #21",
+          "label": "switch test, address 21",
+          "pixel_sha256": "bf751c73a3dbf32dcb26ded8fb07ea67326481e4215c5b2d062d703b45169dfb"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT RETURN LANE | GRN-ORN WHT-BLU #22",
+          "label": "switch test, address 22",
+          "pixel_sha256": "6fc44b0af9aa5c51cfa160e6426106e8c5f75d1b6653022ac17f18fb3b433617"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT OUTLANE LANE | GRN-ORN WHT-VIO #23",
+          "label": "switch test, address 23",
+          "pixel_sha256": "5bfdc4ff9e1ee02c4be5967f3741907ed7dd5c28bfd555ec9ca4a8eec07d5055"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT OUTLANE LANE | GRN-ORN WHT-GRY #24",
+          "label": "switch test, address 24",
+          "pixel_sha256": "fa820faa3792ad71433a02b7032938e405d12d1bef50aec3ba729dc555583530"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-YEL WHT-BRN #25",
+          "label": "switch test, address 25",
+          "pixel_sha256": "68dbb8e01f79d761a262eab68f738b976c4acee91b9ddba1ddca52aade53d596"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-YEL WHT-RED #26",
+          "label": "switch test, address 26",
+          "pixel_sha256": "f5c74e3a9d7ab13588996f79347b4576b20bc78c043d32e3938e9a009c0710d4"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-YEL WHT-ORN #27",
+          "label": "switch test, address 27",
+          "pixel_sha256": "56d6c502bcecdae25bbb8364cf8307cbf8155ea4fb3cee70aa0597481b909b9d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP ENTRANCE | GRN-YEL WHT-YEL #28",
+          "label": "switch test, address 28",
+          "pixel_sha256": "e36068c5f0ce6d63775a835ab4b7c0c4296ea6ab6a70de8a6fc5d4d98cf6195e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP EXIT | GRN-YEL WHT-GRN #29",
+          "label": "switch test, address 29",
+          "pixel_sha256": "e60d5dd7380965c5fb828199deffb5c98ce81c7940c3a7c511c21469d707357c"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-YEL WHT-BLU #3O",
+          "label": "switch test, address 30",
+          "pixel_sha256": "4e26bf182bb1cc52ae937fc81269d7e7ab721497f25ffc3a4c1f6e96f6e55b7b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-YEL WHT-VIO #31",
+          "label": "switch test, address 31",
+          "pixel_sha256": "0d99055274b3c198ad0da78a07fd3626808d339ce35a903c79fb5045504e73b0"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-YEL WHT-GRY #32",
+          "label": "switch test, address 32",
+          "pixel_sha256": "ea929267d3bfa2d2e23c95ff92fb146b0a2a3b8793cc5e70e9d446c52f7c68a2"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 3 BANK TOP | GRN-BLK WHT-BRN #33",
+          "label": "switch test, address 33",
+          "pixel_sha256": "32bf71923dbef7ad0e015ab5a0dbca35bd7378bd9ba96c6987bb64b0aca1383d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 3 BANK MIDDLE | GRN-BLK WHT-RED #34",
+          "label": "switch test, address 34",
+          "pixel_sha256": "e0bde8ae1183742e8891b57dc491cafff9f1657e870f8e548090ea75eae35b5a"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 3 BANK BOTTOM | GRN-BLK WHT-ORN #35",
+          "label": "switch test, address 35",
+          "pixel_sha256": "ee3d44c922b7d17a920bfa73442ca4c9ee0151bd635103953c8ed453e6c72db6"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "JOKER LEFTEYE | GRN-BLK WHT-YEL #36",
+          "label": "switch test, address 36",
+          "pixel_sha256": "4a9cd092ae3a207c51c9953982daff293e42c51f4bb6d362698f7413555cf192"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "JOKER RIGHTEYE | GRN-BLK WHT-GRN #37",
+          "label": "switch test, address 37",
+          "pixel_sha256": "51e664b02e93f67b104a5ef406aadb58dd7fd65afc2dfb595446a6ee91cd59b2"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "JOKER MOUTH | GRN-BLK WHT-BLU #38",
+          "label": "switch test, address 38",
+          "pixel_sha256": "e37f4fdacc74067aa2b79d8004e5052c9990b186b78d4ebd9b31d9bbb2f38e0e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT VUK | GRN-BLK WHT-VIO #39",
+          "label": "switch test, address 39",
+          "pixel_sha256": "23f1a1230285b584d1cc052533c963ea7096d07fb4a54b3f2777ef54732ed447"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-BLK WHT-GRY #4O",
+          "label": "switch test, address 40",
+          "pixel_sha256": "9ff66fdf0552c53d7889805a81978ccd5f261ab5bc4dd8cd4e72d587337d0e6d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 3 BANK TOP | GRN-BLU WHT-BRN #41",
+          "label": "switch test, address 41",
+          "pixel_sha256": "dfd2f9132277414bb9f4e088d10a330ae9ff989245ff141c7eafb6fa74b44168"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 3 BANK MIDDLE | GRN-BLU WHT-RED #42",
+          "label": "switch test, address 42",
+          "pixel_sha256": "2f09eb7804437aed67779bf76b506e8dd64d5d009f111e81f180911436b17d46"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 3 BANK BOTTOM | GRN-BLU WHT-ORN #43",
+          "label": "switch test, address 43",
+          "pixel_sha256": "7574c940621fa2defec949c696b00cadcf1a9b3cb62eb21607fb9f132a6ec94f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-BLU WHT-YEL #44",
+          "label": "switch test, address 44",
+          "pixel_sha256": "c963db360e8ba7e1255024eb5d4b6544f86ca953e3d3b0f22e7bc39e897a9f45"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-BLU WHT-GRN #45",
+          "label": "switch test, address 45",
+          "pixel_sha256": "6e28bb0738db1d85d4ea533fb864b587cc2a498eeed9968cabe4b53270470447"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-BLU WHT-BLU #46",
+          "label": "switch test, address 46",
+          "pixel_sha256": "bbaefc9688812360e4602afaca8c4e47fba670eafce61a93571b6a98ee93fcd5"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SLING | GRN-BLU WHT-VIO #47",
+          "label": "switch test, address 47",
+          "pixel_sha256": "25735c786b3e3f582a0b22cacf10f75ec17bc700652652e5c44de087050bf382"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SLING | GRN-BLU WHT-GRY #48",
+          "label": "switch test, address 48",
+          "pixel_sha256": "32fe76940b566da6b5448126808a86dfddfece010f9b2772dd4f1764ddb82256"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BIG BAT BAR | GRN-VIO WHT-BRN #49",
+          "label": "switch test, address 49",
+          "pixel_sha256": "b65f801f71ec59ce98458f7cca8ce810ddee1ebaee42d7201f2af9a82c857293"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MUSEUM MOTOR UP | GRN-VIO WHT-RED #5O",
+          "label": "switch test, address 50",
+          "pixel_sha256": "2627d382f7be891f6cf9085ff6d9527e0e8c2752df265026bbf24383f1f40f9b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MUSEUM MOTOR DOWN | GRN-VIO WHT-ORN #51",
+          "label": "switch test, address 51",
+          "pixel_sha256": "4f2e8101daade375f45a8ad01faaaea8b1d44c65d90c0a30f8d59b18816ed15f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT VUK BOTTOM | GRN-VIO WHT-YEL #52",
+          "label": "switch test, address 52",
+          "pixel_sha256": "7c5ac0f4fa574164ff7e91bfd29db52ed71a7d8400886af04ae53f85b9b891c2"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT VUK TOP | GRN-VIO WHT-GRN #53",
+          "label": "switch test, address 53",
+          "pixel_sha256": "f5ff133f27606c141506134005c428b24ded65f956242d907939cf342b15fd72"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT BUMPER | GRN-VIO WHT-BLU #54",
+          "label": "switch test, address 54",
+          "pixel_sha256": "79e3d2f45170cf1647d2ccd4690a05caba7f661246c0377662200383565a497b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER BUMPER | GRN-VIO WHT-VIO #55",
+          "label": "switch test, address 55",
+          "pixel_sha256": "8d36b58999b273e077e28163b69b773835112e82b1dd2ea88d0b261196a3c948"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT BUMPER | GRN-VIO WHT-GRY #56",
+          "label": "switch test, address 56",
+          "pixel_sha256": "7bb6b7df4c92d70c8182edd75e892ae7b63a2ba2a008e179650aeba5052fb6d7"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-BRN #57",
+          "label": "switch test, address 57",
+          "pixel_sha256": "e60b690a9448fe8b2d3f1641183a76e2b6d72b1c6d1b705c401304057350bbb1"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-RED #58",
+          "label": "switch test, address 58",
+          "pixel_sha256": "7e0c21f58aac87cf839a94e4b8c54adb7e4f17c6a968829b07ba0594532c8cb5"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-ORN #59",
+          "label": "switch test, address 59",
+          "pixel_sha256": "4b566be314e82e87dd21fb1a49f5d421c39ed75424d916c0936623ee02853fb3"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-YEL #6O",
+          "label": "switch test, address 60",
+          "pixel_sha256": "889c7130d9bfb4a8da847182fdb260d53a28e9a7f7333a58412e50e85ea05bee"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-GRN #61",
+          "label": "switch test, address 61",
+          "pixel_sha256": "e06948a6cdcb249d6856254ee1f034c5418b9c3307a70bd89fcf825f7cbb1631"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-BLU #62",
+          "label": "switch test, address 62",
+          "pixel_sha256": "5f1cb188b8d44138998d42c02532db38943f291ec4509bf8da8ea152a27309fc"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-VIO #63",
+          "label": "switch test, address 63",
+          "pixel_sha256": "abd5bfdf29a4e8299b352b93942245e843500be9877dd9b10f95ecc53ff41276"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | GRN-GRY WHT-GRY #64",
+          "label": "switch test, address 64",
+          "pixel_sha256": "111e0d50a88224b712be7163d068d498d885419777eceb9de7010ae54ae9e81a"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "1 MILLION | YEL-BRN RED-BRN #O1",
+          "label": "lamp test, address 1",
+          "pixel_sha256": "08af92df72edf97e9b3539b4600c636a7e9d93c23996e405385866cfbbb6a192"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SUPER BUMPS | YEL-BRN RED-BLK #O2",
+          "label": "lamp test, address 2",
+          "pixel_sha256": "ed4f3d63b6111faefaa1c894c3cdc8fb905d5957c2665b2f87b49ace91f275a7"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LITE XBALL | YEL-BRN RED-ORN #O3",
+          "label": "lamp test, address 3",
+          "pixel_sha256": "01e44dbce4ea74e70ead33e0c32f64aeae3a8eb1db5535d0c357513c24c24407"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LT FAST MONEY | YEL-BRN RED-YEL #O4",
+          "label": "lamp test, address 4",
+          "pixel_sha256": "143eae62a4906e13130d04dffc5f184d6d5f7b5544410ad190b788876084f36b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "INSTANT 2 BALL | YEL-BRN RED-GRN #O5",
+          "label": "lamp test, address 5",
+          "pixel_sha256": "f5ea246de7b93716489a59298b5a4217e70d2b0baa6dfb4aeee964fac8e378ce"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MILLION PLUS | YEL-BRN RED-BLU #O6",
+          "label": "lamp test, address 6",
+          "pixel_sha256": "3f048eb65f59f539fd255856be3c5e217a3b592cbcae174447a4129f0698775e"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "MAX X VALUE | YEL-BRN RED-VIO #O7",
+          "label": "lamp test, address 7",
+          "pixel_sha256": "613f9e45d9ac034556f05a058f0288268ba006b1d7083e32f1eaeac74c176655"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SPOT FAST MONEY | YEL-BRN RED-GRY #O8",
+          "label": "lamp test, address 8",
+          "pixel_sha256": "031f08f6fe565011b2e79349367f0a1b0bbf1a807e53e3dc9ae17cd87c935c8d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM 2X | YEL-RED RED-BRN #O9",
+          "label": "lamp test, address 9",
+          "pixel_sha256": "14e1dfdb4850eab4c24a9806671c2939681d45163ef1847b29283501fba18bda"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM 4X | YEL-RED RED-BLK #1O",
+          "label": "lamp test, address 10",
+          "pixel_sha256": "300324355cc8dbbe60a430b8558265ae3146a97b08b24243bf408862490a5fb8"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM 6X | YEL-RED RED-ORN #11",
+          "label": "lamp test, address 11",
+          "pixel_sha256": "8f6b20e80713ce7258f7975e7d64a86e3f3b66045ab9a2eda5a7c558812ed58f"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM 8X | YEL-RED RED-YEL #12",
+          "label": "lamp test, address 12",
+          "pixel_sha256": "14218c1be2d3fe8edf23700d62acb279ea4c17d6d9c046c707a436c5ae7c240a"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BOTTOM 1OX | YEL-RED RED-GRN #13",
+          "label": "lamp test, address 13",
+          "pixel_sha256": "11eb6068dd048c23cdffb9ed62dfdcb4a567d40b6729adbfc161898aee9cb001"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHOOT AGAIN | YEL-RED RED-BLU #14",
+          "label": "lamp test, address 14",
+          "pixel_sha256": "6ca444d104bd2a29cd3fa0af039512ab0b66d5456d57c29e949c43050c93db9b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BATMAN'S HEAD | YEL-RED RED-VIO #15",
+          "label": "lamp test, address 15",
+          "pixel_sha256": "43906ff1088626b7f6631d6be4563322070dfd791670479f4645c9024a491803"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BATMAN'S CHEST | YEL-RED RED-GRY #16",
+          "label": "lamp test, address 16",
+          "pixel_sha256": "43b4fea13fedf566506efaeb9785f5f42b89aacb422aa9f9d2ce76d6507894e6"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT TOPLANE | YEL-ORN RED-BRN #17",
+          "label": "lamp test, address 17",
+          "pixel_sha256": "571d7d78568894bf71c02c5ffc5978030b294e399f50bf103a9df92ed2c208ae"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER TOPLANE | YEL-ORN RED-BLK #18",
+          "label": "lamp test, address 18",
+          "pixel_sha256": "c7036b2b34badd01a0aaa8de180df351ef845746547d49831163685e50a2245d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT TOPLANE | YEL-ORN RED-ORN #19",
+          "label": "lamp test, address 19",
+          "pixel_sha256": "f773688741a9c42379bf4c57e49120802487ede0ca0dd70ce0b77978f3a31c0a"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "PLFD- MOON | YEL-ORN RED-YEL #2O",
+          "label": "lamp test, address 20",
+          "pixel_sha256": "d9803692a03c5fb0bff4ca8be46ce03c4e61ecdcf86d4d6da5b12f755ee11804"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT RETURN LANE | YEL-ORN RED-GRN #21",
+          "label": "lamp test, address 21",
+          "pixel_sha256": "7507eea04f117bc422072af0471b0691d83cb9d0b4eb5f4485c103205d7a1b04"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT RETURN LANE | YEL-ORN RED-BLU #22",
+          "label": "lamp test, address 22",
+          "pixel_sha256": "8b3160236d1f77966415ccf121a66f4853d22166ec8246bfe17341b3e5077b71"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT OUTLANE | YEL-ORN RED-VIO #23",
+          "label": "lamp test, address 23",
+          "pixel_sha256": "da92b134908ac520d9a4b5a780d27f193ceafee4d1a10f8b16fbccb2c22dd7e8"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT OUTLANE | YEL-ORN RED-GRY #24",
+          "label": "lamp test, address 24",
+          "pixel_sha256": "f268b57631dfc7b941ffe44ca855fec1b5ad6913add1baf6c222d9e7e44e8667"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BACKPANEL LEFT 1 | YEL-BLK RED-BRN #25",
+          "label": "lamp test, address 25",
+          "pixel_sha256": "b52681258bcc0b66bdfcec2046ec8b77fdfa07e62a657dba9b2b548dba3f0538"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BACKPANEL LEFT 2 | YEL-BLK RED-BLK #26",
+          "label": "lamp test, address 26",
+          "pixel_sha256": "5a2956803357623c279c2ec35dd68abfcb8f4a335875b5dbe016c8667a697c02"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BACKPANEL LEFT 3 | YEL-BLK RED-ORN #27",
+          "label": "lamp test, address 27",
+          "pixel_sha256": "bcdd43db29cae1744ed49024bae691207000d0ea09104ade4244ced721372b2c"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BACKPANEL 5OOK | YEL-BLK RED-YEL #28",
+          "label": "lamp test, address 28",
+          "pixel_sha256": "d72bb40c4e4e7fe6f88d7ddeeab14bb9a57d75b46e52c4becb4fbaaee6f86bdf"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BACKPANEL XBALL | YEL-BLK RED-GRN #29",
+          "label": "lamp test, address 29",
+          "pixel_sha256": "38d86efd535b9bddc141e40a2fa8358b4dc5ea30e1cb7a26686db5ef36ddeb3c"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "DOUBLE SCORE | YEL-BLK RED-BLU #3O",
+          "label": "lamp test, address 30",
+          "pixel_sha256": "fd01a41f9456251422b485402476eecbe608f1e5ac25826df1d0f3e8bc49e47b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "UNDER RAMP XBALL | YEL-BLK RED-VIO #31",
+          "label": "lamp test, address 31",
+          "pixel_sha256": "61ffdf9276952fc9caf6686230831de294b2699f400d9deb0b64fc71eb204acc"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "3 MILLION | YEL-BLK RED-GRY #32",
+          "label": "lamp test, address 32",
+          "pixel_sha256": "b6d6278413567c34606004583d6ffdaf1daf2dd67323e69c37bb2fe0b0b3ac85"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 3 BANK TOP | YEL-GRN RED-BRN #33",
+          "label": "lamp test, address 33",
+          "pixel_sha256": "22d762db21493837cef0b60c9b72fcc612bb7e6fec48a4059ed0331eecc923d7"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 3 BANK MID | YEL-GRN RED-BLK #34",
+          "label": "lamp test, address 34",
+          "pixel_sha256": "51c33d3b0bfba07d12584092ba4d7a4af3380543e10786febe99fb027fe94479"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 3 BANK BOTM | YEL-GRN RED-ORN #35",
+          "label": "lamp test, address 35",
+          "pixel_sha256": "966d2343e95e3497aeaeb70a37f476d63071cac8bfb4efb18838e40c8f7f733d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "JOKER LEFT EYE | YEL-GRN RED-YEL #36",
+          "label": "lamp test, address 36",
+          "pixel_sha256": "af6dd87d5e4a23159b7c96f8a827a85361fb507c7d2f138db11096ac9624a705"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "JOKER RIGHT EYE | YEL-GRN RED-GRN #37",
+          "label": "lamp test, address 37",
+          "pixel_sha256": "fd86303d2a247520aac40c21112fa0a1bd65a0a54470d31b31d174137498f458"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "JOKER 4 MILLION | YEL-GRN RED-BLU #38",
+          "label": "lamp test, address 38",
+          "pixel_sha256": "30850126c88e31f713bd65425cfbcd6de709f6a7bf8135ededddfb08d1c468ac"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT VUK XBALL | YEL-GRN RED-VIO #39",
+          "label": "lamp test, address 39",
+          "pixel_sha256": "e26fe7715cf5d69639d6e6d07616115552da35b957e556190581ac13271d6346"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT 3 BANK DONE | YEL-GRN RED-GRY #4O",
+          "label": "lamp test, address 40",
+          "pixel_sha256": "a2e2e92b4cda0ce717a79a2bc668930fe6a3fb11e624876fdb5c85b7ce978a90"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 3 BANK TOP | YEL-BLU RED-BRN #41",
+          "label": "lamp test, address 41",
+          "pixel_sha256": "d0452e5fc46b43b6f92ea2c7489c3ac18b469394a04896e336dfc0a263fe6858"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 3 BANK MID | YEL-BLU RED-BLK #42",
+          "label": "lamp test, address 42",
+          "pixel_sha256": "6767f3d0a53e7c213d11b93b0ea845e0e03ffc47bb7739feb586f09c4d5bc11b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 3 BANK BOTM | YEL-BLU RED-ORN #43",
+          "label": "lamp test, address 43",
+          "pixel_sha256": "b0252a6b92271fd94370746b8b12668ad38c7f8ef60b29e61fec71a059618242"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT BUMPER | YEL-BLU RED-YEL #44",
+          "label": "lamp test, address 44",
+          "pixel_sha256": "1208cd4fb9736db44084e050b7c49f4f54eab2bc18007570c9ba1b5f43d9de2d"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER BUMPER | YEL-BLU RED-GRN #45",
+          "label": "lamp test, address 45",
+          "pixel_sha256": "2cd736de199eb2457d3ebe0e5f28705719039471c8f2ff5e56a1e058e42980b5"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT BUMPER | YEL-BLU RED-BLU #46",
+          "label": "lamp test, address 46",
+          "pixel_sha256": "eaab4de380e79966b8c3569f88cccfe9fa1542a610a09e2929d07c62dbc95989"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "SPOT BAT MONITOR | YEL-BLU RED-VIO #47",
+          "label": "lamp test, address 47",
+          "pixel_sha256": "88000af4a08bf5f4d27e7a7630d0dfc264f8a3a469774c2af71e282726ab813c"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT 3 BANK DONE | YEL-BLU RED-GRY #48",
+          "label": "lamp test, address 48",
+          "pixel_sha256": "fac70eef08b4096428225b7b115945ebcfdd49f7f3e4967350a5fd3aea415fa8"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP- DIVERTER | YEL-VIO RED-BRN #49",
+          "label": "lamp test, address 49",
+          "pixel_sha256": "f93d574044b7f45756922b581ce5b821073e4574eaff4e06095c75401231cea4"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "INSERT- MOON (2) | YEL-VIO RED-BLK #5O",
+          "label": "lamp test, address 50",
+          "pixel_sha256": "7bbc84017648e6e08068908c336b133d0c8d54de2653a55e17c4dd5c74e820a6"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "INSERT- 5 MILLION | YEL-VIO RED-ORN #51",
+          "label": "lamp test, address 51",
+          "pixel_sha256": "f2c185e2508485eb62b25f0a82b7c22d005976a9656a70dab40fc069540d75b7"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "INSERT- 15 MILLION | YEL-VIO RED-YEL #52",
+          "label": "lamp test, address 52",
+          "pixel_sha256": "444706c710ffdbbae3177d14bb1210af7d58bee918e037135757de01b8fe504b"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "INSERT- 1O MILLION | YEL-VIO RED-GRN #53",
+          "label": "lamp test, address 53",
+          "pixel_sha256": "6d90bef5f4a643b987e033d338fa04c65ad607e9541c634a21a45daa961efa83"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "CAB.-START BUTTON | YEL-VIO RED-BLU #54",
+          "label": "lamp test, address 54",
+          "pixel_sha256": "03d263356a282ac41c30597423e03dff1831244ede50705bf6d4b5a794b504d4"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BAT SYMBOL | YEL-VIO RED-VIO #55",
+          "label": "lamp test, address 55",
+          "pixel_sha256": "447e8701ec96960628be09222932c679765cab2becbeafc8850fc24dca5a7c97"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "JACKPOT LIT | YEL-VIO RED-GRY #56",
+          "label": "lamp test, address 56",
+          "pixel_sha256": "20eb4489a1eb74892cc02619a9507189bdb5804fc41d91b80166f1dd3f36a9c7"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "-- B --ATMAN | YEL-GRY RED-BRN #57",
+          "label": "lamp test, address 57",
+          "pixel_sha256": "f3754060e214cae35cdf3e2c1004ea773d72d2c367b84b768779739debd78860"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "B-- A --TMAN | YEL-GRY RED-BLK #58",
+          "label": "lamp test, address 58",
+          "pixel_sha256": "214c84787d185aea96a2fef1be8ea4a5247a207f0f537f42045208f56c259edc"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BA-- T --MAN | YEL-GRY RED-ORN #59",
+          "label": "lamp test, address 59",
+          "pixel_sha256": "5cdc4c3767622599185d135532da96edb575b870ede0ec3d9b21a830b00961e1"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BAT-- M --AN | YEL-GRY RED-YEL #6O",
+          "label": "lamp test, address 60",
+          "pixel_sha256": "5288dd31e568462d36d3d30eea639904fffeedb6f7442bf6d79f182c4b67d727"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BATM-- A --N | YEL-GRY RED-GRN #61",
+          "label": "lamp test, address 61",
+          "pixel_sha256": "2d80edc2696a440abcb9095b26b09d255e40a1ccfb0c809dcf8e5f68d51681e9"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "BATMA-- N -- | YEL-GRY RED-BLU #62",
+          "label": "lamp test, address 62",
+          "pixel_sha256": "6dcf8a528b2c123157d1c1b54ff50b501b8388ef57d9902c7a4340f59463b104"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LOCK BALL #1 | YEL-GRY RED-VIO #63",
+          "label": "lamp test, address 63",
+          "pixel_sha256": "1b7ad4824d8853f3980b693b54f7be6164cf2a1ecd18fe960eb70fb9dbda8087"
+        },
+        {
+          "active_solenoid_addresses": [
+            23
+          ],
+          "display_index": 0,
+          "interpreted_text": "LOCK BALL #2 | YEL-GRY RED-GRY #64",
+          "label": "lamp test, address 64",
+          "pixel_sha256": "a7b7487f5e06eae43f6036617706fbb7e433438190a34c17c53a59780e9e4102"
+        },
+        {
+          "active_solenoid_addresses": [
+            1
+          ],
+          "display_index": 0,
+          "interpreted_text": "OUTHOLE | BRN VIO-BRN #1A",
+          "label": "coil test, address 1",
+          "pixel_sha256": "5ecb213ab896d4ac05bf21b466f424a0e82e7ceaf41ba505ff73cbf99d4a244a"
+        },
+        {
+          "active_solenoid_addresses": [
+            2
+          ],
+          "display_index": 0,
+          "interpreted_text": "SHOOTER EJECT | BRN VIO-RED #2A",
+          "label": "coil test, address 2",
+          "pixel_sha256": "c3b24ec4942fec143bb31a40cd8563ebece99693563934a78e107d4f642d0fb2"
+        },
+        {
+          "active_solenoid_addresses": [
+            3
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT VUK | BRN VIO-ORG #3A",
+          "label": "coil test, address 3",
+          "pixel_sha256": "4fc3cc7265dae1e9070cc391147854d65ff49b4db5995560912706f269442001"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "BALL LAUNCHER | YEL-VIO VIO-YEL #4A",
+          "label": "coil test, address 4",
+          "pixel_sha256": "bfd31a9f4db51aa085ef6293456b6cf98526f8e6695551c7980ccbcd9d1fb145"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | BRN VIO-GRN #5A",
+          "label": "coil test, address 5",
+          "pixel_sha256": "10f99ce649e2d93a64e41dee3178ee805fae62544fe0374762d010dd76ab01ad"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "MUSEUM VUK | BRN VIO-BLU #6A",
+          "label": "coil test, address 6",
+          "pixel_sha256": "7064e965ea36792e38cf0cb394ead6f69136208fc42404564dbdc7c5d29f85b7"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "NOT USED | BRN VIO-BLK #7A",
+          "label": "coil test, address 7",
+          "pixel_sha256": "933210afbcc83ab4eaf4a7f90b8f6aaf8046bbf54556901cc368ab09eb7972e3"
+        },
+        {
+          "active_solenoid_addresses": [
+            8
+          ],
+          "display_index": 0,
+          "interpreted_text": "KNOCKER | YEL-VIO VIO-GRY #8A",
+          "label": "coil test, address 8",
+          "pixel_sha256": "1e8fac2edc692fa7771b583df735ff1805111ac8007261b8755640f98b997ae7"
+        },
+        {
+          "active_solenoid_addresses": [
+            9,
+            10
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 2-INS 1-RAMP 1-PL | ORG BRN-BLK #O9",
+          "label": "coil test, address 9",
+          "pixel_sha256": "abcbd7fa36201777273aa1f64b2e41608eeb042be1104db62a9032e8736549fc"
+        },
+        {
+          "active_solenoid_addresses": [
+            11
+          ],
+          "display_index": 0,
+          "interpreted_text": "RELAY: GENERAL ILLUM. | RED BRN-ORG #11",
+          "label": "coil test, address 11",
+          "pixel_sha256": "e4c30ae20dfbaecdbc9751afafa8e2f78f3a74d1cded3ee3cb90ba2b97551873"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            12
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 3-INSERT 1-PLFD | ORG BRN-YEL #12",
+          "label": "coil test, address 12",
+          "pixel_sha256": "b56e2cd6536f0822521b4a5d9689d27ecb441df3d0dffefcf96e12aa978b9f05"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            13
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 2-INSERT 2-PLFD | ORG BRN-GRN #13",
+          "label": "coil test, address 13",
+          "pixel_sha256": "d377a1abb905ef3b873653111f4ce8eb12cfb5853097638dcfe2281f4b834dcf"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            14
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 3-INSERT 1-PLFD | ORG BRN-BLU #14",
+          "label": "coil test, address 14",
+          "pixel_sha256": "d47481592f126007b6f602e3f314587e6e4e641538dab28b5f492e70deb6ef56"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "MOTOR: TICKET DISPENSER | RED BRN-VIO #15",
+          "label": "coil test, address 15",
+          "pixel_sha256": "4fe762d454de520f50f6c7d5c13a6ffca85ba4941510fc1f1784864441a128be"
+        },
+        {
+          "active_solenoid_addresses": [
+            16
+          ],
+          "display_index": 0,
+          "interpreted_text": "RELAY: FOR BAR MOTOR | RED BRN-GRY #16",
+          "label": "coil test, address 16",
+          "pixel_sha256": "69aecdc038882063e0278ae9bbb6c251fef5440a3befb9b7f266110dac2fc960"
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT BUMPER | RED BLU-BRN #17",
+          "label": "coil test, address 17",
+          "pixel_sha256": "56f9d74a49b7af43f46375b9260a9158bac5303994f586596d62b3cab9030b29"
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "display_index": 0,
+          "interpreted_text": "CENTER BUMPER | RED BLU-RED #18",
+          "label": "coil test, address 18",
+          "pixel_sha256": "990cb6840ff3a35b822a84db27f5e9e7481704fb159d0db3e5bfc249016fd697"
+        },
+        {
+          "active_solenoid_addresses": [
+            19
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT BUMPER | RED BLU-ORN #19",
+          "label": "coil test, address 19",
+          "pixel_sha256": "73d0ab5635f5ce904fc64227a5026be057047cad9b162d14cc99441a9756ff33"
+        },
+        {
+          "active_solenoid_addresses": [
+            20
+          ],
+          "display_index": 0,
+          "interpreted_text": "LEFT SLING | RED BLU-YEL #2O",
+          "label": "coil test, address 20",
+          "pixel_sha256": "2b7aae6f9f34a367c47dfe182a6914465072ffcc13869a6933a7cb73e3f4538a"
+        },
+        {
+          "active_solenoid_addresses": [
+            21
+          ],
+          "display_index": 0,
+          "interpreted_text": "RIGHT SLING | RED BLU-GRN #21",
+          "label": "coil test, address 21",
+          "pixel_sha256": "1b429eb841e8885e0c8330533741d3d9f4a88024888d6f3524182b194cccc3f0"
+        },
+        {
+          "active_solenoid_addresses": [
+            22
+          ],
+          "display_index": 0,
+          "interpreted_text": "RAMP DIVERTER | RED BLU-BLK #22",
+          "label": "coil test, address 22",
+          "pixel_sha256": "f7a357f962c3c8617d075cedadbf172f8746b4d6afa6d10fbad507742307957e"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            25
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 1-INSERT 3-PLFD | ORG BLK-BRN #1B",
+          "label": "coil test, address 25",
+          "pixel_sha256": "da163489ace444cad12a5d537e4393e8656e009aa40dcf739c37e87eaa208f20"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            26
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 1-INS 2-RAMP 1-PL | ORG BLK-RED #2B",
+          "label": "coil test, address 26",
+          "pixel_sha256": "aa3727a7c3484fae1a0cdc1a7cac0bb0a6f54c6010a18d62a97affdda3838ed9"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            27
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 2-INSERT 2-PLFD | ORG BLK-ORG #3B",
+          "label": "coil test, address 27",
+          "pixel_sha256": "a9c322462ce220bf0dade1843fe04c6b7b7521315e8a4ad2621a32275eb9db27"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            28
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 2-INSERT 2-PLFD | ORG BLK-YEL #4B",
+          "label": "coil test, address 28",
+          "pixel_sha256": "b6134e2870859c7af99ab92247568540180f129a9dd5fd31940d28993a026c77"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 4-PLFD | ORG BLK-GRN #5B",
+          "label": "coil test, address 29",
+          "pixel_sha256": "127b33f5a212134adb6c1e44223a872389ce33d4a4c3e36bbbf33f8e08167d17"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            30
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 1-INSERT 3-PLFD | ORG BLK-BLU #6B",
+          "label": "coil test, address 30",
+          "pixel_sha256": "2b5f824d14e8e4ebce49000eb62b37b16dbd4bce1e546ce283913c20eb90829c"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 1-INSERT 3-PLFD | ORG BLK-VIO #7B",
+          "label": "coil test, address 31",
+          "pixel_sha256": "d7429c7c4149b92aa199d3e405cab01d55087d49ed8f05974ee577c7a774d7ba"
+        },
+        {
+          "active_solenoid_addresses": [
+            10,
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "FLASH: 2-INSERT 2-BAT | ORG BLK-GRY #8B",
+          "label": "coil test, address 32",
+          "pixel_sha256": "86461df3e6d354f3f0486eba48c5d73dca8bc72e99de09509e36c90eb7c969c7"
+        }
+      ],
+      "runs": {
+        "101-game-1": {
+          "limitation": "Listed are the coils, the game-on signal 23 and the flipper states 45-48 that came on in this step of all eight game runs, two of each ROM set. The light shows use the flash drives and both relays all the time; the raw runs hold every transition. The host plays the balls by moving the ball switches, so that the order of the closures is the scenario's, and only the ROM's answers are observed. Output 22, the ramp diverter, is not in the list because it did not come on in every run. It came on in 103-game-2 at 'ramp shot 5: ramp exit, switch 29'; 103-game-2 at 'ramp shot 6: ramp exit, switch 29'; 101-game-1 at 'ramp shot 5: ramp exit, switch 29'; 101-game-1 at 'ramp shot 6: ramp exit, switch 29'; 101-game-2 at 'ramp shot 5: ramp exit, switch 29'; 101-game-2 at 'ramp shot 6: ramp exit, switch 29'; 106-game-2 at 'ramp shot 5: ramp exit, switch 29'; 106-game-2 at 'ramp shot 6: ramp exit, switch 29'; g13-game-1 at 'ramp shot 5: ramp exit, switch 29'; g13-game-1 at 'ramp shot 6: ramp exit, switch 29'.",
+          "named_action_observations": [
+            {
+              "host_stimulus_switch_addresses": [
+                11
+              ],
+              "input_address": 11,
+              "input_kind": "switch",
+              "label": "ball rests on trough switch 11 (left)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                12
+              ],
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "ball rests on trough switch 12 (center)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                13
+              ],
+              "input_address": 13,
+              "input_kind": "switch",
+              "label": "ball rests on trough switch 13 (right)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                50
+              ],
+              "input_address": 50,
+              "input_kind": "switch",
+              "label": "the bat bar is up, switch 50 closed",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "attract mode with three balls in the trough",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                6
+              ],
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "left coin switch 6",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                6
+              ],
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "left coin switch 6 again",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                4
+              ],
+              "input_address": 4,
+              "input_kind": "switch",
+              "label": "right coin switch 4",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                5
+              ],
+              "input_address": 5,
+              "input_kind": "switch",
+              "label": "center coin switch 5",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "credit button, game starts",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2,
+                23
+              ]
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "first ball is served",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                11
+              ],
+              "input_address": 11,
+              "input_kind": "switch",
+              "label": "the left trough switch opens, one ball has left",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "ball rests in the shooter lane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "ball is plunged",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                18
+              ],
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "skill shot: center top lane, switch 18",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                17
+              ],
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "left top lane, switch 17",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                19
+              ],
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "right top lane, switch 19",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                54
+              ],
+              "input_address": 54,
+              "input_kind": "switch",
+              "label": "left turbo bumper, switch 54",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                17
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                55
+              ],
+              "input_address": 55,
+              "input_kind": "switch",
+              "label": "center turbo bumper, switch 55",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                18
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                56
+              ],
+              "input_address": 56,
+              "input_kind": "switch",
+              "label": "right turbo bumper, switch 56",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                19
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                47
+              ],
+              "input_address": 47,
+              "input_kind": "switch",
+              "label": "left slingshot, switch 47",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                20
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                48
+              ],
+              "input_address": 48,
+              "input_kind": "switch",
+              "label": "right slingshot, switch 48",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                21
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                21
+              ],
+              "input_address": 21,
+              "input_kind": "switch",
+              "label": "left return lane, switch 21",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                22
+              ],
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "right return lane, switch 22",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                84
+              ],
+              "input_address": 84,
+              "input_kind": "switch",
+              "label": "left flipper button, switch 84",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                47,
+                48
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                82
+              ],
+              "input_address": 82,
+              "input_kind": "switch",
+              "label": "right flipper button, switch 82",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                45,
+                46
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "ball in the left vertical kicker, switch 39",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "the left vertical kicker kicks the ball up",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                39
+              ],
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "switch 39 opens",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                36
+              ],
+              "input_address": 36,
+              "input_kind": "switch",
+              "label": "Joker's left eye, switch 36",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                37
+              ],
+              "input_address": 37,
+              "input_kind": "switch",
+              "label": "Joker's right eye, switch 37",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                38
+              ],
+              "input_address": 38,
+              "input_kind": "switch",
+              "label": "Joker's mouth, switch 38",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                33
+              ],
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "left bank target, switch 33",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                34
+              ],
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "left bank target, switch 34",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                35
+              ],
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "left bank target, switch 35",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                41
+              ],
+              "input_address": 41,
+              "input_kind": "switch",
+              "label": "right bank target, switch 41",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                42
+              ],
+              "input_address": 42,
+              "input_kind": "switch",
+              "label": "right bank target, switch 42",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                43
+              ],
+              "input_address": 43,
+              "input_kind": "switch",
+              "label": "right bank target, switch 43",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "both banks are complete",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "ramp shot 1: ramp entrance, switch 28",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "ramp shot 1: ramp exit, switch 29",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "ramp shot 2: ramp entrance, switch 28",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "ramp shot 2: ramp exit, switch 29",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "ramp shot 3: ramp entrance, switch 28",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "ramp shot 3: ramp exit, switch 29",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "ramp shot 4: ramp entrance, switch 28",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "ramp shot 4: ramp exit, switch 29",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "ramp shot 5: ramp entrance, switch 28",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "ramp shot 5: ramp exit, switch 29",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                28
+              ],
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "ramp shot 6: ramp entrance, switch 28",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                29
+              ],
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "ramp shot 6: ramp exit, switch 29",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "the ball hits the bat bar, switch 49, hit 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "the ball hits the bat bar, switch 49, hit 2",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "the ball hits the bat bar, switch 49, hit 3",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "the ball hits the bat bar, switch 49, hit 4",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "the ball hits the bat bar, switch 49, hit 5",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "the ball hits the bat bar, switch 49, hit 6",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "BATMAN is complete",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                50
+              ],
+              "input_address": 50,
+              "input_kind": "switch",
+              "label": "the bar leaves its upper end, switch 50 opens",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                51
+              ],
+              "input_address": 51,
+              "input_kind": "switch",
+              "label": "the bar is down, switch 51 closes",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                52
+              ],
+              "input_address": 52,
+              "input_kind": "switch",
+              "label": "a ball falls into the museum, switch 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "the trough ejects the second ball",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                12
+              ],
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "the center trough switch opens, the second ball has left",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                51
+              ],
+              "input_address": 51,
+              "input_kind": "switch",
+              "label": "the bar rises, switch 51 opens",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                50
+              ],
+              "input_address": 50,
+              "input_kind": "switch",
+              "label": "the bar is up, switch 50 closes",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "the second ball rests in the shooter lane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "the ball launcher launches the second ball",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "the second ball leaves the shooter lane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                17
+              ],
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "the second ball in the left top lane, switch 17",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "the museum kicker kicks its ball up",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                6,
+                16
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                52
+              ],
+              "input_address": 52,
+              "input_kind": "switch",
+              "label": "switch 52 opens",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                53
+              ],
+              "input_address": 53,
+              "input_kind": "switch",
+              "label": "the ball passes switch 53",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                49
+              ],
+              "input_address": 49,
+              "input_kind": "switch",
+              "label": "two balls: the ball hits the bat bar, switch 49",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                50
+              ],
+              "input_address": 50,
+              "input_kind": "switch",
+              "label": "two balls: switch 50 opens",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                51
+              ],
+              "input_address": 51,
+              "input_kind": "switch",
+              "label": "two balls: the bar is down, switch 51 closes",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                52
+              ],
+              "input_address": 52,
+              "input_kind": "switch",
+              "label": "two balls: a ball in the museum, switch 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                52
+              ],
+              "input_address": 52,
+              "input_kind": "switch",
+              "label": "two balls: switch 52 opens",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                53
+              ],
+              "input_address": 53,
+              "input_kind": "switch",
+              "label": "two balls: the ball passes switch 53",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                23
+              ],
+              "input_address": 23,
+              "input_kind": "switch",
+              "label": "ball 1 in the left outlane, switch 23",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "ball 1 drains onto the outhole switch",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "ball 1 leaves the outhole",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                12
+              ],
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "ball 1 rests on trough switch 12",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                24
+              ],
+              "input_address": 24,
+              "input_kind": "switch",
+              "label": "ball 2 in the right outlane, switch 24",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "ball 2 drains onto the outhole switch",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "ball 2 leaves the outhole",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                11
+              ],
+              "input_address": 11,
+              "input_kind": "switch",
+              "label": "ball 2 rests on trough switch 11",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_kind": "key",
+              "input_name": "none, the run waits",
+              "label": "end-of-ball bonus and next serve",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                11
+              ],
+              "input_address": 11,
+              "input_kind": "switch",
+              "label": "the left trough switch opens for ball 2 of the game",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "ball 2 of the game in the shooter lane",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                14
+              ],
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "ball 2 of the game is plunged",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                18
+              ],
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "ball 2 of the game in the center top lane, switch 18",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                1
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "plumb tilt first closure, switch 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                1
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "plumb tilt second closure, switch 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                1
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "plumb tilt third closure, switch 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                84
+              ],
+              "input_address": 84,
+              "input_kind": "switch",
+              "label": "left flipper button after the tilt, switch 84",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "tilted ball on the outhole switch",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1,
+                3,
+                6
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                10
+              ],
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "tilted ball leaves the outhole",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                11
+              ],
+              "input_address": 11,
+              "input_kind": "switch",
+              "label": "tilted ball rests on trough switch 11",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2,
+                23
+              ]
+            }
+          ]
+        },
+        "101-game-2": {
+          "note": "The same steps as 101-game-1, whose list names the coils that came on in both and in the six runs of the other ROM sets."
+        },
+        "101-walk-1": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 9,
+              "matched_text": "MUSEUM MOTOR"
+            },
+            {
+              "after_service_pulses": 1,
+              "matched_text": "SW:TROUGH RIGHT"
+            },
+            {
+              "after_service_pulses": 5,
+              "matched_text": "LAMP:1 MILLION"
+            },
+            {
+              "after_service_pulses": 3,
+              "matched_text": "BRN VIO-BRN #1A"
+            }
+          ],
+          "limitation": "A switch value that the host writes is stimulus, not an observation. The readings are the diagnostic snapshots, each the retained frame of the held probe, the upper row before the bar and the lower row after it. The ROM's font has one glyph for O and 0, read as O. The three screens of the Museum Motor Test were read by eye. An output that a test switches is named by the ROM, which says nothing about quantity, place or polarity.",
+          "named_action_observations": [
+            {
+              "host_stimulus_switch_addresses": [
+                3,
+                50,
+                51
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "Museum Motor Test: Start turns the bar's motor while the display shows the two limit switches",
+              "observed_switch_addresses": [],
+              "result": "observed"
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                82,
+                84
+              ],
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "Switch Test: every switch held closed once; with none closed the test shows NONE",
+              "observed_switch_addresses": [],
+              "result": "observed"
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                3
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "Lamp Test: every lamp lit alone while the display names it",
+              "observed_switch_addresses": [],
+              "result": "observed"
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                3,
+                82
+              ],
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "Coil Test: every drive fired with the Start button while the display names it",
+              "observed_switch_addresses": [],
+              "result": "observed"
+            }
+          ]
+        },
+        "101-walk-2": {
+          "note": "Every name and wire code is the same as in 101-walk-1."
+        }
+      },
+      "service_language": "English"
+    },
+    "raw_runs": [
+      {
+        "action_count": 98,
+        "boot_wait_s": 6.0,
+        "name": "101-game-1",
+        "nvram_initialization": "a new, empty state directory",
+        "retained_from": "data-east.batman.1991/runs-20270101/101-game-1/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/btmn-game.json",
+        "scenario_sha256": "1c14dc24251d062d1944664006158ece599a1fed285aa43bcb03ded93e4aad5d",
+        "self_test_pulses": 0,
+        "sha256": "7d7f86d0011ed349e415dbf2a44f08ec7f5487cd37cc7ec65be4037c238dedb1",
+        "snapshot_count": 99,
+        "watch_switches": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          28,
+          29,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 98,
+        "boot_wait_s": 6.0,
+        "name": "101-game-2",
+        "nvram_initialization": "a new, empty state directory",
+        "retained_from": "data-east.batman.1991/runs-20270101/101-game-2/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/btmn-game.json",
+        "scenario_sha256": "1c14dc24251d062d1944664006158ece599a1fed285aa43bcb03ded93e4aad5d",
+        "self_test_pulses": 0,
+        "sha256": "45051cb3cae23784ecb3a2f8b34f45d896e2af96d609d36121693b043f91f5b2",
+        "snapshot_count": 99,
+        "watch_switches": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          28,
+          29,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 206,
+        "boot_wait_s": 6.0,
+        "name": "101-walk-1",
+        "nvram_initialization": "a new, empty state directory",
+        "retained_from": "data-east.batman.1991/runs-20270101/101-walk-1/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/btmn-service-walk.json",
+        "scenario_sha256": "aee8f03da868b497dc6928ef4eaecdbe0fa0cf26bb2dfdc8724619609d187079",
+        "self_test_pulses": 18,
+        "sha256": "09bd274c8955d5469d18a58535fcec629cd836de7ff9e01378e1e24688db4376",
+        "snapshot_count": 304,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 206,
+        "boot_wait_s": 6.0,
+        "name": "101-walk-2",
+        "nvram_initialization": "a new, empty state directory",
+        "retained_from": "data-east.batman.1991/runs-20270101/101-walk-2/run.json",
+        "scenario_path": "tools/harness-scenarios/data-east/btmn-service-walk.json",
+        "scenario_sha256": "aee8f03da868b497dc6928ef4eaecdbe0fa0cf26bb2dfdc8724619609d187079",
+        "self_test_pulses": 18,
+        "sha256": "89aa4c603803f51a714bb5b758eff7c069b758a57ffdd77c7aec0cfce2b9a5d7",
+        "snapshot_count": 304,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          82,
+          84
+        ]
+      }
+    ],
+    "rom_archive_sha256": "105153ead1ff127cf80a8214e4349c888ea857a19d0e01a22ae2fa639c55dfed"
+  },
+  "source": {
+    "attribution": "Recorded with the pinned PinMAME and the ROM archives of the project's ROM library. ROM bytes are not included.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
+    "path": "external:pinmame-review-artifacts/data-east.batman.1991/runs-20270101",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "73950a5aba42671a755d2a2d209f726deb66c69023722006cf75f838991b2259"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

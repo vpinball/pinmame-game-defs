@@ -238,7 +238,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 287 | Big Buck Hunter Pro | `stern.big-buck-hunter-pro.2010` | 94% |
 | 288 | Bone Busters Inc. | `gottlieb.bone-busters-inc.1989` | 88% |
 | 289 | Gold Wings | `gottlieb.gold-wings.1986` | 100% |
-| 290 | Batman | `data-east.batman.1991` | 63% |
+| 290 | Batman | `data-east.batman.1991` | 100% |
 | 291 | Gilligan's Island | `bally.gilligan-s-island.1991` | 100% |
 | 292 | The Bally Game Show | `bally.the-bally-game-show.1990` | 94% |
 | 292 | Tee'd Off | `gottlieb.tee-d-off.1993` | 13% |

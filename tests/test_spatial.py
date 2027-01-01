@@ -412,7 +412,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Baby Pac-Man moved from partial to author_ready.
 		# Twister moved from partial to author_ready.
 		# Gilligan's Island moved from partial to author_ready.
-		self.assertEqual(135, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# Batman (Data East) moved from partial to author_ready.
+		self.assertEqual(136, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -480,7 +481,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Baby Pac-Man moved from partial to author_ready.
 		# Twister moved from partial to author_ready.
 		# Gilligan's Island moved from partial to author_ready.
-		self.assertEqual(135, report["author_ready_count"])
+		# Batman (Data East) moved from partial to author_ready.
+		self.assertEqual(136, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -606,7 +608,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Baby Pac-Man moved from partial to author_ready.
 		# Twister moved from partial to author_ready.
 		# Gilligan's Island moved from partial to author_ready.
-		self.assertEqual(672, report["partial_count"])
+		# Batman (Data East) moved from partial to author_ready.
+		self.assertEqual(671, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		# Saturn 2, split from Spy Hunter, adds one more.
@@ -865,7 +868,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Baby Pac-Man moved from partial to author_ready.
 		# Twister moved from partial to author_ready.
 		# Gilligan's Island moved from partial to author_ready.
-		self.assertEqual(660, report["missing_requirement_counts"]["spatial_placement"])
+		# Batman (Data East) moved from partial to author_ready.
+		self.assertEqual(659, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -986,7 +990,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Laser War's eight conflicts are settled.
 		# Big Buck Hunter Pro's conflict about public 85 is settled.
 		# Time Machine's three conflicts are settled.
-		self.assertEqual(15, report["missing_requirement_counts"]["unresolved_conflicts"])
+		self.assertEqual(14, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
@@ -1046,7 +1050,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Baby Pac-Man moved from partial to author_ready.
 		# Twister moved from partial to author_ready.
 		# Gilligan's Island moved from partial to author_ready.
-		self.assertEqual(135, catalog["summary"]["author_ready_count"])
+		# Batman (Data East) moved from partial to author_ready.
+		self.assertEqual(136, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -1157,7 +1162,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Baby Pac-Man moved from partial to author_ready.
 		# Twister moved from partial to author_ready.
 		# Gilligan's Island moved from partial to author_ready.
-		self.assertEqual(686, catalog["summary"]["partial_count"])
+		# Batman (Data East) moved from partial to author_ready.
+		self.assertEqual(685, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(2, len(note_paths))

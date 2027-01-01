@@ -219,7 +219,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 213 | 1991 | Harley Davidson | Bally | partial | 13% |
 | 214 | 1991 | The Party Zone | Bally | partial | 94% |
 | 215 | 1991 | The Party Zone (Conventional Flippers) | Bally | partial | 88% |
-| 216 | 1991 | Batman | Data East | partial | 63% |
+| 216 | 1991 | Batman | Data East | author_ready | 100% |
 | 217 | 1991 | Checkpoint | Data East | partial | 19% |
 | 218 | 1991 | Star Trek | Data East | partial | 94% |
 | 219 | 1991 | Teenage Mutant Ninja Turtles | Data East | author_ready | 100% |

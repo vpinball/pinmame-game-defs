@@ -1,76 +1,165 @@
-# Batman (Data East 1991) - Switch Matrix Chart
+# Batman (Data East 1991): switch matrix
 
-Transcribed by hand from a 400 dpi render of printed page 24 (PDF 28). This manual has no text
-layer at all (70 pages, 0 characters), so nothing here came from `pdftotext`.
+Source: `Data_East_1991_Batman_Manual.pdf`, PDF pages 28 (printed 24, `Switch Matrix Chart`), 29 (printed 25, `Switch Part Numbers` and the location drawing) and 52 (printed 48, `Playfield Switch Wiring Diagram`). The file has no text layer. Read from renders at native resolution.
 
-Both printed matrices are column-major: address = (column - 1) x 8 + row.
+The wiring diagram draws the contacts SW9 to SW64 open, each with a diode. It has the same wires and connector pins as the chart.
 
-Column 1 is the dedicated cabinet/coin column. Positions 15 and 16 are printed as the flipper
-end-of-stroke switches; see the definition's note on what PinMAME actually publishes there.
+## Columns
 
-| Addr | Column | Row | Description | Column drive | Row return |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 1 | Plumb Tilt | Q55 GRN-BRN CN8-1 | WHT-BRN CN10-9 |
-| 2 | 1 | 2 | Not Used | Q55 GRN-BRN CN8-1 | WHT-RED CN10-8 |
-| 3 | 1 | 3 | Credit Button | Q55 GRN-BRN CN8-1 | WHT-ORN CN10-7 |
-| 4 | 1 | 4 | Right Coin | Q55 GRN-BRN CN8-1 | WHT-YEL CN10-6 |
-| 5 | 1 | 5 | Center Coin | Q55 GRN-BRN CN8-1 | WHT-GRN CN10-5 |
-| 6 | 1 | 6 | Left Coin | Q55 GRN-BRN CN8-1 | WHT-BLU CN10-3 |
-| 7 | 1 | 7 | Slam Tilt | Q55 GRN-BRN CN8-1 | WHT-VIO CN10-2 |
-| 8 | 1 | 8 | Not Used | Q55 GRN-BRN CN8-1 | WHT-GRY CN10-1 |
-| 9 | 2 | 1 | Not Used | Q54 GRN-RED CN8-2 | WHT-BRN CN10-9 |
-| 10 | 2 | 2 | Outhole | Q54 GRN-RED CN8-2 | WHT-RED CN10-8 |
-| 11 | 2 | 3 | Trough #1 Left | Q54 GRN-RED CN8-2 | WHT-ORN CN10-7 |
-| 12 | 2 | 4 | Trough #2 Center | Q54 GRN-RED CN8-2 | WHT-YEL CN10-6 |
-| 13 | 2 | 5 | Trough #3 Right | Q54 GRN-RED CN8-2 | WHT-GRN CN10-5 |
-| 14 | 2 | 6 | Shooter Lane | Q54 GRN-RED CN8-2 | WHT-BLU CN10-3 |
-| 15 | 2 | 7 | Left EOS | Q54 GRN-RED CN8-2 | WHT-VIO CN10-2 |
-| 16 | 2 | 8 | Right EOS | Q54 GRN-RED CN8-2 | WHT-GRY CN10-1 |
-| 17 | 3 | 1 | Left Top Lane | Q53 GRN-ORN CN8-3 | WHT-BRN CN10-9 |
-| 18 | 3 | 2 | Center Top Lane | Q53 GRN-ORN CN8-3 | WHT-RED CN10-8 |
-| 19 | 3 | 3 | Right Top Lane | Q53 GRN-ORN CN8-3 | WHT-ORN CN10-7 |
-| 20 | 3 | 4 | Not Used | Q53 GRN-ORN CN8-3 | WHT-YEL CN10-6 |
-| 21 | 3 | 5 | Left Return | Q53 GRN-ORN CN8-3 | WHT-GRN CN10-5 |
-| 22 | 3 | 6 | Right Return | Q53 GRN-ORN CN8-3 | WHT-BLU CN10-3 |
-| 23 | 3 | 7 | Left Outlane | Q53 GRN-ORN CN8-3 | WHT-VIO CN10-2 |
-| 24 | 3 | 8 | Right Outlane | Q53 GRN-ORN CN8-3 | WHT-GRY CN10-1 |
-| 25 | 4 | 1 | Not Used | Q52 GRN-YEL CN8-4 | WHT-BRN CN10-9 |
-| 26 | 4 | 2 | Not Used | Q52 GRN-YEL CN8-4 | WHT-RED CN10-8 |
-| 27 | 4 | 3 | Not Used | Q52 GRN-YEL CN8-4 | WHT-ORN CN10-7 |
-| 28 | 4 | 4 | Ramp Entrance | Q52 GRN-YEL CN8-4 | WHT-YEL CN10-6 |
-| 29 | 4 | 5 | Ramp Exit | Q52 GRN-YEL CN8-4 | WHT-GRN CN10-5 |
-| 30 | 4 | 6 | Not Used | Q52 GRN-YEL CN8-4 | WHT-BLU CN10-3 |
-| 31 | 4 | 7 | Not Used | Q52 GRN-YEL CN8-4 | WHT-VIO CN10-2 |
-| 32 | 4 | 8 | Not Used | Q52 GRN-YEL CN8-4 | WHT-GRY CN10-1 |
-| 33 | 5 | 1 | Left 3 Bank Top | Q51 GRN-BLK CN8-5 | WHT-BRN CN10-9 |
-| 34 | 5 | 2 | Left 3 Bank Middle | Q51 GRN-BLK CN8-5 | WHT-RED CN10-8 |
-| 35 | 5 | 3 | Left 3 Bank Bottom | Q51 GRN-BLK CN8-5 | WHT-ORN CN10-7 |
-| 36 | 5 | 4 | Joker Left Eye | Q51 GRN-BLK CN8-5 | WHT-YEL CN10-6 |
-| 37 | 5 | 5 | Joker Right Eye | Q51 GRN-BLK CN8-5 | WHT-GRN CN10-5 |
-| 38 | 5 | 6 | Joker Mouth | Q51 GRN-BLK CN8-5 | WHT-BLU CN10-3 |
-| 39 | 5 | 7 | Left VUK | Q51 GRN-BLK CN8-5 | WHT-VIO CN10-2 |
-| 40 | 5 | 8 | Not Used | Q51 GRN-BLK CN8-5 | WHT-GRY CN10-1 |
-| 41 | 6 | 1 | Right 3 Bank Top | Q50 GRN-BLU CN8-7 | WHT-BRN CN10-9 |
-| 42 | 6 | 2 | Right 3 Bank Middle | Q50 GRN-BLU CN8-7 | WHT-RED CN10-8 |
-| 43 | 6 | 3 | Right 3 Bank Bottom | Q50 GRN-BLU CN8-7 | WHT-ORN CN10-7 |
-| 44 | 6 | 4 | Not Used | Q50 GRN-BLU CN8-7 | WHT-YEL CN10-6 |
-| 45 | 6 | 5 | Not Used | Q50 GRN-BLU CN8-7 | WHT-GRN CN10-5 |
-| 46 | 6 | 6 | Not Used | Q50 GRN-BLU CN8-7 | WHT-BLU CN10-3 |
-| 47 | 6 | 7 | Left Slingshot | Q50 GRN-BLU CN8-7 | WHT-VIO CN10-2 |
-| 48 | 6 | 8 | Right Slingshot | Q50 GRN-BLU CN8-7 | WHT-GRY CN10-1 |
-| 49 | 7 | 1 | Bat Bar Standup | Q49 GRN-VIO CN8-8 | WHT-BRN CN10-9 |
-| 50 | 7 | 2 | Museum Motor Up | Q49 GRN-VIO CN8-8 | WHT-RED CN10-8 |
-| 51 | 7 | 3 | Museum Motor Down | Q49 GRN-VIO CN8-8 | WHT-ORN CN10-7 |
-| 52 | 7 | 4 | Right VUK Top | Q49 GRN-VIO CN8-8 | WHT-YEL CN10-6 |
-| 53 | 7 | 5 | Right VUK Bottom | Q49 GRN-VIO CN8-8 | WHT-GRN CN10-5 |
-| 54 | 7 | 6 | Left Turbo Bumper | Q49 GRN-VIO CN8-8 | WHT-BLU CN10-3 |
-| 55 | 7 | 7 | Center Turbo Bumper | Q49 GRN-VIO CN8-8 | WHT-VIO CN10-2 |
-| 56 | 7 | 8 | Right Turbo Bumper | Q49 GRN-VIO CN8-8 | WHT-GRY CN10-1 |
-| 57 | 8 | 1 | Not Used | Q48 GRN-GRY CN8-9 | WHT-BRN CN10-9 |
-| 58 | 8 | 2 | Not Used | Q48 GRN-GRY CN8-9 | WHT-RED CN10-8 |
-| 59 | 8 | 3 | Not Used | Q48 GRN-GRY CN8-9 | WHT-ORN CN10-7 |
-| 60 | 8 | 4 | Not Used | Q48 GRN-GRY CN8-9 | WHT-YEL CN10-6 |
-| 61 | 8 | 5 | Not Used | Q48 GRN-GRY CN8-9 | WHT-GRN CN10-5 |
-| 62 | 8 | 6 | Not Used | Q48 GRN-GRY CN8-9 | WHT-BLU CN10-3 |
-| 63 | 8 | 7 | Not Used | Q48 GRN-GRY CN8-9 | WHT-VIO CN10-2 |
-| 64 | 8 | 8 | Not Used | Q48 GRN-GRY CN8-9 | WHT-GRY CN10-1 |
+| Column | Wire | CPU connector | Transistor |
+| --- | --- | --- | --- |
+| 1 | GRN-BRN | CN8-1 | Q55 |
+| 2 | GRN-RED | CN8-2 | Q54 |
+| 3 | GRN-ORN | CN8-3 | Q53 |
+| 4 | GRN-YEL | CN8-4 | Q52 |
+| 5 | GRN-BLK | CN8-5 | Q51 |
+| 6 | GRN-BLU | CN8-7 | Q50 |
+| 7 | GRN-VIO | CN8-8 | Q49 |
+| 8 | GRN-GRY | CN8-9 | Q48 |
+
+## Rows
+
+| Row | Wire | CPU connector |
+| --- | --- | --- |
+| 1 | WHT-BRN | CN10-9 |
+| 2 | WHT-RED | CN10-8 |
+| 3 | WHT-ORN | CN10-7 |
+| 4 | WHT-YEL | CN10-6 |
+| 5 | WHT-GRN | CN10-5 |
+| 6 | WHT-BLU | CN10-3 |
+| 7 | WHT-VIO | CN10-2 |
+| 8 | WHT-GRY | CN10-1 |
+
+## Switch matrix
+
+Address = (column - 1) x 8 + row.
+
+| Address | Printed name |
+| --- | --- |
+| 1 | Plumb Tilt |
+| 2 | Not Used |
+| 3 | Credit Button |
+| 4 | Right Coin |
+| 5 | Center Coin |
+| 6 | Left Coin |
+| 7 | Slam Tilt |
+| 8 | Not Used |
+| 9 | Not Used |
+| 10 | Outhole |
+| 11 | Trough #1 Left |
+| 12 | Trough #2 Center |
+| 13 | Trough #3 Right |
+| 14 | Shooter Lane |
+| 15 | Left EOS |
+| 16 | Right EOS |
+| 17 | Left Top Lane |
+| 18 | Center Top Lane |
+| 19 | Right Top Lane |
+| 20 | Not Used |
+| 21 | Left Return |
+| 22 | Right Return |
+| 23 | Left Outlane |
+| 24 | Right Outlane |
+| 25 | Not Used |
+| 26 | Not Used |
+| 27 | Not Used |
+| 28 | Ramp Entrance |
+| 29 | Ramp Exit |
+| 30 | Not Used |
+| 31 | Not Used |
+| 32 | Not Used |
+| 33 | Left 3 Bank Top |
+| 34 | Left 3 Bank Middle |
+| 35 | Left 3 Bank Bottom |
+| 36 | Joker Left Eye |
+| 37 | Joker Right Eye |
+| 38 | Joker Mouth |
+| 39 | Left VUK |
+| 40 | Not Used |
+| 41 | Right 3 Bank Top |
+| 42 | Right 3 Bank Middle |
+| 43 | Right 3 Bank Bottom |
+| 44 | Not Used |
+| 45 | Not Used |
+| 46 | Not Used |
+| 47 | Left Slingshot |
+| 48 | Right Slingshot |
+| 49 | Bat Bar Standup |
+| 50 | Museum Motor Up |
+| 51 | Museum Motor Down |
+| 52 | Right VUK Top |
+| 53 | Right VUK Bottom |
+| 54 | Left Turbo Bumper |
+| 55 | Center Turbo Bumper |
+| 56 | Right Turbo Bumper |
+| 57 | Not Used |
+| 58 | Not Used |
+| 59 | Not Used |
+| 60 | Not Used |
+| 61 | Not Used |
+| 62 | Not Used |
+| 63 | Not Used |
+| 64 | Not Used |
+
+## Switch list
+
+The list prints one line for 57 to 64: `Not Used Through 64`. A star marks a cabinet switch.
+
+| Address | Printed name | Part number | Star |
+| --- | --- | --- | --- |
+| 1 | Plumb Tilt | See Cabinet | * |
+| 2 | Not Used | - |  |
+| 3 | Credit Button | 500-5097-02 | * |
+| 4 | Right Coin | 180-5024-00 | * |
+| 5 | Center Coin | 180-5024-00 | * |
+| 6 | Left Coin | 180-5024-00 | * |
+| 7 | Slam Tilt | 180-5022-00 | * |
+| 8 | Not Used | - |  |
+| 9 | Not Used | - |  |
+| 10 | Out Hole | 180-5011-00 |  |
+| 11 | Trough #1 (Left) | 180-5009-00 |  |
+| 12 | Trough #2 (Center) | 180-5009-00 |  |
+| 13 | Trough #3 (Right) | 180-5010-00 |  |
+| 14 | Shooter Lane | 500-5303-00 |  |
+| 15 | Left Flip. Cab. Switch | 180-5067-00 | * |
+| 16 | Right Flip. Cab. Switch | 180-5067-00 | * |
+| 17 | Left Top Lane | 515-5138-00 |  |
+| 18 | Center Top Lane | 515-5138-00 |  |
+| 19 | Right Top Lane | 515-5138-00 |  |
+| 20 | Not Used | - |  |
+| 21 | Left Return Lane | 515-5138-00 |  |
+| 22 | Right Return Lane | 500-5142-00 |  |
+| 23 | Left Outlane | 500-5142-00 |  |
+| 24 | Right Outlane | 500-5142-00 |  |
+| 25 | Not Used | - |  |
+| 26 | Not Used | - |  |
+| 27 | Not Used | - |  |
+| 28 | Ramp Entrance | 180-5085-00 |  |
+| 29 | Ramp Exit | 180-5085-00 |  |
+| 30 | Not Used | - |  |
+| 31 | Not Used | - |  |
+| 32 | Not Used | - |  |
+| 33 | Left Bank Top | 515-5124-13 |  |
+| 34 | Left Bank Middle | 515-5124-13 |  |
+| 35 | Left Bank Bottom | 515-5124-13 |  |
+| 36 | Joker Left Eye | 180-5010-00 |  |
+| 37 | Joker Right Eye | 180-5010-00 |  |
+| 38 | Joker Mouth | 180-5010-00 |  |
+| 39 | Left VUK | 180-5072-00 |  |
+| 40 | Not Used | - |  |
+| 41 | Right 3 Bank Top | 515-5124-13 |  |
+| 42 | Right 3 Bank Middle | 515-5124-13 |  |
+| 43 | Right 3 Bank Bottom | 515-5124-13 |  |
+| 44 | Not Used | - |  |
+| 45 | Not Used | - |  |
+| 46 | Not Used | - |  |
+| 47 | Left Slingshot Sw. (2) | 180-5054-00 |  |
+| 48 | Right Slingshot Sw. (2) | 180-5054-00 |  |
+| 49 | Bat Bar StandupTarget | 515-5262-00 |  |
+| 50 | Museum Motor Up | 180-5052-00 |  |
+| 51 | Museum Motor Down | 180-5052-00 |  |
+| 52 | Right VUK Top | 180-5072-00 |  |
+| 53 | Right VUK Bottom | 180-5072-00 |  |
+| 54 | Bumper Left | 180-5015-00 |  |
+| 55 | Bumper Center | 180-5015-00 |  |
+| 56 | Bumper Right | 180-5015-00 |  |
