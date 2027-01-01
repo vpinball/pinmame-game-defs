@@ -1,0 +1,110 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot Wheel of Fortune from an empty NVRAM and open the Auxiliary Dot Display Test of the game's own WoF test menu.",
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_green",
+   "hold_ms": 400,
+   "settle_s": 3.0,
+   "label": "Back"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3.0,
+   "label": "Select 1: SERVICE MENU splash"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3.0,
+   "label": "Select 2: icon menu, DIAG highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 5,
+   "label": "Select 3: diagnostics menu, SW highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 4: WoF test menu"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 5: LED highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 6: DOT TEST highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 5: auxiliary dot display test"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "Plus in the dot test 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "Plus in the dot test 2"
+  }
+ ]
+}

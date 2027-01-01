@@ -1,0 +1,587 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Wheel of Fortune: four balls in the trough, 30 s for the boot, four coins, Start, one plunged ball, then the playfield switches in turn, twice where the ROM counts. Shows which coils, flash lamps and wheel steps the rules answer each switch with. Run with PinMAME's own simulation of the wheel, which closes the home opto 47.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 18 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 19,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 19 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 20,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 20 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 21 closed"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 4"
+  },
+  {
+   "type": "pulse",
+   "switch": 16,
+   "hold_ms": 500,
+   "settle_s": 6,
+   "label": "Start button"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 0,
+   "settle_s": 0.05,
+   "label": "trough: the served ball leaves and switch 18 opens"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 1,
+   "settle_s": 3,
+   "label": "ball in the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 0,
+   "settle_s": 1.5,
+   "label": "ball plunged out of the shooter lane"
+  },
+  {
+   "type": "pulse",
+   "switch": 50,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "skill shot 50"
+  },
+  {
+   "type": "pulse",
+   "switch": 30,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: left bumper 30"
+  },
+  {
+   "type": "pulse",
+   "switch": 31,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: right bumper 31"
+  },
+  {
+   "type": "pulse",
+   "switch": 32,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: bottom bumper 32"
+  },
+  {
+   "type": "pulse",
+   "switch": 26,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: left slingshot 26"
+  },
+  {
+   "type": "pulse",
+   "switch": 27,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: right slingshot 27"
+  },
+  {
+   "type": "pulse",
+   "switch": 25,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: left return lane 25"
+  },
+  {
+   "type": "pulse",
+   "switch": 28,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: right return lane 28"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: wild card lane 45"
+  },
+  {
+   "type": "set_switch",
+   "switch": 39,
+   "state": 1,
+   "settle_s": 2.5,
+   "label": "drops 1: front drop target 39 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 40,
+   "state": 1,
+   "settle_s": 2.5,
+   "label": "drops 1: middle drop target 40 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 41,
+   "state": 1,
+   "settle_s": 2.5,
+   "label": "drops 1: rear drop target 41 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 39,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "drops 1: front drop target 39 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 40,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "drops 1: middle drop target 40 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 41,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "drops 1: rear drop target 41 stands again"
+  },
+  {
+   "type": "wait",
+   "seconds": 2,
+   "label": "drops 1: the bank is up"
+  },
+  {
+   "type": "set_switch",
+   "switch": 39,
+   "state": 1,
+   "settle_s": 2.5,
+   "label": "drops 2: front drop target 39 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 40,
+   "state": 1,
+   "settle_s": 2.5,
+   "label": "drops 2: middle drop target 40 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 41,
+   "state": 1,
+   "settle_s": 2.5,
+   "label": "drops 2: rear drop target 41 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 39,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "drops 2: front drop target 39 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 40,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "drops 2: middle drop target 40 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 41,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "drops 2: rear drop target 41 stands again"
+  },
+  {
+   "type": "wait",
+   "seconds": 2,
+   "label": "drops 2: the bank is up"
+  },
+  {
+   "type": "pulse",
+   "switch": 36,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 1: red target 36"
+  },
+  {
+   "type": "pulse",
+   "switch": 37,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 1: yellow target 37"
+  },
+  {
+   "type": "pulse",
+   "switch": 38,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 1: blue target 38"
+  },
+  {
+   "type": "pulse",
+   "switch": 36,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 2: red target 36"
+  },
+  {
+   "type": "pulse",
+   "switch": 37,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 2: yellow target 37"
+  },
+  {
+   "type": "pulse",
+   "switch": 38,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 2: blue target 38"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left ramp 1: entrance 52"
+  },
+  {
+   "type": "pulse",
+   "switch": 6,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left ramp 1: made 6"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left ramp 2: entrance 52"
+  },
+  {
+   "type": "pulse",
+   "switch": 6,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left ramp 2: made 6"
+  },
+  {
+   "type": "pulse",
+   "switch": 51,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "right ramp 1: made 51"
+  },
+  {
+   "type": "pulse",
+   "switch": 53,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "centre ramp 1: made 53"
+  },
+  {
+   "type": "pulse",
+   "switch": 51,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "right ramp 2: made 51"
+  },
+  {
+   "type": "pulse",
+   "switch": 53,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "centre ramp 2: made 53"
+  },
+  {
+   "type": "pulse",
+   "switch": 58,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left orbit: bottom 58"
+  },
+  {
+   "type": "pulse",
+   "switch": 57,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left orbit: top 57"
+  },
+  {
+   "type": "pulse",
+   "switch": 60,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "right orbit: bottom 60"
+  },
+  {
+   "type": "pulse",
+   "switch": 59,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "right orbit: top 59"
+  },
+  {
+   "type": "pulse",
+   "switch": 9,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "ball: (B)ALL target 9"
+  },
+  {
+   "type": "pulse",
+   "switch": 10,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "ball: B(A)LL target 10"
+  },
+  {
+   "type": "pulse",
+   "switch": 11,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "ball: BA(L)L target 11"
+  },
+  {
+   "type": "pulse",
+   "switch": 12,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "ball: BAL(L) target 12"
+  },
+  {
+   "type": "pulse",
+   "switch": 8,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "multi: (M)ULTI target 8"
+  },
+  {
+   "type": "pulse",
+   "switch": 7,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "multi: M(U)LTI target 7"
+  },
+  {
+   "type": "pulse",
+   "switch": 13,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "multi: MU(L)TI target 13"
+  },
+  {
+   "type": "pulse",
+   "switch": 61,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "multi: MUL(T)I target 61"
+  },
+  {
+   "type": "pulse",
+   "switch": 14,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "multi: MULT(I) target 14"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 1,
+   "settle_s": 4,
+   "label": "lock: ball behind the mini ramp 33"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 0,
+   "settle_s": 2,
+   "label": "lock: the ball leaves 33"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 1,
+   "settle_s": 4,
+   "label": "lock 2: ball behind the mini ramp 33"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 0,
+   "settle_s": 2,
+   "label": "lock 2: the ball leaves 33"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left ramp 3: entrance 52"
+  },
+  {
+   "type": "pulse",
+   "switch": 6,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left ramp 3: made 6"
+  },
+  {
+   "type": "pulse",
+   "switch": 52,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left ramp 4: entrance 52"
+  },
+  {
+   "type": "pulse",
+   "switch": 6,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "left ramp 4: made 6"
+  },
+  {
+   "type": "pulse",
+   "switch": 36,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 3: red target 36"
+  },
+  {
+   "type": "pulse",
+   "switch": 37,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 3: yellow target 37"
+  },
+  {
+   "type": "pulse",
+   "switch": 38,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "contestant 3: blue target 38"
+  },
+  {
+   "type": "pulse",
+   "switch": 84,
+   "hold_ms": 300,
+   "settle_s": 2.0,
+   "label": "flip: left flipper button 84"
+  },
+  {
+   "type": "pulse",
+   "switch": 82,
+   "hold_ms": 300,
+   "settle_s": 2.0,
+   "label": "flip: right flipper button 82"
+  },
+  {
+   "type": "wait",
+   "seconds": 8,
+   "label": "wheel settles"
+  },
+  {
+   "type": "pulse",
+   "switch": 1,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "end: left centre drain 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 2,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "end: right centre drain 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 24,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "end: left outlane top 24"
+  },
+  {
+   "type": "pulse",
+   "switch": 29,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "end: right outlane top 29"
+  },
+  {
+   "type": "pulse",
+   "switch": 42,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "end: left outlane bottom 42"
+  },
+  {
+   "type": "pulse",
+   "switch": 43,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "end: right outlane bottom 43"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 10,
+   "label": "end: the ball is back in the trough"
+  }
+ ]
+}

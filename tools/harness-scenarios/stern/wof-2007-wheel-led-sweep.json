@@ -1,0 +1,439 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot Wheel of Fortune from an empty NVRAM, open the game's own WoF test menu and step through its Single Wheel L.E.D. Test.",
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_green",
+   "hold_ms": 400,
+   "settle_s": 3.0,
+   "label": "Back"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3.0,
+   "label": "Select 1: SERVICE MENU splash"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3.0,
+   "label": "Select 2: icon menu, DIAG highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 5,
+   "label": "Select 3: diagnostics menu, SW highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 4: WoF test menu"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 5: LED highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 5: LED menu"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 6: single wheel LED test, first LED"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 5"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 6"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 7"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 8"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 9"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 10"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 11"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 12"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 13"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 14"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 15"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 16"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 17"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 18"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 19"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 20"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 21"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 22"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 23"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 24"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 25"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 26"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 27"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 28"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 29"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 30"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 31"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 32"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 33"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 34"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 35"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 36"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 37"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 38"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 39"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 40"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 41"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 42"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 43"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 44"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 45"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 46"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 47"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 48"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 49"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance LED test 50"
+  }
+ ]
+}

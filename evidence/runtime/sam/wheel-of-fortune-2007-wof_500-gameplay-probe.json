@@ -1,0 +1,1378 @@
+{
+  "driver_ids": [
+    "wof_500"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.wheel-of-fortune.2007"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wof_500 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 1 --ready-timeout 90 --scenario tools/harness-scenarios/stern/wof-2007-gameplay-probe.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Run with PinMAME's own simulation of the wheel",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wof_500",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SKILLSHOT / SHOOT HERE TO START TOSS UP",
+          "label": "ball plunged out of the shooter lane",
+          "nonzero_pixels": 1298,
+          "pixel_sha256": "97df7bfc7f4eff41bbbed072e8560844341d2e1fdb15b77cd061954f0617934b"
+        },
+        {
+          "active_solenoid_addresses": [
+            25,
+            26,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "TOSS UP wedge on the wheel",
+          "label": "skill shot 50",
+          "nonzero_pixels": 1476,
+          "pixel_sha256": "778235a8d54c6af8f37cc5f22d4e5d156306b34b6e343826d59136a0024c788a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "BIFF WIRE",
+          "label": "a: left slingshot 26",
+          "nonzero_pixels": 1712,
+          "pixel_sha256": "8386b44934cdb1e80e91e5b7bf0bb0e1f24cdb6067d98d1d7f307b710f2ac3ef"
+        },
+        {
+          "active_solenoid_addresses": [
+            26,
+            27,
+            28
+          ],
+          "display_index": 0,
+          "interpreted_text": "BIG POINTS / 1,000,000",
+          "label": "a: wild card lane 45",
+          "nonzero_pixels": 624,
+          "pixel_sha256": "7e1dc1a964e66e885a712618c2d8b235becb7a925c24ef65c5d5e58fc1833ce6"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "BIG MONEY LIT",
+          "label": "drops 1: middle drop target 40 falls",
+          "nonzero_pixels": 1309,
+          "pixel_sha256": "7a6f3da98931bdf16b7dde40364cc92838d179f25c6b3a9983763b964dc17096"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "WILD CARD IS LIT",
+          "label": "drops 1: rear drop target 41 falls",
+          "nonzero_pixels": 2481,
+          "pixel_sha256": "1c73c104d5562a6301fd47aa057253fb527c72137df26cc0cb54b629ac065776"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "1 RAMP / 50,000 / EXTRA BALL AT 10",
+          "label": "left ramp 1: made 6",
+          "nonzero_pixels": 1955,
+          "pixel_sha256": "72fef097328056a44f1fd5864a1f39005c18b27b3c3fe62797d1bebc4c80c06b"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "2 RAMPS / 125,000 / EXTRA BALL AT 10",
+          "label": "left ramp 2: made 6",
+          "nonzero_pixels": 1996,
+          "pixel_sha256": "12bb24f91e078aff701b3428157a3d9566f18ce720a9762722d3d3fb13884f07"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "3 RAMPS / 150,000 / EXTRA BALL AT 10",
+          "label": "right ramp 1: made 51",
+          "nonzero_pixels": 1999,
+          "pixel_sha256": "d4fc102eaf25cc9f61e9e8b4b9a616a3be4c645d75a4b93839f5ec3f42683c93"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            23,
+            25
+          ],
+          "display_index": 0,
+          "interpreted_text": "4 RAMPS / 350,000 / EXTRA BALL AT 10",
+          "label": "centre ramp 1: made 53",
+          "nonzero_pixels": 2002,
+          "pixel_sha256": "dbdaaa426186accaf3cdb9216edc17adf26907bc3fd9f47947f4308a2ba3bcce"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "1 LOOP / 25,000 / HOLD AWARD AT 4",
+          "label": "left orbit: bottom 58",
+          "nonzero_pixels": 1963,
+          "pixel_sha256": "bd20e3cc69d0c3c53666df97678a105347efd47cd2d01cfcdf007f40ee2c4921"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "BONUS WHEEL",
+          "label": "right orbit: bottom 60",
+          "nonzero_pixels": 986,
+          "pixel_sha256": "4f419a1bcfdf9db668e39c623f5d616d9817824cc2c4cf8afb20dc61653e9ee0"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "MULTIBALL LIT",
+          "label": "multi: MULT(I) target 14",
+          "nonzero_pixels": 920,
+          "pixel_sha256": "f3172ba03ee8bce01c31bc785dcfd762d706040e2ca52fea2a0569047b1cff09"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "STOP THE WHEEL",
+          "label": "lock: the ball leaves 33",
+          "nonzero_pixels": 2140,
+          "pixel_sha256": "daf88004f1fc0caca684f4d5bd35c1c9a51ef60eb69e412957c4ed7cd35f5397"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "HIT CONTESTANT TO INSTANTLY STOP THE WHEEL",
+          "label": "lock 2: ball behind the mini ramp 33",
+          "nonzero_pixels": 2273,
+          "pixel_sha256": "1fc0387749f1055349f4c77691944e45450444483c8a86dd19021dd7ec4ca0e0"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "JACKPOT / 855,000",
+          "label": "left ramp 3: made 6",
+          "nonzero_pixels": 673,
+          "pixel_sha256": "aa46f218d1eed83e2942992ce2e0b1c337069e5ec835ba46b47518081c10c3d8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "STOP THE WHEEL / 1 X 55,000",
+          "label": "contestant 3: red target 36",
+          "nonzero_pixels": 2008,
+          "pixel_sha256": "8f28e4c9007f94b5605557d2cc7cdac34225829207fdfd43438de4b262ecbb10"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            25
+          ],
+          "display_index": 0,
+          "interpreted_text": "BALL SAVED / FREE SPIN",
+          "label": "end: left outlane top 24",
+          "nonzero_pixels": 1448,
+          "pixel_sha256": "20b34b2f96bd8dda9659ee5fc9dfda3f38d55a59905c6cfe4ba1b2205bb40d21"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "coin 1: public 24 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "coin 2: public 24 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "coin 3: public 24 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "coin 4: public 24 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "Start button: public 1 changed 16 times, public 4 changed 6 times, public 5 changed 4 times, public 6 changed 6 times, public 7 changed 2 times, public 12 changed 10 times, public 13 changed 26 times, public 14 changed 26 times, public 19 changed 83 times, public 20 changed 129 times, public 21 changed 138 times, public 24 changed 1 times, public 25 changed 86 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            12,
+            13,
+            14,
+            19,
+            20,
+            21,
+            24,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "trough: the served ball leaves and switch 18 opens: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "ball in the shooter lane: public 1 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "ball plunged out of the shooter lane: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            50
+          ],
+          "input_address": 50,
+          "input_kind": "switch",
+          "label": "skill shot 50: public 25 changed 22 times, public 26 changed 2 times, public 31 changed 40 times, public 32 changed 26 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25,
+            26,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "a: left bumper 30: public 9 changed 2 times, public 25 changed 11 times, public 26 changed 11 times, public 27 changed 13 times, public 28 changed 13 times, public 29 changed 12 times, public 30 changed 12 times, public 31 changed 50 times, public 32 changed 7 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "a: right bumper 31: public 10 changed 2 times, public 30 changed 11 times, public 31 changed 61 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            30,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "a: bottom bumper 32: public 11 changed 2 times, public 30 changed 11 times, public 31 changed 60 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11,
+            30,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "a: left slingshot 26: public 17 changed 2 times, public 31 changed 35 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "a: right slingshot 27: public 18 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "a: left return lane 25: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "a: right return lane 28: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "a: wild card lane 45: public 25 changed 19 times, public 26 changed 21 times, public 27 changed 45 times, public 28 changed 30 times, public 29 changed 42 times, public 30 changed 13 times, public 31 changed 26 times, public 32 changed 12 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "drops 1: front drop target 39 falls: public 26 changed 43 times, public 27 changed 43 times, public 28 changed 43 times, public 29 changed 45 times, public 31 changed 45 times, public 32 changed 45 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26,
+            27,
+            28,
+            29,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "drops 1: middle drop target 40 falls: public 28 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "drops 1: rear drop target 41 falls: public 28 changed 18 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "drops 1: front drop target 39 stands again: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "drops 1: middle drop target 40 stands again: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "drops 1: rear drop target 41 stands again: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "drops 2: front drop target 39 falls: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "drops 2: middle drop target 40 falls: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "drops 2: rear drop target 41 falls: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "drops 2: front drop target 39 stands again: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "drops 2: middle drop target 40 stands again: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "drops 2: rear drop target 41 stands again: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "contestant 1: red target 36: public 12 changed 3 times, public 19 changed 20 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "contestant 1: yellow target 37: public 4 changed 1 times, public 5 changed 1 times, public 6 changed 1 times, public 7 changed 1 times, public 12 changed 1 times, public 13 changed 2 times, public 19 changed 14 times, public 20 changed 20 times, public 25 changed 24 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            12,
+            13,
+            19,
+            20,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "contestant 1: blue target 38: public 4 changed 3 times, public 5 changed 3 times, public 6 changed 5 times, public 7 changed 1 times, public 14 changed 2 times, public 21 changed 20 times, public 25 changed 27 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            14,
+            21,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "contestant 2: red target 36: public 12 changed 5 times, public 19 changed 34 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "contestant 2: yellow target 37: public 4 changed 1 times, public 5 changed 1 times, public 6 changed 1 times, public 7 changed 1 times, public 12 changed 1 times, public 13 changed 2 times, public 19 changed 44 times, public 20 changed 18 times, public 25 changed 16 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            12,
+            13,
+            19,
+            20,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "contestant 2: blue target 38: public 4 changed 2 times, public 5 changed 2 times, public 6 changed 1 times, public 7 changed 4 times, public 14 changed 2 times, public 21 changed 17 times, public 25 changed 27 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            14,
+            21,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            52
+          ],
+          "input_address": 52,
+          "input_kind": "switch",
+          "label": "left ramp 1: entrance 52: public 4 changed 1 times, public 5 changed 1 times, public 7 changed 1 times, public 25 changed 4 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5,
+            7,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "left ramp 1: made 6: public 27 changed 18 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            52
+          ],
+          "input_address": 52,
+          "input_kind": "switch",
+          "label": "left ramp 2: entrance 52: public 26 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "left ramp 2: made 6: public 27 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            51
+          ],
+          "input_address": 51,
+          "input_kind": "switch",
+          "label": "right ramp 1: made 51: public 29 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "centre ramp 1: made 53: public 4 changed 1 times, public 5 changed 1 times, public 6 changed 1 times, public 7 changed 1 times, public 23 changed 1 times, public 25 changed 40 times, public 28 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            23,
+            25,
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            51
+          ],
+          "input_address": 51,
+          "input_kind": "switch",
+          "label": "right ramp 2: made 51: public 25 changed 34 times, public 29 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25,
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "centre ramp 2: made 53: public 4 changed 5 times, public 5 changed 3 times, public 6 changed 3 times, public 7 changed 3 times, public 23 changed 1 times, public 25 changed 13 times, public 27 changed 52 times, public 28 changed 18 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            23,
+            25,
+            27,
+            28
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            58
+          ],
+          "input_address": 58,
+          "input_kind": "switch",
+          "label": "left orbit: bottom 58: public 27 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            57
+          ],
+          "input_address": 57,
+          "input_kind": "switch",
+          "label": "left orbit: top 57: public 27 changed 44 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            60
+          ],
+          "input_address": 60,
+          "input_kind": "switch",
+          "label": "right orbit: bottom 60: public 29 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            59
+          ],
+          "input_address": 59,
+          "input_kind": "switch",
+          "label": "right orbit: top 59: public 29 changed 45 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            9
+          ],
+          "input_address": 9,
+          "input_kind": "switch",
+          "label": "ball: (B)ALL target 9: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "ball: B(A)LL target 10: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "ball: BA(L)L target 11: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "ball: BAL(L) target 12: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "multi: (M)ULTI target 8: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "multi: M(U)LTI target 7: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "multi: MU(L)TI target 13: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            61
+          ],
+          "input_address": 61,
+          "input_kind": "switch",
+          "label": "multi: MUL(T)I target 61: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            14
+          ],
+          "input_address": 14,
+          "input_kind": "switch",
+          "label": "multi: MULT(I) target 14: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "lock: ball behind the mini ramp 33: public 4 changed 1 times, public 5 changed 1 times, public 6 changed 1 times, public 7 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "lock: the ball leaves 33: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "lock 2: ball behind the mini ramp 33: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "lock 2: the ball leaves 33: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            52
+          ],
+          "input_address": 52,
+          "input_kind": "switch",
+          "label": "left ramp 3: entrance 52: public 25 changed 11 times, public 26 changed 40 times, public 27 changed 21 times, public 29 changed 21 times, public 32 changed 21 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25,
+            26,
+            27,
+            29,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "left ramp 3: made 6: public 22 changed 2 times, public 25 changed 5 times, public 26 changed 7 times, public 27 changed 5 times, public 29 changed 7 times, public 31 changed 35 times, public 32 changed 5 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            22,
+            25,
+            26,
+            27,
+            29,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            52
+          ],
+          "input_address": 52,
+          "input_kind": "switch",
+          "label": "left ramp 4: entrance 52: public 1 changed 2 times, public 26 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "left ramp 4: made 6: public 1 changed 1 times, public 2 changed 2 times, public 27 changed 19 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2,
+            27
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "contestant 3: red target 36: public 1 changed 1 times, public 4 changed 1 times, public 5 changed 1 times, public 6 changed 1 times, public 7 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "contestant 3: yellow target 37: public 1 changed 2 times, public 2 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "contestant 3: blue target 38: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "flip: left flipper button 84: public 1 changed 2 times, public 2 changed 2 times, public 4 changed 1 times, public 5 changed 1 times, public 6 changed 1 times, public 7 changed 1 times, public 15 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "flip: right flipper button 82: public 2 changed 1 times, public 16 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            16
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "end: left centre drain 1: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "end: right centre drain 2: public 25 changed 54 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "end: left outlane top 24: public 1 changed 2 times, public 25 changed 64 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "end: right outlane top 29: public 2 changed 2 times, public 4 changed 6 times, public 5 changed 8 times, public 6 changed 10 times, public 7 changed 8 times, public 25 changed 64 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            25
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            42
+          ],
+          "input_address": 42,
+          "input_kind": "switch",
+          "label": "end: left outlane bottom 42: public 25 changed 30 times, public 26 changed 25 times, public 27 changed 28 times, public 28 changed 28 times, public 29 changed 19 times, public 30 changed 19 times, public 31 changed 18 times, public 32 changed 18 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "end: right outlane bottom 43: public 1 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "end: the ball is back in the trough: public 1 changed 22 times, public 2 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 84,
+        "initial_switches": [],
+        "name": "gameplay-probe-wof_500",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/gameplay-probe-wof_500/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/wof-2007-gameplay-probe.json",
+        "scenario_sha256": "befa2182ce4664f4faa617da9cbb856bac4f03ed149632ca988ba26a0213bf2d",
+        "self_test_pulses": 0,
+        "sha256": "d948b8ad52e836581f72462d1f74c0c5f69dfbf56cfcc3c5828917b656cbba57",
+        "snapshot_count": 85
+      }
+    ],
+    "rom_archive_sha256": "514f631f2bc91c24654fef1a62cebc6dac7133b054ff2e4eb82b3262f6ea1626"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest gameplay-probe-wof_500/manifest.json SHA-256 ef2a5cb8bc1cb3ee2b7acbdcdf9d6d68c8a00a44b357b186331b95b2e49c35a2.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/gameplay-probe-wof_500",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "d948b8ad52e836581f72462d1f74c0c5f69dfbf56cfcc3c5828917b656cbba57"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

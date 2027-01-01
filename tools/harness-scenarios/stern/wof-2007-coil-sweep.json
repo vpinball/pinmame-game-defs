@@ -1,0 +1,558 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot Wheel of Fortune from an empty NVRAM and enter the Single Coil Test with the named service keys. Select energizes the coil on display; each Plus advances the ROM's own selector. 36 positions are visited so that the selector's wrap is visible.",
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_green",
+   "hold_ms": 400,
+   "settle_s": 3.0,
+   "label": "Back"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3.0,
+   "label": "Select 1: SERVICE MENU splash"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3.0,
+   "label": "Select 2: icon menu, DIAG highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 5,
+   "label": "Select 3: diagnostics menu, SW highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus: COIL icon highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 4: coil menu"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 5: single coil test, coil 1 shown"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 5"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 5"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 6"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 6"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 7"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 7"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 8"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 8"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 9"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 9"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 10"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 10"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 11"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 11"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 12"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 12"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 13"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 13"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 14"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 14"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 15"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 15"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 16"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 16"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 17"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 17"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 18"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 18"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 19"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 19"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 20"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 20"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 21"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 21"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 22"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 22"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 23"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 23"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 24"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 24"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 25"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 25"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 26"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 26"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 27"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 27"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 28"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 28"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 29"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 29"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 30"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 30"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 31"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 31"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 32"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 32"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 33"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 33"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 34"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 34"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 35"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 35"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance coil test 36"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 300,
+   "settle_s": 1.5,
+   "label": "fire coil test 36"
+  }
+ ]
+}

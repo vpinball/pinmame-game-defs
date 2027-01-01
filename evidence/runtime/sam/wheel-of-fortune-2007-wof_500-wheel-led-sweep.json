@@ -1,0 +1,606 @@
+{
+  "driver_ids": [
+    "wof_500"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.wheel-of-fortune.2007"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wof_500 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/wof-2007-wheel-led-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Plus steps to the next LED; every step also turns the LED before it off",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wof_500",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "TEST LED DOT-TEST / WHEEL MOTOR TEST",
+          "label": "Select 4: WoF test menu",
+          "nonzero_pixels": 1880,
+          "pixel_sha256": "4b8bb2ab9fa9a520fa1def6fa90650b7b436d47e863b81fe13d0cd8eb5f63e22"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / CONTESTANT YELLOW",
+          "label": "Select 6: single wheel LED test, first LED",
+          "nonzero_pixels": 465,
+          "pixel_sha256": "bb21b1d2722008e08f9f440ea1a93ff45b1b2ca496e9236efd88aa9d694da5a0"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #01 (TOP)",
+          "label": "advance LED test 2",
+          "nonzero_pixels": 455,
+          "pixel_sha256": "571aa50287cf2eb3f0244ed6b879a289e4af9ebe2faf961eb1aa42f668b55cd6"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / YELLOW WEDGE TOP",
+          "label": "advance LED test 3",
+          "nonzero_pixels": 455,
+          "pixel_sha256": "ef78cdf54403f527d3fc357ee35c44e33431fb9bb63db39b43f9ee0282987029"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / YELLOW WEDGE MIDDLE",
+          "label": "advance LED test 4",
+          "nonzero_pixels": 485,
+          "pixel_sha256": "61e63a05bc02fbf2bd99ea63c8f242dd554cdf2da09a14f0a3d16ee7f25412af"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / YELLOW WEDGE BOTTOM",
+          "label": "advance LED test 5",
+          "nonzero_pixels": 487,
+          "pixel_sha256": "54b8a5549ef0ab535537facb3db5a22a1a20a09b2fbddf01e268678a14f97b9d"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #02",
+          "label": "advance LED test 6",
+          "nonzero_pixels": 419,
+          "pixel_sha256": "21add577cef4ea38b20a5f4de6707cb2870992cf23d7d613b7f04caf75b14d08"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / CONTESTANT BLUE",
+          "label": "advance LED test 7",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "bba5a61cfb4db38de6382fd1c7f4abed446c8b162c9ddc233d4897b029a1ecf0"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #03",
+          "label": "advance LED test 8",
+          "nonzero_pixels": 418,
+          "pixel_sha256": "7041b6e68c1ec883d8ca3d3f945b319202651320e545e1cc199ac0cb2a7e871e"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BLUE WEDGE TOP",
+          "label": "advance LED test 9",
+          "nonzero_pixels": 437,
+          "pixel_sha256": "9d5b9d4549fb43fff194c3304fe92dce676d36eb52bc6f630c849a98f6a0792b"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BLUE WEDGE MIDDLE",
+          "label": "advance LED test 10",
+          "nonzero_pixels": 467,
+          "pixel_sha256": "870fa6b82368a9f13a94aac6629cd6489b0523c4288201f55aeace0693e83711"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BLUE WEDGE BOTTOM",
+          "label": "advance LED test 11",
+          "nonzero_pixels": 469,
+          "pixel_sha256": "56338c2d1cb15fc2789b783ae71aaba75218edec71339f17ffcf43ce4b1641ff"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #04",
+          "label": "advance LED test 12",
+          "nonzero_pixels": 416,
+          "pixel_sha256": "93d47a4ae25b201540f416ac19110886b0c529f0a5dfc9f37ea0eba86f82083a"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #05",
+          "label": "advance LED test 13",
+          "nonzero_pixels": 419,
+          "pixel_sha256": "9ed212bb98fd1f7503e4a7009a8ae59345db0694a06967ce33ee9497faa72bfa"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #06",
+          "label": "advance LED test 14",
+          "nonzero_pixels": 420,
+          "pixel_sha256": "d274d8b6d11ad2f6b578965c6171b58ec73edf3277d71bde2af138bfc4e6fbfe"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #07",
+          "label": "advance LED test 15",
+          "nonzero_pixels": 415,
+          "pixel_sha256": "24248a96e3577c9ae03fae69940b21b621aca1cabf4c79ec99ba9fe7ea1eeea3"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #08",
+          "label": "advance LED test 16",
+          "nonzero_pixels": 421,
+          "pixel_sha256": "9e5c97d8b60d4cfb414f65683c0ea00a2c17bd662e916b2ae8e73644a8cc07c8"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #09",
+          "label": "advance LED test 17",
+          "nonzero_pixels": 420,
+          "pixel_sha256": "8200c3f4a51d2727af3dbeb156555be22f2997729437c2e07d23c069e812a892"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #10",
+          "label": "advance LED test 18",
+          "nonzero_pixels": 416,
+          "pixel_sha256": "8c394f0b9afc2624c9dced9697a2f374f303d0083b1ede2f9c03ddf6c4e85f3f"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / GI LOWER RIGHT",
+          "label": "advance LED test 19",
+          "nonzero_pixels": 434,
+          "pixel_sha256": "238537b09ca275a9c224db5e70379eff4f4c5d9fe659cd63ad57958e94901053"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #11",
+          "label": "advance LED test 20",
+          "nonzero_pixels": 412,
+          "pixel_sha256": "2b8ebf6239a7589f01a9344055e4b93aa9354e054fdee2bb566d6a7600756213"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #12",
+          "label": "advance LED test 21",
+          "nonzero_pixels": 415,
+          "pixel_sha256": "051ef591ddf8864b994eb5b0697185812956c5e3a42d7790838e660e141458a9"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #13",
+          "label": "advance LED test 22",
+          "nonzero_pixels": 414,
+          "pixel_sha256": "a62e6da2b456be7078a8833242a9483aaeb142eeaeba7d66ff4b5c4010ad1d33"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #14",
+          "label": "advance LED test 23",
+          "nonzero_pixels": 412,
+          "pixel_sha256": "831a74e057c3f75c4aa78283acc12795b7ebb92ac5f5efe373b768097c7ec91c"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #15",
+          "label": "advance LED test 24",
+          "nonzero_pixels": 415,
+          "pixel_sha256": "fc3ff7d8a055832cc0268ae9a8d201cd138d11425c745ee824e144e2705c3832"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #16",
+          "label": "advance LED test 25",
+          "nonzero_pixels": 416,
+          "pixel_sha256": "7ef6af4bf173bc5a9c21445e07c632675517f919f3ad22a5614c6ad46f760f70"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / GI LOWER LEFT",
+          "label": "advance LED test 26",
+          "nonzero_pixels": 420,
+          "pixel_sha256": "a6251de94030d8db84163bdd5290c7f2a0ea0e1e1029c243c862f1b7073c43f9"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #17",
+          "label": "advance LED test 27",
+          "nonzero_pixels": 411,
+          "pixel_sha256": "fa08ff45aa3158dede7bbe84b11c8f774d368130da26fef108f3c82a5ad5844d"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #18",
+          "label": "advance LED test 28",
+          "nonzero_pixels": 417,
+          "pixel_sha256": "e446e2377200bee65564d2ae0725acbdd54a5446fe8c3dd35ec01b340cb7a327"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #19",
+          "label": "advance LED test 29",
+          "nonzero_pixels": 416,
+          "pixel_sha256": "0973a04c2afa4d03c22a525c1fa11f0abfe790264a7a3df5e5ee8267a67d4e2e"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #20",
+          "label": "advance LED test 30",
+          "nonzero_pixels": 419,
+          "pixel_sha256": "69bf3b32134bc251e58ddc8545045826681d98f384b32751dc0036eefc5b3531"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #21",
+          "label": "advance LED test 31",
+          "nonzero_pixels": 415,
+          "pixel_sha256": "2da8f7f3b1cc6a5e77beb252e68b1e1cdd6c65a3223668d15c1a37d2e0f12d70"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #22",
+          "label": "advance LED test 32",
+          "nonzero_pixels": 418,
+          "pixel_sha256": "2370ab694fc386e6227ab4e4846e7246f9029b28cd60677ebdd42a1f600f9406"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / CONTESTANT RED",
+          "label": "advance LED test 33",
+          "nonzero_pixels": 439,
+          "pixel_sha256": "9a877438c10a5ef4e827f00146e219741c7a00d2231e64d091a0cadb840f1537"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #23",
+          "label": "advance LED test 34",
+          "nonzero_pixels": 417,
+          "pixel_sha256": "7ed7415ef75611c4a3e2ba822723db551da1697688a81aa109dee46b920a807b"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / RED WEDGE TOP",
+          "label": "advance LED test 35",
+          "nonzero_pixels": 429,
+          "pixel_sha256": "e29d4a4d8a302c33ff17d6d0388f30452a72e2eaebc9105ae6b82b69ea4b2dd5"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / RED WEDGE MIDDLE",
+          "label": "advance LED test 36",
+          "nonzero_pixels": 459,
+          "pixel_sha256": "a3ab6c4b004f3331b89c9a57c3495309821cddc8d7303a901340afcb2119bbe1"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / RED WEDGE BOTTOM",
+          "label": "advance LED test 37",
+          "nonzero_pixels": 461,
+          "pixel_sha256": "3fa581096a78bfb164bd2c2cb48bc1aa0fa0d0208c863d83279374b929f69977"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #24",
+          "label": "advance LED test 38",
+          "nonzero_pixels": 415,
+          "pixel_sha256": "1c4d4733a2d7f3b3b67fe8bcb2dd8f5d70bc72ae4d970279ca5379cb2e7888ed"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / CONTESTANT YELLOW",
+          "label": "advance LED test 39",
+          "nonzero_pixels": 465,
+          "pixel_sha256": "bb21b1d2722008e08f9f440ea1a93ff45b1b2ca496e9236efd88aa9d694da5a0"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #01 (TOP)",
+          "label": "advance LED test 40",
+          "nonzero_pixels": 455,
+          "pixel_sha256": "571aa50287cf2eb3f0244ed6b879a289e4af9ebe2faf961eb1aa42f668b55cd6"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / YELLOW WEDGE TOP",
+          "label": "advance LED test 41",
+          "nonzero_pixels": 455,
+          "pixel_sha256": "ef78cdf54403f527d3fc357ee35c44e33431fb9bb63db39b43f9ee0282987029"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / YELLOW WEDGE MIDDLE",
+          "label": "advance LED test 42",
+          "nonzero_pixels": 485,
+          "pixel_sha256": "61e63a05bc02fbf2bd99ea63c8f242dd554cdf2da09a14f0a3d16ee7f25412af"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / YELLOW WEDGE BOTTOM",
+          "label": "advance LED test 43",
+          "nonzero_pixels": 487,
+          "pixel_sha256": "54b8a5549ef0ab535537facb3db5a22a1a20a09b2fbddf01e268678a14f97b9d"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #02",
+          "label": "advance LED test 44",
+          "nonzero_pixels": 419,
+          "pixel_sha256": "21add577cef4ea38b20a5f4de6707cb2870992cf23d7d613b7f04caf75b14d08"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / CONTESTANT BLUE",
+          "label": "advance LED test 45",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "bba5a61cfb4db38de6382fd1c7f4abed446c8b162c9ddc233d4897b029a1ecf0"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #03",
+          "label": "advance LED test 46",
+          "nonzero_pixels": 418,
+          "pixel_sha256": "7041b6e68c1ec883d8ca3d3f945b319202651320e545e1cc199ac0cb2a7e871e"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BLUE WEDGE TOP",
+          "label": "advance LED test 47",
+          "nonzero_pixels": 437,
+          "pixel_sha256": "9d5b9d4549fb43fff194c3304fe92dce676d36eb52bc6f630c849a98f6a0792b"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BLUE WEDGE MIDDLE",
+          "label": "advance LED test 48",
+          "nonzero_pixels": 467,
+          "pixel_sha256": "870fa6b82368a9f13a94aac6629cd6489b0523c4288201f55aeace0693e83711"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BLUE WEDGE BOTTOM",
+          "label": "advance LED test 49",
+          "nonzero_pixels": 469,
+          "pixel_sha256": "56338c2d1cb15fc2789b783ae71aaba75218edec71339f17ffcf43ce4b1641ff"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE WHEEL L.E.D. TEST / BORDER #04",
+          "label": "advance LED test 50",
+          "nonzero_pixels": 416,
+          "pixel_sha256": "93d47a4ae25b201540f416ac19110886b0c529f0a5dfc9f37ea0eba86f82083a"
+        }
+      ],
+      "named_action_observations": []
+    },
+    "raw_runs": [
+      {
+        "action_count": 62,
+        "initial_switches": [],
+        "name": "wheel-led-sweep-wof_500",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/wheel-led-sweep-wof_500/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/wof-2007-wheel-led-sweep.json",
+        "scenario_sha256": "8310757aaf6a1ec380278926c2a712cee4570536f67dd1eab63986f2e5326b23",
+        "self_test_pulses": 0,
+        "sha256": "a9c17648482e212d2bb851444ed3282c74f52c4e97b7d1ec52f800825d4d094f",
+        "snapshot_count": 63
+      }
+    ],
+    "rom_archive_sha256": "514f631f2bc91c24654fef1a62cebc6dac7133b054ff2e4eb82b3262f6ea1626"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest wheel-led-sweep-wof_500/manifest.json SHA-256 80e525be169e89e89716b6a1d711940cfcec55bbab134910720acd34c34c063d.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/wheel-led-sweep-wof_500",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "a9c17648482e212d2bb851444ed3282c74f52c4e97b7d1ec52f800825d4d094f"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

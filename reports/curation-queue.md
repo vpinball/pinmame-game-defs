@@ -61,7 +61,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 55 | 2007 | Dale Jr. | Stern | partial | 13% |
 | 56 | 2007 | Family Guy | Stern | partial | 94% |
 | 57 | 2007 | Spider-Man | Stern | author_ready | 100% |
-| 58 | 2007 | Wheel of Fortune | Stern | partial | 19% |
+| 58 | 2007 | Wheel of Fortune | Stern | author_ready | 100% |
 | 59 | 2006 | Pirates of the Caribbean | Stern | partial | 94% |
 | 60 | 2006 | World Poker Tour | Stern | author_ready | 100% |
 | 61 | 2005 | Grand Prix | Stern | partial | 13% |

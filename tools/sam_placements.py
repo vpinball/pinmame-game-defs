@@ -9,6 +9,10 @@ a register (``playfield_register.py``, ``wiring_drawing.py``) and the photograph
   drawn on a page that photographs from above put at the same place) and the ``parts`` of the cameras that check a table object.
 - ``weak`` have one source: ``drawn`` reads of a page, parts of the cameras that check nothing, and the table's objects.
 
+A part of the cameras that another part ``agrees_with``, the same thing on photographs of other machines, is confirmed by that one,
+which is no place of its own. A lamp of the upright back panel is confirmed when photographs and a drawing put it at the same place
+along the panel; it is recorded at the rear edge. A game adds checks that only it has with ``Layout.checks``.
+
 A game's ``Layout`` gives the places to its devices. ``apply`` marks a placement ``validated`` only where its place is one of the
 first set, so a place that loses its check becomes ``observed`` by itself.
 """
@@ -21,7 +25,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import photo_camera_stability
 import photo_cameras
@@ -33,6 +37,8 @@ from sam_devices import CORE
 from shrek_devices import provenance
 
 ROOT = Path(__file__).resolve().parents[1]
+# How far apart along the back panel photographs and a drawing may put one of its parts.
+PANEL_LIMIT = 0.02
 GROUPS = {"switch": "pinmame.input.switch", "solenoid": "pinmame.output.solenoid", "lamp": "pinmame.output.lamp"}
 
 
@@ -59,6 +65,12 @@ class Layout:
 	middles: dict[str, tuple[str, str]] = field(default_factory=dict)
 	# Devices whose first placement was published with a number.
 	numbered: frozenset[tuple[str, int]] = frozenset()
+	# Parts of the cameras on the back panel -> page and read of the drawing that shows them too.
+	panel: dict[str, tuple[str, str]] = field(default_factory=dict)
+	# (register seed, camera seed, table objects, what the cameras may refer to) -> (figures, checked places) of this game alone.
+	checks: Callable[[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]], tuple[dict[str, Any], dict[str, dict[str, Any]]]] | None = None
+	# Displays in the playfield -> names of their places.
+	displays: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
 	def seed(self, kind: str) -> str:
 		return f"tools/seeds/stern/{self.stem}-{kind}.json"
@@ -78,8 +90,10 @@ def stability(views: dict[str, Any], sight: dict[str, tuple[float, float]]) -> t
 	"""How far each part moves with every lens its photographs' controls allow and with both readers' reads, and those lenses."""
 	moved, lenses = json.loads(_stability(json.dumps([views, sight], sort_keys=True)))
 	for name, item in moved.items():
-		if item["mixed"] > views["limit"]:
-			raise ValueError(f"{name}: another lens or the other reader's reads move it by {item['mixed']:.4f}")
+		panel = views["parts"][name].get("panel")
+		farthest = max(item["mixed_along" if panel else "mixed"], item.get("apart_mixed", 0.0))
+		if farthest > views["limit"]:
+			raise ValueError(f"{name}: another lens or the other reader's reads move it by {farthest:.4f}")
 	return moved, lenses
 
 
@@ -99,6 +113,8 @@ def measure(layout: Layout, root: Path = ROOT) -> dict[str, Any]:
 		"pages": pages["pages"], "positions": pages["positions"], "confirmed": wiring.confirm(seed, objects), "raised": wiring.raised(seed, objects, seen["parts"]),
 		"cameras": seen["photos"], "photographs": seen["parts"], "stability": moved, "lenses": lenses, "drawn": {},
 	}
+	if layout.panel:
+		figures["panel"] = {}
 	positions: dict[str, dict[str, Any]] = {}
 	weak: dict[str, dict[str, Any]] = {}
 
@@ -114,11 +130,17 @@ def measure(layout: Layout, root: Path = ROOT) -> dict[str, Any]:
 		return "; ".join(f"{layout.pages[check['page']]} puts it {check['offset']:.3f} away" for check in checks)
 
 	def photographed(name: str) -> str:
-		machines = len({views["photos"][key]["locator"].split(",")[0] for key in views["parts"][name]["reads"]})
-		return f"{seen['parts'][name]['photos']} photographs from above of {machines} {'machine' if machines == 1 else 'machines'}"
+		part = views["parts"][name]
+		keys = part["reads"] if "reads" in part else {key for end in part["ends"] for key in end}
+		machines = len({views["photos"][key]["locator"].split(",")[0] for key in keys})
+		count = seen["parts"][name]["photos"]
+		return f"{count} {'photograph' if count == 1 else 'photographs'} from above of {machines} {'machine' if machines == 1 else 'machines'}"
 
 	def steady(name: str) -> str:
-		return f"every lens their controls allow and a second reader's reads move that by at most {moved[name]['mixed']:.3f}, {moved[name]['worst']:.3f} with all reads off in the worst direction"
+		along = "_along" if views["parts"][name].get("panel") else ""
+		return f"every lens their controls allow and a second reader's reads move that by at most {moved[name]['mixed' + along]:.3f}, {moved[name]['worst' + along]:.3f} with all reads off in the worst direction"
+
+	partners = {part["agrees_with"]: name for name, part in views["parts"].items() if "agrees_with" in part}
 
 	for name, item in pages["positions"].items():
 		text = f"measured on {layout.pages[item['page']]}; {offsets(item['checks'])}"
@@ -130,13 +152,30 @@ def measure(layout: Layout, root: Path = ROOT) -> dict[str, Any]:
 	for name, item in figures["raised"].items():
 		add(positions, name, item["x"], item["y"], [layout.manual, layout.photos, layout.register, layout.cameras], f"measured on {layout.pages[item['page']]}; {photographed(name)} put it {item['offset']:.3f} away, and {steady(name)}")
 	for name, item in seen["parts"].items():
-		if name in positions:
+		if name in positions or name in partners.values():
+			continue
+		if name in layout.panel:
+			page, read = layout.panel[name]
+			drawn_x = wiring.locate(seed, objects, page, read)[0][0]
+			difference = abs(drawn_x - item["x"])
+			if not views["parts"][name].get("panel") or difference > PANEL_LIMIT:
+				raise ValueError(f"{name}: the drawing puts it {difference:.4f} further along the back panel")
+			figures["panel"][name] = {"photographs_x": item["x"], "photographs_y": item["located_y"], "drawn_x": round(drawn_x, 3), "difference": round(difference, 3), "page": page}
+			add(positions, name, item["x"], 0.0, [layout.photos, layout.manual, layout.cameras, layout.register], f"{photographed(name)} put it at x {item['x']:.3f} along the back panel and {layout.pages[page]} at {drawn_x:.3f}; {steady(name)}; the panel stands at the rear edge, so y is 0")
+			continue
+		if name in partners:
+			other = partners[name]
+			add(positions, name, item["x"], item["y"], [layout.photos, layout.cameras], f"located on {photographed(name)}; {photographed(other)} put the same part {seen['parts'][other]['offset']:.3f} away, at most {moved[other]['apart_mixed']:.3f} with other lenses and the second reader's reads; {steady(name)}" + (f"; the retained table's {views['parts'][name]['object']} lies {item['offset']:.3f} away" if "object" in views["parts"][name] else ""))
 			continue
 		target = views["parts"][name].get("object")
 		if target:
 			add(positions, name, *objects[target], [layout.table, layout.photos, layout.cameras], f"the centre of the retained table's {target}; {photographed(name)} put the part {item['offset']:.3f} away, and {steady(name)}")
 		else:
 			add(weak, name, item["x"], item["y"], [layout.photos, layout.cameras], f"located on {photographed(name)}; {steady(name)}; nothing else checks it")
+	if layout.checks:
+		figures["game"], checked = layout.checks(seed, views, objects, sight)
+		for name, place in checked.items():
+			add(positions, name, **place)
 	for name, (page, read) in seed["drawn"].items():
 		(x, y), enclosed = wiring.locate(seed, objects, page, read)
 		figures["drawn"][name] = {"x": round(x, 3), "y": round(y, 3), "page": page, "enclosed": enclosed}
@@ -197,6 +236,14 @@ def apply(layout: Layout, definition: dict[str, Any], measured: dict[str, Any]) 
 		reason = "dip_switch" if device["kind"] == "dip_switch" else "virtual" if device["kind"] == "virtual" else "unused" if device["availability"] == "unused" else "cabinet_or_service"
 		device["spatial"] = not_applicable(reason, *device["provenance"]["source_refs"][:1])
 	for display in definition["displays"]:
+		if display["id"] in layout.displays:
+			names = layout.displays[display["id"]]
+			places = _place(display, "display", dict(enumerate(names, start=1)), measured, True)
+			display["provenance"]["source_refs"] = list(dict.fromkeys([*display["provenance"]["source_refs"], *(ref for place in places for ref in place["sources"])]))
+			for item in display["spatial"]["placements"]:
+				item["provenance"]["source_refs"].append(CORE)
+			display["physical_location"] = "playfield"
+			continue
 		display["spatial"] = not_applicable("cabinet_or_service", CORE, layout.manual)
 
 
@@ -209,7 +256,7 @@ def report(layout: Layout, measured: dict[str, Any], root: Path = ROOT) -> dict[
 		"limit": seeds["register"]["limit"], "photograph_limit": seeds["cameras"]["limit"], "read_by": {"pages": seeds["register"]["read_by"], "photographs": seeds["cameras"]["read_by"]}, "retained_artifacts": seeds["register"]["retained_artifacts"],
 		"pages": {key: {"locator": page["locator"], "art": page["art"], "image": page["image"], **figures["pages"][key]} for key, page in seeds["register"]["pages"].items()},
 		"photographs": {key: {"locator": photo["locator"], "image": photo["image"], **figures["cameras"][key], "lens_range": figures["lenses"][key]} for key, photo in seeds["cameras"]["photos"].items()},
-		**{key: figures[key] for key in ("positions", "confirmed", "raised", "drawn", "stability")}, "raised_parts": figures["photographs"],
+		**{key: figures[key] for key in ("positions", "confirmed", "raised", "drawn", "stability", "panel", "game") if key in figures}, "raised_parts": figures["photographs"],
 		"stability_method": "Every photograph is solved again with every lens its own controls allow. mixed is the largest move over every mixture of the two readers' reads and decides; worst moves all reads at once in the worst directions.",
 		"general_illumination": {str(number): name for number, name in layout.gi.items()},
 	}

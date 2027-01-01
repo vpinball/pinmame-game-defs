@@ -111,7 +111,7 @@ def summary(root: Path, seed: dict[str, Any], entry: dict[str, Any]) -> dict[str
 		"driver_ids": [driver], "extractor": {"id": "tools/run_pinmame_harness.py", "version": 1}, "format": "pinmame-machine-evidence", "machine_ids": [seed["machine_id"]],
 		"mechanisms": [], "outputs": [], "recreation_notes": [],
 		"runtime": {
-			"command_template": f"python tools/run_pinmame_harness.py --library <libpinmame> --game {driver} --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario {scenario} --dmd-dir <external-dmd-dir> --output <external-run.json>. {entry['note']}",
+			"command_template": f"python tools/run_pinmame_harness.py --library <libpinmame> --game {driver} --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics {run['handle_mechanics']} --ready-timeout 90 --scenario {scenario} --dmd-dir <external-dmd-dir> --output <external-run.json>. {entry['note']}",
 			"emulator": {"binary": "pinmame64.dll", "built_from_revision": PINMAME_REVISION, "sha256": run["library_sha256"]},
 			"game": driver, "observations": observations(run, entry),
 			"raw_runs": [{

@@ -1,0 +1,90 @@
+{
+  "driver_ids": [
+    "wof_500"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.wheel-of-fortune.2007"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wof_500 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/wof-2007-mini-display-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Plus moves the column by hand",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wof_500",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "TEST LED DOT-TEST / AUXILIARY DOT DISPLAY TEST",
+          "label": "Plus 6: DOT TEST highlighted",
+          "nonzero_pixels": 1954,
+          "pixel_sha256": "f5684f08f94cbdc92c7fc212678fb39e15f96aaa8660f9f7f6086062fdbe8308"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "AUXILIARY DOT DISPLAY TEST / a column in a frame / USE -/+ TO OPERATE MANUALLY / PRESS 'BACK' TO EXIT",
+          "label": "Select 5: auxiliary dot display test",
+          "nonzero_pixels": 819,
+          "pixel_sha256": "c0eb1f1d2b8d7a9b70b9a76f8800d4531287abd542f025b0c6b34a505ae07204"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "AUXILIARY DOT DISPLAY TEST / a column in a frame / PRESS 'SELECT' TO RESUME / PRESS 'BACK' TO EXIT",
+          "label": "Plus in the dot test 1",
+          "nonzero_pixels": 804,
+          "pixel_sha256": "8983950720310d4286c243d8ef4c92dcd8d7a588fb0f4ce322da3d00fefaa887"
+        }
+      ],
+      "named_action_observations": []
+    },
+    "raw_runs": [
+      {
+        "action_count": 15,
+        "initial_switches": [],
+        "name": "mini-display-test-wof_500",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/mini-display-test-wof_500/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/wof-2007-mini-display-test.json",
+        "scenario_sha256": "727ae9db8509ac031372a1c8320f98bbda414cef068710d432bc341f3221ee0d",
+        "self_test_pulses": 0,
+        "sha256": "4e39558fcc6eca6f89d69d4d8174831572c03d598ce5063c35b4e768087e3b93",
+        "snapshot_count": 16
+      }
+    ],
+    "rom_archive_sha256": "514f631f2bc91c24654fef1a62cebc6dac7133b054ff2e4eb82b3262f6ea1626"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest mini-display-test-wof_500/manifest.json SHA-256 9dd7de437e4de303b02da39134b168d6a5ff5eee305f131a1625c7ed5eeb9fdd.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/mini-display-test-wof_500",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "4e39558fcc6eca6f89d69d4d8174831572c03d598ce5063c35b4e768087e3b93"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

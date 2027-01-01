@@ -64,6 +64,8 @@ class Coil:
 	assembly: str = ""
 	role: str = ""
 	fires: bool = True
+	# False for an output that the Single Coil Test leaves out; the name then comes from the ROM's list of names.
+	listed: bool = True
 
 
 @dataclass(frozen=True)
@@ -99,6 +101,8 @@ class Game:
 	extended_note: str = ""
 	extended_sources: tuple[str, ...] = ()
 	supplies: dict[str, dict[str, Any]] = field(default_factory=dict)
+	# Finished records of outputs that only this game has, such as the lamps of an auxiliary board.
+	extra_outputs: tuple[dict[str, Any], ...] = ()
 
 
 # D-number -> public address.
@@ -214,6 +218,8 @@ def coil_output(game: Game, address: int) -> dict[str, Any]:
 		return output(SOLENOID_GROUP, address, f"solenoid.{address}", f"Unused driver output {address}", "coil", "unused", (game.rt_coil, CORE, SAM_REFERENCE), {"notes": game.unused_coils[address]}, f"Q{address}", board)
 	spec = game.coils[address]
 	text = f"The ROM's Single Coil Test shows \"{spec.rom}\" / #{address} / {spec.supply} / {CONTROL_WIRE[address - 1]}" + (f" and fires public solenoid {address} when Select is pressed." if spec.fires else ".")
+	if not spec.listed:
+		text = f"The ROM's list of coil names calls it \"{spec.rom}\"."
 	physical: dict[str, Any] = {"quantity": spec.quantity, "notes": f"{text} {spec.note}"}
 	if spec.part:
 		physical["part_number"] = spec.part
@@ -249,5 +255,5 @@ def lamp_output(game: Game, address: int) -> dict[str, Any]:
 
 
 def outputs(game: Game) -> list[dict[str, Any]]:
-	return [*solenoid_outputs(game), *(lamp_output(game, address) for address in range(1, 81)),
+	return [*solenoid_outputs(game), *(lamp_output(game, address) for address in range(1, 81)), *game.extra_outputs,
 	        output(GI_GROUP, 0, "gi.0", game.gi["label"], "gi", "used", (CORE, *game.gi["sources"]), {"location": game.gi["location"], "notes": game.gi["notes"]}, "GI-0")]

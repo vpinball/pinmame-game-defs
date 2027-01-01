@@ -1,0 +1,833 @@
+{
+  "driver_ids": [
+    "wof_500"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.wheel-of-fortune.2007"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wof_500 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/wof-2007-coil-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Plus steps to the next coil and Select fires it",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wof_500",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / TROUGH UP-KICKER / #1 / YEL-VIO / BRN-BLK",
+          "label": "Select 5: single coil test, coil 1 shown",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "8b6d6569066b61b1597f5effb18db508a1554f0a3c0898d46f9335228daba8a8"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / TROUGH UP-KICKER / #1 / YEL-VIO / BRN-BLK",
+          "label": "fire coil test 1",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "8b6d6569066b61b1597f5effb18db508a1554f0a3c0898d46f9335228daba8a8"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / AUTO LAUNCH / #2 / YEL-VIO / BRN-RED",
+          "label": "advance coil test 2",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "7378066fe74c59a28687cb434ab0d73677b334441d083b7e7ff9f256f2ea6796"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / AUTO LAUNCH / #2 / YEL-VIO / BRN-RED",
+          "label": "fire coil test 2",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "7378066fe74c59a28687cb434ab0d73677b334441d083b7e7ff9f256f2ea6796"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / INLINE DROP TARGET RESET / #8 / YEL-VIO / BRN-GRY",
+          "label": "advance coil test 3",
+          "nonzero_pixels": 566,
+          "pixel_sha256": "0d7df51e22b8ba53be154c652bbe11cf2267bb8130476c4a7b15113c9e393d7c"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / INLINE DROP TARGET RESET / #8 / YEL-VIO / BRN-GRY",
+          "label": "fire coil test 3",
+          "nonzero_pixels": 566,
+          "pixel_sha256": "0d7df51e22b8ba53be154c652bbe11cf2267bb8130476c4a7b15113c9e393d7c"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT POP BUMPER / #9 / YEL-VIO / BLU-BRN",
+          "label": "advance coil test 4",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "fbcbb7c3ba24b54aa520a03d35fb917bfe77de113931a9a027d927fd37bd3217"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT POP BUMPER / #9 / YEL-VIO / BLU-BRN",
+          "label": "fire coil test 4",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "fbcbb7c3ba24b54aa520a03d35fb917bfe77de113931a9a027d927fd37bd3217"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT POP BUMPER / #10 / YEL-VIO / BLU-RED",
+          "label": "advance coil test 5",
+          "nonzero_pixels": 508,
+          "pixel_sha256": "d20b90b4e3db3af7ae3103a9ff4d71c4809789e8ef66f0af2f9dcccb56c9e4af"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT POP BUMPER / #10 / YEL-VIO / BLU-RED",
+          "label": "fire coil test 5",
+          "nonzero_pixels": 508,
+          "pixel_sha256": "d20b90b4e3db3af7ae3103a9ff4d71c4809789e8ef66f0af2f9dcccb56c9e4af"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BOTTOM POP BUMPER / #11 / YEL-VIO / BLU-ORG",
+          "label": "advance coil test 6",
+          "nonzero_pixels": 523,
+          "pixel_sha256": "4bc2ae11643eab632d7c44ac6121f457061159805e23339c55142c077dd2a96b"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BOTTOM POP BUMPER / #11 / YEL-VIO / BLU-ORG",
+          "label": "fire coil test 6",
+          "nonzero_pixels": 523,
+          "pixel_sha256": "4bc2ae11643eab632d7c44ac6121f457061159805e23339c55142c077dd2a96b"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RED CONTESTANT JUMP / #12 / BRN / BLU-YEL",
+          "label": "advance coil test 7",
+          "nonzero_pixels": 489,
+          "pixel_sha256": "95d6dd19f9f3c619456cd99e5e2365b7056e7d61cff6730290d9e90ca34943a5"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RED CONTESTANT JUMP / #12 / BRN / BLU-YEL",
+          "label": "fire coil test 7",
+          "nonzero_pixels": 489,
+          "pixel_sha256": "95d6dd19f9f3c619456cd99e5e2365b7056e7d61cff6730290d9e90ca34943a5"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / YELLOW CONTESTANT JUMP / #13 / BRN / BLU-GRN",
+          "label": "advance coil test 8",
+          "nonzero_pixels": 533,
+          "pixel_sha256": "b5e16ccb7a2547267f64d66e00345a1bcabd89f1af75bbbfcc96bee28543a0ce"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / YELLOW CONTESTANT JUMP / #13 / BRN / BLU-GRN",
+          "label": "fire coil test 8",
+          "nonzero_pixels": 533,
+          "pixel_sha256": "b5e16ccb7a2547267f64d66e00345a1bcabd89f1af75bbbfcc96bee28543a0ce"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BLUE CONTESTANT JUMP / #14 / BRN / BLU-BLK",
+          "label": "advance coil test 9",
+          "nonzero_pixels": 502,
+          "pixel_sha256": "1c8428d66892026a94aa84d0ec085a05b5f5f72a87166f90526c6da8e236699a"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BLUE CONTESTANT JUMP / #14 / BRN / BLU-BLK",
+          "label": "fire coil test 9",
+          "nonzero_pixels": 502,
+          "pixel_sha256": "1c8428d66892026a94aa84d0ec085a05b5f5f72a87166f90526c6da8e236699a"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT FLIPPER / #15 / GRY-YEL / ORG-GRY",
+          "label": "advance coil test 10",
+          "nonzero_pixels": 441,
+          "pixel_sha256": "a76caa484b04ac1b7ce8e5027a0c99f0804a09eb7b22bd70bd07cc3d0e6d7246"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT FLIPPER / #15 / GRY-YEL / ORG-GRY",
+          "label": "fire coil test 10",
+          "nonzero_pixels": 441,
+          "pixel_sha256": "a76caa484b04ac1b7ce8e5027a0c99f0804a09eb7b22bd70bd07cc3d0e6d7246"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT FLIPPER / #16 / BLU-YEL / ORG-VIO",
+          "label": "advance coil test 11",
+          "nonzero_pixels": 459,
+          "pixel_sha256": "a930e9f4ef7768ded813caf181536d006ebc8f53b370eef13ae5fe2b2bf6225a"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT FLIPPER / #16 / BLU-YEL / ORG-VIO",
+          "label": "fire coil test 11",
+          "nonzero_pixels": 459,
+          "pixel_sha256": "a930e9f4ef7768ded813caf181536d006ebc8f53b370eef13ae5fe2b2bf6225a"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT SLINGSHOT / #17 / BRN / VIO-BRN",
+          "label": "advance coil test 12",
+          "nonzero_pixels": 427,
+          "pixel_sha256": "6ad6d513c2a7ff5a6229109f27b191b77e2c87b8c9e8b23ef2c2f4d9da299fb2"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT SLINGSHOT / #17 / BRN / VIO-BRN",
+          "label": "fire coil test 12",
+          "nonzero_pixels": 427,
+          "pixel_sha256": "6ad6d513c2a7ff5a6229109f27b191b77e2c87b8c9e8b23ef2c2f4d9da299fb2"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT SLINGSHOT / #18 / BRN / VIO-RED",
+          "label": "advance coil test 13",
+          "nonzero_pixels": 453,
+          "pixel_sha256": "075da12a59c39298affbad77200c026fab1b2350e52f2989b0481564edf6bd50"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT SLINGSHOT / #18 / BRN / VIO-RED",
+          "label": "fire coil test 13",
+          "nonzero_pixels": 453,
+          "pixel_sha256": "075da12a59c39298affbad77200c026fab1b2350e52f2989b0481564edf6bd50"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: RED CONTESTANT / #19 / ORG / VIO-ORG",
+          "label": "advance coil test 14",
+          "nonzero_pixels": 496,
+          "pixel_sha256": "bfd336290b1f45e722e4d556953b88b2d97ee7662323d2b7b296edb39cde8fa8"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: RED CONTESTANT / #19 / ORG / VIO-ORG",
+          "label": "fire coil test 14",
+          "nonzero_pixels": 496,
+          "pixel_sha256": "bfd336290b1f45e722e4d556953b88b2d97ee7662323d2b7b296edb39cde8fa8"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: YELLOW CONTESTANT / #20 / ORG / VIO-WHT",
+          "label": "advance coil test 15",
+          "nonzero_pixels": 528,
+          "pixel_sha256": "239fa17fccc969536a85738367c8cc05085a765127791d60aad1fa0580b60521"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: YELLOW CONTESTANT / #20 / ORG / VIO-WHT",
+          "label": "fire coil test 15",
+          "nonzero_pixels": 528,
+          "pixel_sha256": "239fa17fccc969536a85738367c8cc05085a765127791d60aad1fa0580b60521"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BLUE CONTESTANT / #21 / ORG / VIO-GRN",
+          "label": "advance coil test 16",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "78aadff5d39b03afd3bf45625570fd884c598dd3ea2ab35196fc99c7d4469aba"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BLUE CONTESTANT / #21 / ORG / VIO-GRN",
+          "label": "fire coil test 16",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "78aadff5d39b03afd3bf45625570fd884c598dd3ea2ab35196fc99c7d4469aba"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / MINI-RAMP DOWN-POST / #22 / BRN / VIO-BLU",
+          "label": "advance coil test 17",
+          "nonzero_pixels": 512,
+          "pixel_sha256": "f6b9ef1e39fdd701380ddf6034ffb06e8a64020d5a70ca07bba2df57dcb84b39"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / MINI-RAMP DOWN-POST / #22 / BRN / VIO-BLU",
+          "label": "fire coil test 17",
+          "nonzero_pixels": 512,
+          "pixel_sha256": "f6b9ef1e39fdd701380ddf6034ffb06e8a64020d5a70ca07bba2df57dcb84b39"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT RAMP UP-POST / #23 / BRN / VIO-BLK",
+          "label": "advance coil test 18",
+          "nonzero_pixels": 455,
+          "pixel_sha256": "d2f5f97861f0aba3d237b3eb22de208bcc8bb18883ca8d8a126be4d569906966"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT RAMP UP-POST / #23 / BRN / VIO-BLK",
+          "label": "fire coil test 18",
+          "nonzero_pixels": 455,
+          "pixel_sha256": "d2f5f97861f0aba3d237b3eb22de208bcc8bb18883ca8d8a126be4d569906966"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: WHEEL (X4) / #25 / ORG / BLK-BRN",
+          "label": "advance coil test 19",
+          "nonzero_pixels": 451,
+          "pixel_sha256": "19ed47abfddbd6c0df47373facc717f18947f454a56efc40bef3ca47be2db154"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: WHEEL (X4) / #25 / ORG / BLK-BRN",
+          "label": "fire coil test 19",
+          "nonzero_pixels": 451,
+          "pixel_sha256": "19ed47abfddbd6c0df47373facc717f18947f454a56efc40bef3ca47be2db154"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BACKPANEL LEFT / #26 / ORG / BLK-RED",
+          "label": "advance coil test 20",
+          "nonzero_pixels": 500,
+          "pixel_sha256": "c098fb2f086296c1d94ecd19f6558cdace9edc0fb13bd7aabc67b254a7c262f3"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BACKPANEL LEFT / #26 / ORG / BLK-RED",
+          "label": "fire coil test 20",
+          "nonzero_pixels": 500,
+          "pixel_sha256": "c098fb2f086296c1d94ecd19f6558cdace9edc0fb13bd7aabc67b254a7c262f3"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: LEFT ORBIT / #27 / ORG / BLK-ORG",
+          "label": "advance coil test 21",
+          "nonzero_pixels": 441,
+          "pixel_sha256": "0528a224d13fc7a4bf609ad40e9e7aebe2626efb3b262d676a7d74298a317769"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: LEFT ORBIT / #27 / ORG / BLK-ORG",
+          "label": "fire coil test 21",
+          "nonzero_pixels": 441,
+          "pixel_sha256": "0528a224d13fc7a4bf609ad40e9e7aebe2626efb3b262d676a7d74298a317769"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: RIGHT RAMPS / #28 / ORG / BLK-YEL",
+          "label": "advance coil test 22",
+          "nonzero_pixels": 461,
+          "pixel_sha256": "6189a19d67ae2dc38a934f63b59e7214282818c9762d7e80e8282da474728e2c"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: RIGHT RAMPS / #28 / ORG / BLK-YEL",
+          "label": "fire coil test 22",
+          "nonzero_pixels": 461,
+          "pixel_sha256": "6189a19d67ae2dc38a934f63b59e7214282818c9762d7e80e8282da474728e2c"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: RIGHT ORBIT / #29 / ORG / BLK-GRN",
+          "label": "advance coil test 23",
+          "nonzero_pixels": 468,
+          "pixel_sha256": "75df46ad3d1e10f1ee430334b7ae9df348a41e4ba83eaf692c914f31dd2dfd9b"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: RIGHT ORBIT / #29 / ORG / BLK-GRN",
+          "label": "fire coil test 23",
+          "nonzero_pixels": 468,
+          "pixel_sha256": "75df46ad3d1e10f1ee430334b7ae9df348a41e4ba83eaf692c914f31dd2dfd9b"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: POP BUMPER / #30 / ORG / BLK-BLU",
+          "label": "advance coil test 24",
+          "nonzero_pixels": 463,
+          "pixel_sha256": "e533ff1c066b1b49f653d542671bc67b1cbf7bb63be1549c4a40fbef1a4cd175"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: POP BUMPER / #30 / ORG / BLK-BLU",
+          "label": "fire coil test 24",
+          "nonzero_pixels": 463,
+          "pixel_sha256": "e533ff1c066b1b49f653d542671bc67b1cbf7bb63be1549c4a40fbef1a4cd175"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: MINI-RAMP / #31 / ORG / BLK-VIO",
+          "label": "advance coil test 25",
+          "nonzero_pixels": 448,
+          "pixel_sha256": "8fbdc1ffb254d956152be9929191dd09889d62d1d685aea1fb2cca6f86359562"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: MINI-RAMP / #31 / ORG / BLK-VIO",
+          "label": "fire coil test 25",
+          "nonzero_pixels": 448,
+          "pixel_sha256": "8fbdc1ffb254d956152be9929191dd09889d62d1d685aea1fb2cca6f86359562"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BACKPANEL RIGHT / #32 / ORG / BLK-GRY",
+          "label": "advance coil test 26",
+          "nonzero_pixels": 511,
+          "pixel_sha256": "78eb17e546e5e21b8ee242ef9000befb67875f93585f0b9bacd1ac758a2d5062"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / FLASH: BACKPANEL RIGHT / #32 / ORG / BLK-GRY",
+          "label": "fire coil test 26",
+          "nonzero_pixels": 511,
+          "pixel_sha256": "78eb17e546e5e21b8ee242ef9000befb67875f93585f0b9bacd1ac758a2d5062"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / TROUGH UP-KICKER / #1 / YEL-VIO / BRN-BLK",
+          "label": "advance coil test 27",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "8b6d6569066b61b1597f5effb18db508a1554f0a3c0898d46f9335228daba8a8"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / TROUGH UP-KICKER / #1 / YEL-VIO / BRN-BLK",
+          "label": "fire coil test 27",
+          "nonzero_pixels": 490,
+          "pixel_sha256": "8b6d6569066b61b1597f5effb18db508a1554f0a3c0898d46f9335228daba8a8"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / AUTO LAUNCH / #2 / YEL-VIO / BRN-RED",
+          "label": "advance coil test 28",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "7378066fe74c59a28687cb434ab0d73677b334441d083b7e7ff9f256f2ea6796"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / AUTO LAUNCH / #2 / YEL-VIO / BRN-RED",
+          "label": "fire coil test 28",
+          "nonzero_pixels": 447,
+          "pixel_sha256": "7378066fe74c59a28687cb434ab0d73677b334441d083b7e7ff9f256f2ea6796"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / INLINE DROP TARGET RESET / #8 / YEL-VIO / BRN-GRY",
+          "label": "advance coil test 29",
+          "nonzero_pixels": 566,
+          "pixel_sha256": "0d7df51e22b8ba53be154c652bbe11cf2267bb8130476c4a7b15113c9e393d7c"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / INLINE DROP TARGET RESET / #8 / YEL-VIO / BRN-GRY",
+          "label": "fire coil test 29",
+          "nonzero_pixels": 566,
+          "pixel_sha256": "0d7df51e22b8ba53be154c652bbe11cf2267bb8130476c4a7b15113c9e393d7c"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT POP BUMPER / #9 / YEL-VIO / BLU-BRN",
+          "label": "advance coil test 30",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "fbcbb7c3ba24b54aa520a03d35fb917bfe77de113931a9a027d927fd37bd3217"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT POP BUMPER / #9 / YEL-VIO / BLU-BRN",
+          "label": "fire coil test 30",
+          "nonzero_pixels": 475,
+          "pixel_sha256": "fbcbb7c3ba24b54aa520a03d35fb917bfe77de113931a9a027d927fd37bd3217"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT POP BUMPER / #10 / YEL-VIO / BLU-RED",
+          "label": "advance coil test 31",
+          "nonzero_pixels": 508,
+          "pixel_sha256": "d20b90b4e3db3af7ae3103a9ff4d71c4809789e8ef66f0af2f9dcccb56c9e4af"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RIGHT POP BUMPER / #10 / YEL-VIO / BLU-RED",
+          "label": "fire coil test 31",
+          "nonzero_pixels": 508,
+          "pixel_sha256": "d20b90b4e3db3af7ae3103a9ff4d71c4809789e8ef66f0af2f9dcccb56c9e4af"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BOTTOM POP BUMPER / #11 / YEL-VIO / BLU-ORG",
+          "label": "advance coil test 32",
+          "nonzero_pixels": 523,
+          "pixel_sha256": "4bc2ae11643eab632d7c44ac6121f457061159805e23339c55142c077dd2a96b"
+        },
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BOTTOM POP BUMPER / #11 / YEL-VIO / BLU-ORG",
+          "label": "fire coil test 32",
+          "nonzero_pixels": 523,
+          "pixel_sha256": "4bc2ae11643eab632d7c44ac6121f457061159805e23339c55142c077dd2a96b"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RED CONTESTANT JUMP / #12 / BRN / BLU-YEL",
+          "label": "advance coil test 33",
+          "nonzero_pixels": 489,
+          "pixel_sha256": "95d6dd19f9f3c619456cd99e5e2365b7056e7d61cff6730290d9e90ca34943a5"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / RED CONTESTANT JUMP / #12 / BRN / BLU-YEL",
+          "label": "fire coil test 33",
+          "nonzero_pixels": 489,
+          "pixel_sha256": "95d6dd19f9f3c619456cd99e5e2365b7056e7d61cff6730290d9e90ca34943a5"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / YELLOW CONTESTANT JUMP / #13 / BRN / BLU-GRN",
+          "label": "advance coil test 34",
+          "nonzero_pixels": 533,
+          "pixel_sha256": "b5e16ccb7a2547267f64d66e00345a1bcabd89f1af75bbbfcc96bee28543a0ce"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / YELLOW CONTESTANT JUMP / #13 / BRN / BLU-GRN",
+          "label": "fire coil test 34",
+          "nonzero_pixels": 533,
+          "pixel_sha256": "b5e16ccb7a2547267f64d66e00345a1bcabd89f1af75bbbfcc96bee28543a0ce"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BLUE CONTESTANT JUMP / #14 / BRN / BLU-BLK",
+          "label": "advance coil test 35",
+          "nonzero_pixels": 502,
+          "pixel_sha256": "1c8428d66892026a94aa84d0ec085a05b5f5f72a87166f90526c6da8e236699a"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / BLUE CONTESTANT JUMP / #14 / BRN / BLU-BLK",
+          "label": "fire coil test 35",
+          "nonzero_pixels": 502,
+          "pixel_sha256": "1c8428d66892026a94aa84d0ec085a05b5f5f72a87166f90526c6da8e236699a"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT FLIPPER / #15 / GRY-YEL / ORG-GRY",
+          "label": "advance coil test 36",
+          "nonzero_pixels": 441,
+          "pixel_sha256": "a76caa484b04ac1b7ce8e5027a0c99f0804a09eb7b22bd70bd07cc3d0e6d7246"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "COIL TEST / LEFT FLIPPER / #15 / GRY-YEL / ORG-GRY",
+          "label": "fire coil test 36",
+          "nonzero_pixels": 441,
+          "pixel_sha256": "a76caa484b04ac1b7ce8e5027a0c99f0804a09eb7b22bd70bd07cc3d0e6d7246"
+        }
+      ],
+      "named_action_observations": []
+    },
+    "raw_runs": [
+      {
+        "action_count": 79,
+        "initial_switches": [],
+        "name": "coil-sweep-wof_500",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/coil-sweep-wof_500/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/wof-2007-coil-sweep.json",
+        "scenario_sha256": "8eb83039deecb1bbd3b443d26944c1c1a43f76dc989b66e4c3261b65f767d498",
+        "self_test_pulses": 0,
+        "sha256": "3bcce9b5556291581a26f196589c075a4855aff46457cd9b680a5e09a112131f",
+        "snapshot_count": 80
+      }
+    ],
+    "rom_archive_sha256": "514f631f2bc91c24654fef1a62cebc6dac7133b054ff2e4eb82b3262f6ea1626"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest coil-sweep-wof_500/manifest.json SHA-256 bbb4da934e6267e54ff83096cc324504492068ff2f0feed3ec46ba6a411633bc.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/coil-sweep-wof_500",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "3bcce9b5556291581a26f196589c075a4855aff46457cd9b680a5e09a112131f"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

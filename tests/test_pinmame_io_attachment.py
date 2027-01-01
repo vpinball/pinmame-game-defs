@@ -18,7 +18,7 @@ EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.capcom": 1,  # Airborne and Pinball Magic now declare their platform through their curators.
 	"pinmame.dataeast": 5,  # Back to the Future, Teenage Mutant Ninja Turtles, The Simpsons and Star Trek also replace the bulk attachment with their own pinned sources.
 	# NBA now declares SAM through its game-specific curator.
-	"pinmame.sam": 3,  # World Poker Tour, Family Guy, Shrek and Indiana Jones now declare SAM through their game-specific curators.
+	"pinmame.sam": 2,  # World Poker Tour, Family Guy, Shrek, Wheel of Fortune and Indiana Jones now declare SAM through their game-specific curators.
 	# Seawitch, Nine Ball and Galaxy now declare their platform through their game-specific curators.
 	# Meteor now declares its platform through its curator, and its folded meteora residual record is gone.
 	"pinmame.stern-mpu200": 13,  # Catacomb, Flight 2000 and Orbitor 1 use game-specific core sources.

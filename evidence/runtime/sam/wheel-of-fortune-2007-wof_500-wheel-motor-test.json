@@ -1,0 +1,160 @@
+{
+  "driver_ids": [
+    "wof_500"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.wheel-of-fortune.2007"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wof_500 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/wof-2007-wheel-motor-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Switch 47 is written where the disk of a wheel would work the opto",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wof_500",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHEEL OF FORTUNE TESTS",
+          "label": "Plus 4",
+          "nonzero_pixels": 2010,
+          "pixel_sha256": "0698f5a4a4b99575316a40684d58743f0ae8124cfba23f4973298dc226e477ca"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHEEL TEST / MOVING TO \"500,000\" / the wheel at 500",
+          "label": "Select 5: wheel motor test",
+          "nonzero_pixels": 1588,
+          "pixel_sha256": "5ef8e315bb0b136a896f997a013ae6ef288ea7448d8544bb7c1b0d31bb9dca26"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHEEL TEST / MOVING TO \"500,000\" / the wheel at 500",
+          "label": "Select in the motor test",
+          "nonzero_pixels": 1588,
+          "pixel_sha256": "5ef8e315bb0b136a896f997a013ae6ef288ea7448d8544bb7c1b0d31bb9dca26"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHEEL TEST / STOPPED AT \"500,000\" / the wheel at 500",
+          "label": "wheel opto 47 at 1",
+          "nonzero_pixels": 1597,
+          "pixel_sha256": "0a878f9126b72f30d6a2be8f866abc53acb3bd421d3ab87a0ae5c9820eb25de0"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            25
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHEEL TEST / MOVING TO \"80,000\" / the wheel at 500",
+          "label": "47 held at 1",
+          "nonzero_pixels": 1502,
+          "pixel_sha256": "e7f517e03c7fbda4d4aad218eef00aa0ddf0ff814f0f7a9522f9dc42702b5c49"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5,
+            6,
+            7,
+            25
+          ],
+          "display_index": 0,
+          "interpreted_text": "WHEEL TEST / MOVING TO \"80,000\" / the wheel at the BANKRUPT wedge, turning",
+          "label": "after the opto",
+          "nonzero_pixels": 1375,
+          "pixel_sha256": "9b021829b2233edb7e4d4f986336d185aa85a0bb6bd173c5bc74eb3e160c2dc0"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            47
+          ],
+          "input_address": 47,
+          "input_kind": "switch",
+          "label": "wheel opto 47 at 1: public 4 changed 1 times, public 5 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            47
+          ],
+          "input_address": 47,
+          "input_kind": "switch",
+          "label": "wheel opto 47 at 0: public 25 changed 7 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            25
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 17,
+        "initial_switches": [],
+        "name": "wheel-motor-test-wof_500",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/wheel-motor-test-wof_500/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/wof-2007-wheel-motor-test.json",
+        "scenario_sha256": "581bf5eccde7b89e7ca6975b011f78d702b44ec06dc459aacf12decced368b88",
+        "self_test_pulses": 0,
+        "sha256": "db68dd24e1578b96cfb2676c741e8a83aefd7f3c3c73d2e72be45edffbd24eee",
+        "snapshot_count": 18
+      }
+    ],
+    "rom_archive_sha256": "514f631f2bc91c24654fef1a62cebc6dac7133b054ff2e4eb82b3262f6ea1626"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest wheel-motor-test-wof_500/manifest.json SHA-256 e354602ecf21ed16254c16722eb703355c5284ca2bd03c511d3a92d5d821ea3c.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/wheel-motor-test-wof_500",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "db68dd24e1578b96cfb2676c741e8a83aefd7f3c3c73d2e72be45edffbd24eee"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

@@ -10,6 +10,7 @@ settle each. It holds no open conflict.
 from __future__ import annotations
 
 import argparse
+import copy
 from dataclasses import dataclass
 import hashlib
 import json
@@ -60,6 +61,8 @@ class Curation:
 	# (root variable, path below it, SHA-256) of every retained input.
 	retained: tuple[tuple[str, str, str], ...]
 	status: str = "partial"
+	# Displays beside the dot-matrix display of every S.A.M. game.
+	displays: tuple[dict[str, Any], ...] = ()
 
 	@property
 	def machine_id(self) -> str:
@@ -163,7 +166,7 @@ def build(curation: Curation, measured: dict[str, Any] | None = None) -> dict[st
 		"coverage": {"status": curation.status, "missing": ["spatial_placement"] if partial else [], "dimensions": {**{name: "validated" for name in dimensions}, "spatial_placement": "observed" if partial else "validated"}},
 		"controller": {"platform": "pinmame.sam", "inversion_applied_by_emulator": True},
 		"drivers": driver_records(curation), "inputs": inputs(curation.game), "outputs": outputs(curation.game),
-		"displays": [{"id": "display.dmd", "label": "Dot-matrix display", "kind": "dmd", "width": 128, "height": 32, "provenance": provenance(CORE, curation.game.rt_switch)}],
+		"displays": [{"id": "display.dmd", "label": "Dot-matrix display", "kind": "dmd", **({"controller_index": 0} if curation.displays else {}), "width": 128, "height": 32, "provenance": provenance(CORE, curation.game.rt_switch)}, *(copy.deepcopy(item) for item in curation.displays)],
 		"mechanisms": curation.mechanisms(), "relationships": [], "sources": curation.sources(),
 		"knowledge": {"path": curation.knowledge_path.relative_to(ROOT).as_posix(), "status": "complete"}, "conflicts": [],
 	}
@@ -196,8 +199,9 @@ def audit(curation: Curation, definition: dict[str, Any], measured: dict[str, An
 	placed = [device for device in devices if device["spatial"].get("placements")]
 	items = [place for device in placed for place in device["spatial"]["placements"]]
 	width, height = json.loads((ROOT / curation.layout.seed("spatial")).read_text(encoding="utf-8"))["bounds"]
+	partial = curation.status == "partial"
 	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": curation.machine_id,
+		"format": "pinmame-spatial-blockers" if partial else "pinmame-spatial-audit", "version": 1, "machine_id": curation.machine_id, **({} if partial else {"status": curation.status}),
 		"coordinate_convention": {"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": width, "bottom": height}, "x": f"x/{width:g}; 0=left, 1=right", "y": f"y/{height:g}; 0=rear/backglass, 1=apron/player"},
 		"source_hashes": curation.source_hashes, "placed_device_count": len(placed), "placement_count": len(items),
 		"validated_placement_count": sum(place["provenance"]["status"] == "validated" for place in items),

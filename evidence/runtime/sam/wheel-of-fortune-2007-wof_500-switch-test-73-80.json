@@ -1,0 +1,184 @@
+{
+  "driver_ids": [
+    "wof_500"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.wheel-of-fortune.2007"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game wof_500 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/sam-switch-test-73-80.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The control switch 1 is held before and after the eight addresses",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "wof_500",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            4
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / CENTER DRAIN (L) / LAST SW. #1 / GRN-BRN / WHT-BRN",
+          "label": "control before (held)",
+          "nonzero_pixels": 729,
+          "pixel_sha256": "9f6d13680dac0ed62f6719795bba6da3e42feab22f3ae634b61a997d7fd90daa"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "control before",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 73 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 74 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 75 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 76 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 77 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 78 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 79 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 80 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            7
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / CENTER DRAIN (L) / LAST SW. #1 / GRN-BRN / WHT-BRN",
+          "label": "control after (held)",
+          "nonzero_pixels": 729,
+          "pixel_sha256": "9f6d13680dac0ed62f6719795bba6da3e42feab22f3ae634b61a997d7fd90daa"
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "control after",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        }
+      ],
+      "named_action_observations": []
+    },
+    "raw_runs": [
+      {
+        "action_count": 17,
+        "initial_switches": [],
+        "name": "switch-test-73-80-wof_500",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/switch-test-73-80-wof_500/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/sam-switch-test-73-80.json",
+        "scenario_sha256": "9f236b8e877a6e127db11a7d7afdd98b20ee5c7d23870d526cbbbd7dc2a77427",
+        "self_test_pulses": 0,
+        "sha256": "bd724f9987b6e9d04225732b50198fa62573eaec503003014d0520545b49f1d0",
+        "snapshot_count": 28
+      }
+    ],
+    "rom_archive_sha256": "514f631f2bc91c24654fef1a62cebc6dac7133b054ff2e4eb82b3262f6ea1626"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest switch-test-73-80-wof_500/manifest.json SHA-256 4aad81727949de25be2a7af692fbc01a9feb8966e750380cfd1e5681f7bc63d4.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/wheel-of-fortune-2007/harness-2027-01-01/switch-test-73-80-wof_500",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "bd724f9987b6e9d04225732b50198fa62573eaec503003014d0520545b49f1d0"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

@@ -1,0 +1,115 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Wheel of Fortune: power-up and the start of a game with the three in-line drop targets down, then the bank stands again. Shows when the ROM raises the bank. Run with PinMAME's own simulation of the wheel.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 18 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 19,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 19 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 20,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 20 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 21 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 39,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 39 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 40,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 40 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 41,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 41 closed"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot with the three drop targets down"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 16,
+   "hold_ms": 500,
+   "settle_s": 8,
+   "label": "Start button with the three drop targets down"
+  },
+  {
+   "type": "set_switch",
+   "switch": 39,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "front drop target 39 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 40,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "middle drop target 40 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 41,
+   "state": 0,
+   "settle_s": 0.1,
+   "label": "rear drop target 41 stands again"
+  },
+  {
+   "type": "wait",
+   "seconds": 4,
+   "label": "the bank is up"
+  }
+ ]
+}

@@ -1,0 +1,3434 @@
+{
+  "coordinate_convention": {
+    "source_bounds": {
+      "bottom": 2115.0,
+      "left": 0.0,
+      "right": 952.0,
+      "top": 0.0
+    },
+    "space": "playfield",
+    "x": "x/952; 0=left, 1=right",
+    "y": "y/2115; 0=rear/backglass, 1=apron/player"
+  },
+  "disclosures": [
+    "The manual's drawings are pages of one manual and count as one source, so none of them checks another.",
+    "No drawing or photograph shows the trough's three roller switches. Their places are the centres of the balls that rest on them, counted in ball widths from the up-kicker; the manual's labels only confirm the order.",
+    "The cameras of one advertisement show one machine.",
+    "The back panel stands upright at the rear edge, so y is 0 for its lamps. The photographs of one machine and the manual's drawing of the panel each give the place along it, and the two differ by 0.013 at most.",
+    "The wheel's board stands upright and leans a little, so its LEDs lie nearly on one line in this space; their height is not recorded here.",
+    "The retained table numbers the wheel's LEDs as PinMAME did before February 2024. The ROM's own LED test settles the numbers of the pinned revision."
+  ],
+  "format": "pinmame-spatial-audit",
+  "machine_id": "stern.wheel-of-fortune.2007",
+  "not_applicable_device_count": 97,
+  "placed_device_count": 196,
+  "placement_count": 251,
+  "projections": {
+    "auto launch (coil 2)": "The shooter lane's switch, where the launcher meets the ball.",
+    "back panel (coils 26 and 32, G.I. 42-51)": "The place along the panel, at the rear edge.",
+    "bumpers (coils 9-11, switches 30-32, lamps 60-62)": "The bumper's centre.",
+    "contestants (coils 12-14)": "The round opening through which the bobble-head's plunger works.",
+    "drop target reset (coil 8)": "The middle one of the three targets that the coil raises.",
+    "flippers (coils 15 and 16) and end-of-stroke contacts (81 and 83)": "The flipper's shaft; coils and contacts sit on the flipper assembly below the playfield.",
+    "insert lamps": "The insert the lamp lights from below.",
+    "parts of the upright wheel board": "The place above the playfield, seen from straight above.",
+    "ramp beams 51 and 53": "The middle between the two opto boards.",
+    "reflector lamps (G.I. 38-41)": "The fixed foot of the lamp's mount; the bulb can be turned and stands 0.035 to 0.071 away; register.game.reflector_bulbs gives the distance on each photograph.",
+    "slingshots (coils 17 and 18)": "The middle between the slingshot's two switches, where the kicker arm strikes.",
+    "trough rollers (18-20)": "The centre of the ball that rests on the switch: balls of 1-1/16 in. lie one behind the other from the up-kicker along the trough.",
+    "up-kicker (coil 1) and the trough's optos 21 and 22": "The up-kicker's hole.",
+    "wheel stepper motor (coils 4-7)": "The motor's shaft."
+  },
+  "promotion_decision": "author_ready: every used or optional playfield device has a place that two independent sources confirm, a place that rests on one factory drawing inside its controls, or a disclosed projection onto such a place.",
+  "register": {
+    "confirmed": {
+      "lamp-10": {
+        "checks": [
+          {
+            "offset": 0.0032,
+            "page": "inserts",
+            "read": "insert-10"
+          }
+        ],
+        "object": "Light.l10",
+        "x": 0.062302,
+        "y": 0.765036
+      },
+      "lamp-11": {
+        "checks": [
+          {
+            "offset": 0.0015,
+            "page": "inserts",
+            "read": "insert-11"
+          }
+        ],
+        "object": "Light.l11",
+        "x": 0.119877,
+        "y": 0.670143
+      },
+      "lamp-12": {
+        "checks": [
+          {
+            "offset": 0.002,
+            "page": "inserts",
+            "read": "insert-12"
+          }
+        ],
+        "object": "Light.l12",
+        "x": 0.792817,
+        "y": 0.670722
+      },
+      "lamp-13": {
+        "checks": [
+          {
+            "offset": 0.003,
+            "page": "inserts",
+            "read": "insert-13"
+          }
+        ],
+        "object": "Light.l13",
+        "x": 0.850282,
+        "y": 0.765301
+      },
+      "lamp-14": {
+        "checks": [
+          {
+            "offset": 0.0023,
+            "page": "inserts",
+            "read": "insert-14"
+          }
+        ],
+        "object": "Light.l14",
+        "x": 0.197275,
+        "y": 0.501307
+      },
+      "lamp-15": {
+        "checks": [
+          {
+            "offset": 0.0012,
+            "page": "underside",
+            "read": "insert-15"
+          }
+        ],
+        "object": "Light.l15",
+        "x": 0.195454,
+        "y": 0.528249
+      },
+      "lamp-16": {
+        "checks": [
+          {
+            "offset": 0.0045,
+            "page": "inserts",
+            "read": "insert-16"
+          }
+        ],
+        "object": "Light.L16",
+        "x": 0.12861,
+        "y": 0.576755
+      },
+      "lamp-17": {
+        "checks": [
+          {
+            "offset": 0.0029,
+            "page": "underside",
+            "read": "insert-17"
+          }
+        ],
+        "object": "Light.l17",
+        "x": 0.769455,
+        "y": 0.490986
+      },
+      "lamp-18": {
+        "checks": [
+          {
+            "offset": 0.0028,
+            "page": "underside",
+            "read": "insert-18"
+          }
+        ],
+        "object": "Light.l18",
+        "x": 0.772664,
+        "y": 0.516422
+      },
+      "lamp-19": {
+        "checks": [
+          {
+            "offset": 0.0026,
+            "page": "inserts",
+            "read": "insert-19"
+          }
+        ],
+        "object": "Light.l19",
+        "x": 0.77532,
+        "y": 0.542421
+      },
+      "lamp-20": {
+        "checks": [
+          {
+            "offset": 0.0027,
+            "page": "inserts",
+            "read": "insert-20"
+          }
+        ],
+        "object": "Light.l20",
+        "x": 0.778283,
+        "y": 0.56842
+      },
+      "lamp-21": {
+        "checks": [
+          {
+            "offset": 0.0034,
+            "page": "underside",
+            "read": "insert-21"
+          }
+        ],
+        "object": "Light.L21",
+        "x": 0.15356,
+        "y": 0.410719
+      },
+      "lamp-22": {
+        "checks": [
+          {
+            "offset": 0.0029,
+            "page": "underside",
+            "read": "insert-22"
+          }
+        ],
+        "object": "Light.l22",
+        "x": 0.190232,
+        "y": 0.445793
+      },
+      "lamp-23": {
+        "checks": [
+          {
+            "offset": 0.0022,
+            "page": "inserts",
+            "read": "insert-23"
+          }
+        ],
+        "object": "Light.L23",
+        "x": 0.3984,
+        "y": 0.379029
+      },
+      "lamp-24": {
+        "checks": [
+          {
+            "offset": 0.0032,
+            "page": "inserts",
+            "read": "insert-24"
+          }
+        ],
+        "object": "Light.l24",
+        "x": 0.421199,
+        "y": 0.40631
+      },
+      "lamp-25": {
+        "checks": [
+          {
+            "offset": 0.0038,
+            "page": "inserts",
+            "read": "insert-25"
+          }
+        ],
+        "object": "Light.l25",
+        "x": 0.322617,
+        "y": 0.380596
+      },
+      "lamp-26": {
+        "checks": [
+          {
+            "offset": 0.0056,
+            "page": "switches",
+            "read": "insert-26"
+          }
+        ],
+        "object": "Light.L26",
+        "x": 0.257076,
+        "y": 0.390761
+      },
+      "lamp-27": {
+        "checks": [
+          {
+            "offset": 0.0029,
+            "page": "inserts",
+            "read": "insert-27"
+          }
+        ],
+        "object": "Light.l27",
+        "x": 0.459793,
+        "y": 0.231256
+      },
+      "lamp-28": {
+        "checks": [
+          {
+            "offset": 0.0029,
+            "page": "inserts",
+            "read": "insert-28"
+          }
+        ],
+        "object": "Light.l28",
+        "x": 0.519187,
+        "y": 0.22002
+      },
+      "lamp-29": {
+        "checks": [
+          {
+            "offset": 0.0022,
+            "page": "inserts",
+            "read": "insert-29"
+          }
+        ],
+        "object": "Light.l29",
+        "x": 0.582453,
+        "y": 0.216531
+      },
+      "lamp-3": {
+        "checks": [
+          {
+            "offset": 0.0023,
+            "page": "inserts",
+            "read": "insert-3"
+          }
+        ],
+        "object": "Light.l3",
+        "x": 0.558058,
+        "y": 0.409805
+      },
+      "lamp-30": {
+        "checks": [
+          {
+            "offset": 0.0056,
+            "page": "underside",
+            "read": "insert-30"
+          }
+        ],
+        "object": "Light.l30",
+        "x": 0.463875,
+        "y": 0.318526
+      },
+      "lamp-31": {
+        "checks": [
+          {
+            "offset": 0.0067,
+            "page": "underside",
+            "read": "insert-31"
+          }
+        ],
+        "object": "Light.L31",
+        "x": 0.824219,
+        "y": 0.380182
+      },
+      "lamp-32": {
+        "checks": [
+          {
+            "offset": 0.0052,
+            "page": "inserts",
+            "read": "insert-32"
+          }
+        ],
+        "object": "Light.l32",
+        "x": 0.78407,
+        "y": 0.413712
+      },
+      "lamp-33": {
+        "checks": [
+          {
+            "offset": 0.0047,
+            "page": "inserts",
+            "read": "insert-33"
+          }
+        ],
+        "object": "Light.l33",
+        "x": 0.388499,
+        "y": 0.322127
+      },
+      "lamp-34": {
+        "checks": [
+          {
+            "offset": 0.0041,
+            "page": "underside",
+            "read": "insert-34"
+          }
+        ],
+        "object": "Light.l34",
+        "x": 0.333382,
+        "y": 0.329827
+      },
+      "lamp-35": {
+        "checks": [
+          {
+            "offset": 0.0032,
+            "page": "inserts",
+            "read": "insert-35"
+          }
+        ],
+        "object": "Light.L35",
+        "x": 0.70826,
+        "y": 0.343866
+      },
+      "lamp-36": {
+        "checks": [
+          {
+            "offset": 0.0044,
+            "page": "inserts",
+            "read": "insert-36"
+          }
+        ],
+        "object": "Light.l36",
+        "x": 0.679319,
+        "y": 0.382573
+      },
+      "lamp-37": {
+        "checks": [
+          {
+            "offset": 0.0027,
+            "page": "inserts",
+            "read": "insert-37"
+          }
+        ],
+        "object": "Light.L37",
+        "x": 0.641177,
+        "y": 0.249127
+      },
+      "lamp-38": {
+        "checks": [
+          {
+            "offset": 0.0036,
+            "page": "underside",
+            "read": "insert-38"
+          }
+        ],
+        "object": "Light.l38",
+        "x": 0.621553,
+        "y": 0.288222
+      },
+      "lamp-39": {
+        "checks": [
+          {
+            "offset": 0.0049,
+            "page": "inserts",
+            "read": "insert-39"
+          }
+        ],
+        "object": "Light.l39",
+        "x": 0.755156,
+        "y": 0.374568
+      },
+      "lamp-4": {
+        "checks": [
+          {
+            "offset": 0.0021,
+            "page": "inserts",
+            "read": "insert-4"
+          }
+        ],
+        "object": "Light.l4",
+        "x": 0.582066,
+        "y": 0.547306
+      },
+      "lamp-40": {
+        "checks": [
+          {
+            "offset": 0.0094,
+            "page": "underside",
+            "read": "insert-40"
+          }
+        ],
+        "object": "Light.l40",
+        "x": 0.67491,
+        "y": 0.201594
+      },
+      "lamp-45": {
+        "checks": [
+          {
+            "offset": 0.0019,
+            "page": "underside",
+            "read": "insert-45"
+          }
+        ],
+        "object": "Light.l45",
+        "x": 0.609884,
+        "y": 0.409784
+      },
+      "lamp-46": {
+        "checks": [
+          {
+            "offset": 0.0024,
+            "page": "underside",
+            "read": "insert-46"
+          }
+        ],
+        "object": "Light.l46",
+        "x": 0.610644,
+        "y": 0.435471
+      },
+      "lamp-47": {
+        "checks": [
+          {
+            "offset": 0.0024,
+            "page": "underside",
+            "read": "insert-47"
+          }
+        ],
+        "object": "Light.l47",
+        "x": 0.610644,
+        "y": 0.462748
+      },
+      "lamp-48": {
+        "checks": [
+          {
+            "offset": 0.0024,
+            "page": "underside",
+            "read": "insert-48"
+          }
+        ],
+        "object": "Light.l48",
+        "x": 0.610643,
+        "y": 0.493404
+      },
+      "lamp-49": {
+        "checks": [
+          {
+            "offset": 0.0024,
+            "page": "inserts",
+            "read": "insert-49"
+          }
+        ],
+        "object": "Light.l49",
+        "x": 0.558398,
+        "y": 0.435391
+      },
+      "lamp-5": {
+        "checks": [
+          {
+            "offset": 0.0027,
+            "page": "inserts",
+            "read": "insert-5"
+          }
+        ],
+        "object": "Light.l5",
+        "x": 0.582798,
+        "y": 0.571753
+      },
+      "lamp-50": {
+        "checks": [
+          {
+            "offset": 0.0024,
+            "page": "inserts",
+            "read": "insert-50"
+          }
+        ],
+        "object": "Light.l50",
+        "x": 0.558435,
+        "y": 0.462682
+      },
+      "lamp-51": {
+        "checks": [
+          {
+            "offset": 0.0028,
+            "page": "underside",
+            "read": "insert-51"
+          }
+        ],
+        "object": "Light.l51",
+        "x": 0.558737,
+        "y": 0.493368
+      },
+      "lamp-52": {
+        "checks": [
+          {
+            "offset": 0.0022,
+            "page": "inserts",
+            "read": "insert-52"
+          }
+        ],
+        "object": "Light.l52",
+        "x": 0.505825,
+        "y": 0.409741
+      },
+      "lamp-53": {
+        "checks": [
+          {
+            "offset": 0.0018,
+            "page": "inserts",
+            "read": "insert-53"
+          }
+        ],
+        "object": "Light.l53",
+        "x": 0.50561,
+        "y": 0.435534
+      },
+      "lamp-54": {
+        "checks": [
+          {
+            "offset": 0.0022,
+            "page": "inserts",
+            "read": "insert-54"
+          }
+        ],
+        "object": "Light.l54",
+        "x": 0.505968,
+        "y": 0.463002
+      },
+      "lamp-55": {
+        "checks": [
+          {
+            "offset": 0.0016,
+            "page": "underside",
+            "read": "insert-55"
+          }
+        ],
+        "object": "Light.l55",
+        "x": 0.505288,
+        "y": 0.492968
+      },
+      "lamp-56": {
+        "checks": [
+          {
+            "offset": 0.0034,
+            "page": "inserts",
+            "read": "insert-56"
+          }
+        ],
+        "object": "Light.l56",
+        "x": 0.669128,
+        "y": 0.536002
+      },
+      "lamp-57": {
+        "checks": [
+          {
+            "offset": 0.0026,
+            "page": "inserts",
+            "read": "insert-57"
+          }
+        ],
+        "object": "Light.l57",
+        "x": 0.66889,
+        "y": 0.559294
+      },
+      "lamp-58": {
+        "checks": [
+          {
+            "offset": 0.002,
+            "page": "inserts",
+            "read": "insert-58"
+          }
+        ],
+        "object": "Light.l58",
+        "x": 0.668448,
+        "y": 0.583361
+      },
+      "lamp-59": {
+        "checks": [
+          {
+            "offset": 0.003,
+            "page": "inserts",
+            "read": "insert-59"
+          }
+        ],
+        "object": "Light.l59",
+        "x": 0.669371,
+        "y": 0.608414
+      },
+      "lamp-6": {
+        "checks": [
+          {
+            "offset": 0.003,
+            "page": "inserts",
+            "read": "insert-6"
+          }
+        ],
+        "object": "Light.l6",
+        "x": 0.07649,
+        "y": 0.802952
+      },
+      "lamp-63": {
+        "checks": [
+          {
+            "offset": 0.0053,
+            "page": "underside",
+            "read": "insert-63"
+          }
+        ],
+        "object": "Light.l63",
+        "x": 0.407406,
+        "y": 0.348768
+      },
+      "lamp-64": {
+        "checks": [
+          {
+            "offset": 0.0045,
+            "page": "underside",
+            "read": "insert-64"
+          }
+        ],
+        "object": "Light.l64",
+        "x": 0.35296,
+        "y": 0.356033
+      },
+      "lamp-65": {
+        "checks": [
+          {
+            "offset": 0.0014,
+            "page": "underside",
+            "read": "insert-65"
+          }
+        ],
+        "object": "Light.l65",
+        "x": 0.289551,
+        "y": 0.427133
+      },
+      "lamp-66": {
+        "checks": [
+          {
+            "offset": 0.0034,
+            "page": "underside",
+            "read": "insert-66"
+          }
+        ],
+        "object": "Light.l66",
+        "x": 0.344933,
+        "y": 0.520593
+      },
+      "lamp-67": {
+        "checks": [
+          {
+            "offset": 0.0021,
+            "page": "underside",
+            "read": "insert-67"
+          }
+        ],
+        "object": "Light.l67",
+        "x": 0.399159,
+        "y": 0.53087
+      },
+      "lamp-68": {
+        "checks": [
+          {
+            "offset": 0.0024,
+            "page": "underside",
+            "read": "insert-68"
+          }
+        ],
+        "object": "Light.l68",
+        "x": 0.411819,
+        "y": 0.55691
+      },
+      "lamp-69": {
+        "checks": [
+          {
+            "offset": 0.0012,
+            "page": "inserts",
+            "read": "insert-69"
+          }
+        ],
+        "object": "Light.l69",
+        "x": 0.37425,
+        "y": 0.575166
+      },
+      "lamp-7": {
+        "checks": [
+          {
+            "offset": 0.0052,
+            "page": "underside",
+            "read": "insert-7"
+          }
+        ],
+        "object": "Light.l7",
+        "x": 0.409673,
+        "y": 0.826321
+      },
+      "lamp-70": {
+        "checks": [
+          {
+            "offset": 0.0029,
+            "page": "inserts",
+            "read": "insert-70"
+          }
+        ],
+        "object": "Light.l70",
+        "x": 0.319832,
+        "y": 0.575637
+      },
+      "lamp-71": {
+        "checks": [
+          {
+            "offset": 0.0041,
+            "page": "inserts",
+            "read": "insert-71"
+          }
+        ],
+        "object": "Light.l71",
+        "x": 0.284218,
+        "y": 0.556418
+      },
+      "lamp-72": {
+        "checks": [
+          {
+            "offset": 0.0029,
+            "page": "underside",
+            "read": "insert-72"
+          }
+        ],
+        "object": "Light.l72",
+        "x": 0.295418,
+        "y": 0.531022
+      },
+      "lamp-73": {
+        "checks": [
+          {
+            "offset": 0.0019,
+            "page": "inserts",
+            "read": "insert-73"
+          }
+        ],
+        "object": "Light.l73",
+        "x": 0.582086,
+        "y": 0.595678
+      },
+      "lamp-74": {
+        "checks": [
+          {
+            "offset": 0.0014,
+            "page": "inserts",
+            "read": "insert-74"
+          }
+        ],
+        "object": "Light.l74",
+        "x": 0.357933,
+        "y": 0.636676
+      },
+      "lamp-75": {
+        "checks": [
+          {
+            "offset": 0.002,
+            "page": "inserts",
+            "read": "insert-75"
+          }
+        ],
+        "object": "Light.l75",
+        "x": 0.423055,
+        "y": 0.636676
+      },
+      "lamp-76": {
+        "checks": [
+          {
+            "offset": 0.0011,
+            "page": "inserts",
+            "read": "insert-76"
+          }
+        ],
+        "object": "Light.l76",
+        "x": 0.48691,
+        "y": 0.636929
+      },
+      "lamp-77": {
+        "checks": [
+          {
+            "offset": 0.0015,
+            "page": "inserts",
+            "read": "insert-77"
+          }
+        ],
+        "object": "Light.l77",
+        "x": 0.551599,
+        "y": 0.636781
+      },
+      "lamp-78": {
+        "checks": [
+          {
+            "offset": 0.0067,
+            "page": "inserts",
+            "read": "insert-78"
+          }
+        ],
+        "object": "Light.l78",
+        "x": 0.611823,
+        "y": 0.736703
+      },
+      "lamp-79": {
+        "checks": [
+          {
+            "offset": 0.0028,
+            "page": "underside",
+            "read": "insert-79"
+          }
+        ],
+        "object": "Light.l79",
+        "x": 0.399481,
+        "y": 0.71323
+      },
+      "lamp-8": {
+        "checks": [
+          {
+            "offset": 0.0061,
+            "page": "underside",
+            "read": "insert-8"
+          }
+        ],
+        "object": "Light.l8",
+        "x": 0.502586,
+        "y": 0.826258
+      },
+      "lamp-80": {
+        "checks": [
+          {
+            "offset": 0.0048,
+            "page": "inserts",
+            "read": "insert-80"
+          }
+        ],
+        "object": "Light.l80",
+        "x": 0.514093,
+        "y": 0.712971
+      },
+      "lamp-9": {
+        "checks": [
+          {
+            "offset": 0.0045,
+            "page": "underside",
+            "read": "insert-9"
+          }
+        ],
+        "object": "Light.l9",
+        "x": 0.836292,
+        "y": 0.802758
+      },
+      "sw10": {
+        "checks": [
+          {
+            "offset": 0.0127,
+            "page": "switches",
+            "read": "label-10"
+          }
+        ],
+        "object": "HitTarget.sw10",
+        "x": 0.843362,
+        "y": 0.497026
+      },
+      "sw11": {
+        "checks": [
+          {
+            "offset": 0.0108,
+            "page": "switches",
+            "read": "label-11"
+          }
+        ],
+        "object": "HitTarget.sw11",
+        "x": 0.847805,
+        "y": 0.52175
+      },
+      "sw12": {
+        "checks": [
+          {
+            "offset": 0.009,
+            "page": "switches",
+            "read": "label-12"
+          }
+        ],
+        "object": "HitTarget.sw12",
+        "x": 0.851036,
+        "y": 0.547929
+      },
+      "sw36": {
+        "checks": [
+          {
+            "offset": 0.0087,
+            "page": "switches",
+            "read": "label-36"
+          }
+        ],
+        "object": "HitTarget.sw36",
+        "x": 0.423418,
+        "y": 0.201734
+      },
+      "sw37": {
+        "checks": [
+          {
+            "offset": 0.0068,
+            "page": "switches",
+            "read": "label-37"
+          }
+        ],
+        "object": "HitTarget.sw37",
+        "x": 0.497131,
+        "y": 0.18918
+      },
+      "sw38": {
+        "checks": [
+          {
+            "offset": 0.0078,
+            "page": "switches",
+            "read": "label-38"
+          }
+        ],
+        "object": "HitTarget.sw38",
+        "x": 0.577688,
+        "y": 0.184691
+      },
+      "sw7": {
+        "checks": [
+          {
+            "offset": 0.0054,
+            "page": "underside",
+            "read": "target-7"
+          }
+        ],
+        "object": "HitTarget.sw7",
+        "x": 0.1198,
+        "y": 0.481347
+      },
+      "sw8": {
+        "checks": [
+          {
+            "offset": 0.0055,
+            "page": "underside",
+            "read": "target-8"
+          }
+        ],
+        "object": "HitTarget.sw8",
+        "x": 0.1198,
+        "y": 0.506163
+      },
+      "sw9": {
+        "checks": [
+          {
+            "offset": 0.0112,
+            "page": "switches",
+            "read": "label-9"
+          }
+        ],
+        "object": "HitTarget.sw9",
+        "x": 0.843363,
+        "y": 0.469575
+      },
+      "up-kicker": {
+        "checks": [
+          {
+            "offset": 0.0123,
+            "page": "underside",
+            "read": "up-kicker"
+          },
+          {
+            "offset": 0.0027,
+            "page": "switches",
+            "read": "label-21"
+          }
+        ],
+        "object": "Kicker.BallRelease",
+        "x": 0.851791,
+        "y": 0.867302
+      }
+    },
+    "drawn": {},
+    "game": {
+      "reflector_bulbs": {
+        "spot-ramp": {
+          "from_mount": {
+            "above-189247-14": 0.044,
+            "above-189247-17": 0.05,
+            "above-189247-22": 0.056,
+            "above-196475-7": 0.071,
+            "above-219525-18": 0.071
+          },
+          "height": 202
+        },
+        "spot-sign": {
+          "from_mount": {
+            "above-189247-18": 0.052,
+            "above-219525-18": 0.043
+          },
+          "height": 179
+        },
+        "spot-sling-left": {
+          "from_mount": {
+            "above-189247-13": 0.036,
+            "above-196475-7": 0.052,
+            "above-206277-14": 0.056,
+            "above-219525-17": 0.046
+          },
+          "height": 139
+        },
+        "spot-sling-right": {
+          "from_mount": {
+            "above-189247-13": 0.041,
+            "above-196475-7": 0.035,
+            "above-206277-14": 0.054,
+            "above-219525-17": 0.039
+          },
+          "height": 157
+        }
+      },
+      "trough": {
+        "ball": 50.0,
+        "labels": {
+          "trough-2": 0.0014,
+          "trough-3": 0.0083,
+          "trough-4": 0.0161
+        },
+        "up_kicker_beside": 0.0019
+      },
+      "wheel": {
+        "drawn": {
+          "OPTO1": 0.0105
+        },
+        "largest_of_width": 0.0129,
+        "largest_pixels": 21.5,
+        "lenses": 0.0037,
+        "machines": {
+          "Pinside market advertisement 189247": {
+            "moves": 0.0014,
+            "x": 0.604,
+            "y": 0.073
+          },
+          "Pinside market advertisement 196475": {
+            "moves": 0.0156,
+            "x": 0.6029,
+            "y": 0.0667
+          },
+          "Pinside market advertisement 206277": {
+            "moves": 0.0094,
+            "x": 0.6055,
+            "y": 0.0776
+          }
+        },
+        "photographs": {
+          "above-189247-14": 16,
+          "above-189247-17": 15,
+          "above-189247-18": 7,
+          "above-189247-22": 14,
+          "above-196475-7": 13,
+          "above-206277-14": 12
+        },
+        "pose": [
+          0.6039,
+          0.0733,
+          175.1,
+          14.8,
+          0.1,
+          0.3
+        ],
+        "readers": 0.0002,
+        "readers_apart_pixels": 3.9
+      }
+    },
+    "general_illumination": {
+      "1": "gi1",
+      "10": "gi10",
+      "11": "gi11",
+      "12": "gi12",
+      "13": "gi13",
+      "14": "gi14",
+      "15": "gi15",
+      "16": "gi16",
+      "17": "gi17",
+      "18": "gi18",
+      "19": "gi19",
+      "2": "gi2",
+      "20": "gi20",
+      "21": "gi21",
+      "22": "gi22",
+      "23": "gi23",
+      "24": "gi24",
+      "25": "gi25",
+      "26": "gi26",
+      "27": "gi27",
+      "28": "gi28",
+      "29": "gi29",
+      "3": "gi3",
+      "30": "gi30",
+      "31": "gi31",
+      "32": "gi32",
+      "33": "gi33",
+      "34": "gi34",
+      "35": "gi35",
+      "36": "gi36",
+      "37": "gi37",
+      "38": "spot-sling-left",
+      "39": "spot-sling-right",
+      "4": "gi4",
+      "40": "spot-sign",
+      "41": "spot-ramp",
+      "42": "panel-01",
+      "43": "panel-02",
+      "44": "panel-03",
+      "45": "panel-04",
+      "46": "panel-05",
+      "47": "panel-06",
+      "48": "panel-07",
+      "49": "panel-08",
+      "5": "gi5",
+      "50": "panel-09",
+      "51": "panel-10",
+      "6": "gi6",
+      "7": "gi7",
+      "8": "gi8",
+      "9": "gi9"
+    },
+    "limit": 0.025,
+    "pages": {
+      "board": {
+        "art": "table artwork",
+        "controls": 0,
+        "image": {
+          "height": 4539,
+          "path": "stern/wheel-of-fortune-2007/extracted-v1.1/images/WOF_pf.png",
+          "root": "vpx-sources",
+          "sha256": "6bde0d6e8cc02dc1c755a6ce7e8d8e7481a9d9327513e33b77cb862ebbfd8906",
+          "width": 2048
+        },
+        "locator": "The flat picture of the drilled playfield in table version 1.1"
+      },
+      "inserts": {
+        "art": "manual",
+        "controls": 64,
+        "image": {
+          "height": 3300,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pages/manual-pdf-116.png",
+          "root": "review-artifacts",
+          "sha256": "7b42cd68f052c950c41158c4d33a9f0cd0b190d9643cdd2a767ea846efc54756",
+          "width": 2550
+        },
+        "leave_one_out_max": 0.0045,
+        "locator": "the same manual, PDF page 116, terminal strips, the playfield from below, rendered at 300 dpi",
+        "residual_max": 0.0042
+      },
+      "switches": {
+        "art": "manual",
+        "controls": 66,
+        "image": {
+          "height": 3300,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pages/manual-pdf-7.png",
+          "root": "review-artifacts",
+          "sha256": "052476bcb78c920b3c02e01a13309b26578614a72ca1d3b27a94fdabdb3b4a83",
+          "width": 2550
+        },
+        "leave_one_out_max": 0.0049,
+        "locator": "the same manual, PDF page 7, Switch Locations, the playfield from above, rendered at 300 dpi",
+        "residual_max": 0.0046
+      },
+      "underside": {
+        "art": "manual",
+        "controls": 66,
+        "image": {
+          "height": 3300,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pages/manual-pdf-113.png",
+          "root": "review-artifacts",
+          "sha256": "600101a6d19c9399f1519df5f089e9f9fb404a4bd7d6a2919ee0f5c0d249f900",
+          "width": 2550
+        },
+        "leave_one_out_max": 0.0044,
+        "locator": "the same manual, PDF page 113, General Illumination Circuit, the playfield from below, rendered at 300 dpi",
+        "residual_max": 0.0042
+      }
+    },
+    "panel": {
+      "dome-26": {
+        "difference": 0.005,
+        "drawn_x": 0.138,
+        "page": "switches",
+        "photographs_x": 0.143,
+        "photographs_y": 0.019
+      },
+      "dome-32": {
+        "difference": 0.007,
+        "drawn_x": 0.861,
+        "page": "switches",
+        "photographs_x": 0.854,
+        "photographs_y": 0.028
+      },
+      "panel-01": {
+        "difference": 0.013,
+        "drawn_x": 0.098,
+        "page": "switches",
+        "photographs_x": 0.085,
+        "photographs_y": 0.009
+      },
+      "panel-02": {
+        "difference": 0.012,
+        "drawn_x": 0.187,
+        "page": "switches",
+        "photographs_x": 0.175,
+        "photographs_y": 0.006
+      },
+      "panel-03": {
+        "difference": 0.007,
+        "drawn_x": 0.276,
+        "page": "switches",
+        "photographs_x": 0.269,
+        "photographs_y": 0.008
+      },
+      "panel-04": {
+        "difference": 0.004,
+        "drawn_x": 0.366,
+        "page": "switches",
+        "photographs_x": 0.362,
+        "photographs_y": 0.012
+      },
+      "panel-05": {
+        "difference": 0.004,
+        "drawn_x": 0.456,
+        "page": "switches",
+        "photographs_x": 0.452,
+        "photographs_y": 0.013
+      },
+      "panel-06": {
+        "difference": 0.002,
+        "drawn_x": 0.545,
+        "page": "switches",
+        "photographs_x": 0.543,
+        "photographs_y": 0.012
+      },
+      "panel-07": {
+        "difference": 0.003,
+        "drawn_x": 0.635,
+        "page": "switches",
+        "photographs_x": 0.632,
+        "photographs_y": 0.016
+      },
+      "panel-08": {
+        "difference": 0.002,
+        "drawn_x": 0.724,
+        "page": "switches",
+        "photographs_x": 0.726,
+        "photographs_y": 0.013
+      },
+      "panel-09": {
+        "difference": 0.004,
+        "drawn_x": 0.814,
+        "page": "switches",
+        "photographs_x": 0.81,
+        "photographs_y": 0.03
+      },
+      "panel-10": {
+        "difference": 0.005,
+        "drawn_x": 0.904,
+        "page": "switches",
+        "photographs_x": 0.899,
+        "photographs_y": 0.028
+      }
+    },
+    "photograph_limit": 0.025,
+    "photographs": {
+      "above-189247-12": {
+        "controls": 18,
+        "image": {
+          "height": 2250,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_189247_12_6af83f8c0ec3.jpg",
+          "sha256": "3f9c687dc51624db7ee4a6deaa43a14b585afd6422f1e05015ebfe9145236b49",
+          "width": 3000
+        },
+        "largest_pixels": 3.9,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.698,
+          "shortest": 0.675
+        },
+        "locator": "Pinside market advertisement 189247, picture 12",
+        "rms_pixels": 1.7
+      },
+      "above-189247-13": {
+        "controls": 36,
+        "image": {
+          "height": 2250,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_189247_13_2c6f69caa327.jpg",
+          "sha256": "8a5f128074e87540eb920980372a9f8d3f6d91b2ee442db7fc253b0d6c9d8153",
+          "width": 3000
+        },
+        "largest_pixels": 3.4,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.698,
+          "shortest": 0.675
+        },
+        "locator": "Pinside market advertisement 189247, picture 13",
+        "rms_pixels": 1.3
+      },
+      "above-189247-14": {
+        "controls": 17,
+        "image": {
+          "height": 2250,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_189247_14_407a87bb4f22.jpg",
+          "sha256": "eb62770a5f1b061c36d058e7c706bbe6b7c93eccdca08906839073354284e8b8",
+          "width": 3000
+        },
+        "largest_pixels": 3.1,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.698,
+          "shortest": 0.675
+        },
+        "locator": "Pinside market advertisement 189247, picture 14",
+        "rms_pixels": 1.3
+      },
+      "above-189247-17": {
+        "controls": 15,
+        "image": {
+          "height": 3000,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_189247_17_a9c8eaa6d097.jpg",
+          "sha256": "77d04def5b7e0437b1e17a1a88977dfc7718c6020e01dd7a93f45fef3c81be11",
+          "width": 2250
+        },
+        "largest_pixels": 2.8,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.698,
+          "shortest": 0.675
+        },
+        "locator": "Pinside market advertisement 189247, picture 17",
+        "rms_pixels": 1.9
+      },
+      "above-189247-18": {
+        "controls": 13,
+        "image": {
+          "height": 3000,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_189247_18_51c443890a80.jpg",
+          "sha256": "2359f02f07315799b67d2f14b42daf207f156e55c352e9c5b57bc8de5b21b169",
+          "width": 2250
+        },
+        "largest_pixels": 3.1,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.698,
+          "shortest": 0.675
+        },
+        "locator": "Pinside market advertisement 189247, picture 18",
+        "rms_pixels": 2.0
+      },
+      "above-189247-22": {
+        "controls": 38,
+        "image": {
+          "height": 3000,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_189247_22_538d67665523.jpg",
+          "sha256": "b78228d729895a1ff51db6d988bbadbb03e5d46ff6a10cf14edb3a0654c93219",
+          "width": 2250
+        },
+        "largest_pixels": 1.5,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.698,
+          "shortest": 0.675
+        },
+        "locator": "Pinside market advertisement 189247, picture 22",
+        "rms_pixels": 0.9
+      },
+      "above-196475-10": {
+        "controls": 44,
+        "image": {
+          "height": 3000,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_196475_10_f923d8f31f7b.jpeg",
+          "sha256": "2e34dd5485d11fb6153f44d083e61b75f51b278da9d5db49b638e60bb63da7fc",
+          "width": 2250
+        },
+        "largest_pixels": 3.6,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.748,
+          "shortest": 0.728
+        },
+        "locator": "Pinside market advertisement 196475, picture 10",
+        "rms_pixels": 1.9
+      },
+      "above-196475-7": {
+        "controls": 38,
+        "image": {
+          "height": 3000,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_196475_7_c2bc20a530a6.jpeg",
+          "sha256": "68e580e429ea794f47947f25dd25662f39176a2cf5458634f023017da9ea6cc9",
+          "width": 2250
+        },
+        "largest_pixels": 3.4,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.748,
+          "shortest": 0.728
+        },
+        "locator": "Pinside market advertisement 196475, picture 7",
+        "rms_pixels": 1.0
+      },
+      "above-206277-14": {
+        "controls": 47,
+        "image": {
+          "height": 3000,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_206277_14_b0a222641ce6.jpeg",
+          "sha256": "5d389b8717123b6c41672c1d70025d0a354c62ec9c3b464355bfae611e05ffcf",
+          "width": 2250
+        },
+        "largest_pixels": 1.8,
+        "lens_range": {
+          "ended_by": [
+            "edge",
+            "controls"
+          ],
+          "longest": 0.509,
+          "shortest": 0.5
+        },
+        "locator": "Pinside market advertisement 206277, picture 14",
+        "rms_pixels": 0.7
+      },
+      "above-219525-16": {
+        "controls": 31,
+        "image": {
+          "height": 1875,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_219525_16_c49de9e07031.jpg",
+          "sha256": "5ddb1c08b00e4027e55ee0fdf583935ea8f92607d88e0f4b0d7a08cea1d88cb5",
+          "width": 2500
+        },
+        "largest_pixels": 2.2,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.763,
+          "shortest": 0.739
+        },
+        "locator": "Pinside market advertisement 219525, picture 16",
+        "rms_pixels": 1.0
+      },
+      "above-219525-17": {
+        "controls": 36,
+        "image": {
+          "height": 1875,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_219525_17_845b64afd0e6.jpg",
+          "sha256": "1322dcc35998f717ad3a9372d3f124d6af4cf46f23f9d013e713d43dd708b534",
+          "width": 2500
+        },
+        "largest_pixels": 2.7,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.763,
+          "shortest": 0.739
+        },
+        "locator": "Pinside market advertisement 219525, picture 17",
+        "rms_pixels": 1.0
+      },
+      "above-219525-18": {
+        "controls": 21,
+        "image": {
+          "height": 1875,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/pinside_market_219525_18_b5a700df696f.jpg",
+          "sha256": "c48f3deb89432f90b8d51bbc84a45f3186d4783a77b38ba278ff5f905d952961",
+          "width": 2500
+        },
+        "largest_pixels": 2.3,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.763,
+          "shortest": 0.739
+        },
+        "locator": "Pinside market advertisement 219525, picture 18",
+        "rms_pixels": 1.3
+      },
+      "above-ipdb-38988": {
+        "controls": 39,
+        "image": {
+          "height": 1365,
+          "path": "wheel-of-fortune-2007/placement-2027-01-01/pictures/ipdb-38988.jpg",
+          "sha256": "909ecb06afe7ad0805b1391f449745220b26b7cca23f7de35a1d76874e147c15",
+          "width": 1024
+        },
+        "largest_pixels": 1.3,
+        "lens_range": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 1.075,
+          "shortest": 1.059
+        },
+        "locator": "IPDB 5254, picture 24",
+        "rms_pixels": 0.4
+      }
+    },
+    "positions": {
+      "bumper-bottom": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "bumper-bottom",
+        "x": 0.237,
+        "y": 0.19
+      },
+      "bumper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "bumper-left",
+        "x": 0.162,
+        "y": 0.102
+      },
+      "bumper-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "bumper-right",
+        "x": 0.368,
+        "y": 0.117
+      },
+      "contestant-blue": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "contestant-blue",
+        "x": 0.579,
+        "y": 0.156
+      },
+      "contestant-red": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "contestant-red",
+        "x": 0.393,
+        "y": 0.176
+      },
+      "contestant-yellow": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "contestant-yellow",
+        "x": 0.481,
+        "y": 0.16
+      },
+      "display": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "display",
+        "x": 0.454,
+        "y": 0.683
+      },
+      "drop-39": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0199,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "drop-39",
+        "x": 0.738,
+        "y": 0.295
+      },
+      "drop-40": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0157,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "drop-40",
+        "x": 0.762,
+        "y": 0.264
+      },
+      "drop-41": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0176,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "drop-41",
+        "x": 0.783,
+        "y": 0.232
+      },
+      "flipper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "flipper-left",
+        "x": 0.269,
+        "y": 0.805
+      },
+      "flipper-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "flipper-right",
+        "x": 0.642,
+        "y": 0.805
+      },
+      "gi1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi1",
+        "x": 0.871,
+        "y": 0.19
+      },
+      "gi10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi10",
+        "x": 0.94,
+        "y": 0.086
+      },
+      "gi11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi11",
+        "x": 0.91,
+        "y": 0.034
+      },
+      "gi12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi12",
+        "x": 0.786,
+        "y": 0.02
+      },
+      "gi13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi13",
+        "x": 0.455,
+        "y": 0.881
+      },
+      "gi14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi14",
+        "x": 0.345,
+        "y": 0.86
+      },
+      "gi15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi15",
+        "x": 0.565,
+        "y": 0.86
+      },
+      "gi16": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi16",
+        "x": 0.197,
+        "y": 0.781
+      },
+      "gi17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi17",
+        "x": 0.11,
+        "y": 0.743
+      },
+      "gi18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi18",
+        "x": 0.203,
+        "y": 0.72
+      },
+      "gi19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi19",
+        "x": 0.179,
+        "y": 0.676
+      },
+      "gi2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi2",
+        "x": 0.333,
+        "y": 0.185
+      },
+      "gi20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi20",
+        "x": 0.064,
+        "y": 0.392
+      },
+      "gi21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi21",
+        "x": 0.041,
+        "y": 0.356
+      },
+      "gi22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi22",
+        "x": 0.199,
+        "y": 0.278
+      },
+      "gi23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi23",
+        "x": 0.054,
+        "y": 0.023
+      },
+      "gi24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi24",
+        "x": 0.9,
+        "y": 0.784
+      },
+      "gi25": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi25",
+        "x": 0.713,
+        "y": 0.781
+      },
+      "gi26": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi26",
+        "x": 0.9,
+        "y": 0.743
+      },
+      "gi27": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi27",
+        "x": 0.8,
+        "y": 0.743
+      },
+      "gi28": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi28",
+        "x": 0.707,
+        "y": 0.72
+      },
+      "gi29": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi29",
+        "x": 0.9,
+        "y": 0.701
+      },
+      "gi3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi3",
+        "x": 0.769,
+        "y": 0.173
+      },
+      "gi30": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi30",
+        "x": 0.731,
+        "y": 0.676
+      },
+      "gi31": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi31",
+        "x": 0.874,
+        "y": 0.615
+      },
+      "gi32": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi32",
+        "x": 0.882,
+        "y": 0.536
+      },
+      "gi33": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi33",
+        "x": 0.881,
+        "y": 0.508
+      },
+      "gi34": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi34",
+        "x": 0.88,
+        "y": 0.481
+      },
+      "gi35": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi35",
+        "x": 0.874,
+        "y": 0.423
+      },
+      "gi36": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi36",
+        "x": 0.914,
+        "y": 0.366
+      },
+      "gi37": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi37",
+        "x": 0.955,
+        "y": 0.306
+      },
+      "gi4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi4",
+        "x": 0.421,
+        "y": 0.152
+      },
+      "gi5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi5",
+        "x": 0.524,
+        "y": 0.14
+      },
+      "gi6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi6",
+        "x": 0.819,
+        "y": 0.139
+      },
+      "gi7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi7",
+        "x": 0.625,
+        "y": 0.134
+      },
+      "gi8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi8",
+        "x": 0.821,
+        "y": 0.107
+      },
+      "gi9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi9",
+        "x": 0.749,
+        "y": 0.099
+      },
+      "post22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "post22",
+        "x": 0.175,
+        "y": 0.249
+      },
+      "post23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "post23",
+        "x": 0.067,
+        "y": 0.423
+      },
+      "sling-left-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0091,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sling-left-front",
+        "x": 0.224,
+        "y": 0.717
+      },
+      "sling-left-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0179,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sling-left-rear",
+        "x": 0.195,
+        "y": 0.669
+      },
+      "sling-right-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0093,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sling-right-front",
+        "x": 0.686,
+        "y": 0.717
+      },
+      "sling-right-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0146,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sling-right-rear",
+        "x": 0.715,
+        "y": 0.669
+      },
+      "sw1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw1",
+        "x": 0.41,
+        "y": 0.869
+      },
+      "sw2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw2",
+        "x": 0.501,
+        "y": 0.869
+      },
+      "sw23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw23",
+        "x": 0.938,
+        "y": 0.881
+      },
+      "sw24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw24",
+        "x": 0.174,
+        "y": 0.801
+      },
+      "sw25": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw25",
+        "x": 0.155,
+        "y": 0.725
+      },
+      "sw28": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw28",
+        "x": 0.754,
+        "y": 0.725
+      },
+      "sw29": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw29",
+        "x": 0.735,
+        "y": 0.801
+      },
+      "sw33": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw33",
+        "x": 0.209,
+        "y": 0.253
+      },
+      "sw42": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw42",
+        "x": 0.139,
+        "y": 0.824
+      },
+      "sw43": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw43",
+        "x": 0.769,
+        "y": 0.825
+      },
+      "sw45": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw45",
+        "x": 0.058,
+        "y": 0.494
+      },
+      "sw57": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw57",
+        "x": 0.059,
+        "y": 0.131
+      },
+      "sw58": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw58",
+        "x": 0.059,
+        "y": 0.225
+      },
+      "sw59": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw59",
+        "x": 0.937,
+        "y": 0.186
+      },
+      "sw60": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "sw60",
+        "x": 0.934,
+        "y": 0.235
+      },
+      "target-13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "target-13",
+        "x": 0.296,
+        "y": 0.341
+      },
+      "target-14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "target-14",
+        "x": 0.786,
+        "y": 0.337
+      },
+      "target-61": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "switches"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "target-61",
+        "x": 0.397,
+        "y": 0.288
+      },
+      "x19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "x19",
+        "x": 0.316,
+        "y": 0.167
+      },
+      "x20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "x20",
+        "x": 0.497,
+        "y": 0.125
+      },
+      "x21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "x21",
+        "x": 0.609,
+        "y": 0.115
+      },
+      "x27": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "x27",
+        "x": 0.046,
+        "y": 0.376
+      },
+      "x28": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "x28",
+        "x": 0.78,
+        "y": 0.14
+      },
+      "x29": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "x29",
+        "x": 0.898,
+        "y": 0.405
+      },
+      "x30": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "x30",
+        "x": 0.261,
+        "y": 0.125
+      },
+      "x31": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "x31",
+        "x": 0.19,
+        "y": 0.226
+      }
+    },
+    "raised": {
+      "sw50": {
+        "offset": 0.0112,
+        "page": "switches",
+        "photos": 2,
+        "read": "label-50",
+        "x": 0.895,
+        "y": 0.12
+      },
+      "sw51-left": {
+        "offset": 0.0184,
+        "page": "switches",
+        "photos": 4,
+        "read": "label-51-left",
+        "x": 0.745,
+        "y": 0.229
+      },
+      "sw51-right": {
+        "offset": 0.0137,
+        "page": "switches",
+        "photos": 4,
+        "read": "label-51-right",
+        "x": 0.838,
+        "y": 0.246
+      },
+      "sw52": {
+        "offset": 0.0139,
+        "page": "switches",
+        "photos": 4,
+        "read": "label-52",
+        "x": 0.132,
+        "y": 0.251
+      },
+      "sw53-left": {
+        "offset": 0.0173,
+        "page": "switches",
+        "photos": 4,
+        "read": "label-53-left",
+        "x": 0.632,
+        "y": 0.195
+      },
+      "sw53-right": {
+        "offset": 0.0215,
+        "page": "switches",
+        "photos": 4,
+        "read": "label-53-right",
+        "x": 0.705,
+        "y": 0.205
+      },
+      "sw6": {
+        "offset": 0.0098,
+        "page": "switches",
+        "photos": 3,
+        "read": "label-6",
+        "x": 0.245,
+        "y": 0.146
+      }
+    },
+    "raised_parts": {
+      "dome-26": {
+        "height": 286,
+        "largest_pixels": 5.8,
+        "located_y": 0.019,
+        "photos": 3,
+        "x": 0.143,
+        "y": 0.0
+      },
+      "dome-32": {
+        "height": 291,
+        "largest_pixels": 5.8,
+        "located_y": 0.028,
+        "photos": 3,
+        "x": 0.854,
+        "y": 0.0
+      },
+      "lamp-41": {
+        "height": 231,
+        "largest_pixels": 1.4,
+        "photos": 2,
+        "x": 0.287,
+        "y": 0.316
+      },
+      "lamp-41 on other machines": {
+        "agrees_with": "lamp-41",
+        "height": 214,
+        "largest_pixels": 19.8,
+        "offset": 0.007,
+        "photos": 3,
+        "x": 0.283,
+        "y": 0.31
+      },
+      "lamp-42": {
+        "height": 197,
+        "largest_pixels": 1.5,
+        "photos": 2,
+        "x": 0.296,
+        "y": 0.313
+      },
+      "lamp-42 on other machines": {
+        "agrees_with": "lamp-42",
+        "height": 182,
+        "largest_pixels": 14.5,
+        "offset": 0.005,
+        "photos": 4,
+        "x": 0.296,
+        "y": 0.308
+      },
+      "lamp-43": {
+        "height": 159,
+        "largest_pixels": 1.3,
+        "photos": 2,
+        "x": 0.304,
+        "y": 0.309
+      },
+      "lamp-43 on other machines": {
+        "agrees_with": "lamp-43",
+        "height": 148,
+        "largest_pixels": 13.4,
+        "offset": 0.003,
+        "photos": 4,
+        "x": 0.304,
+        "y": 0.306
+      },
+      "lamp-44": {
+        "height": 128,
+        "largest_pixels": 1.0,
+        "photos": 2,
+        "x": 0.318,
+        "y": 0.311
+      },
+      "lamp-44 on other machines": {
+        "agrees_with": "lamp-44",
+        "height": 119,
+        "largest_pixels": 7.0,
+        "offset": 0.006,
+        "photos": 4,
+        "x": 0.315,
+        "y": 0.306
+      },
+      "panel-01": {
+        "height": 348,
+        "largest_pixels": 2.1,
+        "located_y": 0.009,
+        "photos": 2,
+        "x": 0.085,
+        "y": 0.0
+      },
+      "panel-02": {
+        "height": 343,
+        "largest_pixels": 0.1,
+        "located_y": 0.006,
+        "photos": 2,
+        "x": 0.175,
+        "y": 0.0
+      },
+      "panel-03": {
+        "height": 345,
+        "largest_pixels": 0.6,
+        "located_y": 0.008,
+        "photos": 2,
+        "x": 0.269,
+        "y": 0.0
+      },
+      "panel-04": {
+        "height": 348,
+        "largest_pixels": 2.3,
+        "located_y": 0.012,
+        "photos": 2,
+        "x": 0.362,
+        "y": 0.0
+      },
+      "panel-05": {
+        "height": 350,
+        "largest_pixels": 0.3,
+        "located_y": 0.013,
+        "photos": 2,
+        "x": 0.452,
+        "y": 0.0
+      },
+      "panel-06": {
+        "height": 349,
+        "largest_pixels": 3.7,
+        "located_y": 0.012,
+        "photos": 2,
+        "x": 0.543,
+        "y": 0.0
+      },
+      "panel-07": {
+        "height": 352,
+        "largest_pixels": 1.5,
+        "located_y": 0.016,
+        "photos": 2,
+        "x": 0.632,
+        "y": 0.0
+      },
+      "panel-08": {
+        "height": 350,
+        "largest_pixels": 0.7,
+        "located_y": 0.013,
+        "photos": 2,
+        "x": 0.726,
+        "y": 0.0
+      },
+      "panel-09": {
+        "height": 352,
+        "largest_pixels": 0.5,
+        "located_y": 0.03,
+        "photos": 2,
+        "x": 0.81,
+        "y": 0.0
+      },
+      "panel-10": {
+        "height": 352,
+        "largest_pixels": 0.0,
+        "level_with": "panel-09",
+        "located_y": 0.028,
+        "photos": 1,
+        "x": 0.899,
+        "y": 0.0
+      },
+      "spot-ramp": {
+        "height": 193,
+        "largest_pixels": 0.3,
+        "object": "ramp post hole",
+        "offset": 0.005,
+        "photos": 2,
+        "x": 0.857,
+        "y": 0.247
+      },
+      "spot-ramp on other machines": {
+        "agrees_with": "spot-ramp",
+        "height": 198,
+        "largest_pixels": 16.4,
+        "offset": 0.008,
+        "photos": 4,
+        "x": 0.852,
+        "y": 0.253
+      },
+      "spot-sign": {
+        "height": 192,
+        "largest_pixels": 4.4,
+        "photos": 3,
+        "x": 0.314,
+        "y": 0.295
+      },
+      "spot-sign on other machines": {
+        "agrees_with": "spot-sign",
+        "height": 175,
+        "largest_pixels": 15.6,
+        "offset": 0.005,
+        "photos": 5,
+        "x": 0.312,
+        "y": 0.291
+      },
+      "spot-sling-left": {
+        "height": 61,
+        "largest_pixels": 3.5,
+        "photos": 3,
+        "x": 0.184,
+        "y": 0.655
+      },
+      "spot-sling-left on other machines": {
+        "agrees_with": "spot-sling-left",
+        "height": 54,
+        "largest_pixels": 6.7,
+        "offset": 0.003,
+        "photos": 4,
+        "x": 0.182,
+        "y": 0.653
+      },
+      "spot-sling-right": {
+        "height": 61,
+        "largest_pixels": 5.9,
+        "photos": 3,
+        "x": 0.725,
+        "y": 0.655
+      },
+      "spot-sling-right on other machines": {
+        "agrees_with": "spot-sling-right",
+        "height": 58,
+        "largest_pixels": 7.4,
+        "offset": 0.003,
+        "photos": 4,
+        "x": 0.727,
+        "y": 0.654
+      },
+      "sw50": {
+        "height": 167,
+        "largest_pixels": 4.5,
+        "object": "drawn:sw50",
+        "offset": 0.011,
+        "photos": 2,
+        "x": 0.904,
+        "y": 0.126
+      },
+      "sw51-left": {
+        "height": 123,
+        "largest_pixels": 9.1,
+        "object": "drawn:sw51-left",
+        "offset": 0.018,
+        "photos": 4,
+        "x": 0.727,
+        "y": 0.233
+      },
+      "sw51-right": {
+        "height": 125,
+        "largest_pixels": 7.3,
+        "object": "drawn:sw51-right",
+        "offset": 0.013,
+        "photos": 4,
+        "x": 0.824,
+        "y": 0.247
+      },
+      "sw52": {
+        "height": 153,
+        "largest_pixels": 19.6,
+        "object": "drawn:sw52",
+        "offset": 0.014,
+        "photos": 4,
+        "x": 0.123,
+        "y": 0.261
+      },
+      "sw53-left": {
+        "height": 114,
+        "largest_pixels": 8.7,
+        "object": "drawn:sw53-left",
+        "offset": 0.017,
+        "photos": 4,
+        "x": 0.627,
+        "y": 0.178
+      },
+      "sw53-right": {
+        "height": 118,
+        "largest_pixels": 10.2,
+        "object": "drawn:sw53-right",
+        "offset": 0.022,
+        "photos": 4,
+        "x": 0.722,
+        "y": 0.191
+      },
+      "sw6": {
+        "height": 183,
+        "largest_pixels": 1.1,
+        "object": "drawn:sw6",
+        "offset": 0.01,
+        "photos": 3,
+        "x": 0.236,
+        "y": 0.144
+      }
+    },
+    "read_by": {
+      "pages": "The holes and openings of the bare board were measured on the table's own picture of it, and the circles, outlines and labels of the manual's vector drawings were measured on the rendered pages, both by program; the curator chose which hole, outline or label belongs to which part. The corners of the board on the drawings were read by the curator.",
+      "photographs": {
+        "controls": "Image features matched between the photograph and the table's picture of the playfield, thinned to spread points; on IPDB picture 24 the middles of the printed inserts",
+        "date": "2027-01-01",
+        "first": "a reader who saw gridded crops and the name of each part",
+        "left_out": "three reads on which the two readers lay more than 20 pixels apart: both domes on picture 14 and the lower right opto board of switch 51 on picture 22 of advertisement 189247",
+        "second": "a second reader with other crops, who knew nothing of the first"
+      }
+    },
+    "retained_artifacts": {
+      "directory": "wheel-of-fortune-2007/placement-2027-01-01",
+      "manifest_sha256": "e333a978e5cdd176099e373dc860f078ba93e3d4a0348910498e6bf8ec644ec7"
+    },
+    "seeds": {
+      "cameras": {
+        "path": "tools/seeds/stern/wheel-of-fortune-2007-cameras.json",
+        "sha256": "de2aeeead8c88f9a0c59f7c2e79c251c0546bf476b9df049733064281cf442ab"
+      },
+      "register": {
+        "path": "tools/seeds/stern/wheel-of-fortune-2007-register.json",
+        "sha256": "bdc9f6ea6428dfa73ed2f1799265180f96f3ce8e1df02031ffd8381acabf0de9"
+      },
+      "spatial": {
+        "path": "tools/seeds/stern/wheel-of-fortune-2007-spatial.json",
+        "sha256": "b84d4fae62bd3f9980d7b153621d308e9a1efd7d7338fd4030f7d776f526ff48"
+      }
+    },
+    "stability": {
+      "dome-26": {
+        "depth": [
+          -0.0,
+          0.088
+        ],
+        "highest": 313,
+        "lowest": 284,
+        "mixed": 0.049,
+        "mixed_along": 0.023,
+        "read_error_pixels": 17.9,
+        "worst": 0.079,
+        "worst_along": 0.041
+      },
+      "dome-32": {
+        "depth": [
+          -0.002,
+          0.059
+        ],
+        "highest": 295,
+        "lowest": 270,
+        "mixed": 0.017,
+        "mixed_along": 0.008,
+        "read_error_pixels": 10.3,
+        "worst": 0.035,
+        "worst_along": 0.018
+      },
+      "lamp-41": {
+        "highest": 231,
+        "lowest": 227,
+        "mixed": 0.005,
+        "read_error_pixels": 1.1,
+        "worst": 0.007
+      },
+      "lamp-41 on other machines": {
+        "apart_mixed": 0.008,
+        "apart_worst": 0.014,
+        "highest": 225,
+        "lowest": 219,
+        "mixed": 0.004,
+        "read_error_pixels": 5.8,
+        "worst": 0.008
+      },
+      "lamp-42": {
+        "highest": 196,
+        "lowest": 193,
+        "mixed": 0.004,
+        "read_error_pixels": 1.3,
+        "worst": 0.005
+      },
+      "lamp-42 on other machines": {
+        "apart_mixed": 0.006,
+        "apart_worst": 0.015,
+        "highest": 192,
+        "lowest": 181,
+        "mixed": 0.004,
+        "read_error_pixels": 9.4,
+        "worst": 0.01
+      },
+      "lamp-43": {
+        "highest": 159,
+        "lowest": 157,
+        "mixed": 0.003,
+        "read_error_pixels": 2.4,
+        "worst": 0.007
+      },
+      "lamp-43 on other machines": {
+        "apart_mixed": 0.004,
+        "apart_worst": 0.014,
+        "highest": 159,
+        "lowest": 149,
+        "mixed": 0.005,
+        "read_error_pixels": 8.5,
+        "worst": 0.009
+      },
+      "lamp-44": {
+        "highest": 128,
+        "lowest": 124,
+        "mixed": 0.003,
+        "read_error_pixels": 2.2,
+        "worst": 0.005
+      },
+      "lamp-44 on other machines": {
+        "apart_mixed": 0.006,
+        "apart_worst": 0.015,
+        "highest": 129,
+        "lowest": 120,
+        "mixed": 0.004,
+        "read_error_pixels": 6.1,
+        "worst": 0.007
+      },
+      "panel-01": {
+        "depth": [
+          -0.016,
+          0.048
+        ],
+        "highest": 368,
+        "lowest": 342,
+        "mixed": 0.029,
+        "mixed_along": 0.017,
+        "read_error_pixels": 4.1,
+        "worst": 0.046,
+        "worst_along": 0.027
+      },
+      "panel-02": {
+        "depth": [
+          -0.008,
+          0.035
+        ],
+        "highest": 362,
+        "lowest": 339,
+        "mixed": 0.029,
+        "mixed_along": 0.015,
+        "read_error_pixels": 1.0,
+        "worst": 0.033,
+        "worst_along": 0.017
+      },
+      "panel-03": {
+        "depth": [
+          -0.007,
+          0.039
+        ],
+        "highest": 362,
+        "lowest": 340,
+        "mixed": 0.029,
+        "mixed_along": 0.011,
+        "read_error_pixels": 1.0,
+        "worst": 0.033,
+        "worst_along": 0.013
+      },
+      "panel-04": {
+        "depth": [
+          -0.004,
+          0.043
+        ],
+        "highest": 363,
+        "lowest": 343,
+        "mixed": 0.027,
+        "mixed_along": 0.008,
+        "read_error_pixels": 1.0,
+        "worst": 0.031,
+        "worst_along": 0.009
+      },
+      "panel-05": {
+        "depth": [
+          -0.004,
+          0.043
+        ],
+        "highest": 364,
+        "lowest": 345,
+        "mixed": 0.026,
+        "mixed_along": 0.005,
+        "read_error_pixels": 1.0,
+        "worst": 0.03,
+        "worst_along": 0.005
+      },
+      "panel-06": {
+        "depth": [
+          -0.014,
+          0.02
+        ],
+        "highest": 352,
+        "lowest": 335,
+        "mixed": 0.024,
+        "mixed_along": 0.006,
+        "read_error_pixels": 1.0,
+        "worst": 0.026,
+        "worst_along": 0.006
+      },
+      "panel-07": {
+        "depth": [
+          -0.03,
+          0.02
+        ],
+        "highest": 347,
+        "lowest": 328,
+        "mixed": 0.04,
+        "mixed_along": 0.005,
+        "read_error_pixels": 1.6,
+        "worst": 0.046,
+        "worst_along": 0.006
+      },
+      "panel-08": {
+        "depth": [
+          -0.033,
+          0.016
+        ],
+        "highest": 345,
+        "lowest": 325,
+        "mixed": 0.043,
+        "mixed_along": 0.01,
+        "read_error_pixels": 1.0,
+        "worst": 0.047,
+        "worst_along": 0.011
+      },
+      "panel-09": {
+        "depth": [
+          -0.018,
+          -0.005
+        ],
+        "highest": 341,
+        "lowest": 328,
+        "mixed": 0.048,
+        "mixed_along": 0.016,
+        "read_error_pixels": 1.0,
+        "worst": 0.051,
+        "worst_along": 0.017
+      },
+      "panel-10": {
+        "depth": [
+          -0.02,
+          -0.008
+        ],
+        "highest": 341,
+        "lowest": 328,
+        "mixed": 0.05,
+        "mixed_along": 0.022,
+        "read_error_pixels": 1.0,
+        "worst": 0.054,
+        "worst_along": 0.024
+      },
+      "spot-ramp": {
+        "highest": 201,
+        "lowest": 191,
+        "mixed": 0.01,
+        "read_error_pixels": 16.3,
+        "worst": 0.018
+      },
+      "spot-ramp on other machines": {
+        "apart_mixed": 0.01,
+        "apart_worst": 0.025,
+        "highest": 199,
+        "lowest": 195,
+        "mixed": 0.003,
+        "read_error_pixels": 3.0,
+        "worst": 0.006
+      },
+      "spot-sign": {
+        "highest": 193,
+        "lowest": 191,
+        "mixed": 0.003,
+        "read_error_pixels": 2.3,
+        "worst": 0.003
+      },
+      "spot-sign on other machines": {
+        "apart_mixed": 0.008,
+        "apart_worst": 0.01,
+        "highest": 178,
+        "lowest": 174,
+        "mixed": 0.003,
+        "read_error_pixels": 1.9,
+        "worst": 0.004
+      },
+      "spot-sling-left": {
+        "highest": 56,
+        "lowest": 51,
+        "mixed": 0.003,
+        "read_error_pixels": 5.7,
+        "worst": 0.005
+      },
+      "spot-sling-left on other machines": {
+        "apart_mixed": 0.007,
+        "apart_worst": 0.021,
+        "highest": 71,
+        "lowest": 64,
+        "mixed": 0.008,
+        "read_error_pixels": 11.9,
+        "worst": 0.019
+      },
+      "spot-sling-right": {
+        "highest": 56,
+        "lowest": 53,
+        "mixed": 0.003,
+        "read_error_pixels": 4.4,
+        "worst": 0.004
+      },
+      "spot-sling-right on other machines": {
+        "apart_mixed": 0.006,
+        "apart_worst": 0.013,
+        "highest": 72,
+        "lowest": 62,
+        "mixed": 0.005,
+        "read_error_pixels": 6.6,
+        "worst": 0.011
+      },
+      "sw50": {
+        "highest": 167,
+        "lowest": 157,
+        "mixed": 0.012,
+        "read_error_pixels": 2.6,
+        "worst": 0.013
+      },
+      "sw51-left": {
+        "highest": 127,
+        "lowest": 125,
+        "mixed": 0.021,
+        "read_error_pixels": 4.3,
+        "worst": 0.025
+      },
+      "sw51-right": {
+        "highest": 128,
+        "lowest": 126,
+        "mixed": 0.016,
+        "read_error_pixels": 2.0,
+        "worst": 0.019
+      },
+      "sw52": {
+        "highest": 164,
+        "lowest": 153,
+        "mixed": 0.016,
+        "read_error_pixels": 15.0,
+        "worst": 0.026
+      },
+      "sw53-left": {
+        "highest": 119,
+        "lowest": 116,
+        "mixed": 0.017,
+        "read_error_pixels": 2.5,
+        "worst": 0.019
+      },
+      "sw53-right": {
+        "highest": 122,
+        "lowest": 119,
+        "mixed": 0.021,
+        "read_error_pixels": 2.5,
+        "worst": 0.023
+      },
+      "sw6": {
+        "highest": 191,
+        "lowest": 181,
+        "mixed": 0.01,
+        "read_error_pixels": 4.1,
+        "worst": 0.014
+      }
+    },
+    "stability_method": "Every photograph is solved again with every lens its own controls allow. mixed is the largest move over every mixture of the two readers' reads and decides; worst moves all reads at once in the worst directions."
+  },
+  "source_hashes": {
+    "manual_sha256": "539b9b2bef7110cf6df4ca99f5466cda27bb4570eec794158ccf55e84528ce56",
+    "script_sha256": "1af473da9c1f886f75c34459a93cbd67220051d59efe57744baf3e4aa7a4675c",
+    "table_sha256": "9cd311e02fcc21ea3c92c21c225337fccc0a73b04fc11872182f717663f13a1e"
+  },
+  "status": "author_ready",
+  "unresolved_geometry": [],
+  "validated_placement_count": 251,
+  "version": 1
+}

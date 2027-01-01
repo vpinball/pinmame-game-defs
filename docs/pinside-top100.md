@@ -223,7 +223,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 272 | Big Guns | `williams.big-guns.1987` | 94% |
 | 273 | Future Spa | `bally.future-spa.1979` | 100% |
 | 274 | RollerCoaster Tycoon | `stern.rollercoaster-tycoon.2002` | 100% |
-| 274 | Wheel of Fortune | `stern.wheel-of-fortune.2007` | 19% |
+| 274 | Wheel of Fortune | `stern.wheel-of-fortune.2007` | 100% |
 | 276 | Twister | `sega.twister.1996` | 100% |
 | 277 | Pool Sharks | `bally.pool-sharks.1990` | 100% |
 | 278 | Baby Pac-Man | `bally.baby-pac-man.1982` | 100% |
