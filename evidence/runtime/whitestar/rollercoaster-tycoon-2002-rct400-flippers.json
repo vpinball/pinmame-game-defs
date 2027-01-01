@@ -1,0 +1,641 @@
+{
+  "driver_ids": [
+    "rct400"
+  ],
+  "extractor": {
+    "id": "tools/rollercoaster_tycoon_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.rollercoaster-tycoon.2002"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game rct400 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --ready-timeout 30 --scenario tools/harness-scenarios/whitestar/<run>.json --dmd-dir <external-dmd-dir> --output <external-run.json>; built-in mechanisms stay disabled (--handle-mechanics 0) and keyboard handling stays off",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "rct400",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            33,
+            34,
+            35
+          ],
+          "display_index": 0,
+          "interpreted_text": "TILT",
+          "label": "rct400-flippers-and-tilt snapshot: plumb bob tilt 2",
+          "nonzero_pixels": 130,
+          "pixel_sha256": "3bee4ce9e794a5ecdc70651adc0bedc2740b490c2d15a069aa5e0e1660d4f3bf"
+        }
+      ],
+      "display_indices_seen": [
+        0,
+        1
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            31,
+            39
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 2: coin 1 on the center coin slot (public 5)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            24
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            31,
+            39
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 3: coin 2 on the center coin slot (public 5)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            31,
+            39,
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 4: Start button (public 54)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            31,
+            39
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 6: the three-bank reset raises the middle target (public 31)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14,
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 8: the one-bank reset raises the sweeper target (public 39)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 9: one ball served: trough position 11 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 10: ball rests on shooter lane 16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 12: the trip drops the middle target (public 31)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            20,
+            22,
+            23,
+            29
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            16,
+            31
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 14: ball leaves the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20,
+            22,
+            23,
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            22,
+            23,
+            29
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 15: right orbit rollover (public 37): the launched ball comes round",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            22,
+            23,
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            25,
+            31
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 16: left top lane A (public 25)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20,
+            23,
+            29
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            13,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 17: left flipper button (public 84)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 18: right flipper button, first contact (public 82)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            14
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 19: right flipper button, second contact (public 88)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            1,
+            12,
+            13,
+            14,
+            31
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 20: left UK button (public 1)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8,
+            12,
+            13,
+            14,
+            31
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 21: right UK button (public 8)",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 22: plumb bob tilt 1; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            31
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 23: plumb bob tilt 2; GI 0 states during the step: 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5,
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 24: plumb bob tilt 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            34
+          ],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 25: flipper contact 84 after the tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            34
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 26: flipper contact 82 after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            31,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "rct400-flippers-and-tilt step 27: flipper contact 88 after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        4,
+        5,
+        6,
+        12,
+        13,
+        14,
+        20,
+        22,
+        23,
+        24,
+        28,
+        29,
+        31,
+        33,
+        34,
+        35,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 0,
+            "switch": 30
+          },
+          {
+            "state": 1,
+            "switch": 31
+          },
+          {
+            "state": 0,
+            "switch": 32
+          },
+          {
+            "state": 1,
+            "switch": 39
+          },
+          {
+            "state": 0,
+            "switch": 15
+          }
+        ],
+        "name": "rct400-flippers-and-tilt",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/rollercoaster-tycoon-2002/harness/rct400-flippers-and-tilt/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/rct400-flippers-and-tilt.json",
+        "scenario_sha256": "5d02950f2d7367c8296508c8b024dafc35aaa5231cbc83e15b5979b705395e87",
+        "self_test_pulses": 0,
+        "sha256": "f9b134b12eab2d186343b789768f2ac6a32906ccb5d551fce457e10b7ac36eca"
+      }
+    ],
+    "rom_archive_sha256": "0dd23dfcc252ea5d9ad8d41c81ecd529805fd9d03cc3ce63bf5dfc70616b8767"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Each run directory's manifest (tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/rollercoaster-tycoon-2002/harness/rct400-flippers-and-tilt/manifest.json",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "efbcb69878e2d9613f57fd170fb949f4b2f6727d554fcdd0b156361599c04793"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

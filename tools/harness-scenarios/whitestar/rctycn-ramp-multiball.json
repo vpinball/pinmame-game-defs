@@ -1,0 +1,374 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "rctycn",
+  "notes": "Boot rctycn with the recorded initial switches, built-in mechanisms off. Four balls rest on trough switches 11-14, and the middle target of the three-bank and the sweeper target start down (31 and 39 closed), the two that the ROM drops with their own trip coils. Start a game, make each of the three ramps four times so that rides open and the lock lights, and lock a ball over the Chicago Loop. Send the next ball up the Chicago Loop as well, return it over the left return lane and start multiball with the right ramp.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 30,
+      "state": 0
+    },
+    {
+      "switch": 31,
+      "state": 1
+    },
+    {
+      "switch": 32,
+      "state": 0
+    },
+    {
+      "switch": 39,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "three-bank reset (public 12) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the three-bank reset raises the middle target (public 31)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "one-bank reset (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the one-bank reset raises the sweeper target (public 39)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "three-bank trip (public 6) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "the trip drops the middle target (public 31)"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "ball waits for the plunger"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right orbit rollover (public 37): the launched ball comes round"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "left top lane A (public 25)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "Chicago Loop gate (public 23), pass 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "center ramp made (public 34), shot 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right ramp made (public 35), shot 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "Chicago Loop gate (public 23), pass 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "center ramp made (public 34), shot 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right ramp made (public 35), shot 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "Chicago Loop gate (public 23), pass 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "center ramp made (public 34), shot 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right ramp made (public 35), shot 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "Chicago Loop gate (public 23), pass 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "center ramp made (public 34), shot 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 3,
+      "label": "right ramp made (public 35), shot 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "the left diverter comes to rest and the lock stays lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "Chicago Loop gate (public 23), pass 5 with the lock lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 0,
+      "label": "first ball rests in the lockup's bottom position (public 43)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 15,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "a second ball served: trough position 12 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3,
+      "label": "second ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "second ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right orbit rollover (public 37): the launched ball comes round"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "left top lane A (public 25)"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "Chicago Loop gate (public 23), pass 6 with a ball in the lockup"
+    },
+    {
+      "type": "pulse",
+      "switch": 58,
+      "hold_ms": 80,
+      "settle_s": 6,
+      "label": "left return lane (public 58): the diverter sent the second ball back"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 80,
+      "settle_s": 0.1,
+      "label": "right ramp made (public 35), shot 5: multiball starts"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "lockup release (public 3) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the locked ball leaves the bottom position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) serves the third ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "trough position 13 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3,
+      "label": "third ball rests on shooter lane 16"
+    }
+  ]
+}

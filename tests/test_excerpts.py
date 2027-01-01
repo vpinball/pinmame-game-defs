@@ -274,6 +274,11 @@ PAGE_SCALE_DRAWINGS = {
 	"excerpt.world-cup-soccer.solenoid-flasher-drawing",
 	"excerpt.world-cup-soccer.solenoid-flasher-wiring",
 	"excerpt.world-cup-soccer.switch-locations",
+	"excerpt.rollercoaster-tycoon.switch-locations",
+	"excerpt.rollercoaster-tycoon.lamp-locations",
+	"excerpt.rollercoaster-tycoon.coil-flash-locations",
+	"excerpt.rollercoaster-tycoon.playfield-parts-below",
+	"excerpt.rollercoaster-tycoon.mechanism-assemblies",
 }
 
 

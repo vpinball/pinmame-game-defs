@@ -1,0 +1,285 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "rctycn",
+  "notes": "Start a game with four balls. Drop the sweeper target three times, with public 38 at 0, pulsed and held at 1, then raise 38 alone with the target standing. It shows which level of 38 the program takes for a ball behind the target.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 30,
+      "state": 0
+    },
+    {
+      "switch": 31,
+      "state": 1
+    },
+    {
+      "switch": 32,
+      "state": 0
+    },
+    {
+      "switch": 39,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "three-bank reset (public 12) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the three-bank reset raises the middle target (public 31)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "one-bank reset (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 0,
+      "label": "the one-bank reset raises the sweeper target (public 39)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "three-bank trip (public 6) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "the trip drops the middle target (public 31)"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "ball waits for the plunger"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 80,
+      "settle_s": 0.6,
+      "label": "right orbit rollover (public 37): the launched ball comes round"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "left top lane A (public 25)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0,
+      "label": "drop 1: the sweeper target goes down (public 39), public 38 stays 0"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "drop 1: one-bank reset (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 5.0,
+      "label": "drop 1: the one-bank reset raises the target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "drop 2: the sweeper target goes down (public 39)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 100,
+      "settle_s": 0,
+      "label": "drop 2: public 38 at 1 for 100 ms"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "drop 2: one-bank reset (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 5.0,
+      "label": "drop 2: the one-bank reset raises the target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "drop 3: the sweeper target goes down (public 39)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 0,
+      "label": "drop 3: public 38 raised to 1 and held"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "timeout_s": 8,
+      "active_only": true,
+      "label": "drop 3: one-bank reset (public 4) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 39,
+      "state": 0,
+      "settle_s": 5.0,
+      "label": "drop 3: the one-bank reset raises the target"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 5.0,
+      "label": "drop 3: public 38 lowered to 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "public 38 raised to 1 and held, the target standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 4.0,
+      "label": "public 38 lowered to 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "public 38 raised to 1 and held a second time, the target standing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "public 38 lowered to 0 a second time"
+    }
+  ]
+}
