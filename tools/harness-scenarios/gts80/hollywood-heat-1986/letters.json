@@ -1,0 +1,259 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "hlywoodh",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. Every closure is a host stimulus and no time in it is a physical measurement. Seven completions of the top rollovers, then the outhole.",
+  "initial_switches": [
+    {
+      "switch": 76,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    66,
+    76
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "ball served"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "ball 1 leaves the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "trough after ball 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "ball 1 over the shooter rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 1 set 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 2 set 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "rollover 3 set 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 1 set 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 2 set 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "rollover 3 set 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 1 set 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 2 set 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "rollover 3 set 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 1 set 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 2 set 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "rollover 3 set 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 1 set 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 2 set 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "rollover 3 set 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 1 set 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 2 set 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "rollover 3 set 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 1 set 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollover 2 set 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2.5,
+      "label": "rollover 3 set 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "sw 74 after PINBALL"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "sw 72 after PINBALL"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "sw 75 after PINBALL"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "sw 74 after PINBALL (time 2)"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "sw 46 after PINBALL"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 750,
+      "settle_s": 14,
+      "label": "outhole"
+    }
+  ]
+}

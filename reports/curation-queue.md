@@ -366,7 +366,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 360 | 1986 | Kidnap | CICPlay | partial | 6% |
 | 361 | 1986 | Genesis | Gottlieb | author_ready | 100% |
 | 362 | 1986 | Gold Wings | Gottlieb | partial | 13% |
-| 363 | 1986 | Hollywood Heat | Gottlieb | partial | 13% |
+| 363 | 1986 | Hollywood Heat | Gottlieb | author_ready | 100% |
 | 364 | 1986 | Raven | Gottlieb | partial | 13% |
 | 365 | 1986 | 301/Bullseye | Grand Products Inc. | partial | 13% |
 | 366 | 1986 | Fantastic Car | IDSA (Spain) | partial | 6% |

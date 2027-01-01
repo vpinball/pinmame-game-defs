@@ -47,7 +47,11 @@ class TxSectorControllerTests(unittest.TestCase):
 		):
 			with self.subTest(group=group_id):
 				self.assertEqual({"libpinmame": {"channel": channel}}, self.groups[group_id]["transports"])
-		self.assertEqual(5, len(self.groups))
+		self.assertEqual(5, sum(name.startswith("pinmame.") for name in self.groups))
+		for name in ("physical.output.direct", "physical.output.direct-lamp"):
+			with self.subTest(group=name):
+				self.assertEqual({}, self.groups[name]["transports"])
+		self.assertEqual(7, len(self.groups))
 
 	def test_public_envelopes_exclude_aliases_and_solenoid_holes(self) -> None:
 		matrix = {10 * strobe + ret for strobe in range(8) for ret in range(8)}

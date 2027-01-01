@@ -64,6 +64,24 @@
       "address_rules": [{ "values": [0] }],
       "transports": { "libpinmame": { "channel": "gi" } },
       "notes": "The driver declares one GI channel. In binary mode vp_getGI(0) reads coreGlobals.gi[0], which the driver does not write, so it remains zero. In physical-GI mode the first latch writes lamp 1's tilt-relay bit to GI 0, with the reversed CORE_MODOUT_BULB_44_6_3V_AC_REV output type. The code models a normally closed relay feed and explicitly says the tilt relay's gating of controlled lamp power is not emulated. The actual machine's GI wiring, strings and fitment require its own evidence."
+    },
+    {
+      "id": "physical.output.direct",
+      "direction": "controlled_device",
+      "kind": "solenoid",
+      "label": "Hard-wired physical coils without a CPU output",
+      "address_rules": [{"minimum": 1, "maximum": 9}],
+      "transports": {},
+      "notes": "Machine-local physical identities for coils that a contact or the supply itself powers, such as flippers, kicking rubbers and pop bumpers. A number has no meaning of its own: the machine definition names the part, its side and what fires it. They are not PinMAME output addresses and have no controller transport."
+    },
+    {
+      "id": "physical.output.direct-lamp",
+      "direction": "controlled_device",
+      "kind": "lamp",
+      "label": "Lamps of a board that steps by its own timer",
+      "address_rules": [{"minimum": 1, "maximum": 10}],
+      "transports": {},
+      "notes": "Machine-local physical identities for lamps of an auxiliary lamp driver that runs freely, without a line from the CPU. A number has no meaning of its own: the machine definition names the lamps and the board output. They are not PinMAME output addresses and have no controller transport."
     }
   ],
   "sources": [

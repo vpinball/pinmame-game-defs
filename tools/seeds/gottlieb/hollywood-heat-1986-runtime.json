@@ -1,0 +1,977 @@
+{
+  "format": "gts80b-runtime-claims",
+  "game": "hlywoodh",
+  "lamp_test": {
+    "from_s": 12.3,
+    "numbers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "opposites": {
+      "44": 48,
+      "45": 49,
+      "46": 50,
+      "47": 51
+    },
+    "run": "service-sweep",
+    "until_s": 39.6
+  },
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "gottlieb.hollywood-heat.1986",
+  "observed_runs": [
+    "gameplay",
+    "multiball"
+  ],
+  "only_in_tests": [
+    3
+  ],
+  "output": "evidence/runtime/gts80/hollywood-heat-1986-harness.json",
+  "output_test": {
+    "from_s": 40.0,
+    "lamps": [
+      0,
+      1,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "run": "service-sweep",
+    "solenoids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "until_s": 62.0
+  },
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "until_s": 2.0
+  },
+  "retained_root": "external:pinmame-review-artifacts/hollywood-heat-1986/harness",
+  "rom_archive_sha256": "91e2de7b65342026bb0bc5d09e3eecef6108a3c603e5bff06925c26ddf944773",
+  "runs": {
+    "gameplay": {
+      "file": "gameplay.json",
+      "note": "Two coins at switch 17 give ten credits. Start resets both banks (5, 6) and pulses lamp output 12, which feeds a ball to the shooter lane. The pop bumper's two closures score nothing at once; the outhole collects them as HEAT BUMPER = 900, 300 and 600; the rubbers score 30, the left outside lane 1,000, the left center lane 10,000, the right center and right outside lanes 3,000. The right outside lane flashes lamp 9, and the bottom rollunder then scores 50,000. The ramp exit scores 50,000 and runs the three lightning bolts. The right flipper's switch 71 moves the lit top rollover, the cabinet buttons alone do not. Completing the top rollovers moves the multiplier from 1X (5) to 2X (6). Each spot target scores 10,000 while its lamp of 20 to 26 flashes, and puts it out; the seventh moves the multiplier too and starts the seven again. Each bank's target scores 3,000, and the last one resets its bank and moves both values. Each hole keeps its ball, lights its CAPTIVE lamp and lets the ROM feed another ball; the second one makes RELEASE (19) flash. The outhole scores 10,000 for each of the four letters times the multiplier 3X (lamps 5 and 6 lit together), 120,000, and then the 900. Tilt drops the relay Q.",
+      "scenario": "gameplay.json",
+      "sha256": "e3fa85f6ac8609dc7940497aeebcff49ec86ed8ab7124b578037e60790e140f1"
+    },
+    "letters": {
+      "file": "letters.json",
+      "note": "Seven completions of the top rollovers. Each rollover adds a letter (37 to 43), each completion moves the multiplier. Completing PINBALL lights the special of the bottom rollunder (11); its next closure puts 11 out, scores 505,000 and fires the knocker five times, because option switch 28, novelty, is on in PinMAME's defaults and turns a special into 500,000 points. No other rollover tried does that. The lit multiplier lamps 5 to 8 add up: 5 and 6 together mean 3X, 5, 6 and 7 mean 7X.",
+      "scenario": "letters.json",
+      "sha256": "bfeed84b08792cc96fdbbaecd2d35fac373f2acc81ab17e6275b252a2385536d"
+    },
+    "multiball": {
+      "file": "multiball.json",
+      "note": "Both holes hold a ball and the third ball closes the ramp exit: the ROM resets both banks, fires the left hole once and the right hole until its switch opens, flashes IN SYNC (47) and counts the multi-bonus by 1,500 for each switch. In multi-play the ROM drops the same target of the other bank: 40 pulses lamp output 2 and 51 and 60 fire 4 and 7. A ball in a hole is kicked out again about every 0.7 s until its switch opens. Each drained ball fires the outhole coil once; the turn ends with the third.",
+      "scenario": "multiball.json",
+      "sha256": "c69077dab8f060babd72eec981bc29c48881d6f967c743c3ef29d5ed706b8235"
+    },
+    "service-sweep": {
+      "file": "service-sweep.json",
+      "note": "TEST MODE is entered with the self-test contact 07. LAMP TEST prints the numbers 2 to 11 and 17 to 47 and lights that output for about 0.13 s each; 48 to 51 are the opposites of 44 to 47. RELAY+SOLENOID TEST prints LAMP 0, 1 and 12 to 16, then SOLENOID 1 to 9, and pulses each: every printed number is the public one. LAMP 0 and 1 are the relays Q and T, which PinMAME repeats as solenoids 10 and 11. The ROM pulses solenoid 3 here, although nothing is fitted to it, and drives it nowhere else.",
+      "scenario": "service-sweep.json",
+      "sha256": "58219b4ccfdc776692a505bfb602bb3ee3fd24de907686b031c0494ff5ea53c6"
+    },
+    "slam": {
+      "file": "slam.json",
+      "note": "The slam switch is normally closed, and the run starts with the public input at rest (0). Opening it (1) drops the relay Q and stops the game; the display shows all segments. Closing it again restarts the ROM, which resets both banks.",
+      "scenario": "slam.json",
+      "sha256": "dd7e59989d7aa015a8223bde8ed565094f2db3301e3c4e4f0f4e03345927c6ba"
+    },
+    "switch-test": {
+      "file": "switch-test.json",
+      "note": "SWITCH MATRIX TEST prints SWITCH nn CLOSED with the strobe as the first digit and the return as the second, which is the public number. All 39 contacts tried are named.",
+      "scenario": "switch-test.json",
+      "sha256": "8b0aa7cd93ee721e203dac84b776c71d0e180b4502d9ff1a5a71907c30cbf4e2"
+    },
+    "trough": {
+      "file": "trough.json",
+      "note": "With the trough contact 76 open, a start takes the credit, shows THE HEAT IS ON and nothing else happens. As soon as 76 closes, the ROM resets both banks and feeds the first ball. During the game it does not look at the contact: with 76 open it fed another ball after a capture and the next ball after a drain.",
+      "scenario": "trough.json",
+      "sha256": "06e6d1abeda80559ebb486bf0e335098e64bc87174e2475a68714a45f01333be"
+    }
+  },
+  "scenario_dir": "tools/harness-scenarios/gts80/hollywood-heat-1986",
+  "steps": [
+    {
+      "coils": [
+        5,
+        6
+      ],
+      "off": [
+        46
+      ],
+      "on": [
+        0,
+        5,
+        27,
+        32
+      ],
+      "pulsed": [
+        1
+      ],
+      "run": "gameplay",
+      "step": "start"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        14,
+        15,
+        16
+      ],
+      "pulsed": [
+        1,
+        12
+      ],
+      "run": "gameplay",
+      "step": "ball served"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "pop bumper"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 30,
+      "step": "rubber"
+    },
+    {
+      "run": "gameplay",
+      "score": 1030,
+      "step": "left outside"
+    },
+    {
+      "run": "gameplay",
+      "score": 11030,
+      "step": "left center"
+    },
+    {
+      "run": "gameplay",
+      "score": 14030,
+      "step": "right center"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        9
+      ],
+      "run": "gameplay",
+      "score": 17030,
+      "step": "right outside"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 67030,
+      "step": "bottom rollunder"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 70030,
+      "step": "top rollunder"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "run": "gameplay",
+      "score": 120030,
+      "step": "ramp exit"
+    },
+    {
+      "off": [
+        48
+      ],
+      "on": [
+        37,
+        44
+      ],
+      "run": "gameplay",
+      "score": 130030,
+      "step": "top rollover 1"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "left button",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "left button released",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "right button without switch 71",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "right button released",
+      "unchanged": [
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "off": [
+        44,
+        49
+      ],
+      "on": [
+        45,
+        48
+      ],
+      "run": "gameplay",
+      "step": "right flipper switch"
+    },
+    {
+      "off": [
+        45,
+        50
+      ],
+      "on": [
+        46,
+        49
+      ],
+      "run": "gameplay",
+      "step": "right flipper switch again"
+    },
+    {
+      "off": [
+        46,
+        48
+      ],
+      "on": [
+        44,
+        50
+      ],
+      "run": "gameplay",
+      "step": "right flipper switch third"
+    },
+    {
+      "off": [
+        49
+      ],
+      "on": [
+        39,
+        45
+      ],
+      "run": "gameplay",
+      "score": 140030,
+      "step": "top rollover 2"
+    },
+    {
+      "off": [
+        5
+      ],
+      "on": [
+        6,
+        40
+      ],
+      "run": "gameplay",
+      "score": 150030,
+      "step": "top rollover 3"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "run": "gameplay",
+      "score": 160030,
+      "step": "spot 1"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "run": "gameplay",
+      "score": 170030,
+      "step": "spot 2",
+      "unchanged": [
+        20
+      ]
+    },
+    {
+      "coils": [],
+      "flashing": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "run": "gameplay",
+      "score": 180030,
+      "step": "spot 3",
+      "unchanged": [
+        20,
+        21
+      ]
+    },
+    {
+      "coils": [],
+      "flashing": [
+        24,
+        25,
+        26
+      ],
+      "run": "gameplay",
+      "score": 190030,
+      "step": "spot 4 and side rollover",
+      "unchanged": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "coils": [],
+      "flashing": [
+        25,
+        26
+      ],
+      "run": "gameplay",
+      "score": 200030,
+      "step": "spot 5",
+      "unchanged": [
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "coils": [],
+      "flashing": [
+        26
+      ],
+      "run": "gameplay",
+      "score": 210030,
+      "step": "spot 6",
+      "unchanged": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "run": "gameplay",
+      "score": 220030,
+      "step": "spot 7"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 223030,
+      "step": "left bank 40 down"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 226030,
+      "step": "left bank 50 down"
+    },
+    {
+      "coils": [
+        5
+      ],
+      "pulsed": [
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36
+      ],
+      "run": "gameplay",
+      "score": 239030,
+      "step": "left bank 60 down"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 242030,
+      "step": "right bank 41 down"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 245030,
+      "step": "right bank 51 down"
+    },
+    {
+      "coils": [
+        6
+      ],
+      "run": "gameplay",
+      "score": 258030,
+      "step": "right bank 61 down"
+    },
+    {
+      "flashing": [
+        28,
+        33
+      ],
+      "run": "gameplay",
+      "step": "right bank reset",
+      "unchanged": [
+        27,
+        32
+      ]
+    },
+    {
+      "coils": [
+        5
+      ],
+      "run": "gameplay",
+      "score": 282030,
+      "step": "left bank 60 down (time 2)"
+    },
+    {
+      "coils": [],
+      "pulsed": [
+        12
+      ],
+      "run": "gameplay",
+      "score": 292030,
+      "step": "left hole visit"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        19
+      ],
+      "pulsed": [
+        12
+      ],
+      "run": "gameplay",
+      "score": 302030,
+      "step": "right hole visit"
+    },
+    {
+      "coils": [
+        9,
+        5,
+        6
+      ],
+      "pulsed": [
+        0,
+        12
+      ],
+      "run": "gameplay",
+      "score": 422930,
+      "shows": "HEAT BUMPER =    9OO",
+      "step": "outhole"
+    },
+    {
+      "pulsed": [
+        0
+      ],
+      "run": "gameplay",
+      "step": "tilt"
+    },
+    {
+      "coils": [],
+      "pulsed": [
+        12
+      ],
+      "run": "multiball",
+      "score": 10000,
+      "step": "left hole captures"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        19
+      ],
+      "pulsed": [
+        12
+      ],
+      "run": "multiball",
+      "score": 20000,
+      "step": "right hole captures"
+    },
+    {
+      "flashing": [
+        19
+      ],
+      "run": "multiball",
+      "step": "ball 3 over the shooter rollover"
+    },
+    {
+      "coils": [
+        5,
+        6,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "flashing": [
+        47,
+        51
+      ],
+      "run": "multiball",
+      "score": 120000,
+      "shows": "MULTI-BONUS",
+      "step": "ramp exit"
+    },
+    {
+      "coils": [],
+      "pulsed": [
+        2
+      ],
+      "run": "multiball",
+      "score": 123000,
+      "step": "left bank 40 down"
+    },
+    {
+      "coils": [],
+      "run": "multiball",
+      "score": 126000,
+      "step": "right bank 41 follows"
+    },
+    {
+      "coils": [
+        4
+      ],
+      "run": "multiball",
+      "score": 129000,
+      "step": "right bank 51 down"
+    },
+    {
+      "coils": [],
+      "run": "multiball",
+      "score": 132000,
+      "step": "left bank 50 follows"
+    },
+    {
+      "coils": [
+        7,
+        5
+      ],
+      "run": "multiball",
+      "score": 145000,
+      "step": "left bank 60 down"
+    },
+    {
+      "coils": [
+        6
+      ],
+      "run": "multiball",
+      "score": 158000,
+      "step": "right bank 61 follows"
+    },
+    {
+      "coils_repeat": 1,
+      "run": "multiball",
+      "score": 188000,
+      "step": "left hole visit"
+    },
+    {
+      "coils_repeat": 2,
+      "run": "multiball",
+      "score": 218000,
+      "step": "right hole visit"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "flashing": [
+        47
+      ],
+      "run": "multiball",
+      "step": "first ball in the outhole"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        47
+      ],
+      "run": "multiball",
+      "step": "pop bumper in two-ball play"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "run": "multiball",
+      "step": "second ball in the outhole"
+    },
+    {
+      "coils": [],
+      "run": "multiball",
+      "step": "pop bumper with the last ball",
+      "unchanged": [
+        47
+      ]
+    },
+    {
+      "coils": [
+        9,
+        5,
+        6
+      ],
+      "pulsed": [
+        0,
+        12
+      ],
+      "run": "multiball",
+      "step": "third ball in the outhole"
+    },
+    {
+      "off": [
+        48
+      ],
+      "on": [
+        37,
+        44
+      ],
+      "run": "letters",
+      "score": 10000,
+      "step": "rollover 1 set 1"
+    },
+    {
+      "off": [
+        49
+      ],
+      "on": [
+        38,
+        45
+      ],
+      "run": "letters",
+      "score": 20000,
+      "step": "rollover 2 set 1"
+    },
+    {
+      "off": [
+        5
+      ],
+      "on": [
+        6,
+        39
+      ],
+      "run": "letters",
+      "score": 30000,
+      "step": "rollover 3 set 1"
+    },
+    {
+      "off": [
+        48
+      ],
+      "on": [
+        40,
+        44
+      ],
+      "run": "letters",
+      "score": 40000,
+      "step": "rollover 1 set 2"
+    },
+    {
+      "off": [
+        49
+      ],
+      "on": [
+        41,
+        45
+      ],
+      "run": "letters",
+      "score": 50000,
+      "step": "rollover 2 set 2"
+    },
+    {
+      "on": [
+        5,
+        42
+      ],
+      "run": "letters",
+      "score": 60000,
+      "step": "rollover 3 set 2"
+    },
+    {
+      "on": [
+        11,
+        43,
+        44
+      ],
+      "run": "letters",
+      "score": 80000,
+      "step": "rollover 1 set 3"
+    },
+    {
+      "off": [
+        5,
+        6
+      ],
+      "on": [
+        7
+      ],
+      "run": "letters",
+      "step": "rollover 1 set 4"
+    },
+    {
+      "on": [
+        41
+      ],
+      "run": "letters",
+      "score": 750000,
+      "step": "rollover 3 set 7"
+    },
+    {
+      "coils": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "off": [
+        11
+      ],
+      "run": "letters",
+      "score": 1255000,
+      "step": "sw 74 after PINBALL"
+    },
+    {
+      "coils": [],
+      "run": "letters",
+      "step": "sw 72 after PINBALL"
+    },
+    {
+      "coils": [],
+      "run": "letters",
+      "step": "sw 75 after PINBALL"
+    },
+    {
+      "coils": [],
+      "run": "letters",
+      "step": "sw 74 after PINBALL (time 2)"
+    },
+    {
+      "coils": [],
+      "run": "letters",
+      "step": "sw 46 after PINBALL"
+    },
+    {
+      "coils": [],
+      "run": "trough",
+      "shows": "THE HEAT IS ON",
+      "step": "start with the contact open",
+      "unchanged": [
+        0,
+        12
+      ]
+    },
+    {
+      "coils": [
+        5,
+        6
+      ],
+      "on": [
+        0
+      ],
+      "pulsed": [
+        12
+      ],
+      "run": "trough",
+      "step": "trough contact closes"
+    },
+    {
+      "coils": [],
+      "pulsed": [
+        12
+      ],
+      "run": "trough",
+      "step": "left hole captures with the contact open"
+    },
+    {
+      "coils": [
+        9,
+        5,
+        6
+      ],
+      "pulsed": [
+        0,
+        12
+      ],
+      "run": "trough",
+      "step": "outhole with the contact open"
+    },
+    {
+      "coils": [],
+      "off": [
+        0
+      ],
+      "run": "slam",
+      "step": "slam switch open"
+    },
+    {
+      "coils": [
+        5,
+        6
+      ],
+      "run": "slam",
+      "step": "slam switch closed again"
+    }
+  ],
+  "switch_test": {
+    "numbers": [
+      7,
+      10,
+      17,
+      20,
+      27,
+      30,
+      31,
+      32,
+      37,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ],
+    "run": "switch-test"
+  }
+}

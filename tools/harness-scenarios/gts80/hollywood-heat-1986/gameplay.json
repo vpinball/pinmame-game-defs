@@ -1,0 +1,439 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "hlywoodh",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. Every closure is a host stimulus and no time in it is a physical measurement. One ball through every playfield switch, the drain, and a tilt on the next ball.",
+  "initial_switches": [
+    {
+      "switch": 76,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    66,
+    76
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "ball served"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "shooter rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "pop bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "pop bumper again"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rubber"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left outside"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left center"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right center"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "right outside"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "bottom rollunder"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top rollunder"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "ramp exit"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top rollover 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "left button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "left button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "right button without switch 71"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "right button released"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right flipper switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right flipper switch again"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right flipper switch third"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top rollover 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top rollover 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "spot 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "spot 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "spot 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "spot 4 and side rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "spot 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "spot 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "spot 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "left bank 40 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "left bank 50 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "left bank 60 down"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "left bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left bank 40 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left bank 50 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left bank 60 up"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "left bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right bank 41 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right bank 51 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "right bank 61 down"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "right bank reset"
+    },
+    {
+      "type": "set_switch",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right bank 41 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 51,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right bank 51 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "right bank 61 up"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "right bank up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "left bank 40 down (time 2)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "left bank 50 down (time 2)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "left bank 60 down (time 2)"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "left bank reset (time 2)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left bank 40 up (time 2)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left bank 50 up (time 2)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "left bank 60 up (time 2)"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "left bank up (time 2)"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 2500,
+      "settle_s": 0.1,
+      "label": "left hole visit"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "left hole left"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 2500,
+      "settle_s": 0.1,
+      "label": "right hole visit"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "right hole left"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 750,
+      "settle_s": 11,
+      "label": "outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 150,
+      "settle_s": 5,
+      "label": "tilt"
+    }
+  ]
+}

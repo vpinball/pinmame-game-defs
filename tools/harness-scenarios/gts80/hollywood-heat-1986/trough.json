@@ -1,0 +1,130 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "hlywoodh",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. Every closure is a host stimulus and no time in it is a physical measurement. What the ROM does with the trough contact: start with it open, then closed, a pulse in place of a steady closure, and a captured ball with it open.",
+  "initial_switches": [],
+  "watch_switches": [
+    66,
+    76
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot with the trough contact open"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 10,
+      "label": "start with the contact open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 1,
+      "settle_s": 6,
+      "label": "trough contact closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 6,
+      "label": "start with the contact closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "ball 1 over the shooter rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "left outside"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 0,
+      "settle_s": 1,
+      "label": "trough contact opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 8,
+      "label": "left hole captures with the contact open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 1,
+      "settle_s": 6,
+      "label": "trough contact closes again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 1,
+      "label": "left hole empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "left outside again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 76,
+      "state": 0,
+      "settle_s": 1,
+      "label": "trough contact open before the drain"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 750,
+      "settle_s": 8,
+      "label": "outhole with the contact open"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 300,
+      "settle_s": 6,
+      "label": "trough contact passed"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "ball 2 over the shooter rollover"
+    }
+  ]
+}

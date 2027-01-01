@@ -94,9 +94,10 @@ CORPUS_REPOSITORIES = (
 # The X Files' curation replaces its 50 imported candidate devices from one corpus script.
 # Pinball Magic's curation replaces its 115 imported candidate devices from two corpus scripts.
 # Banzai Run's curation replaces its 56 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 198
-EXPECTED_ATTACHED_DEVICES = 8390
-EXPECTED_ATTACHED_SCRIPTS = 228
+# Hollywood Heat's curation replaces its 35 imported candidate devices from 2 corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 197
+EXPECTED_ATTACHED_DEVICES = 8355
+EXPECTED_ATTACHED_SCRIPTS = 226
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
