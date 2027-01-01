@@ -111,14 +111,20 @@ def page_source(game: Game, page: dict[str, Any]) -> str:
 	return matches[0]
 
 
-def confirmed_inside(seed: dict[str, Any], objects: dict[str, register.Point], name: str, checks: list[dict[str, Any]], point: register.Point) -> bool:
+def controls_of(seed: dict[str, Any], objects: dict[str, register.Point]) -> dict[str, list[tuple[register.Point, register.Point]]]:
+	"""Every photograph's controls, as pairs of a pixel and its place."""
+	return {key: register._pairs(seed, key, objects) for key, page in seed["pages"].items() if page.get("frame") != "table"}
+
+
+def confirmed_inside(seed: dict[str, Any], objects: dict[str, register.Point], name: str, checks: list[dict[str, Any]], point: register.Point,
+	pairs: dict[str, list[tuple[register.Point, register.Point]]] | None = None) -> bool:
 	"""Whether a page whose controls enclose ``point``, the recorded coordinate, confirms it; controls at the point are held out.
 
 	Every page's own read of the part must lie within the limit of ``point``. A check through ``like`` measures a
 	shift against other positions, so it confirms only a coordinate that is the measurement itself.
 	"""
 	item, confirmed = seed["positions"][name], False
-	pairs = {key: register._pairs(seed, key, objects) for key, page in seed["pages"].items() if page.get("frame") != "table"}
+	pairs = pairs or controls_of(seed, objects)
 	(measured,), _ = register._locate(seed, pairs, item["page"], [item["read"]], point)
 	if register.distance(measured, point) > seed["limit"]:
 		raise RuntimeError(f"{name}: the recorded coordinate lies {register.distance(measured, point):.4f} from its measurement")
@@ -142,7 +148,7 @@ def positions(game: Game, root: Path) -> dict[str, Any]:
 	"""``{"register": ..., "positions": ...}``: every named position with its coordinate, basis, status, checks and sources."""
 	geometry, seed = read_seeds(game, root)
 	objects = {name: (o["x"], o["y"]) for name, o in geometry["objects"].items()}
-	measured = register.evaluate(seed, objects)
+	measured, pairs = register.evaluate(seed, objects), controls_of(seed, objects)
 	out: dict[str, dict[str, Any]] = {}
 	for name, item in measured["positions"].items():
 		pages = {item["page"], *(c["page"] for c in item["checks"] if "page" in c)}
@@ -154,7 +160,7 @@ def positions(game: Game, root: Path) -> dict[str, Any]:
 		else:
 			x, y, basis = item["x"], item["y"], "measured in the photo register"
 		# Asked for every position: it also stops the build when a page's read lies too far from the coordinate.
-		confirmed = confirmed_inside(seed, objects, name, item["checks"], (x, y))
+		confirmed = confirmed_inside(seed, objects, name, item["checks"], (x, y), pairs)
 		enclosed = item["enclosed"] and confirmed
 		out[name] = {"x": x, "y": y, "basis": basis, "status": "validated" if enclosed or "extrapolation" in item else "observed", "measured": {"page": item["page"], "x": item["x"], "y": item["y"]},
 			"checks": item["checks"], "sources": [game.table.source, *sorted(refs - {game.table.source})]}

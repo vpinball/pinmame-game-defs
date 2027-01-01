@@ -37,8 +37,10 @@ does, so an unexplained hole cannot be passed over.
 
 from __future__ import annotations
 
+import functools
 import math
 import re
+from operator import mul
 from typing import Any
 
 FORMAT = "pinmame-playfield-register"
@@ -77,16 +79,27 @@ def _normalizer(points: list[Point]) -> tuple[float, float, float]:
 
 def homography(pairs: list[tuple[Point, Point]]) -> dict[str, Any]:
 	"""Least-squares homography from (pixel, playfield) pairs, solved on centred and scaled points."""
-	source, target = _normalizer([p for p, _ in pairs]), _normalizer([q for _, q in pairs])
+	source, target, h = _homography(tuple((px, py, qx, qy) for (px, py), (qx, qy) in pairs))
+	return {"source": source, "target": target, "h": list(h)}
+
+
+@functools.lru_cache(maxsize=8192)
+def _homography(pairs: tuple[tuple[float, float, float, float], ...]) -> tuple[tuple[float, float, float], tuple[float, float, float], list[float]]:
+	"""``homography``, kept for the same pairs: a record is often built from one register many times over."""
+	source, target = _normalizer([pair[:2] for pair in pairs]), _normalizer([pair[2:] for pair in pairs])
 	rows: Matrix = []
 	values: list[float] = []
-	for (px, py), (qx, qy) in pairs:
+	for px, py, qx, qy in pairs:
 		x, y = (px - source[0]) * source[2], (py - source[1]) * source[2]
 		u, v = (qx - target[0]) * target[2], (qy - target[1]) * target[2]
 		rows += [[x, y, 1.0, 0.0, 0.0, 0.0, -u * x, -u * y], [0.0, 0.0, 0.0, x, y, 1.0, -v * x, -v * y]]
 		values += [u, v]
-	normal = [[sum(row[i] * row[j] for row in rows) for j in range(8)] for i in range(8)]
-	return {"source": source, "target": target, "h": _solve(normal, [sum(row[i] * value for row, value in zip(rows, values)) for i in range(8)])}
+	columns = list(zip(*rows))
+	normal = [[0.0] * 8 for _ in range(8)]
+	for i in range(8):
+		for j in range(i, 8):
+			normal[i][j] = normal[j][i] = sum(map(mul, columns[i], columns[j]))
+	return source, target, _solve(normal, [sum(map(mul, column, values)) for column in columns])
 
 
 def project(transform: dict[str, Any], pixel: Point) -> Point:
@@ -101,6 +114,11 @@ def distance(p: Point, q: Point) -> float:
 
 
 def hull(points: list[Point]) -> list[Point]:
+	return list(_hull(tuple(points)))
+
+
+@functools.lru_cache(maxsize=8192)
+def _hull(points: tuple[Point, ...]) -> list[Point]:
 	ordered = sorted(set(points))
 
 	def chain(items: list[Point]) -> list[Point]:

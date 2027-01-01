@@ -423,7 +423,7 @@ class NoFearTests(unittest.TestCase):
 		]
 		for path in paths:
 			text = path.read_text(encoding="utf-8")
-			found = sorted(item for item in forbidden if re.search(rf"(?<![\w.-]){re.escape(item)}(?![\w-])", text))
+			found = sorted(item for item in forbidden if item in text and re.search(rf"(?<![\w.-]){re.escape(item)}(?![\w-])", text))
 			self.assertEqual([], found, path.name)
 
 	def test_the_curator_reproduces_every_artifact_and_the_knowledge_note(self) -> None:

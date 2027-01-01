@@ -374,7 +374,7 @@ class JackBotTests(unittest.TestCase):
 		found_any = {}
 		for path in paths:
 			text = path.read_text(encoding="utf-8")
-			found = sorted(item for item in forbidden if re.search(rf"(?<![\w.-]){re.escape(item)}(?![\w-])", text))
+			found = sorted(item for item in forbidden if item in text and re.search(rf"(?<![\w.-]){re.escape(item)}(?![\w-])", text))
 			if found:
 				found_any[path.name] = found
 			self.assertNotIn("NBA Fastbreak", text, path.name)

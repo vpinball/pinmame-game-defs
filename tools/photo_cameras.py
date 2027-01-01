@@ -46,6 +46,8 @@ from __future__ import annotations
 
 import math
 import re
+import struct
+from operator import mul
 from typing import Any, Callable
 
 from playfield_register import hull, inside
@@ -81,7 +83,7 @@ def least_squares(residuals: Any, start: Vector, steps: Vector) -> Vector:
 	"""Levenberg-Marquardt with a numeric Jacobian; ``steps`` are the difference steps and set each value's scale."""
 	values = list(start)
 	current = residuals(values)
-	cost = sum(r * r for r in current)
+	cost = sum(map(mul, current, current))
 	damping = 1e-3
 	for _ in range(200):
 		columns = []
@@ -90,15 +92,18 @@ def least_squares(residuals: Any, start: Vector, steps: Vector) -> Vector:
 			ahead[i] += step
 			behind[i] -= step
 			columns.append([(a - b) / 2 for a, b in zip(residuals(ahead), residuals(behind))])
-		normal = [[sum(a * b for a, b in zip(p, q)) for q in columns] for p in columns]
-		gradient = [sum(a * r for a, r in zip(column, current)) for column in columns]
+		normal = [[0.0] * len(columns) for _ in columns]
+		for i, p in enumerate(columns):
+			for j in range(i, len(columns)):
+				normal[i][j] = normal[j][i] = sum(map(mul, p, columns[j]))
+		gradient = [sum(map(mul, column, current)) for column in columns]
 		gain = 0.0
 		while damping < 1e12:
 			damped = [[value * (1 + damping) if i == j else value for j, value in enumerate(row)] for i, row in enumerate(normal)]
 			change = _linear(damped, [-g for g in gradient])
 			trial = [value + delta * step for value, delta, step in zip(values, change, steps)]
 			seen = residuals(trial)
-			total = sum(r * r for r in seen)
+			total = sum(map(mul, seen, seen))
 			if total < cost:
 				gain = cost - total
 				values, current, cost, damping = trial, seen, total, damping / 5
@@ -110,25 +115,85 @@ def least_squares(residuals: Any, start: Vector, steps: Vector) -> Vector:
 
 
 def _rotate(vector: Vector, point: Vector) -> Vector:
+	return _rotations(vector, [point])[0]
+
+
+def _turn(vector: Vector) -> tuple[float, ...] | None:
+	"""The axis of a rotation with the cosine and the sine of its angle; None where nothing turns."""
 	angle = math.sqrt(sum(v * v for v in vector))
 	if angle < 1e-12:
-		return list(point)
+		return None
 	x, y, z = (v / angle for v in vector)
-	c, s = math.cos(angle), math.sin(angle)
-	dot = (x * point[0] + y * point[1] + z * point[2]) * (1 - c)
-	return [
-		point[0] * c + (y * point[2] - z * point[1]) * s + x * dot,
-		point[1] * c + (z * point[0] - x * point[2]) * s + y * dot,
-		point[2] * c + (x * point[1] - y * point[0]) * s + z * dot,
-	]
+	return x, y, z, math.cos(angle), math.sin(angle)
+
+
+def _rotations(vector: Vector, points: list[Vector]) -> list[Vector]:
+	turn = _turn(vector)
+	if turn is None:
+		return [list(point) for point in points]
+	x, y, z, c, s = turn
+	rest, found = 1 - c, []
+	for a, b, d in points:
+		dot = (x * a + y * b + z * d) * rest
+		found.append([a * c + (y * d - z * b) * s + x * dot, b * c + (z * a - x * d) * s + y * dot, d * c + (x * b - y * a) * s + z * dot])
+	return found
 
 
 def image_of(camera: Vector, size: tuple[float, float], point: Vector) -> tuple[float, float]:
 	"""The pixel of a point given in table units, with z counted downwards so that heights are negative."""
-	x, y, z = (a + 1000 * b for a, b in zip(_rotate(camera[2:5], point), camera[5:8]))
-	u, v = x / z, y / z
-	scale = (1 + camera[1] * (u * u + v * v)) * camera[0] * 1000
-	return u * scale + size[0] / 2, v * scale + size[1] / 2
+	return viewer(camera, size)(point)
+
+
+def viewer(camera: Vector, size: tuple[float, float]) -> Callable[[Vector], tuple[float, float]]:
+	"""``image_of`` for many points seen by one camera."""
+	focal, distortion = camera[:2]
+	right, down, away = (1000 * b for b in camera[5:8])
+	width, height = size[0] / 2, size[1] / 2
+	turn = _turn(camera[2:5])
+	if turn is None:
+		p = q = r = s = 0.0
+		c = 1.0
+	else:
+		p, q, r, c, s = turn
+	rest = 1 - c
+
+	def see(point: Vector) -> tuple[float, float]:
+		x, y, z = point
+		if turn is not None:
+			dot = (p * x + q * y + r * z) * rest
+			x, y, z = x * c + (q * z - r * y) * s + p * dot, y * c + (r * x - p * z) * s + q * dot, z * c + (p * y - q * x) * s + r * dot
+		z += away
+		u, v = (x + right) / z, (y + down) / z
+		scale = (1 + distortion * (u * u + v * v)) * focal * 1000
+		return u * scale + width, v * scale + height
+	return see
+
+
+def misses_of(size: tuple[float, float], controls: list[tuple[tuple[float, float], Vector]]) -> Callable[[Vector], Vector]:
+	"""The function that gives, for a camera, the distances across and down from every control's pixel to its image.
+
+	A fit tries many cameras that differ in their lens or their place alone, so the points are kept as the last directions turned them.
+	"""
+	pixels, points = [pixel for pixel, _ in controls], [point for _, point in controls]
+	width, height = size[0] / 2, size[1] / 2
+	turned: dict[bytes, list[Vector]] = {}
+
+	def misses(camera: Vector) -> Vector:
+		focal, distortion = camera[:2]
+		right, down, away = (1000 * b for b in camera[5:8])
+		key = struct.pack("3d", *camera[2:5])
+		if key not in turned:
+			if len(turned) > 8:
+				turned.clear()
+			turned[key] = _rotations(camera[2:5], points)
+		result = []
+		for (x, y, z), pixel in zip(turned[key], pixels):
+			z += away
+			u, v = (x + right) / z, (y + down) / z
+			scale = (1 + distortion * (u * u + v * v)) * focal * 1000
+			result += (u * scale + width - pixel[0], v * scale + height - pixel[1])
+		return result
+	return misses
 
 
 CAMERA_STEPS = [1e-4, 1e-4, 1e-5, 1e-5, 1e-5, 1e-4, 1e-4, 1e-4]
@@ -136,15 +201,8 @@ CAMERA_STEPS = [1e-4, 1e-4, 1e-5, 1e-5, 1e-5, 1e-4, 1e-4, 1e-4]
 
 def solve_camera(start: Vector, size: tuple[float, float], controls: list[tuple[tuple[float, float], Vector]], focal: float | None = None) -> Vector:
 	"""Fit a camera; with a ``focal`` length, in lengths of the picture's long side, only its place and direction."""
-	lens = [] if focal is None else [focal * max(size) / 1000, 0.0]
-
-	def residuals(free: Vector) -> Vector:
-		result = []
-		for pixel, point in controls:
-			seen = image_of(lens + free, size, point)
-			result += [seen[0] - pixel[0], seen[1] - pixel[1]]
-		return result
-	return lens + least_squares(residuals, start[len(lens):], CAMERA_STEPS[len(lens):])
+	lens, misses = [] if focal is None else [focal * max(size) / 1000, 0.0], misses_of(size, controls)
+	return lens + least_squares(lambda free: misses(lens + free), start[len(lens):], CAMERA_STEPS[len(lens):])
 
 
 def best_ordinary_lens(solve: Callable[..., Any], focal_of: Callable[[Any], float], cost: Callable[[Any], float], near: float) -> Any:
@@ -183,10 +241,7 @@ def best_ordinary_lens(solve: Callable[..., Any], focal_of: Callable[[Any], floa
 
 def refuse_contradicted_focal(start: Vector, size: tuple[float, float], controls: list[tuple[tuple[float, float], Vector]], focal: float) -> None:
 	"""Refuse a given focal length that the photograph's own controls contradict."""
-	unit = max(size) / 1000
-
-	def residuals(camera: Vector) -> Vector:
-		return [seen - read for pixel, point in controls for seen, read in zip(image_of(camera, size, point), pixel)]
+	unit, residuals = max(size) / 1000, misses_of(size, controls)
 
 	def solve(length: float | None, near: Vector | None = None) -> Vector:
 		near = near or solve_camera(start, size, controls, focal)
@@ -204,11 +259,13 @@ def refuse_contradicted_focal(start: Vector, size: tuple[float, float], controls
 
 def locate(views: list[tuple[Vector, tuple[float, float], tuple[float, float]]], bounds: tuple[float, float]) -> tuple[Vector, float]:
 	"""The (x, y, height) seen at the views' pixels and the largest distance in pixels from a read to its image."""
+	seers = [(viewer(camera, size), *pixel) for camera, size, pixel in views]
+
 	def residuals(point: Vector) -> Vector:
 		result = []
-		for camera, size, pixel in views:
-			seen = image_of(camera, size, point)
-			result += [seen[0] - pixel[0], seen[1] - pixel[1]]
+		for see, across, down in seers:
+			u, v = see(point)
+			result += (u - across, v - down)
 		return result
 	found = []
 	for x in (0.25, 0.75):
@@ -227,8 +284,10 @@ def locate(views: list[tuple[Vector, tuple[float, float], tuple[float, float]]],
 
 def locate_level(camera: Vector, size: tuple[float, float], pixel: tuple[float, float], height: float, bounds: tuple[float, float]) -> Vector:
 	"""The (x, y, height) that one photograph sees at a pixel, given the height."""
+	see = viewer(camera, size)
+
 	def residuals(point: Vector) -> Vector:
-		seen = image_of(camera, size, [*point, -height])
+		seen = see([*point, -height])
 		return [seen[0] - pixel[0], seen[1] - pixel[1]]
 	point = least_squares(residuals, [bounds[0] / 2, bounds[1] / 2], [1.0, 1.0])
 	if math.hypot(*residuals(point)) > 0.5:

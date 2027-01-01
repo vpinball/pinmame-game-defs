@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import math
 import re
 from collections import Counter
@@ -998,7 +999,10 @@ def _validate_curator_placeholder_digests(repository_root: Path, errors: list[st
 			continue
 		for path in sorted(root.glob("**/*.json")):
 			relative_path = path.relative_to(repository_root).as_posix()
-			for location in find_zero_digest(load_json(path)):
+			text = path.read_text(encoding="utf-8")
+			value = json.loads(text)
+			# The walk names the place; text without the digest, plain or with escaped digits, has none.
+			for location in find_zero_digest(value) if ZERO_SHA256 in text or "\\u0030" in text else ():
 				errors.append(f"{relative_path} {location}: contains an all-zero SHA-256 placeholder")
 
 	knowledge_root = repository_root / "knowledge"

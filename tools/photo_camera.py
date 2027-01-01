@@ -10,7 +10,9 @@ Lengths are in the board's own unit.
 """
 from __future__ import annotations
 
+import functools
 from math import cos, hypot, sin, sqrt
+from operator import mul
 from typing import NamedTuple, Sequence
 
 from photo_fit import _solve, fit
@@ -28,7 +30,7 @@ class Camera(NamedTuple):
 
 
 def _dot(a: Sequence[float], b: Sequence[float]) -> float:
-	return sum(p * q for p, q in zip(a, b))
+	return sum(map(mul, a, b))
 
 
 def _cross(a: Sequence[float], b: Sequence[float]) -> Vector:
@@ -51,6 +53,12 @@ def _turn(angles: Sequence[float], rows: Sequence[Vector]) -> tuple[Vector, ...]
 
 def camera(pairs: Sequence[tuple[Sequence[float], Sequence[float]]], size: tuple[int, int]) -> Camera:
 	"""Fit a camera to pairs of a pixel and the flat board point that it shows."""
+	return _camera(tuple((tuple(pixel), tuple(point)) for pixel, point in pairs), tuple(size))._replace(size=size)
+
+
+@functools.lru_cache(maxsize=1024)
+def _camera(pairs: tuple[tuple[tuple[float, ...], tuple[float, ...]], ...], size: tuple[int, int]) -> Camera:
+	"""``camera``, kept for the same pairs: a record measures every part against the same few photographs."""
 	if len(pairs) < MIN_CONTROLS:
 		raise ValueError(f"a camera needs at least {MIN_CONTROLS} controls")
 	pixels = [(p[0] - size[0] / 2, p[1] - size[1] / 2) for p, _ in pairs]
@@ -87,7 +95,10 @@ def camera(pairs: Sequence[tuple[Sequence[float], Sequence[float]]], size: tuple
 			for index in range(7):
 				step = [1e-6 if index == i else 0.0 for i in range(7)]
 				columns.append([(b - a) / 1e-6 for a, b in zip(now, errors(*moved(step)))])
-			normal = [[_dot(a, b) for b in columns] for a in columns]
+			normal = [[0.0] * 7 for _ in range(7)]
+			for i in range(7):
+				for j in range(i, 7):
+					normal[i][j] = normal[j][i] = _dot(columns[i], columns[j])
 			for index in range(7):
 				normal[index][index] *= 1 + damping
 			trial = moved(_solve(normal, [-_dot(column, now) for column in columns]))

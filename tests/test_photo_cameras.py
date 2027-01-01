@@ -292,6 +292,77 @@ class StabilityTests(unittest.TestCase):
 			with self.assertRaisesRegex(ValueError, "^a: the controls contradict the given focal length"):
 				measured(seed, objects)
 
+	def test_every_change_of_a_photograph_is_fitted_again(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})
+		photo = seed["photos"]["a"]
+		solve, fits = photo_cameras.least_squares, []
+
+		def counted(*given: object) -> list[float]:
+			fits.append(1)
+			return solve(*given)
+
+		def tried(photo: dict, objects: dict, lens_range: str = "change", bounds: tuple[float, float] = SHAPE) -> tuple[list[list[float]], int]:
+			del fits[:]
+			return photo_camera_stability.lenses(photo, {}, bounds, objects, lens_range), len(fits)
+		with mock.patch.object(photo_cameras, "least_squares", counted):
+			first, times = tried(photo, objects)
+			self.assertGreater(times, 0)
+			self.assertEqual((first, 0), tried(copy.deepcopy(photo), dict(objects)))
+			# What a caller does with the cameras stays with the caller.
+			kept = copy.deepcopy(first)
+			first[0][0] = 99.0
+			first.pop()
+			self.assertEqual((kept, 0), tried(photo, objects))
+			name = next(iter(objects))
+			read, place, start = photo["reads"][name], objects[name], photo["start"]
+			changes = {
+				"a read": ({**photo, "reads": {**photo["reads"], name: [read[0] + 0.5, read[1]]}}, objects),
+				"a control's place": (photo, {**objects, name: (place[0] + 1e-4, place[1])}),
+				"a focal length": ({**photo, "focal": FOCAL}, objects),
+				"the range": (photo, objects, "controls"),
+				"the bounds": (photo, objects, "change", (SHAPE[0] + 1, SHAPE[1])),
+			}
+			for label, change in changes.items():
+				with self.subTest(label):
+					found, times = tried(*change)
+					self.assertGreater(times, 0)
+					self.assertNotEqual(kept, found)
+			self.assertGreater(tried({**photo, "start": [start[0] * 1.001, *start[1:]]}, objects)[1], 0)
+			with mock.patch.object(photo_camera_stability, "FOCAL_CHANGE", 0.1):
+				found, times = tried(photo, objects)
+			self.assertGreater(times, 0)
+			self.assertNotEqual(kept, found)
+		# A replaced solver is asked, whatever is remembered.
+		with mock.patch.object(photo_cameras, "least_squares", side_effect=ValueError("asked")), self.assertRaisesRegex(ValueError, "asked"):
+			photo_camera_stability.lenses(photo, {}, SHAPE, objects)
+
+	def test_points_left_out_are_never_the_farthest(self) -> None:
+		"""Mixtures of moves, as ``reach`` has them, and points on a line, on a circle and in one place."""
+		moves = [(0.01 * math.cos(3 * i), 0.01 * math.sin(5 * i)) for i in range(8)]
+		mixtures = [(0.4 + sum(move[0] for i, move in enumerate(moves) if taken >> i & 1), 0.6 + sum(move[1] for i, move in enumerate(moves) if taken >> i & 1)) for taken in range(256)]
+		circle = [(0.5 + 0.1 * math.cos(i / 20), 0.5 + 0.1 * math.sin(i / 20)) for i in range(126)]
+		line = [(0.001 * i, 0.002 * i) for i in range(100)]
+		for points in (mixtures, circle, circle + mixtures, line, [(0.5, 0.5)] * 100, mixtures[:10]):
+			outer = photo_camera_stability._outer(points)
+			for u, v in photo_camera_stability.FINE_DIRECTIONS:
+				farthest = max(a * u + b * v for a, b in points)
+				self.assertEqual(farthest, max(a * u + b * v for a, b in outer))
+				self.assertEqual(farthest, photo_camera_stability._farthest(tuple(zip(*outer)), u, v))
+		self.assertLess(len(photo_camera_stability._outer(mixtures)), 64)
+		self.assertEqual(circle, photo_camera_stability._outer(circle))
+
+	def test_misses_are_the_distances_from_the_images(self) -> None:
+		"""The turned points are kept only for the directions they were turned to."""
+		pairs = [((100.0 * i, 50.0 * i), [x * SHAPE[0], y * SHAPE[1], -3.0 * i]) for i, (x, y) in enumerate(FLAT)]
+		misses = photo_cameras.misses_of(SIZE, pairs)
+		lenses = ((2.25, 0.0), (2.5, 0.03))
+		turns = [[0.01 * i, 0.02, -0.01 * i] for i in range(12)] + [[0.0, 0.0, 0.0]]
+		for turn in turns + turns[:3]:
+			for lens in lenses:
+				camera = [*lens, *turn, -0.5, -0.7, 2.6]
+				expected = [seen - read for pixel, point in pairs for seen, read in zip(photo_cameras.image_of(camera, SIZE, point), pixel)]
+				self.assertEqual(expected, misses(camera))
+
 	def test_a_fit_that_has_not_converged_is_refused(self) -> None:
 		seed, objects = self.seed({"post": {"reads": self.on("ab", "post")}})
 		full = photo_cameras.least_squares

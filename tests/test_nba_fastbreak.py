@@ -405,7 +405,7 @@ class NbaFastbreakTests(unittest.TestCase):
 		]
 		for path in paths:
 			text = path.read_text(encoding="utf-8")
-			found = sorted(item for item in forbidden if re.search(rf"(?<![\w.-]){re.escape(item)}(?![\w-])", text))
+			found = sorted(item for item in forbidden if item in text and re.search(rf"(?<![\w.-]){re.escape(item)}(?![\w-])", text))
 			self.assertEqual([], found, path.name)
 			self.assertNotIn("Doctor Who", text, path.name)
 

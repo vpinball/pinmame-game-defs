@@ -35,6 +35,7 @@ import hashlib
 import json
 import math
 import re
+from operator import mul
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -57,21 +58,28 @@ def labels(printed: str) -> list[str]:
 	return result
 
 
-def _solve(rows: list[tuple[float, float, float]], values: list[float]) -> list[float]:
-	m = [[sum(r[i] * r[j] for r in rows) for j in range(3)] for i in range(3)]
-	t = [sum(r[i] * value for r, value in zip(rows, values)) for i in range(3)]
+def _solve(rows: list[tuple[float, float, float]], sides: list[list[float]]) -> list[list[float]]:
+	"""The least-squares solution for each list of values in ``sides``."""
+	columns = list(zip(*rows))
+	m = [[0.0] * 3 for _ in range(3)]
+	for i in range(3):
+		for j in range(i, 3):
+			m[i][j] = m[j][i] = sum(map(mul, columns[i], columns[j]))
+	sums = [[sum(map(mul, column, values)) for column in columns] for values in sides]
 	for col in range(3):
 		pivot = max(range(col, 3), key=lambda row: abs(m[row][col]))
 		m[col], m[pivot] = m[pivot], m[col]
-		t[col], t[pivot] = t[pivot], t[col]
+		for t in sums:
+			t[col], t[pivot] = t[pivot], t[col]
 		if abs(m[col][col]) < 1e-12:
 			raise ValueError("degenerate drawing fit: controls are collinear")
 		for row in range(3):
 			if row != col:
 				factor = m[row][col] / m[col][col]
 				m[row] = [a - factor * b for a, b in zip(m[row], m[col])]
-				t[row] -= factor * t[col]
-	return [t[i] / m[i][i] for i in range(3)]
+				for t in sums:
+					t[row] -= factor * t[col]
+	return [[t[i] / m[i][i] for i in range(3)] for t in sums]
 
 
 def fit(pairs: Iterable[tuple[tuple[float, float], tuple[float, float]]]) -> tuple[list[float], list[float]]:
@@ -80,7 +88,8 @@ def fit(pairs: Iterable[tuple[tuple[float, float], tuple[float, float]]]) -> tup
 	if len(pairs) < 3:
 		raise ValueError("a drawing fit needs at least three pairs")
 	rows = [(float(u), float(v), 1.0) for (u, v), _ in pairs]
-	return _solve(rows, [xy[0] for _, xy in pairs]), _solve(rows, [xy[1] for _, xy in pairs])
+	across, down = _solve(rows, [[xy[0] for _, xy in pairs], [xy[1] for _, xy in pairs]])
+	return across, down
 
 
 def apply(transform: tuple[list[float], list[float]], pixel: Iterable[float]) -> tuple[float, float]:

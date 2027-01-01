@@ -48,7 +48,9 @@ import functools
 import itertools
 import json
 import math
-from typing import Any, Callable, Iterable
+import sys
+from operator import add, mul
+from typing import Any, Callable, Iterable, NamedTuple
 
 import photo_cameras
 
@@ -72,6 +74,28 @@ Controls = list[tuple[tuple[float, float], Vector]]
 Objects = dict[str, tuple[float, float]]
 
 
+# What was measured in this process, by everything it depends on.
+_KNOWN: dict[tuple[Any, ...], Any] = {}
+KNOWN_RESULTS = 256
+
+
+def _rules() -> tuple[Any, ...]:
+	"""Every function and value of the two camera modules, so that a replaced one is used."""
+	named = [item for module in (photo_cameras, sys.modules[__name__]) for item in vars(module).items()]
+	return tuple((name, value if callable(value) else repr(value)) for name, value in named if not name.startswith("__") and value is not _KNOWN)
+
+
+def _remembered(solve: Callable[..., Any], *given: Any) -> Any:
+	"""``solve(*given)``, worked out once for the same content of ``given`` and the same rules, however often a record is built; a copy, so that a caller may change it."""
+	key = (solve, repr(given), _rules())
+	if key not in _KNOWN:
+		found = solve(*given)
+		if len(_KNOWN) >= KNOWN_RESULTS:
+			_KNOWN.clear()
+		_KNOWN[key] = found
+	return copy.deepcopy(_KNOWN[key])
+
+
 def _size(photo: dict[str, Any]) -> tuple[float, float]:
 	return photo["image"]["width"], photo["image"]["height"]
 
@@ -85,12 +109,35 @@ def _controls(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[flo
 
 
 def _misses(camera: Vector, size: tuple[float, float], controls: Controls) -> Vector:
-	seen = [(photo_cameras.image_of(camera, size, point), pixel) for pixel, point in controls]
-	return [a[axis] - b[axis] for a, b in seen for axis in (0, 1)]
+	return photo_cameras.misses_of(size, controls)(camera)
 
 
 def _squares(values: Iterable[float]) -> float:
-	return sum(value * value for value in values)
+	values = list(values)
+	return sum(map(mul, values, values))
+
+
+def _farthest(places: tuple[tuple[float, ...], ...], u: float, v: float) -> float:
+	"""The largest ``a * u + b * v`` of the places (a, b), which are given as all a and all b."""
+	return max(map(add, map(mul, places[0], itertools.repeat(u)), map(mul, places[1], itertools.repeat(v))))
+
+
+def _outer(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+	"""The points that can be the farthest one in some direction.
+
+	A point that lies inside a polygon of others is never the farthest. It must lie 1e-9 inside, far more than the rounding of ``_farthest``, so
+	leaving it out changes no digit of a result.
+	"""
+	if len(points) < 64:
+		return points
+	corners = list(dict.fromkeys(max(points, key=lambda point: point[0] * u + point[1] * v) for u, v in DIRECTIONS[::2]))
+	inner = points
+	for (ax, ay), (bx, by) in zip(corners, corners[1:] + corners[:1]):
+		dx, dy = bx - ax, by - ay
+		margin = 1e-9 * math.hypot(dx, dy)
+		inner = [(x, y) for x, y in inner if dx * (y - ay) - dy * (x - ax) > margin]
+	left_out = set(inner)
+	return [point for point in points if point not in left_out]
 
 
 def _converged(fit: Callable[[Vector], Vector], cost: Callable[[Vector], float], start: Vector, nudges: Vector) -> Vector:
@@ -109,9 +156,9 @@ def _converged(fit: Callable[[Vector], Vector], cost: Callable[[Vector], float],
 	raise ValueError("a camera's fit does not converge")
 
 
-def _fit(photo: dict[str, Any], controls: Controls, start: Vector, fixed: dict[int, float]) -> Vector:
+def _fit(size: tuple[float, float], controls: Controls, start: Vector, fixed: dict[int, float]) -> Vector:
 	"""The camera with the ``fixed`` ones of its eight values, and the others fitted to the controls."""
-	size = _size(photo)
+	misses = photo_cameras.misses_of(size, controls)
 	free = [i for i in range(8) if i not in fixed]
 
 	def camera(values: Vector) -> Vector:
@@ -119,11 +166,18 @@ def _fit(photo: dict[str, Any], controls: Controls, start: Vector, fixed: dict[i
 		return [given[i] for i in range(8)]
 
 	def residuals(values: Vector) -> Vector:
-		return _misses(camera(values), size, controls)
+		return misses(camera(values))
 	return camera(_converged(
 		lambda values: photo_cameras.least_squares(residuals, values, [photo_cameras.CAMERA_STEPS[i] for i in free]),
 		lambda values: _squares(residuals(values)), [start[i] for i in free], [{0: 0.02 * start[0], 1: 0.02}.get(i, 0.0) for i in free],
 	))
+
+
+class _Found(NamedTuple):
+	"""The cameras with every lens to be tried for one photograph, and the focal lengths they span."""
+
+	states: list[Vector]
+	range: dict[str, Any]
 
 
 class _Lenses:
@@ -194,19 +248,26 @@ class _Lenses:
 		return {"shortest": round(shortest, 3), "longest": round(longest, 3), "ended_by": [first, last]}
 
 
-def _lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str) -> _Lenses:
-	size, controls = _size(photo), _controls(photo, levels, bounds, objects)
-	if "focal" in photo:
-		photo_cameras.refuse_contradicted_focal(photo["start"], size, controls, photo["focal"])
+def _lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str) -> _Found:
+	"""What ``_solved_lenses`` finds, solved once for the same controls, start, range and rules, however often a record is built."""
+	given = (_size(photo), _controls(photo, levels, bounds, objects), photo["start"], [photo["focal"]] if "focal" in photo else [], lens_range)
+	return _remembered(_solved_lenses, *given)
+
+
+def _solved_lenses(size: tuple[float, float], controls: Controls, first: Vector, lengths: list[float], lens_range: str) -> _Found:
+	for length in lengths:
+		photo_cameras.refuse_contradicted_focal(first, size, controls, length)
 
 	def solve(focal: float | None, distortion: float | None, start: Vector | None = None) -> Vector:
-		start = list(start or photo["start"])
+		start = list(start or first)
 		if focal is not None:
 			# A longer lens sees the same from farther away.
 			start[7] *= focal / start[0]
-		return _fit(photo, controls, start, {**({} if focal is None else {0: focal}), **({} if distortion is None else {1: distortion})})
+		return _fit(size, controls, start, {**({} if focal is None else {0: focal}), **({} if distortion is None else {1: distortion})})
 	unit = max(size) / 1000
-	return _Lenses(solve, lambda camera: camera[0], lambda camera: _squares(_misses(camera, size, controls)), unit, photo["start"][0] / unit, photo["focal"] * unit if "focal" in photo else None, lens_range)
+	misses = photo_cameras.misses_of(size, controls)
+	found = _Lenses(solve, lambda camera: camera[0], lambda camera: _squares(misses(camera)), unit, first[0] / unit, lengths[0] * unit if lengths else None, lens_range)
+	return _Found(found.states, found.range())
 
 
 def lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str = "change") -> list[Vector]:
@@ -217,7 +278,7 @@ def lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float,
 def _shared(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str) -> _Lenses:
 	if any("focal" in photo for photo in photos.values()):
 		raise ValueError("photographs of one camera have their focal length fitted, not given")
-	controls = {key: _controls(photo, levels, bounds, objects) for key, photo in photos.items()}
+	misses = {key: photo_cameras.misses_of(_size(photo), _controls(photo, levels, bounds, objects)) for key, photo in photos.items()}
 	long_side = {key: max(_size(photo)) / 1000 for key, photo in photos.items()}
 
 	def solve(focal: float | None, distortion: float | None, start: dict[str, Vector] | None = None) -> dict[str, Vector]:
@@ -235,12 +296,12 @@ def _shared(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds:
 			result = {}
 			for key, photo in photos.items():
 				lens = [given[0] * long_side[key], given[1]]
-				pose = photo_cameras.least_squares(lambda pose: _misses(lens + pose, _size(photo), controls[key]), poses[key], photo_cameras.CAMERA_STEPS[2:])
+				pose = photo_cameras.least_squares(lambda pose: misses[key](lens + pose), poses[key], photo_cameras.CAMERA_STEPS[2:])
 				result[key] = lens + pose
 			return result
 
 		def residuals(values: Vector) -> Vector:
-			return [miss for key, camera in cameras(values).items() for miss in _misses(camera, _size(photos[key]), controls[key])]
+			return [miss for key, camera in cameras(values).items() for miss in misses[key](camera)]
 		first = [sum(camera[0] / long_side[key] for key, camera in known.items()) / len(known), sum(camera[1] for camera in known.values()) / len(known)]
 		values = _converged(
 			lambda values: photo_cameras.least_squares(residuals, values, [1e-3] * len(free)),
@@ -249,7 +310,7 @@ def _shared(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds:
 		return cameras(values)
 	return _Lenses(
 		solve, lambda state: next(camera[0] / long_side[key] for key, camera in state.items()),
-		lambda state: sum(_squares(_misses(camera, _size(photos[key]), controls[key])) for key, camera in state.items()), 1.0,
+		lambda state: sum(_squares(misses[key](camera)) for key, camera in state.items()), 1.0,
 		sum(photo["start"][0] / long_side[key] for key, photo in photos.items()) / len(photos), None, lens_range,
 	)
 
@@ -276,12 +337,12 @@ def _meet(views: list[tuple[Vector, tuple[float, float], Vector]]) -> Vector:
 
 def _solve(views: list[tuple[Vector, tuple[float, float], Vector]], start: Vector) -> tuple[Vector, list[Vector]]:
 	"""The point seen by the views, found from ``start``, and what each pixel of a read moves it by."""
-	point = list(start)
+	point, seers = list(start), [(photo_cameras.viewer(camera, size), pixel) for camera, size, pixel in views]
 	for _ in range(6):
 		rows, offsets = [], []
-		for camera, size, pixel in views:
-			seen = photo_cameras.image_of(camera, size, point)
-			sides = _sides(camera, size, point)
+		for see, pixel in seers:
+			seen = see(point)
+			sides = _sides(see, point)
 			rows += [[side[k] for side in sides] for k in (0, 1)]
 			offsets += [seen[k] - pixel[k] for k in (0, 1)]
 		normal = [[sum(row[i] * row[j] for row in rows) for j in range(3)] for i in range(3)]
@@ -294,13 +355,13 @@ def _solve(views: list[tuple[Vector, tuple[float, float], Vector]], start: Vecto
 	return point, moves
 
 
-def _sides(camera: Vector, size: tuple[float, float], point: Vector) -> list[Vector]:
-	"""How the image of a point moves when the point moves by one unit along each axis."""
+def _sides(see: Callable[[Vector], tuple[float, float]], point: Vector) -> list[Vector]:
+	"""How the image of a point moves when the point moves by one unit along each axis; ``see`` is the camera's ``viewer``."""
 	sides = []
 	for axis in range(3):
 		ahead = [value + (i == axis) for i, value in enumerate(point)]
 		behind = [value - (i == axis) for i, value in enumerate(point)]
-		a, b = photo_cameras.image_of(camera, size, ahead), photo_cameras.image_of(camera, size, behind)
+		a, b = see(ahead), see(behind)
 		sides.append([(a[0] - b[0]) / 2, (a[1] - b[1]) / 2])
 	return sides
 
@@ -308,9 +369,10 @@ def _sides(camera: Vector, size: tuple[float, float], point: Vector) -> list[Vec
 def _solve_level(view: tuple[Vector, tuple[float, float], Vector], start: Vector, depth: float) -> tuple[Vector, list[Vector], Vector]:
 	"""The point one view sees at a given depth, what each pixel of the read moves it by, and what one unit of depth does."""
 	camera, size, pixel = view
+	see = photo_cameras.viewer(camera, size)
 	point = [start[0], start[1], depth]
 	for _ in range(20):
-		seen, (across, along, down) = photo_cameras.image_of(camera, size, point), _sides(camera, size, point)
+		seen, (across, along, down) = see(point), _sides(see, point)
 		determinant = across[0] * along[1] - along[0] * across[1]
 		inverse = [[along[1] / determinant, -along[0] / determinant], [-across[1] / determinant, across[0] / determinant]]
 		change = [-sum(inverse[i][k] * (seen[k] - pixel[k]) for k in (0, 1)) for i in (0, 1)]
@@ -382,10 +444,11 @@ class _Seed:
 				except ValueError as error:
 					raise ValueError(f"{key}: {error}") from None
 				self.units[unit] = [{key: camera} for camera in found.states]
+				self.ranges[key] = found.range
 			else:
-				found = _shared(members, levels, self.bounds, self.objects, self.lens_range)
-				self.units[unit] = found.states
-			self.ranges.update({key: found.range() for key in members})
+				shared = _shared(members, levels, self.bounds, self.objects, self.lens_range)
+				self.units[unit] = shared.states
+				self.ranges.update({key: shared.range() for key in members})
 		return self.units[unit]
 
 	def views(self, reads: dict[str, str], cameras: dict[str, Vector]) -> list[tuple[Vector, tuple[float, float], Vector]]:
@@ -466,10 +529,10 @@ class _Seed:
 			photo = self.seed["photos"][key]
 			change = [b - a for a, b in zip(photo["reads"][read], photo["second_reads"][read])]
 			steps.append([sum(pair[k][axis] * change[k] for k in (0, 1)) for axis in range(3)])
-		added = [[flat(move) for move in unit] for unit in lens_moves]
+		added = [tuple(zip(*map(flat, unit))) for unit in lens_moves]
 		for (u, v), value in reach.worst.items():
 			total = x * u + y * v + sum(error * math.hypot(a[0] * u + a[1] * v, b[0] * u + b[1] * v) for error, a, b in pulls)
-			reach.worst[u, v] = max(value, total + sum(max(a * u + b * v for a, b in unit) for unit in added))
+			reach.worst[u, v] = max(value, total + sum(_farthest(unit, u, v) for unit in added))
 		mixtures = [
 			[value + sum(step[axis] for step, use in zip(steps, taken) if use) for axis, value in enumerate(point)]
 			for taken in itertools.product((0, 1), repeat=len(steps))
@@ -482,8 +545,10 @@ class _Seed:
 			reach.points = None
 		elif reach.points is not None:
 			reach.points += flats
+		# A part that was read once stays where it is in half of the mixtures.
+		mixed = tuple(zip(*_outer(list(dict.fromkeys(flats)))))
 		for (u, v), value in reach.mixed.items():
-			reach.mixed[u, v] = max(value, max(a * u + b * v for a, b in flats) + sum(max(a * u + b * v for a, b in unit) for unit in added))
+			reach.mixed[u, v] = max(value, _farthest(mixed, u, v) + sum(_farthest(unit, u, v) for unit in added))
 
 
 def _up(value: float) -> float:
@@ -517,6 +582,10 @@ def _entry(work: _Seed, name: str, place: tuple[float, float] | None, starts: li
 
 def evaluate(seed: dict[str, Any], objects: Objects, *, together: bool = False, lens_range: str = "change") -> dict[str, dict[str, Any]]:
 	"""The read error, worst cases and range of heights of every part of a camera seed; ``objects`` as for ``photo_cameras``."""
+	return _remembered(_evaluate, seed, objects, together, lens_range)
+
+
+def _evaluate(seed: dict[str, Any], objects: Objects, together: bool, lens_range: str) -> dict[str, dict[str, Any]]:
 	located = photo_cameras.evaluate(seed, objects)["parts"]
 	work = _Seed(seed, objects, together, lens_range)
 	result = {}
@@ -530,6 +599,10 @@ def evaluate(seed: dict[str, Any], objects: Objects, *, together: bool = False, 
 
 def measure(seed: dict[str, Any], objects: Objects, names: Iterable[str], *, together: bool = False, lens_range: str = "change") -> dict[str, dict[str, Any]]:
 	"""As ``evaluate`` for the named parts, but with no check that a part lies where ``photo_cameras`` accepts one, and with its place."""
+	return _remembered(_measure, seed, objects, list(names), together, lens_range)
+
+
+def _measure(seed: dict[str, Any], objects: Objects, names: list[str], together: bool, lens_range: str) -> dict[str, dict[str, Any]]:
 	work = _Seed(seed, objects, together, lens_range)
 	result = {}
 	for name in names:

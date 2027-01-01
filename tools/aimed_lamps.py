@@ -166,7 +166,7 @@ def _refuse(seed: dict[str, Any], solved: dict[str, Any], name: str, found: dict
 				raise ValueError(f"{what}: its bulb stays within the limit, so it needs no mount")
 
 
-@functools.lru_cache(maxsize=16)
+@functools.lru_cache(maxsize=128)
 def _measured(text: str) -> str:
 	seed = json.loads(text)
 	solved, largest = _solved(seed)

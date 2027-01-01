@@ -65,6 +65,19 @@ class ExtrapolationTests(unittest.TestCase):
 			self.assertGreaterEqual(figures["hold_out_distance"], 0.1)
 			self.assertEqual(figures["worst_held_out_error"], 0.0)
 
+	def test_a_moved_control_gives_another_fit_and_outline(self):
+		pairs = [(tuple(camera(0.2)(point)), point) for point in GRID]
+		fit, corners = register.homography(pairs), register.hull(GRID)
+		kept = copy.deepcopy((fit, corners))
+		fit["h"][0] = 9.0
+		corners.pop()
+		self.assertEqual(kept, (register.homography(pairs), register.hull(GRID)))
+		pairs[7] = ((pairs[7][0][0] + 1, pairs[7][0][1]), pairs[7][1])
+		self.assertNotEqual(kept[0]["h"], register.homography(pairs)["h"])
+		pairs[7] = (pairs[7][0], (0.31, 0.5))
+		self.assertNotEqual(kept[0]["target"], register.homography(pairs)["target"])
+		self.assertNotEqual(kept[1], register.hull([(0.05, 0.05), *GRID[1:]]))
+
 	def test_a_position_without_the_claim_stays_unconfirmed(self):
 		del self.seed["positions"]["part"]["extrapolation"]
 		found = self.evaluate()

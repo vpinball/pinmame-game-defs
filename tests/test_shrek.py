@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import functools
 import hashlib
 import io
 import json
@@ -98,22 +99,31 @@ def other_machine_leaks(catalog: dict, blobs: list[tuple[str, str]]) -> tuple[li
 	foreign = {record["id"] for record in catalog["machines"] if record.get("id") and record["id"] != MACHINE_ID}
 	foreign |= {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") and driver["machine_id"] != MACHINE_ID}
 	# Length floor 5, because short driver ids are ordinary English.
-	needles = sorted({needle.casefold() for needle in foreign if len(needle) >= 5} | {token.casefold() for token in TEMPLATE_TOKENS})
+	needles = tuple(sorted({needle.casefold() for needle in foreign if len(needle) >= 5} | {token.casefold() for token in TEMPLATE_TOKENS}))
 	leaks, used = [], set()
 	for name, blob in blobs:
-		folded = blob.casefold()
-		for needle in needles:
-			if needle not in folded:
-				continue
-			stripped = folded
-			for context in ALLOWED_CONTEXTS.get(needle, ()):
-				if context in stripped:
-					used.add(context)
-					stripped = stripped.replace(context, "")
-			edge = "" if needle.endswith("_") else r"(?![a-z0-9_])"
-			if re.search(r"(?<![a-z0-9_])" + re.escape(needle) + edge, stripped):
-				leaks.append(f"{name} carries '{needle}' from another machine")
+		found, contexts = leaks_in(blob.casefold(), needles)
+		leaks += [f"{name} carries '{needle}' from another machine" for needle in found]
+		used |= contexts
 	return leaks, used
+
+
+@functools.lru_cache(maxsize=None)
+def leaks_in(folded: str, needles: tuple[str, ...]) -> tuple[tuple[str, ...], frozenset[str]]:
+	"""The needles that one text carries outside their contexts, and the contexts used; a text that stays the same is read once."""
+	found, used = [], set()
+	for needle in needles:
+		if needle not in folded:
+			continue
+		stripped = folded
+		for context in ALLOWED_CONTEXTS.get(needle, ()):
+			if context in stripped:
+				used.add(context)
+				stripped = stripped.replace(context, "")
+		edge = "" if needle.endswith("_") else r"(?![a-z0-9_])"
+		if re.search(r"(?<![a-z0-9_])" + re.escape(needle) + edge, stripped):
+			found.append(needle)
+	return tuple(found), frozenset(used)
 
 
 def load_json(path: Path) -> dict:

@@ -56,6 +56,19 @@ class PhotoCameraTests(unittest.TestCase):
 		_, gap = photo_camera.locate([(self.views[0], shown((9.7, 8.5, 4.0), *self.poses[0])), (self.views[1], shown((9.7, 8.5, 7.0), *self.poses[1]))])
 		self.assertGreater(gap, 0.25)
 
+	def test_a_moved_control_gives_another_camera(self) -> None:
+		pairs = [(list(shown((*point, 0.0), *self.poses[0])), list(point)) for point in FLAT]
+		first = photo_camera.camera(pairs, SIZE)
+		self.assertEqual(first, photo_camera.camera(pairs, SIZE))
+		self.assertEqual(SIZE, first.size)
+		pairs[3][0][0] += 2
+		moved = photo_camera.camera(pairs, SIZE)
+		self.assertGreater(moved.residual, first.residual + 0.1)
+		pairs[3][1][1] += 0.1
+		self.assertNotEqual(moved, photo_camera.camera(pairs, SIZE))
+		self.assertNotEqual(first.rows, photo_camera.camera([*pairs[:3], *pairs[4:]], SIZE).rows)
+		self.assertNotEqual(first.focal, photo_camera.camera([(shown((*point, 0.0), *self.poses[0]), point) for point in FLAT], (SIZE[0] + 40, SIZE[1])).focal)
+
 	def test_too_few_controls_and_unusable_views_are_refused(self) -> None:
 		with self.assertRaises(ValueError):
 			photo_camera.camera([(shown((*point, 0.0), *self.poses[0]), point) for point in FLAT[:5]], SIZE)

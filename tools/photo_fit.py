@@ -6,6 +6,7 @@ known. Leave-one-out errors show how well the remaining controls predict each on
 from __future__ import annotations
 
 from math import hypot
+from operator import mul
 from typing import Iterable, Sequence
 
 Point = Sequence[float]
@@ -43,8 +44,12 @@ def fit(pairs: Iterable[Pair]) -> tuple[float, ...]:
 			rows.append(([0.0, 0.0, 0.0, u, v, 1.0, -y * u, -y * v], y))
 	if len(rows) < 8:
 		raise ValueError("a homography needs at least four control points")
-	normal = [[sum(row[i] * row[j] for row, _ in rows) for j in range(8)] for i in range(8)]
-	return tuple(_solve(normal, [sum(row[i] * value for row, value in rows) for i in range(8)])) + (1.0,)
+	columns, values = list(zip(*(row for row, _ in rows))), [value for _, value in rows]
+	normal = [[0.0] * 8 for _ in range(8)]
+	for i in range(8):
+		for j in range(i, 8):
+			normal[i][j] = normal[j][i] = sum(map(mul, columns[i], columns[j]))
+	return tuple(_solve(normal, [sum(map(mul, column, values)) for column in columns])) + (1.0,)
 
 
 def apply(homography: Sequence[float], pixel: Point) -> tuple[float, float]:
