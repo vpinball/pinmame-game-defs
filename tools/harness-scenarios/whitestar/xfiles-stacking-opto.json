@@ -1,0 +1,57 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "xfiles",
+  "notes": "Boot xfiles with the recorded initial switches, built-in mechanisms off. Three balls on 12-14, 15 at 0. Raise public 15 in attract mode, lower it, and raise it again, recording every solenoid transition.",
+  "initial_switches": [
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 43,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls in the trough"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 10,
+      "label": "public 15 raised to 1 in attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 0,
+      "settle_s": 10,
+      "label": "public 15 lowered back to 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 15,
+      "state": 1,
+      "settle_s": 10,
+      "label": "public 15 raised to 1 a second time"
+    }
+  ]
+}

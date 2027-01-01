@@ -279,6 +279,11 @@ PAGE_SCALE_DRAWINGS = {
 	"excerpt.rollercoaster-tycoon.coil-flash-locations",
 	"excerpt.rollercoaster-tycoon.playfield-parts-below",
 	"excerpt.rollercoaster-tycoon.mechanism-assemblies",
+	"excerpt.the-x-files.switch-locations",
+	"excerpt.the-x-files.lamp-locations",
+	"excerpt.the-x-files.coil-locations",
+	"excerpt.the-x-files.flash-locations",
+	"excerpt.the-x-files.playfield-parts-below",
 }
 
 

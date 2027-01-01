@@ -1,0 +1,72 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "xfiles",
+  "notes": "Boot xfiles with the recorded initial switches, built-in mechanisms off. Power up with none of the cabinet's position switches closed, then offer the middle and the top.",
+  "initial_switches": [
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 1
+    },
+    {
+      "switch": 43,
+      "state": 0
+    },
+    {
+      "switch": 44,
+      "state": 0
+    },
+    {
+      "switch": 45,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "power-up with no cabinet position switch closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 5,
+      "label": "cabinet at the middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "cabinet leaves the middle"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 1,
+      "settle_s": 5,
+      "label": "cabinet at the top"
+    },
+    {
+      "type": "set_switch",
+      "switch": 43,
+      "state": 0,
+      "settle_s": 5,
+      "label": "cabinet leaves the top by hand"
+    }
+  ]
+}

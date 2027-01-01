@@ -91,9 +91,10 @@ CORPUS_REPOSITORIES = (
 # The Amazing Spider-Man's curation replaces its 62 imported candidate devices from two corpus scripts.
 # Super Mario Bros.' curation replaces its 113 imported candidate devices from one corpus script.
 # The Simpsons' (Data East 1990) curation replaces its 69 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 201
-EXPECTED_ATTACHED_DEVICES = 8611
-EXPECTED_ATTACHED_SCRIPTS = 233
+# The X Files' curation replaces its 50 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 200
+EXPECTED_ATTACHED_DEVICES = 8561
+EXPECTED_ATTACHED_SCRIPTS = 232
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

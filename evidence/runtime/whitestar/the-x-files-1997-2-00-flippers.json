@@ -1,0 +1,618 @@
+{
+  "driver_ids": [
+    "xfiles20"
+  ],
+  "extractor": {
+    "id": "tools/the_x_files_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "sega.the-x-files.1997"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game xfiles20 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --ready-timeout 30 --scenario tools/harness-scenarios/whitestar/<run>.json --dmd-dir <external-dmd-dir> --output <external-run.json>; built-in mechanisms stay disabled (--handle-mechanics 0) and keyboard handling stays off",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "xfiles20",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "TILT",
+          "label": "xfiles20-flippers-and-tilt snapshot: plumb bob tilt, closure 2",
+          "nonzero_pixels": 1122,
+          "pixel_sha256": "7504f4665878593712db76b39fb63b3fe9ac37230871e612a6cb4fd61506e41e"
+        }
+      ],
+      "display_indices_seen": [
+        0
+      ],
+      "gi_addresses_seen": [
+        0
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            24,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            12,
+            13,
+            14,
+            15,
+            43
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 2: center coin; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            32
+          ],
+          "host_stimulus_switch_addresses": [
+            5,
+            12,
+            13,
+            14,
+            15,
+            43
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 3: center coin again; GI 0 states during the step: 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            15,
+            43,
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 4: Start button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12,
+            13,
+            14,
+            15,
+            43
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 6: trough switch 12 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            15,
+            22
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            16,
+            43
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 7: ball in the shooter lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            15,
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            2,
+            30
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            16,
+            43,
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 8: launch button; GI 0 states during the step: 0, 9, 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            16,
+            43
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 9: ball leaves the shooter lane; GI 0 states during the step: 9, 0, 9, 0, 9, 0, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            30
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            26
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            30,
+            43
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 10: middle top lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            26
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 11: left input 84 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 12: left input 84 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 13: right input 82 held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 14: right input 82 released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 15: unused upper right input 88 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            88
+          ],
+          "input_address": 88,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 16: unused upper right input 88 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 17: right end-of-stroke input 81 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 18: right end-of-stroke input 81 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 19: left end-of-stroke input 83 held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 20: left end-of-stroke input 83 released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 21: plumb bob tilt, closure 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 22: plumb bob tilt, closure 2; GI 0 states during the step: 0",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            15
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            2
+          ],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            56
+          ],
+          "input_address": 56,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 23: plumb bob tilt, closure 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 24: left button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            13,
+            14,
+            15,
+            43,
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "xfiles20-flippers-and-tilt step 25: left button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        15,
+        22,
+        24,
+        26,
+        30,
+        32,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 25,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 14
+          },
+          {
+            "state": 1,
+            "switch": 15
+          },
+          {
+            "state": 1,
+            "switch": 43
+          }
+        ],
+        "name": "xfiles20-flippers-and-tilt",
+        "nvram_initialization": "empty; each run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/the-x-files-1997/harness/xfiles20-flippers-and-tilt/run.json",
+        "scenario_path": "tools/harness-scenarios/whitestar/xfiles20-flippers-and-tilt.json",
+        "scenario_sha256": "683b80c3c36e8ed3850ac48ab08f545c4e28649d59e35271ba2d44da60b71c68",
+        "self_test_pulses": 0,
+        "sha256": "2108215ce1e4dc3fe332be1299fb3ae6cdfb763859d12883379b55807147efe9"
+      }
+    ],
+    "rom_archive_sha256": "7ff477866d85f0a441d3186953bae5f972fa1b1b336a08065bb716d8ce95bc2d"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. Each run directory's manifest (tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/the-x-files-1997/harness/xfiles20-flippers-and-tilt/manifest.json",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "31b0a484de6eaaec88d112da0b291088b213d209930ab711a41e70f464532d41"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
