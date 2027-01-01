@@ -230,7 +230,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 224 | 1991 | Hoops | Gottlieb | partial | 13% |
 | 225 | 1991 | Surf 'n Safari | Gottlieb | partial | 94% |
 | 226 | 1991 | Atleta | Inder (Spain) | partial | 6% |
-| 227 | 1991 | Hurricane | Williams | partial | 19% |
+| 227 | 1991 | Hurricane | Williams | author_ready | 100% |
 | 228 | 1991 | SlugFest (First Model) | Williams | partial | 69% |
 | 229 | 1991 | Terminator 2: Judgment Day | Williams | author_ready | 100% |
 | 230 | 1991 | The Machine: Bride of Pinbot | Williams | author_ready | 100% |

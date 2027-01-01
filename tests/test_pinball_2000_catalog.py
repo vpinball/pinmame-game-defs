@@ -142,6 +142,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Time Machine (Data East) moved from partial to author_ready.
 		# Mr. & Mrs. Pac-Man moved from partial to author_ready.
 		# Spy Hunter moved from partial to author_ready, and Saturn 2 was split from it as a partial record of its own.
+		# Hurricane moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
@@ -153,7 +154,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Jokerz! moved from partial to author_ready.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"author_ready_count": 124,
+				"author_ready_count": 125,
 				"driver_count": 2981,
 				"game_count": 823,
 				"machine_count": 846,
@@ -161,7 +162,7 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# World Poker Tour's likewise.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"partial_count": 696,
+				"partial_count": 695,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

@@ -190,7 +190,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Spy Hunter now has a game-specific manual/table/photo/runtime seed.
 		# Big Guns now has a game-specific manual/table/photo/runtime seed.
 		# Independence Day now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(537, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Hurricane now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(536, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -262,7 +263,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Spy Hunter now has a game-specific manual/table/photo/runtime seed.
 		# Big Guns likewise replaces its promotion identity-only marker.
 		# Independence Day likewise replaces its promotion identity-only marker.
-		self.assertEqual(537, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Hurricane now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(536, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

@@ -14,7 +14,7 @@ from pinmame_game_defs.validation import _validate_curator_placeholder_digests, 
 ROOT = Path(__file__).resolve().parents[1]
 PRE_FLIPTRONIC_WPC_GENERATIONS = {"0x1", "0x2", "0x4"}
 # Machines without a Fliptronic board whose ROMs PinMAME runs as a Fliptronic generation: 31 is still their real flipper relay.
-CONVENTIONAL_FLIPPER_MACHINES = {"bally.the-party-zone-conventional-flippers.1991"}
+CONVENTIONAL_FLIPPER_MACHINES = {"bally.the-party-zone-conventional-flippers.1991", "williams.hurricane.1991"}
 
 
 class RepositoryValidationTests(unittest.TestCase):

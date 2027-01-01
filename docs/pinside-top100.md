@@ -244,7 +244,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 292 | Tee'd Off | `gottlieb.tee-d-off.1993` | 13% |
 | 294 | Back to the Future: The Pinball | `data-east.back-to-the-future.1990` | 19% |
 | 295 | Blackwater 100 | `bally.blackwater-100.1988` | 13% |
-| 296 | Hurricane | `williams.hurricane.1991` | 19% |
+| 296 | Hurricane | `williams.hurricane.1991` | 100% |
 | 296 | The Lost World Jurassic Park | `sega.the-lost-world-jurassic-park.1997` | 13% |
 | 298 | The Six Million Dollar Man | `bally.six-million-dollar-man.1977` | 100% |
 | 299 | Lost World | `bally.lost-world.1978` | 100% |

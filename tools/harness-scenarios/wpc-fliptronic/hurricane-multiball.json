@@ -1,0 +1,473 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 20.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Escape out of the fresh-NVRAM loop",
+      "settle_s": 15.0,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "label": "attract mode",
+      "seconds": 10.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 1",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 2",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 3",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 4",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "start button",
+      "settle_s": 0.2,
+      "switch": 13,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        10
+      ],
+      "channel": "solenoid",
+      "label": "ball release fires",
+      "timeout_s": 20.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball leaves the trough",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 16,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball in the shooter lane",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball plunged",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Hurricane exit 62",
+      "settle_s": 1.5,
+      "switch": 62,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "left return lane 37",
+      "settle_s": 2.0,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "label": "drop target 33 down",
+      "settle_s": 1.5,
+      "state": 1,
+      "switch": 33,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 34 down",
+      "settle_s": 1.5,
+      "state": 1,
+      "switch": 34,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 35 down",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 35,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop bank complete",
+      "seconds": 4.0,
+      "type": "wait"
+    },
+    {
+      "label": "drop target 33 up",
+      "settle_s": 0.1,
+      "state": 0,
+      "switch": 33,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 34 up",
+      "settle_s": 0.1,
+      "state": 0,
+      "switch": 34,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 35 up",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 35,
+      "type": "set_switch"
+    },
+    {
+      "label": "first ball in the left juggler 56",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 56,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        4
+      ],
+      "channel": "solenoid",
+      "label": "left juggler coil fires",
+      "timeout_s": 40.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "first ball leaves the left juggler",
+      "settle_s": 0.6,
+      "state": 0,
+      "switch": 56,
+      "type": "set_switch"
+    },
+    {
+      "label": "first ball in the right juggler 57",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 57,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        10
+      ],
+      "channel": "solenoid",
+      "label": "ball release fires for the second ball",
+      "timeout_s": 60.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "second ball leaves the trough",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 17,
+      "type": "set_switch"
+    },
+    {
+      "label": "second ball in the shooter lane",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "label": "second ball plunged",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 150,
+      "label": "second ball, Hurricane exit 62",
+      "settle_s": 1.5,
+      "switch": 62,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "second ball, left return lane 37",
+      "settle_s": 2.0,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "label": "drop target 33 down",
+      "settle_s": 1.5,
+      "state": 1,
+      "switch": 33,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 34 down",
+      "settle_s": 1.5,
+      "state": 1,
+      "switch": 34,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 35 down",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 35,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop bank complete",
+      "seconds": 4.0,
+      "type": "wait"
+    },
+    {
+      "label": "drop target 33 up",
+      "settle_s": 0.1,
+      "state": 0,
+      "switch": 33,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 34 up",
+      "settle_s": 0.1,
+      "state": 0,
+      "switch": 34,
+      "type": "set_switch"
+    },
+    {
+      "label": "drop target 35 up",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 35,
+      "type": "set_switch"
+    },
+    {
+      "label": "second ball in the left juggler 56",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 56,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        10
+      ],
+      "channel": "solenoid",
+      "label": "ball release fires for the third ball",
+      "timeout_s": 40.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "third ball leaves the trough",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 18,
+      "type": "set_switch"
+    },
+    {
+      "label": "third ball in the shooter lane",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "label": "third ball plunged",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 28,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 150,
+      "label": "third ball, Hurricane exit 62",
+      "settle_s": 3.0,
+      "switch": 62,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "third ball, left return lane 37",
+      "settle_s": 3.0,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        5
+      ],
+      "channel": "solenoid",
+      "label": "right juggler coil fires",
+      "timeout_s": 60.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "first ball leaves the right juggler",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 57,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        4
+      ],
+      "channel": "solenoid",
+      "label": "left juggler coil fires for the second ball",
+      "timeout_s": 40.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "second ball leaves the left juggler",
+      "settle_s": 0.6,
+      "state": 0,
+      "switch": 56,
+      "type": "set_switch"
+    },
+    {
+      "label": "second ball in the right juggler 57",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 57,
+      "type": "set_switch"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        5
+      ],
+      "channel": "solenoid",
+      "label": "right juggler coil fires for the second ball",
+      "timeout_s": 40.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "second ball leaves the right juggler",
+      "settle_s": 0.5,
+      "state": 0,
+      "switch": 57,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Hurricane exit 62 in multiball",
+      "settle_s": 3.0,
+      "switch": 62,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Hurricane exit 62 again",
+      "settle_s": 3.0,
+      "switch": 62,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Hurricane exit 62 a third time",
+      "settle_s": 3.0,
+      "switch": 62,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Comet exit 64 in multiball",
+      "settle_s": 3.0,
+      "switch": 64,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 16
+    },
+    {
+      "state": 1,
+      "switch": 17
+    },
+    {
+      "state": 1,
+      "switch": 18
+    },
+    {
+      "state": 1,
+      "switch": 22
+    },
+    {
+      "state": 1,
+      "switch": 24
+    }
+  ],
+  "notes": "Boot the Hurricane L-2 ROM from an empty NVRAM with the coin door closed and three balls in the trough, PinMAME's built-in mechanisms disabled, and start multiball in the ROM's order: complete the drop bank, shoot the first ball into the left juggler 56, whose coil 4 throws it to the right juggler 57, where it stays locked; serve the second ball, complete the bank again and shoot it into the left juggler. Each juggler switch is released only when its coil fires.",
+  "version": 1,
+  "watch_switches": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    31,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    42,
+    43,
+    44,
+    45,
+    51,
+    52,
+    53,
+    55,
+    56,
+    57,
+    61,
+    62,
+    63,
+    64,
+    112,
+    114
+  ]
+}
