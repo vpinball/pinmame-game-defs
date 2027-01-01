@@ -4,7 +4,7 @@ Coverage: **author_ready**.
 
 The coordinate source is the retained `Harlem Globetrotters On Tour (Bally 1979).vpx` (JPSalas VPX version 1.0) at SHA-256 `c6503062d2c4d49f2a16866be4df0df85c5ef000e21f7eed5a3e7ae3de8ed81e`, extracted with vpxtool git:v0.33.3 (551 files, 10,339,644 bytes, canonical manifest `148b066da476d89ff9da2fcdba031a070f0de4fc2806b471a7dcef11949cc89d`). Its bounds are `left=0 top=0 right=952 bottom=1974`, so a coordinate taken from the table is x/952 and y/1974 rounded to six places. One measured on a photograph or on the table's playfield picture is rounded to three.
 
-Placements by status: 123 validated. Cabinet, back box, option-switch, virtual and unused devices carry controlled `not_applicable` records (21 cabinet_or_service, 32 dip_switch, 29 unused, 2 virtual).
+Placements by status: 123 validated. Cabinet, back box, option-switch, virtual and unused devices carry controlled `not_applicable` records (20 cabinet_or_service, 32 dip_switch, 30 unused, 2 virtual).
 
 ## Evidence decisions
 

@@ -337,7 +337,7 @@
           "value": "-05"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -5,
         "group": "pinmame.input.switch"
@@ -345,11 +345,8 @@
       "id": "switch.sound-diagnostic",
       "kind": "switch",
       "label": "Sound diagnostic",
-      "normally_closed": false,
       "physical": {
-        "location": "Cabinet, coin door or service board",
-        "notes": "PinMAME's input for the push button on the sound module A8 in the back box. It rests open. PinMAME delivers a closure as 1; do not invert it.",
-        "switch_type": "button"
+        "notes": "PinMAME's input for the push button of a sound module. The sound module A8 of this game (AS-2518-32) has no processor and no button, and PinMAME gives its board no handler for this input, so nothing reads it."
       },
       "provenance": {
         "source_refs": [
@@ -359,18 +356,15 @@
         ],
         "status": "validated"
       },
-      "roles": [
-        "service.diagnostic"
-      ],
       "spatial": {
         "provenance": {
           "source_refs": [
             "manual.bally.lost-world.1978",
-            "pinmame.by35.46e1a01a0f73"
+            "pinmame.lostwrld.46e1a01a0f73"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -10753,14 +10747,14 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.lost-world.1978/driver-source.md",
           "reviewed": true,
-          "sha256": "b496e88f892bb4b494277c0f2f4dc46271873b2bed3060be93a029cba3dcca7f",
+          "sha256": "5afd2392cb6be7c0fe2160bde22ceb580d42ec5c1b564679aaeec64b538c4976",
           "transcribed_by": "primary curator, checked against the pinned file"
         }
       ],
       "id": "pinmame.lostwrld.46e1a01a0f73",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
-      "locator": "by35games.c lines 308-328: ROM records and drivers of lostwrld and lostwldb; by35.h input_ports_by35 for the option switches' defaults",
+      "locator": "by35games.c lines 308-328: ROM records and drivers of lostwrld and lostwldb; by35.h input_ports_by35 for the option switches' defaults; by35snd.c, sndbrd.c and sndbrd.h for the sound board without a diagnostic input",
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
       "sha256": "1c00fca170c7549a399a89fb0f76d4318fce08a6620becd4558fe8cb803bf00d",
       "uri": "https://github.com/vpinball/pinmame/blob/46e1a01a0f73dc5ce163d98db1ae435883ecc450/src/wpc/by35games.c"
@@ -10868,6 +10862,15 @@
           "path": "evidence/excerpts/bally.lost-world.1978/rules.md",
           "reviewed": true,
           "sha256": "7355f53ea488cf01ae250ac9f2ed21c098ec62c6526e51ca1062db5b819634bf",
+          "transcribed_by": "primary curator, checked against the rendered page"
+        },
+        {
+          "id": "sound-module",
+          "locator": "PDF pages 35 (W-1193c), 32 (parts list) and 33 (board drawing), sound module A8",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.lost-world.1978/sound-module.md",
+          "reviewed": true,
+          "sha256": "45fd83e89e7c822772d79be35a1d8c182e1c032b2989386318486d5e2b02928f",
           "transcribed_by": "primary curator, checked against the rendered page"
         }
       ],

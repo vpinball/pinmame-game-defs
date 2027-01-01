@@ -46,7 +46,7 @@ The printed switch numbers are public addresses: Bally numbers the five-column m
 
 Switches the manual prints with no description (5, 12-15, 20, 21, 25) are unused; the switch test reads them, which proves only that the matrix position exists. Five playfield addresses carry parallel contacts: 7 (the panel tilt under the playfield between the lower flippers, and the plumb bob and ball tilts in the cabinet), 27 (two 500-point rebounds), 34 (the golden cliffs rollover, the top right rollover and the drop-target rebound) and the slingshots 35 and 36, each with two leaf switches behind its rubber, which the photographs show and the sheets do not count. Slam 16 has a door switch and a cabinet switch. There is no left outlane switch; the left lane is the Beast's Lair.
 
-All switches are leaf assemblies "adjusted for a 1/16" gap in the open position", the tilts are explicitly "normally open", and the ROM reads every one active at public 1 on a matrix it reads uninverted, so every contact rests open.
+All switches are leaf assemblies "adjusted for a 1/16" gap in the open position", the tilts are explicitly "normally open", and the ROM reads every one active at public 1 on a matrix it reads uninverted, so every contact rests open. Public -5 would be a button on the sound module, which this game's module (AS-2518-50) lacks; PinMAME gives that board no handler for it, so the input is unused.
 
 The VPinMAME Bally library names public 2 `swBallRollTilt` and calls 11 and 10 coin 1 and coin 2. Those are Bally-wide defaults. On Paragon public 2 is in-line drop target C (the ROM lights 2X when it falls third), the ball tilt is a contact on 7, and the manual calls 10 Coin I (left) and 11 Coin II (middle).
 

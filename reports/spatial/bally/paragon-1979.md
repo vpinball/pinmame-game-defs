@@ -4,7 +4,7 @@ Coverage: **author_ready**.
 
 The coordinate source is the retained `Paragon (Bally 1979).vpx` (bord v2.37) at SHA-256 `3c83b8787112f82880ae7c3ff2f6fbddb846029562359300db13691ea8dcb094`, bounds `left=0 top=0 right=1257 bottom=1974`, so a coordinate taken from the table is x/1257 and y/1974 rounded to six places. One measured on a photograph or on the table's playfield scan is rounded to three. The lower flipper pivots land at y 0.832 and the drain at 0.952.
 
-Placements by status: 129 validated. Cabinet, backglass, option-switch and unused devices carry controlled `not_applicable` records (22 cabinet_or_service, 32 dip_switch, 22 unused).
+Placements by status: 129 validated. Cabinet, backglass, option-switch and unused devices carry controlled `not_applicable` records (21 cabinet_or_service, 32 dip_switch, 23 unused).
 
 ## Evidence decisions
 

@@ -40,7 +40,7 @@ One ball. It rests in the outhole on 8. Coins and the credit button start the ga
 
 ## Address inventory
 
-- Switches: 1 to 40 are the matrix, in five strobes of eight; 12 to 15, 18, 25 to 27 and 33 have no contact. 41 to 48 have no strobe. −7 to −5 are the service buttons, 82 and 84 the flipper buttons.
+- Switches: 1 to 40 are the matrix, in five strobes of eight; 12 to 15, 18, 25 to 27 and 33 have no contact. 41 to 48 have no strobe. −7 and −6 are the service buttons, 82 and 84 the flipper buttons. −5 would be a button on the sound module, which this module lacks.
 - 7 is three contacts: the panel tilt under the playfield at the left front, and the plumb bob and the ball tilt in the cabinet. 16 is two slam contacts.
 - Coils: 6 to 13, 15, 18 and 19 have loads ([coil sheets](../../evidence/excerpts/bally.dolly-parton.1978/coils.md)). One sheet draws a coil without a name on output 14; two other sheets print its pin unused, the coil list has none for it, and the ROM never fires it. At power-on the ROM raises 17 to 20 together once while it sets up the port, then pulses 15 and 13 and raises 18. A slam (16) restarts the program and repeats this.
 - One 1 A slow-blow fuse under the playfield feeds all playfield coils except the flippers.

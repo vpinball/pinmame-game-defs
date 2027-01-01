@@ -361,7 +361,7 @@
           "value": "-05"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -5,
         "group": "pinmame.input.switch"
@@ -369,30 +369,25 @@
       "id": "switch.sound-diagnostic",
       "kind": "switch",
       "label": "Sound Diagnostic",
-      "normally_closed": false,
       "physical": {
-        "location": "cabinet",
-        "notes": "The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
-        "switch_type": "button"
+        "notes": "PinMAME's input for the push button of a sound module. The sound module A8 of this game (AS-2518-50) has no processor and no button, and PinMAME gives its board no handler for this input, so nothing reads it."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "runtime.kiss.solenoid-self-test"
+          "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
       },
-      "roles": [
-        "service.sound-diagnostic"
-      ],
       "spatial": {
         "provenance": {
           "source_refs": [
-            "manual.bally.kiss.1979"
+            "manual.bally.kiss.1979",
+            "pinmame.core.46e1a01a0f73"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -12250,6 +12245,15 @@
           "reviewed": true,
           "sha256": "cb4a801e120c0c473a06106554a99d1ace33f060ad7168d82874d270f111cd3f",
           "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.kiss.sound-module",
+          "locator": "PDF pages 44 and 45 (W-1193-1c), 34 (parts list) and 35 (board drawing), sound module A8",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.kiss.1979/sound-module.md",
+          "reviewed": true,
+          "sha256": "26cecf6baf43e93653bcb21c82ab3346f8db7af89891586495defee6851324d6",
+          "transcribed_by": "curator, read from the rendered page"
         }
       ],
       "id": "manual.bally.kiss.1979",
@@ -12372,7 +12376,7 @@
       "id": "pinmame.core.46e1a01a0f73",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
-      "locator": "src/wpc/by35games.c: the display layouts, kiss's FLIP_SW(FLIP_L) without FLIP_SOL or FLIP_SWNO and its lampCol; src/wpc/by35.c by35_lampStrobe, which skips only selector 15; src/wpc/core.c core_updateSw, which raises solenoid outputs 45-48 from the flipper column while the game-on solenoid is up, and core_swSeq2m, which publishes that column at 81-88",
+      "locator": "src/wpc/by35games.c: the display layouts, kiss's FLIP_SW(FLIP_L) without FLIP_SOL or FLIP_SWNO and its lampCol; src/wpc/by35.c by35_lampStrobe, which skips only selector 15; src/wpc/core.c core_updateSw, which raises solenoid outputs 45-48 from the flipper column while the game-on solenoid is up, and core_swSeq2m, which publishes that column at 81-88; src/wpc/sndbrd.h, which defines SNDBRD_BY50 as SNDBRD_BY32, src/wpc/by35snd.c lines 88-90 (by32Intf, whose diagnostic handler is NULL) and src/wpc/sndbrd.c lines 81-85 (sndbrd_diag calls a handler only when there is one)",
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
       "uri": "https://github.com/vpinball/pinmame"
     },

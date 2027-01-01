@@ -469,6 +469,21 @@ FLIPPER_COLUMN_NOTE = (
 )
 
 
+def sound_diagnostic_input() -> dict:
+	"""The VPinMAME library names the input; the sound module has no button and PinMAME gives its board no handler."""
+	return with_legacy({
+		"id": "switch.sound-diagnostic-button",
+		"label": "Sound diagnostic button",
+		"kind": "switch",
+		"binding": {"group": "pinmame.input.switch", "device": -5},
+		"aliases": aliases(("pinmame.switch", -5)),
+		"availability": "unused",
+		"physical": {"notes": "PinMAME's input for the push button of a sound module. The sound module A8 of this game (AS-2518-50) has no processor and no button, and PinMAME gives its board no handler for this input, so nothing reads it. The retained VPinMAME Bally library names it swSoundDiag."},
+		"provenance": prov("validated", S_MANUAL, S_CORE, S_LIBRARY),
+		"spatial": not_applicable("unused", S_MANUAL, S_CORE),
+	})
+
+
 def flipper_button(number: int, label: str, side: str) -> dict:
 	outputs = (45, 46) if side == "right" else (47, 48)
 	pin = "A3J2-1 R. FLIP. SW. (wire 10)" if side == "right" else "A3J2-2 L. FLIP. SW. (wire 20)"
@@ -594,7 +609,7 @@ def all_inputs() -> list[dict]:
 			"service.self-test",
 		),
 		service_switch(-6, "CPU diagnostic button", "MPU module", "Named swCPUDiag in the retained VPinMAME Bally library; the manual does not describe this input.", "service.diagnostic"),
-		service_switch(-5, "Sound diagnostic button", "Sound module", "Named swSoundDiag in the retained VPinMAME Bally library; the manual does not describe this input.", "service.diagnostic"),
+		sound_diagnostic_input(),
 	]
 	for number in range(1, 49):
 		items.append(matrix_switch(number) if number in SWITCHES else unused_switch(number))
@@ -1352,6 +1367,7 @@ def sources() -> list[dict]:
 		{"id": S_CORE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "acquired_at": PINMAME_COMMITTED_AT,
 		 "locator": (
 			 "src/wpc/by35games.c lines 18-27 (dispBy6 and dispBy7 layouts) and 563-581 (hglbtrtr and hglbtrtb: INITGAME GEN_BY35, FLIP_SW(FLIP_L), lampCol 0, SNDBRD_BY50; hglbtrtb dispBy7, comment rev. 90); "
+			 "src/wpc/sndbrd.h (SNDBRD_BY50 is SNDBRD_BY32), src/wpc/by35snd.c lines 88-90 (by32Intf, whose diagnostic handler is NULL) and src/wpc/sndbrd.c sndbrd_diag (calls a handler only when there is one); "
 			 "src/wpc/driver.c lines 214-215 (BY35-750, dated 09/79 and 11/02); src/wpc/by35.c (PIA handlers, by35_lampStrobe, core_updateSw(core_getSol(19))); "
 			 "src/wpc/core.c lines 1793-1870 (core_updateSw: the flipper column, FLIP_SWL/FLIP_SWR copied into the game matrix only for FLIP_SWNO, the synthetic flipper outputs raised from the lower button bits while the enable is up, "
 			 "the end-of-stroke simulation only for bits in flipMask, every other column bit kept as written), lines 2832-2838 (flipMask: the lower button bits, plus the upper and end-of-stroke bits only for FLIP_UL/FLIP_UR or FLIP_EOS) "

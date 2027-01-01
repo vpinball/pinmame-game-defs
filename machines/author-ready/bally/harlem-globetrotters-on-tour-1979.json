@@ -378,7 +378,7 @@
           "value": "s_sound_diagnose"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -5,
         "group": "pinmame.input.switch"
@@ -386,33 +386,26 @@
       "id": "switch.sound-diagnostic-button",
       "kind": "switch",
       "label": "Sound diagnostic button",
-      "normally_closed": false,
       "physical": {
-        "location": "Sound module",
-        "notes": "Named swSoundDiag in the retained VPinMAME Bally library; the manual does not describe this input.",
-        "switch_type": "button"
+        "notes": "PinMAME's input for the push button of a sound module. The sound module A8 of this game (AS-2518-50) has no processor and no button, and PinMAME gives its board no handler for this input, so nothing reads it. The retained VPinMAME Bally library names it swSoundDiag."
       },
       "provenance": {
         "source_refs": [
-          "vpinmame-library.bally-vbs",
+          "manual.bally.harlem-globetrotters-on-tour.1979",
           "pinmame.core.46e1a01a0f73",
-          "manual.bally.harlem-globetrotters-on-tour.1979"
+          "vpinmame-library.bally-vbs"
         ],
         "status": "validated"
       },
-      "pulse": false,
-      "roles": [
-        "service.diagnostic"
-      ],
       "spatial": {
         "provenance": {
           "source_refs": [
-            "vpinmame-library.bally-vbs",
+            "manual.bally.harlem-globetrotters-on-tour.1979",
             "pinmame.core.46e1a01a0f73"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -12097,7 +12090,7 @@
       "id": "pinmame.core.46e1a01a0f73",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
-      "locator": "src/wpc/by35games.c lines 18-27 (dispBy6 and dispBy7 layouts) and 563-581 (hglbtrtr and hglbtrtb: INITGAME GEN_BY35, FLIP_SW(FLIP_L), lampCol 0, SNDBRD_BY50; hglbtrtb dispBy7, comment rev. 90); src/wpc/driver.c lines 214-215 (BY35-750, dated 09/79 and 11/02); src/wpc/by35.c (PIA handlers, by35_lampStrobe, core_updateSw(core_getSol(19))); src/wpc/core.c lines 1793-1870 (core_updateSw: the flipper column, FLIP_SWL/FLIP_SWR copied into the game matrix only for FLIP_SWNO, the synthetic flipper outputs raised from the lower button bits while the enable is up, the end-of-stroke simulation only for bits in flipMask, every other column bit kept as written), lines 2832-2838 (flipMask: the lower button bits, plus the upper and end-of-stroke bits only for FLIP_UL/FLIP_UR or FLIP_EOS) and line 2208 (core_swSeq2m: public = matrix index - 7); src/wpc/core.h line 332 (CORE_FLIPPERSWCOL 11), lines 351-358 (the eight flipper-column bits) and sLRFlip 46, sLLFlip 48. acquired_at is the pinned revision's commit time",
+      "locator": "src/wpc/by35games.c lines 18-27 (dispBy6 and dispBy7 layouts) and 563-581 (hglbtrtr and hglbtrtb: INITGAME GEN_BY35, FLIP_SW(FLIP_L), lampCol 0, SNDBRD_BY50; hglbtrtb dispBy7, comment rev. 90); src/wpc/sndbrd.h (SNDBRD_BY50 is SNDBRD_BY32), src/wpc/by35snd.c lines 88-90 (by32Intf, whose diagnostic handler is NULL) and src/wpc/sndbrd.c sndbrd_diag (calls a handler only when there is one); src/wpc/driver.c lines 214-215 (BY35-750, dated 09/79 and 11/02); src/wpc/by35.c (PIA handlers, by35_lampStrobe, core_updateSw(core_getSol(19))); src/wpc/core.c lines 1793-1870 (core_updateSw: the flipper column, FLIP_SWL/FLIP_SWR copied into the game matrix only for FLIP_SWNO, the synthetic flipper outputs raised from the lower button bits while the enable is up, the end-of-stroke simulation only for bits in flipMask, every other column bit kept as written), lines 2832-2838 (flipMask: the lower button bits, plus the upper and end-of-stroke bits only for FLIP_UL/FLIP_UR or FLIP_EOS) and line 2208 (core_swSeq2m: public = matrix index - 7); src/wpc/core.h line 332 (CORE_FLIPPERSWCOL 11), lines 351-358 (the eight flipper-column bits) and sLRFlip 46, sLLFlip 48. acquired_at is the pinned revision's commit time",
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
       "uri": "https://github.com/vpinball/pinmame"
     },
@@ -12231,6 +12224,15 @@
           "path": "evidence/excerpts/bally.harlem-globetrotters-on-tour.1979/schematic-playfield-wiring.md",
           "reviewed": true,
           "sha256": "f28f722761c44dfd14abe759a2ec67d21d07c3e8180b5428d7e2432756291586",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.harlem-globetrotters-on-tour.sound-module",
+          "locator": "PDF pages 41 (W-1193-1c), 34 (parts list) and 35 (board drawing): sound module A8",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.harlem-globetrotters-on-tour.1979/sound-module.md",
+          "reviewed": true,
+          "sha256": "3634f3fa7ffa11a060ec2df8675a1b39be51d0006eda24bc5bc31b3252e64933",
           "transcribed_by": "curator, read from the rendered page"
         }
       ],

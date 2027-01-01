@@ -55,7 +55,7 @@ TEST_TO_PUBLIC = {
 # Playfield switch -> the coil its closure fires in gameplay, and how.
 SWITCH_TO_COIL = {37: (11, "direct"), 36: (12, "direct"), 40: (9, "direct"), 39: (8, "direct"), 38: (10, "direct"), 24: (13, "pulse"), 32: (14, "pulse"), 8: (7, "pulse")}
 SWITCH_TO_LAMP_ON = {"1": 44, "2": 28, "3": 12, "24": 15, "25": 20, "30": 58, "32": 56, "35": 37}
-UNUSED_SWITCHES = {5, 12, 13, 14, 15, 18, 19, 20, 21, *range(41, 49)}
+UNUSED_SWITCHES = {-5, 5, 12, 13, 14, 15, 18, 19, 20, 21, *range(41, 49)}
 CABINET_SWITCHES = {6, 9, 10, 11, 16}
 BACKBOX_LAMPS = {13: "Ball in play", 27: "Match", 29: "High score to date", 45: "Game over", 61: "Tilt"}
 # The plug-connector sheet's Table B: the A5 J2 pins routed on to the playfield, and their lamps.
@@ -192,6 +192,16 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 			self.assertEqual(device_id, device["id"], public)
 			self.assertEqual("used", device["availability"], public)
 			self.assertIn({"namespace": "manual.self-test", "value": str(test)}, device["aliases"], public)
+
+	def test_the_sound_module_has_no_diagnostic_button(self) -> None:
+		device = self.switches[-5]
+		self.assertEqual("unused", device["availability"])
+		self.assertNotIn("switch_type", device["physical"])
+		self.assertIn("no processor and no button", device["physical"]["notes"])
+		self.assertEqual(("not_applicable", "unused"), (device["spatial"]["status"], device["spatial"]["reason"]))
+		self.assertLessEqual({"manual.bally.harlem-globetrotters-on-tour.1979", "pinmame.core.46e1a01a0f73"}, set(device["provenance"]["source_refs"]))
+		source = next(row for row in self.definition["sources"] if row["id"] == "manual.bally.harlem-globetrotters-on-tour.1979")
+		self.assertTrue(any(row["path"].endswith("/sound-module.md") for row in source["excerpts"]))
 
 	def test_unused_and_missing_solenoid_addresses(self) -> None:
 		self.assertEqual({1, 2, 3, 4, 5, 20}, {a for a, d in self.solenoids.items() if d["availability"] == "unused"})
@@ -736,7 +746,7 @@ class HarlemGlobetrottersDefinitionTests(unittest.TestCase):
 				self.assertTrue(excerpt["transcribed_by"].startswith("curator"), excerpt["id"])
 				if "image" in excerpt:
 					self.assertEqual(excerpt["image_sha256"], file_digest(ROOT / excerpt["image"]), excerpt["id"])
-		self.assertEqual(14, count)
+		self.assertEqual(15, count)
 		on_disk = sorted(p.name for p in (ROOT / curator.EXCERPT_DIR).glob("*.md"))
 		cited = sorted(Path(e["path"]).name for s in self.definition["sources"] for e in s.get("excerpts", []))
 		self.assertEqual(on_disk, cited)

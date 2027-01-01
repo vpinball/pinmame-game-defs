@@ -67,10 +67,20 @@ class LostWorldTests(unittest.TestCase):
         self.assertEqual(("author_ready", 100), (entry["coverage_status"], entry["completion_score"]))
         self.assertFalse((ROOT / "machines/partial/bally/lost-world-1978.json").exists())
 
+    def test_the_sound_module_has_no_diagnostic_button(self) -> None:
+        device = self.switches[-5]
+        self.assertEqual("unused", device["availability"])
+        self.assertNotIn("switch_type", device["physical"])
+        self.assertIn("no processor and no button", device["physical"]["notes"])
+        self.assertEqual(("not_applicable", "unused"), (device["spatial"]["status"], device["spatial"]["reason"]))
+        self.assertLessEqual({"manual.bally.lost-world.1978", "pinmame.lostwrld.46e1a01a0f73"}, set(device["provenance"]["source_refs"]))
+        source = next(row for row in self.definition["sources"] if row["id"] == "manual.bally.lost-world.1978")
+        self.assertTrue(any(row["path"].endswith("/sound-module.md") for row in source["excerpts"]))
+
     def test_every_address_has_a_disposition(self) -> None:
         self.assertEqual({-7, -6, -5} | set(range(1, 49)) | set(range(81, 89)), set(self.switches))
         unused = {n for n, row in self.switches.items() if row["availability"] == "unused"}
-        self.assertEqual({12, 13, 14, 15, 18, 19, 20, 21, 33, 34, 35} | set(range(41, 49)) | {81, 83, 85, 86, 87, 88}, unused)
+        self.assertEqual({-5, 12, 13, 14, 15, 18, 19, 20, 21, 33, 34, 35} | set(range(41, 49)) | {81, 83, 85, 86, 87, 88}, unused)
         self.assertEqual(set(range(1, 33)), set(self.dips))
         self.assertEqual({30, 31}, {n for n, row in self.dips.items() if row["availability"] == "unused"})
         self.assertEqual(set(range(1, 64)) - {16, 32, 48}, set(self.lamps))

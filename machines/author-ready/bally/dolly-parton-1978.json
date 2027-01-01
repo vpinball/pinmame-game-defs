@@ -383,7 +383,7 @@
           "value": "-05"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -5,
         "group": "pinmame.input.switch"
@@ -391,11 +391,8 @@
       "id": "switch.sound-diagnostic",
       "kind": "switch",
       "label": "Sound diagnostic",
-      "normally_closed": false,
       "physical": {
-        "location": "Cabinet, coin door or service board",
-        "notes": "PinMAME's input for the push button on the sound module A8 in the back box. It rests open. PinMAME delivers a closure as 1; do not invert it.",
-        "switch_type": "button"
+        "notes": "PinMAME's input for the push button of a sound module. The sound module A8 of this game (AS-2518-50) has no processor and no button, and PinMAME gives its board no handler for this input, so nothing reads it."
       },
       "provenance": {
         "source_refs": [
@@ -405,18 +402,15 @@
         ],
         "status": "validated"
       },
-      "roles": [
-        "service.diagnostic"
-      ],
       "spatial": {
         "provenance": {
           "source_refs": [
             "manual.bally.dolly-parton.1979",
-            "pinmame.by35.46e1a01a0f73"
+            "pinmame.dollyptn.46e1a01a0f73"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -10644,14 +10638,14 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.dolly-parton.1978/driver-source.md",
           "reviewed": true,
-          "sha256": "0d7de98daea83f9ca29b4fec1638e16bedcda3ad7d4af414510472c2e112f3fc",
+          "sha256": "aa03e35dc541e3d54654630ae57bb31102c66fd5a8a9167b8d7f6bd2ffe893b2",
           "transcribed_by": "primary curator, checked against the pinned file"
         }
       ],
       "id": "pinmame.dollyptn.46e1a01a0f73",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
-      "locator": "by35games.c lines 586-601: ROM records and drivers of dollyptn and dollyptb; by35.h input_ports_by35 for the option switches' defaults",
+      "locator": "by35games.c lines 586-601: ROM records and drivers of dollyptn and dollyptb; by35.h input_ports_by35 for the option switches' defaults; by35snd.c, sndbrd.c and sndbrd.h for the sound board without a diagnostic input",
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
       "sha256": "1c00fca170c7549a399a89fb0f76d4318fce08a6620becd4558fe8cb803bf00d",
       "uri": "https://github.com/vpinball/pinmame/blob/46e1a01a0f73dc5ce163d98db1ae435883ecc450/src/wpc/by35games.c"
@@ -10759,6 +10753,15 @@
           "path": "evidence/excerpts/bally.dolly-parton.1978/rules.md",
           "reviewed": true,
           "sha256": "d33063d1e3ece28cd489e79a91aff601063634d3271067c3cb33e7a6918ec458",
+          "transcribed_by": "primary curator, checked against the rendered page"
+        },
+        {
+          "id": "sound-module",
+          "locator": "PDF pages 41 (W-1193-1c), 34 (parts list) and 35 (board drawing), sound module A8",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.dolly-parton.1978/sound-module.md",
+          "reviewed": true,
+          "sha256": "c4d12d476872d69582f5030c0cd1bfe5fcfa95859ebfd0a206b1a0b1c2191c4e",
           "transcribed_by": "primary curator, checked against the rendered page"
         }
       ],

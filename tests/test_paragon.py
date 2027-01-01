@@ -51,7 +51,7 @@ TEST_TO_PUBLIC = {
 }
 # Playfield switch -> the coil its closure fires in gameplay.
 SWITCH_TO_COIL = {36: 14, 35: 15, 40: 11, 39: 12, 37: 1, 38: 13, 31: 8, 32: 9, 24: 10}
-UNUSED_SWITCHES = {5, 12, 13, 14, 15, 20, 21, 25, *range(41, 49)}
+UNUSED_SWITCHES = {-5, 5, 12, 13, 14, 15, 20, 21, 25, *range(41, 49)}
 BACKBOX_LAMPS = {11: "Shoot again", 13: "Ball in play", 27: "Match", 29: "High score to date", 45: "Game over", 61: "Tilt"}
 # The plug-connector sheet's Table B: the A5 J2 pins routed on to the playfield, and their lamps.
 TABLE_B = {"A5J2-14": 15, "A5J2-2": 47, "A5J2-15": 31, "A5J2-16": 14, "A5J2-20": 30, "A5J2-1": 63, "A5J2-6": 46, "A5J2-7": 62}
@@ -124,6 +124,16 @@ class ParagonDefinitionTests(unittest.TestCase):
 			device = self.solenoids[public]
 			self.assertEqual(device_id, device["id"], public)
 			self.assertIn({"namespace": "manual.self-test", "value": str(test)}, device["aliases"], public)
+
+	def test_the_sound_module_has_no_diagnostic_button(self) -> None:
+		device = self.switches[-5]
+		self.assertEqual("unused", device["availability"])
+		self.assertNotIn("switch_type", device["physical"])
+		self.assertIn("no processor and no button", device["physical"]["notes"])
+		self.assertEqual(("not_applicable", "unused"), (device["spatial"]["status"], device["spatial"]["reason"]))
+		self.assertLessEqual({"schematic.bally.paragon.1979", "pinmame.core.97aa922bf8e4"}, set(device["provenance"]["source_refs"]))
+		source = next(row for row in self.definition["sources"] if row["id"] == "schematic.bally.paragon.1979")
+		self.assertTrue(any(row["path"].endswith("/sound-module.md") for row in source["excerpts"]))
 
 	def test_unused_and_missing_solenoid_addresses(self) -> None:
 		self.assertEqual({3, 4, 5, 20}, {a for a, d in self.solenoids.items() if d["availability"] == "unused"})

@@ -43,7 +43,7 @@ One ball in play, and a second one that stays in the Dragon's Den lane. The firs
 
 ## Address inventory
 
-- Switches: 1 to 40 are the matrix, in five strobes of eight; 12 to 15, 18 to 21 and 33 to 35 have no contact. 41 to 48 have no strobe. −7 to −5 are the service buttons, 82 and 84 the flipper buttons.
+- Switches: 1 to 40 are the matrix, in five strobes of eight; 12 to 15, 18 to 21 and 33 to 35 have no contact. 41 to 48 have no strobe. −7 and −6 are the service buttons, 82 and 84 the flipper buttons. −5 would be a button on the sound module, which this module lacks.
 - 5 is two different contacts, a button and a target. 7 is three: the panel tilt under the playfield at the right front, and the plumb bob and the ball tilt in the cabinet. 16 is two slam contacts.
 - The manual's location drawing exchanges 04 and 26 at the left front and prints a second 23 at the spinner. Its table and the script have 4 in the left outlane, 26 in the left feeder lane and 17 at the spinner.
 - Coils: 6 to 14, 18 and 19 have loads ([coil sheets](../../evidence/excerpts/bally.lost-world.1978/coils.md)). One sheet draws a coil without a name on output 15; two other sheets print its pin unused, the coil list has none for it, and the ROM never fires it. At power-on the ROM raises 17 to 20 together once while it sets up the port, then pulses 8 and 13 and raises 18. A slam (16) restarts the program.

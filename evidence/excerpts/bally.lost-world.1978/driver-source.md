@@ -6,3 +6,5 @@ Source: PinMAME `src/wpc/by35games.c` at 46e1a01a0f73dc5ce163d98db1ae435883ecc45
 | --- | --- | --- | --- | --- | --- |
 | lostwrld | | dispBy6 | 729-33_1.716 (4ca40b95), 729-48_2.716 (963bffd8), 720-28_6.716 (f24cce3e) | 729-18_3.123 (7b6b7d45) | 1978 Bally, "Lost World" |
 | lostwldb | lostwrld | dispBy6 | lost2732.u2 (5aa7a39a), 72832fn.u6 (ea0f70b7) | 729-18_3.123 (7b6b7d45) | 2008 Bally / Oliver, "Lost World (Free Play)" |
+
+The interface of the SNDBRD_BY32 board in `src/wpc/by35snd.c`, line 89, has no handler for the sound diagnostic button, and `sndbrd_diag` in `src/wpc/sndbrd.c`, lines 81-85, calls a handler only when there is one, so the public switch -5 does nothing here. That agrees with the [sound module](sound-module.md), which has no button.

@@ -373,7 +373,7 @@
           "value": "-5"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": -5,
         "group": "pinmame.input.switch"
@@ -381,33 +381,27 @@
       "id": "switch.sound-diagnostic-button",
       "kind": "switch",
       "label": "Sound diagnostic button",
-      "normally_closed": false,
       "physical": {
-        "location": "Sound module",
-        "notes": "Named swSoundDiag in the retained VPinMAME Bally library; the manual does not describe this input.",
-        "switch_type": "button"
+        "notes": "PinMAME's input for the push button of a sound module. The sound module A8 of this game (AS-2518-50) has no processor and no button, and PinMAME gives its board no handler for this input, so nothing reads it. The retained VPinMAME Bally library names it swSoundDiag."
       },
       "provenance": {
         "source_refs": [
-          "vpinmame-library.bally-vbs",
+          "schematic.bally.paragon.1979",
+          "manual.bally.paragon.1979",
           "pinmame.core.97aa922bf8e4",
-          "manual.bally.paragon.1979"
+          "vpinmame-library.bally-vbs"
         ],
         "status": "validated"
       },
-      "pulse": false,
-      "roles": [
-        "service.diagnostic"
-      ],
       "spatial": {
         "provenance": {
           "source_refs": [
-            "vpinmame-library.bally-vbs",
+            "schematic.bally.paragon.1979",
             "pinmame.core.97aa922bf8e4"
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -10392,7 +10386,7 @@
       "id": "pinmame.core.97aa922bf8e4",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
-      "locator": "src/wpc/by35games.c lines 17-26 (dispBy6 and dispBy7 layouts) and 528-561 (paragon, paragonb, paragonc, paragond: INITGAME GEN_BY35, FLIP_SW(FLIP_L), lampCol 0, SNDBRD_BY50; paragonb dispBy7); src/wpc/by35.c (PIA handlers, by35_lampStrobe, core_updateSw(core_getSol(19))); src/wpc/core.c core_updateSw (flipper column and the synthetic flipper outputs); src/wpc/core.h sLRFlip 46 and sLLFlip 48",
+      "locator": "src/wpc/by35games.c lines 17-26 (dispBy6 and dispBy7 layouts) and 528-561 (paragon, paragonb, paragonc, paragond: INITGAME GEN_BY35, FLIP_SW(FLIP_L), lampCol 0, SNDBRD_BY50; paragonb dispBy7); src/wpc/by35.c (PIA handlers, by35_lampStrobe, core_updateSw(core_getSol(19))); src/wpc/core.c core_updateSw (flipper column and the synthetic flipper outputs); src/wpc/core.h sLRFlip 46 and sLLFlip 48; src/wpc/sndbrd.h (SNDBRD_BY50 is SNDBRD_BY32), src/wpc/by35snd.c lines 88-90 (by32Intf, whose diagnostic handler is NULL) and src/wpc/sndbrd.c sndbrd_diag (calls a handler only when there is one)",
       "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
       "uri": "https://github.com/vpinball/pinmame"
     },
@@ -10521,6 +10515,15 @@
           "path": "evidence/excerpts/bally.paragon.1979/schematic-cabinet-wiring.md",
           "reviewed": true,
           "sha256": "03bf5aba4c6f4498b47a39aaac85e3d88e3f9f38b23a36d16927002900ee0cd0",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.paragon.sound-module",
+          "locator": "PDF page 9: sound module A8, W-1193-1c; manual PDF pages 33 (parts list) and 34 (board drawing)",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.paragon.1979/sound-module.md",
+          "reviewed": true,
+          "sha256": "f1af5c6f8cde5348ad2ceebc1d4284c59a9881641d9a41f500865321ca629e38",
           "transcribed_by": "curator, read from the rendered page"
         }
       ],

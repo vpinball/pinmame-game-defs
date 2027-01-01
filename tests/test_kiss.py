@@ -170,6 +170,16 @@ class KissDefinitionTests(unittest.TestCase):
 				address,
 			)
 
+	def test_the_sound_module_has_no_diagnostic_button(self) -> None:
+		device = self.switches[-5]
+		self.assertEqual("unused", device["availability"])
+		self.assertNotIn("switch_type", device["physical"])
+		self.assertIn("no processor and no button", device["physical"]["notes"])
+		self.assertEqual(("not_applicable", "unused"), (device["spatial"]["status"], device["spatial"]["reason"]))
+		self.assertLessEqual({"manual.bally.kiss.1979", "pinmame.core.46e1a01a0f73"}, set(device["provenance"]["source_refs"]))
+		source = next(row for row in self.definition["sources"] if row["id"] == "manual.bally.kiss.1979")
+		self.assertTrue(any(row["path"].endswith("/sound-module.md") for row in source["excerpts"]))
+
 	def test_flipper_buttons_are_not_matrix_switches(self) -> None:
 		"""They work the coils through the K1 relay; PinMAME reads them from its own flipper column."""
 		for address, side in ((82, "right"), (84, "left")):
