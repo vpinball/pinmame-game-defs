@@ -35,13 +35,15 @@
       ]
     },
     {
-      "description": "The Coil Test table and coil-location plan print SP1 Center Thumper Bumper and SP2 Right Thumper Bumper. The special-coil wiring diagram prints SP2 Center and SP1 Right. The two-against-one working labels are used without erasing the schematic cells. On 2026-10-01 the gameplay run this path used to name was made on torp_e21 and the four other Data East alpha ROMs that share the question (retained under the working root's review-artifacts/data-east-special-solenoids-2026-10-01/): each started a game, closed every thumper-bumper and slingshot switch twice and idled 60 s for ball search, and none published any of 17-22. Pinned degames.c's INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing, and s11.c's setSSSol publishes 17-22 only if the ROM itself drives a PIA special line while Game On is set; whether any gameplay path does that is undetermined. Resolution path: a photograph or continuity check of an unrestored playfield tracing the printed BLU-ORN CPU CN19-3 and BLU-RED CPU CN19-4 control leads to the center and right thumper-bumper bodies, or static analysis of the ROM's PIA special-line writes for a path that drives 17 and 22. Unresolved.",
+      "description": "The Coil Test table and coil-location plan print SP1 Center Thumper Bumper and SP2 Right Thumper Bumper. The special-coil wiring diagram prints SP2 Center and SP1 Right. The two-against-one working labels are used without erasing the schematic cells. On 2026-10-01 the gameplay run this path used to name was made on torp_e21 and the four other Data East alpha ROMs that share the question (retained under the working root's review-artifacts/data-east-special-solenoids-2026-10-01/): each started a game, closed every thumper-bumper and slingshot switch twice and idled 60 s for ball search, and none published any of 17-22. Pinned degames.c's INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing, and s11.c's setSSSol publishes 17-22 only if the ROM itself drives a PIA special line while Game On is set. The instrumented runs of both programs (excerpt rom-cpu-runs) show that they never do. Resolution path: a photograph or continuity check of an unrestored playfield tracing the printed BLU-ORN CPU CN19-3 and BLU-RED CPU CN19-4 control leads to the center and right thumper-bumper bodies.",
       "id": "conflict.special-solenoid-sp1-sp2-schematic-swap",
-      "path": "/outputs/coil.driver-17",
+      "path": "/outputs/coil.driver-{18,19}",
+      "rationale": "A wiring-detail disagreement, not a conflict (runbook, What is not a conflict): every page fits a center and a right thumper bumper, each fired by its own switch (51 and 50). Only the driver and wires of the two differ, and their public addresses, which follow the driver by convention, always read 0.",
       "source_refs": [
         "manual.data-east.torpedo-alley.1988",
         "human-review.torpedo-alley-manual-renders"
-      ]
+      ],
+      "status": "ignored"
     },
     {
       "description": "Manual and pinned s11.c identify output 11 as the general-illumination relay. The retained script assigns GIUpdate to 11, then later overwrites the same SolCallback array slot with Sol11BG, so the known-working table's effective callback is a backglass proxy. Resolution path: the disagreement is with the retained table rather than with the machine, so what would close it is a corrected build of that table, or a second independently authored known-working Torpedo Alley recreation whose SolCallback(11) survives to drive general illumination; a table author can supply either. Unresolved.",
@@ -4373,9 +4375,9 @@
     },
     {
       "actuators": [
-        "coil.driver-19"
+        "coil.driver-17"
       ],
-      "behavior": "The retained Bumper3 hit handler pulses switch 49. The manual's location plan and SP4 wiring identify the left thumper circuit; Data East PIA SS4 is public solenoid 19. The missing VPX SolCallback leaves its actuator placement unresolved, not its physical circuit.",
+      "behavior": "A contact beside switch 49 fires the coil (SP4) without the program while the game enables the circuit. Public 17 never shows it, so a recreation fires it from switch 49. The retained Bumper3 hit handler pulses switch 49. The placement of the actuator is unresolved.",
       "id": "mechanism.left-pop-bumper",
       "kind": "other",
       "label": "Left thumper bumper",
@@ -4383,6 +4385,7 @@
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
         "status": "validated"
@@ -4393,9 +4396,9 @@
     },
     {
       "actuators": [
-        "coil.driver-22"
+        "coil.driver-18"
       ],
-      "behavior": "The retained Bumper1 hit handler pulses switch 50. The manual's location plan and SP2 wiring identify the right thumper circuit; Data East PIA SS2 is public solenoid 22. The manual's SP1/SP2 description conflict remains explicit and placement remains unresolved.",
+      "behavior": "A contact beside switch 50 fires the coil (SP2) without the program while the game enables the circuit. Public 18 never shows it, so a recreation fires it from switch 50. The retained Bumper1 hit handler pulses switch 50. The placement of the actuator is unresolved.",
       "id": "mechanism.right-pop-bumper",
       "kind": "other",
       "label": "Right thumper bumper",
@@ -4403,9 +4406,10 @@
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-50"
@@ -4413,9 +4417,9 @@
     },
     {
       "actuators": [
-        "coil.driver-17"
+        "coil.driver-19"
       ],
-      "behavior": "The retained Bumper2 hit handler pulses switch 51. The manual's location plan and SP1 wiring identify the center thumper circuit; Data East PIA SS1 is public solenoid 17. The manual's SP1/SP2 description conflict remains explicit and placement remains unresolved.",
+      "behavior": "A contact beside switch 51 fires the coil (SP1) without the program while the game enables the circuit. Public 19 never shows it, so a recreation fires it from switch 51. The retained Bumper2 hit handler pulses switch 51. The placement of the actuator is unresolved.",
       "id": "mechanism.center-pop-bumper",
       "kind": "other",
       "label": "Center thumper bumper",
@@ -4423,9 +4427,10 @@
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-51"
@@ -4433,9 +4438,9 @@
     },
     {
       "actuators": [
-        "coil.driver-18"
+        "coil.driver-20"
       ],
-      "behavior": "The retained LeftSlingShot event pulses switch 52. The manual prints SP3 construction and Data East PIA SS3 is public solenoid 18; the literal manual cell `Left Slingsho` is normalized only for this device label. The missing VPX SolCallback leaves placement unresolved, not circuit topology.",
+      "behavior": "A contact beside switch 52 fires the coil (SP3) without the program while the game enables the circuit. Public 20 never shows it, so a recreation fires it from switch 52. The retained LeftSlingShot event pulses switch 52. The placement of the actuator is unresolved.",
       "id": "mechanism.left-slingshot",
       "kind": "other",
       "label": "Left slingshot",
@@ -4443,6 +4448,7 @@
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
         "status": "validated"
@@ -4455,7 +4461,7 @@
       "actuators": [
         "coil.driver-21"
       ],
-      "behavior": "The retained RightSlingShot event pulses switch 53. The manual prints SP5 construction and Data East PIA SS5 is public solenoid 21. The missing VPX SolCallback leaves placement unresolved, not circuit topology.",
+      "behavior": "A contact beside switch 53 fires the coil (SP5) without the program while the game enables the circuit. Public 21 never shows it, so a recreation fires it from switch 53. The retained RightSlingShot event pulses switch 53. The placement of the actuator is unresolved.",
       "id": "mechanism.right-slingshot",
       "kind": "other",
       "label": "Right slingshot",
@@ -4463,6 +4469,7 @@
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
         "status": "validated"
@@ -5401,7 +5408,7 @@
         },
         {
           "namespace": "manual.coil-number",
-          "value": "SP1"
+          "value": "SP4"
         }
       ],
       "availability": "used",
@@ -5411,87 +5418,9 @@
       },
       "id": "coil.driver-17",
       "kind": "coil",
-      "label": "Center Thumper Bumper",
-      "physical": {
-        "notes": "Manual printed number SP1; printed device/type 23-800. The Coil Test table and location plan use SP1 Center / SP2 Right; the special-coil wiring diagram swaps those two printed descriptions.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.data-east.torpedo-alley.1988",
-          "pinmame.core.4ec52ff0ac13",
-          "vpx-script.torpedo-alley-hybrid-mod-1-1"
-        ],
-        "status": "conflicted"
-      },
-      "wiring": {
-        "board": "CPU Board / PPB",
-        "drive_wire": "CPU BLU-ORN; device ORN-BRN",
-        "driver_transistor": "Q8",
-        "power_wire": "RED"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "18"
-        },
-        {
-          "namespace": "manual.coil-number",
-          "value": "SP3"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 18,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-18",
-      "kind": "coil",
-      "label": "Left Slingshot",
-      "physical": {
-        "notes": "Manual printed number SP3; printed device/type 23-800. The Coil Test cell literally prints 'Left Slingsho'; the working label expands the visibly truncated word.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.data-east.torpedo-alley.1988",
-          "pinmame.core.4ec52ff0ac13",
-          "vpx-script.torpedo-alley-hybrid-mod-1-1"
-        ],
-        "status": "validated"
-      },
-      "wiring": {
-        "board": "CPU Board / PPB",
-        "drive_wire": "CPU BLU-YEL; device ORN-YEL",
-        "driver_transistor": "Q10",
-        "power_wire": "RED"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "19"
-        },
-        {
-          "namespace": "manual.coil-number",
-          "value": "SP4"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 19,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-19",
-      "kind": "coil",
       "label": "Left Thumper Bumper",
       "physical": {
-        "notes": "Manual printed number SP4; printed device/type 23-800.",
+        "notes": "Manual printed number SP4; printed device/type 23-800. The pairing of Q11 with public 17 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CA2 here; the program sets that line high at start-up through $3001 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 49 fires the coil while the game enables the circuit, so a recreation fires it from that switch.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -5499,6 +5428,7 @@
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
         "status": "validated"
@@ -5514,47 +5444,120 @@
       "aliases": [
         {
           "namespace": "pinmame.solenoid",
+          "value": "18"
+        },
+        {
+          "namespace": "manual.coil-number",
+          "value": "SP2"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 18,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-18",
+      "kind": "coil",
+      "label": "Right Thumper Bumper",
+      "physical": {
+        "notes": "Manual printed number SP2; printed device/type 23-800. The pairing of Q9 with public 18 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CB2 here; the program sets that line high at start-up through $2C03 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 50 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The Coil Test table and location plan give SP1 (Q8) to the center bumper and SP2 (Q9) to the right one; the special-coil wiring diagram swaps the two. Which driver and wire serve which of them is a wiring detail.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.data-east.torpedo-alley.1988",
+          "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
+          "vpx-script.torpedo-alley-hybrid-mod-1-1"
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "CPU Board / PPB",
+        "drive_wire": "CPU BLU-RED; device ORN-RED",
+        "driver_transistor": "Q9",
+        "power_wire": "RED"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "19"
+        },
+        {
+          "namespace": "manual.coil-number",
+          "value": "SP1"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-19",
+      "kind": "coil",
+      "label": "Center Thumper Bumper",
+      "physical": {
+        "notes": "Manual printed number SP1; printed device/type 23-800. The pairing of Q8 with public 19 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CB2 here; the program sets that line high at start-up through $3003 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 51 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The Coil Test table and location plan give SP1 (Q8) to the center bumper and SP2 (Q9) to the right one; the special-coil wiring diagram swaps the two. Which driver and wire serve which of them is a wiring detail.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.data-east.torpedo-alley.1988",
+          "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
+          "vpx-script.torpedo-alley-hybrid-mod-1-1"
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "CPU Board / PPB",
+        "drive_wire": "CPU BLU-ORN; device ORN-BRN",
+        "driver_transistor": "Q8",
+        "power_wire": "RED"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
           "value": "20"
         },
         {
           "namespace": "manual.coil-number",
-          "value": "SP6"
+          "value": "SP3"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
         "device": 20,
         "group": "pinmame.output.solenoid"
       },
       "id": "coil.driver-20",
       "kind": "coil",
-      "label": "Unused SP6 Driver",
+      "label": "Left Slingshot",
       "physical": {
-        "notes": "Manual printed number SP6; printed device/type --."
+        "notes": "Manual printed number SP3; printed device/type 23-800. The pairing of Q10 with public 20 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CA2 here; the program sets that line high at start-up through $2401 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 52 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The Coil Test cell literally prints 'Left Slingsho'; the working label expands the visibly truncated word.",
+        "part_number": "23-800",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
         "status": "validated"
       },
-      "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.data-east.torpedo-alley.1988"
-          ],
-          "status": "validated"
-        },
-        "reason": "unused",
-        "status": "not_applicable"
-      },
       "wiring": {
         "board": "CPU Board / PPB",
-        "drive_wire": "CPU -- / CPU CN19-9; device -- / CPU CN18-9",
-        "driver_transistor": "Q13",
-        "power_wire": "-- / PS CN3-6"
+        "drive_wire": "CPU BLU-YEL; device ORN-YEL",
+        "driver_transistor": "Q10",
+        "power_wire": "RED"
       }
     },
     {
@@ -5577,7 +5580,7 @@
       "kind": "coil",
       "label": "Right Slingshot",
       "physical": {
-        "notes": "Manual printed number SP5; printed device/type 23-800.",
+        "notes": "Manual printed number SP5; printed device/type 23-800. The pairing of Q12 with public 21 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CB2 here; the program sets that line high at start-up through $2403 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 53 fires the coil while the game enables the circuit, so a recreation fires it from that switch.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -5585,6 +5588,7 @@
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
         "status": "validated"
@@ -5604,35 +5608,44 @@
         },
         {
           "namespace": "manual.coil-number",
-          "value": "SP2"
+          "value": "SP6"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": 22,
         "group": "pinmame.output.solenoid"
       },
       "id": "coil.driver-22",
       "kind": "coil",
-      "label": "Right Thumper Bumper",
+      "label": "Unused SP6 Driver",
       "physical": {
-        "notes": "Manual printed number SP2; printed device/type 23-800. The Coil Test table and location plan use SP1 Center / SP2 Right; the special-coil wiring diagram swaps those two printed descriptions.",
-        "part_number": "23-800",
-        "quantity": 1
+        "notes": "Manual printed number SP6; printed device/type --. The pairing of Q13 with public 22 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CA2 here; the program sets that line high at start-up through $2C01 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. No load is fitted: the coil table prints it NOT USED."
       },
       "provenance": {
         "source_refs": [
           "manual.data-east.torpedo-alley.1988",
           "pinmame.core.4ec52ff0ac13",
+          "rom.torpedo-alley.cpu-runs-20270101",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
-        "status": "conflicted"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.data-east.torpedo-alley.1988"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "CPU Board / PPB",
-        "drive_wire": "CPU BLU-RED; device ORN-RED",
-        "driver_transistor": "Q9",
-        "power_wire": "RED"
+        "drive_wire": "CPU -- / CPU CN19-9; device -- / CPU CN18-9",
+        "driver_transistor": "Q13",
+        "power_wire": "-- / PS CN3-6"
       }
     },
     {
@@ -10565,8 +10578,8 @@
       "source": "coil.driver-10"
     },
     {
-      "destination": "coil.driver-19",
-      "id": "relationship.special-switch-49-to-coil-19",
+      "destination": "coil.driver-17",
+      "id": "relationship.special-switch-49-to-coil-17",
       "kind": "direct",
       "provenance": {
         "source_refs": [
@@ -10579,8 +10592,8 @@
       "source": "switch.matrix-49"
     },
     {
-      "destination": "coil.driver-22",
-      "id": "relationship.special-switch-50-to-coil-22",
+      "destination": "coil.driver-18",
+      "id": "relationship.special-switch-50-to-coil-18",
       "kind": "direct",
       "provenance": {
         "source_refs": [
@@ -10588,13 +10601,13 @@
           "pinmame.core.4ec52ff0ac13",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "source": "switch.matrix-50"
     },
     {
-      "destination": "coil.driver-17",
-      "id": "relationship.special-switch-51-to-coil-17",
+      "destination": "coil.driver-19",
+      "id": "relationship.special-switch-51-to-coil-19",
       "kind": "direct",
       "provenance": {
         "source_refs": [
@@ -10602,13 +10615,13 @@
           "pinmame.core.4ec52ff0ac13",
           "vpx-script.torpedo-alley-hybrid-mod-1-1"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "source": "switch.matrix-51"
     },
     {
-      "destination": "coil.driver-18",
-      "id": "relationship.special-switch-52-to-coil-18",
+      "destination": "coil.driver-20",
+      "id": "relationship.special-switch-52-to-coil-20",
       "kind": "direct",
       "provenance": {
         "source_refs": [
@@ -10673,13 +10686,22 @@
       "id": "pinmame.core.4ec52ff0ac13",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
-      "locator": "src/wpc/degames.c INITGAMES11(torp, GEN_DE, de_dispAlpha2, FLIP1516, SNDBRD_DE1S, 0, 0), two ROM definitions and four-entry display array; the initializer leaves wpc.invSw zero-initialized and src/wpc/core.c lines 2455-2456 copy that zero mask into coreGlobals.invSw; src/wpc/s11.c lines 537-554 apply Data East ssSolNo={3,4,5,1,0,2}, lines 618-623 bind handler indices 0-5, and PIA comments at lines 714-715, 737-738, and 746-747 identify those handlers as SP6, SP5, SP2, SP3, SP1, and SP4; torp_ output typing, muxSol=10 and updsol supply the relay mapping; src/wpc/core.c/core.h provide FLIP_SWNO and public flipper outputs",
+      "locator": "src/wpc/degames.c INITGAMES11(torp, GEN_DE, de_dispAlpha2, FLIP1516, SNDBRD_DE1S, 0, 0), two ROM definitions and four-entry display array; the initializer leaves wpc.invSw zero-initialized and src/wpc/core.c lines 2455-2456 copy that zero mask into coreGlobals.invSw; src/wpc/s11.c lines 537-554 apply Data East ssSolNo={3,4,5,1,0,2}, lines 618-623 bind handler indices 0-5; so public 17-22 are PIA 4 CA2, PIA 3 CB2, PIA 4 CB2, PIA 1 CA2, PIA 1 CB2 and PIA 3 CA2, and the SP numbers in the comments there fit no Data East board; torp_ output typing, muxSol=10 and updsol supply the relay mapping; src/wpc/core.c/core.h provide FLIP_SWNO and public flipper outputs",
       "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
       "uri": "https://github.com/vpinball/pinmame"
     },
     {
       "attribution": "Data East Torpedo Alley manual",
       "excerpts": [
+        {
+          "id": "excerpt.torpedo-alley.switched-solenoid-schematic",
+          "locator": "CPU board sheet 3 of 4, PDF pages 49 and 50, printed pages 36 and 37",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.torpedo-alley.1988/switched-solenoid-schematic.md",
+          "reviewed": true,
+          "sha256": "623ea2023847a7f9f4eab2364f480cc115bfdfac70f6ad2902d93ce49f9625af",
+          "transcribed_by": "curator 2027-01-01"
+        },
         {
           "id": "excerpt.torpedo-alley.switch-matrix",
           "image": "evidence/excerpts/data-east.torpedo-alley.1988/switch-matrix.webp",
@@ -10713,7 +10735,7 @@
           "method": "manual",
           "path": "evidence/excerpts/data-east.torpedo-alley.1988/coil-and-flipper.md",
           "reviewed": true,
-          "sha256": "a0f287a56747123aacb5743705a5e2412a363141b55d8f34d069e70ee7ae219c",
+          "sha256": "dd92b85d763db3be9f4cc9a02c323e0a2fe7de55ad2cc6a1671d1404331c8d9b",
           "transcribed_by": "curator, cell-by-cell at 400/500 dpi"
         },
         {
@@ -10783,6 +10805,26 @@
       "rights": "NOASSERTION",
       "sha256": "8858b4509a600f77a8a5844f138ed1c71f19b023550660efd62e308588e84d04",
       "uri": "external:pinmame-review-artifacts/vpm-script-libs/de.vbs"
+    },
+    {
+      "attribution": "Data East game code; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.torpedo-alley.rom-cpu-runs",
+          "locator": "Which PIA line belongs to which public address, and what the programs write to it",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.torpedo-alley.1988/rom-cpu-runs.md",
+          "reviewed": true,
+          "sha256": "653ec789bfdeb51bc78ba282f3af6878e9586973e469d8ebbb5573a42c2c2f89",
+          "transcribed_by": "curator 2027-01-01"
+        }
+      ],
+      "id": "rom.torpedo-alley.cpu-runs-20270101",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "torp_e21 and torp_a16: every store to the control registers behind public 17 to 22, in an instrumented run of the CPU program; manifest 0e8c1f9003a76eaa7bba0f39e54d31d2861bac2e3ea9e841d9597688ac5f5d11",
+      "sha256": "c2ee2d6d5e32eda41ca1a11136db6b9689bda883bca833aac0b4385a700a174c",
+      "uri": "local:review-artifacts/data-east.torpedo-alley.1988/cpu-runs-20270101/special-lines.txt"
     },
     {
       "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",

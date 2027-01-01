@@ -42,7 +42,7 @@ The diagnostics prose literally says coil 10 switches `+34 volts` between the `l
 | SP5 | Right Slingshot | BLU-GRN / CPU CN19-8 | RED / PS CN3-6 | ORN-GRN / CPU CN18-8 | Q12 | 23-800 |
 | SP6 | NOT USED | -- / CPU CN19-9 | -- / PS CN3-6 | -- / CPU CN18-9 | Q13 | -- |
 
-The printed special-coil wiring diagram instead labels SP2 `CENTER THUMPER BUMPER` and SP1 `RIGHT THUMPER BUMPER`. The location plan and the table above print SP1 at the center bumper and SP2 at the right bumper; this contradiction is retained as a conflict. `Left Slingsho` is the table's literal truncated cell, not a curator typo. Three other rendered anomalies are also preserved literally: 01L and 05L both print device wire `VIO-GRN`, SP1 and SP4 both print trigger wire `ORN-BRN`, and SP2 prints connector prefix `CPN CN18-3` rather than `CPU`.
+The printed special-coil wiring diagram instead labels SP2 `CENTER THUMPER BUMPER` and SP1 `RIGHT THUMPER BUMPER`. The location plan and the table above print SP1 at the center bumper and SP2 at the right bumper; this contradiction is kept as an ignored conflict. `Left Slingsho` is the table's literal truncated cell, not a curator typo. Three other rendered anomalies are also preserved literally: 01L and 05L both print device wire `VIO-GRN`, SP1 and SP4 both print trigger wire `ORN-BRN`, and SP2 prints connector prefix `CPN CN18-3` rather than `CPU`.
 
 ## Flipper Solenoids
 

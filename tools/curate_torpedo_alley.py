@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 from pinmame_game_defs.conflicts import unresolved_conflicts
+import data_east_switched_coils
 from pinmame_flipper_column import (
     VPM_CORE_SHA256,
     VPM_DE_LIBRARY_SOURCE,
@@ -35,16 +36,13 @@ MANIFEST["manifest_sha256"] = hashlib.sha256(
     json.dumps(_manifest_body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 ).hexdigest()
 
-# The manual prints special-coil identities SP1 through SP6, not PinMAME public
-# addresses. s11.c's PIA comments identify handler indices 0-5 as SP6, SP5, SP2,
-# SP3, SP1 and SP4; applying the Data East offsets gives the public mapping below.
-_SPECIAL_DE_PERMUTATION = (3, 4, 5, 1, 0, 2)
-_SPECIAL_PIA_HANDLER_TO_PRINTED = {0: "SP6", 1: "SP5", 2: "SP2", 3: "SP3", 4: "SP1", 5: "SP4"}
-_SPECIAL_PUBLIC_TO_PRINTED = {17 + _SPECIAL_DE_PERMUTATION[handler]: printed for handler, printed in _SPECIAL_PIA_HANDLER_TO_PRINTED.items()}
 _SPECIAL_COILS_BY_PRINTED_NUMBER = {
     row["printed_number"]: row
     for row in (TRANSCRIPTION["coils"][str(address)] for address in range(17, 23))
 }
+# The manual prints SP1 to SP6, not public addresses; the project's convention ties them by the transistor.
+_SPECIAL_PUBLIC_TO_PRINTED = data_east_switched_coils.by_public_address({number: row["transistor"] for number, row in _SPECIAL_COILS_BY_PRINTED_NUMBER.items()})
+SPECIAL_SWITCHES = {17: 49, 18: 50, 19: 51, 20: 52, 21: 53}
 _COILS = (
     {address: row for address, row in TRANSCRIPTION["coils"].items() if not 17 <= int(address) <= 22}
     | {str(public): _SPECIAL_COILS_BY_PRINTED_NUMBER[printed] for public, printed in _SPECIAL_PUBLIC_TO_PRINTED.items()}
@@ -53,7 +51,7 @@ _COILS = (
 # printed SP1-SP6 rows, not public addresses; consumers never see that sequential intermediate.
 TRANSCRIPTION = {**TRANSCRIPTION, "coils": _COILS}
 RESOLUTION["excluded_helpers"]["special_coils"] = (
-    "The manual and Data East PIA routing establish the five public special-coil mappings, "
+    "The manual gives the five switched coils and their triggers, "
     "but native bumper/slingshot physics has no executable SolCallback or physical effect object "
     "from which to derive an actuator center."
 )
@@ -109,7 +107,7 @@ The diagnostics prose literally says coil 10 switches `+34 volts` between the `l
 | SP5 | Right Slingshot | BLU-GRN / CPU CN19-8 | RED / PS CN3-6 | ORN-GRN / CPU CN18-8 | Q12 | 23-800 |
 | SP6 | NOT USED | -- / CPU CN19-9 | -- / PS CN3-6 | -- / CPU CN18-9 | Q13 | -- |
 
-The printed special-coil wiring diagram instead labels SP2 `CENTER THUMPER BUMPER` and SP1 `RIGHT THUMPER BUMPER`. The location plan and the table above print SP1 at the center bumper and SP2 at the right bumper; this contradiction is retained as a conflict. `Left Slingsho` is the table's literal truncated cell, not a curator typo. Three other rendered anomalies are also preserved literally: 01L and 05L both print device wire `VIO-GRN`, SP1 and SP4 both print trigger wire `ORN-BRN`, and SP2 prints connector prefix `CPN CN18-3` rather than `CPU`.
+The printed special-coil wiring diagram instead labels SP2 `CENTER THUMPER BUMPER` and SP1 `RIGHT THUMPER BUMPER`. The location plan and the table above print SP1 at the center bumper and SP2 at the right bumper; this contradiction is kept as an ignored conflict. `Left Slingsho` is the table's literal truncated cell, not a curator typo. Three other rendered anomalies are also preserved literally: 01L and 05L both print device wire `VIO-GRN`, SP1 and SP4 both print trigger wire `ORN-BRN`, and SP2 prints connector prefix `CPN CN18-3` rather than `CPU`.
 
 ## Flipper Solenoids
 
@@ -128,6 +126,7 @@ CORE = "pinmame.core.4ec52ff0ac13"
 CATALOG = "pinmame.catalog.4ec52ff0ac13"
 TABLE = "vpx-table.torpedo-alley-hybrid-mod-1-1"
 SCRIPT_REF = "vpx-script.torpedo-alley-hybrid-mod-1-1"
+SWITCHED_ROM = data_east_switched_coils.TORPEDO_ALLEY.source_id
 RUNTIME_ATTRACT = "runtime.torpedo-alley.torp-e21.attract-lamps"
 RUNTIME_PINMAME_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
 EXTRACTION = "vpx-extraction.torpedo-alley-hybrid-mod-1-1"
@@ -343,7 +342,7 @@ for address in range(1, 51):
     row = COILS.get(str(address))
     device_id = f"coil.driver-{address}"
     if row:
-        unused = address in (12, 13, 20)
+        unused = address in (12, 13, 22)
         label = row["label"]
         notes = [
             f"Manual printed number {row['printed_number']}; printed device/type {row['printed_device']}."
@@ -354,10 +353,15 @@ for address in range(1, 51):
             notes.append(
                 "The manual's L/R connection table makes public 1-8 the L flash bank and 25-32 the R mechanism bank, but pinned Torpedo Alley s11.c types only public 25-32 as eight muxed #89 bulbs."
             )
-        if address in (17, 22):
-            status = "conflicted"
+        if 17 <= address <= 22:
+            notes.append(data_east_switched_coils.pairing_note(address, "switched-solenoid-schematic", "rom-cpu-runs"))
+            if address in SPECIAL_SWITCHES:
+                notes.append(f"On the machine a contact beside switch {SPECIAL_SWITCHES[address]} fires the coil while the game enables the circuit, so a recreation fires it from that switch.")
+            else:
+                notes.append("No load is fitted: the coil table prints it NOT USED.")
+        if address in (18, 19):
             notes.append(
-                "The Coil Test table and location plan use SP1 Center / SP2 Right; the special-coil wiring diagram swaps those two printed descriptions."
+                "The Coil Test table and location plan give SP1 (Q8) to the center bumper and SP2 (Q9) to the right one; the special-coil wiring diagram swaps the two. Which driver and wire serve which of them is a wiring detail."
             )
         if address == 11:
             status = "conflicted"
@@ -368,7 +372,7 @@ for address in range(1, 51):
             notes.append(
                 f"The backbox wiring diagram prints FLASH {address} as N.C. The retained script's S{address} callback is an outside-playfield backglass proxy, not evidence of a fitted physical device."
             )
-        if address == 18:
+        if address == 20:
             notes.append("The Coil Test cell literally prints 'Left Slingsho'; the working label expands the visibly truncated word.")
         physical = {"notes": " ".join(notes)}
         if not unused:
@@ -387,7 +391,7 @@ for address in range(1, 51):
             "availability": "unused" if unused else "used",
             "physical": physical,
             "wiring": coil_wiring(row),
-            "provenance": prov(status, [MANUAL, CORE, SCRIPT_REF]),
+            "provenance": prov(status, [MANUAL, CORE, *([SWITCHED_ROM] if 17 <= address <= 22 else []), SCRIPT_REF]),
         }
         if address == 11:
             entry["roles"] = ["playfield.general-illumination"]
@@ -578,16 +582,16 @@ mechanisms = [
               "A passive spinner pulses switch 25; no CPU actuator is present."),
     mechanism("mechanism.right-spinner", "Right spinner", "rotary", [], ["switch.matrix-32"],
               "A passive spinner pulses switch 32; no CPU actuator is present."),
-    mechanism("mechanism.left-pop-bumper", "Left thumper bumper", "other", ["coil.driver-19"], ["switch.matrix-49"],
-              "The retained Bumper3 hit handler pulses switch 49. The manual's location plan and SP4 wiring identify the left thumper circuit; Data East PIA SS4 is public solenoid 19. The missing VPX SolCallback leaves its actuator placement unresolved, not its physical circuit.", "validated", (MANUAL, CORE, SCRIPT_REF)),
-    mechanism("mechanism.right-pop-bumper", "Right thumper bumper", "other", ["coil.driver-22"], ["switch.matrix-50"],
-              "The retained Bumper1 hit handler pulses switch 50. The manual's location plan and SP2 wiring identify the right thumper circuit; Data East PIA SS2 is public solenoid 22. The manual's SP1/SP2 description conflict remains explicit and placement remains unresolved.", "conflicted", (MANUAL, CORE, SCRIPT_REF)),
-    mechanism("mechanism.center-pop-bumper", "Center thumper bumper", "other", ["coil.driver-17"], ["switch.matrix-51"],
-              "The retained Bumper2 hit handler pulses switch 51. The manual's location plan and SP1 wiring identify the center thumper circuit; Data East PIA SS1 is public solenoid 17. The manual's SP1/SP2 description conflict remains explicit and placement remains unresolved.", "conflicted", (MANUAL, CORE, SCRIPT_REF)),
-    mechanism("mechanism.left-slingshot", "Left slingshot", "other", ["coil.driver-18"], ["switch.matrix-52"],
-              "The retained LeftSlingShot event pulses switch 52. The manual prints SP3 construction and Data East PIA SS3 is public solenoid 18; the literal manual cell `Left Slingsho` is normalized only for this device label. The missing VPX SolCallback leaves placement unresolved, not circuit topology.", "validated", (MANUAL, CORE, SCRIPT_REF)),
+    mechanism("mechanism.left-pop-bumper", "Left thumper bumper", "other", ["coil.driver-17"], ["switch.matrix-49"],
+              "A contact beside switch 49 fires the coil (SP4) without the program while the game enables the circuit. Public 17 never shows it, so a recreation fires it from switch 49. The retained Bumper3 hit handler pulses switch 49. The placement of the actuator is unresolved.", "validated", (MANUAL, CORE, SWITCHED_ROM, SCRIPT_REF)),
+    mechanism("mechanism.right-pop-bumper", "Right thumper bumper", "other", ["coil.driver-18"], ["switch.matrix-50"],
+              "A contact beside switch 50 fires the coil (SP2) without the program while the game enables the circuit. Public 18 never shows it, so a recreation fires it from switch 50. The retained Bumper1 hit handler pulses switch 50. The placement of the actuator is unresolved.", "validated", (MANUAL, CORE, SWITCHED_ROM, SCRIPT_REF)),
+    mechanism("mechanism.center-pop-bumper", "Center thumper bumper", "other", ["coil.driver-19"], ["switch.matrix-51"],
+              "A contact beside switch 51 fires the coil (SP1) without the program while the game enables the circuit. Public 19 never shows it, so a recreation fires it from switch 51. The retained Bumper2 hit handler pulses switch 51. The placement of the actuator is unresolved.", "validated", (MANUAL, CORE, SWITCHED_ROM, SCRIPT_REF)),
+    mechanism("mechanism.left-slingshot", "Left slingshot", "other", ["coil.driver-20"], ["switch.matrix-52"],
+              "A contact beside switch 52 fires the coil (SP3) without the program while the game enables the circuit. Public 20 never shows it, so a recreation fires it from switch 52. The retained LeftSlingShot event pulses switch 52. The placement of the actuator is unresolved.", "validated", (MANUAL, CORE, SWITCHED_ROM, SCRIPT_REF)),
     mechanism("mechanism.right-slingshot", "Right slingshot", "other", ["coil.driver-21"], ["switch.matrix-53"],
-              "The retained RightSlingShot event pulses switch 53. The manual prints SP5 construction and Data East PIA SS5 is public solenoid 21. The missing VPX SolCallback leaves placement unresolved, not circuit topology.", "validated", (MANUAL, CORE, SCRIPT_REF)),
+              "A contact beside switch 53 fires the coil (SP5) without the program while the game enables the circuit. Public 21 never shows it, so a recreation fires it from switch 53. The retained RightSlingShot event pulses switch 53. The placement of the actuator is unresolved.", "validated", (MANUAL, CORE, SWITCHED_ROM, SCRIPT_REF)),
     mechanism("mechanism.manual-plunger", "Manual plunger and shooter lane", "other", [], ["switch.matrix-14"],
               "The cabinet parts illustration prints a ball-shooter assembly. The player-driven launch path crosses shooter-lane switch 14; no CPU shooter coil is claimed."),
     mechanism("mechanism.fixed-ramp", "Fixed ramp and wireform paths", "other", [], ["switch.matrix-46"],
@@ -606,9 +610,9 @@ relationships.extend([
     {
         "id": f"relationship.special-switch-{switch}-to-coil-{coil}", "kind": "direct",
         "source": f"switch.matrix-{switch}", "destination": f"coil.driver-{coil}",
-        "provenance": prov("conflicted" if coil in (17, 22) else "validated", [MANUAL, CORE, SCRIPT_REF]),
+        "provenance": prov("validated", [MANUAL, CORE, SCRIPT_REF]),
     }
-    for switch, coil in ((49, 19), (50, 22), (51, 17), (52, 18), (53, 21))
+    for coil, switch in SPECIAL_SWITCHES.items()
 ])
 relationships.extend(flipper_column_relationships(
     flip_swno=FLIP_SWNO, matrix_ids={15: "switch.matrix-15", 16: "switch.matrix-16"}, refs=(CORE,),
@@ -641,7 +645,7 @@ sources = [
     {"id": CORE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame",
      "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
      "license": "BSD-3-Clause",
-     "locator": "src/wpc/degames.c INITGAMES11(torp, GEN_DE, de_dispAlpha2, FLIP1516, SNDBRD_DE1S, 0, 0), two ROM definitions and four-entry display array; the initializer leaves wpc.invSw zero-initialized and src/wpc/core.c lines 2455-2456 copy that zero mask into coreGlobals.invSw; src/wpc/s11.c lines 537-554 apply Data East ssSolNo={3,4,5,1,0,2}, lines 618-623 bind handler indices 0-5, and PIA comments at lines 714-715, 737-738, and 746-747 identify those handlers as SP6, SP5, SP2, SP3, SP1, and SP4; torp_ output typing, muxSol=10 and updsol supply the relay mapping; src/wpc/core.c/core.h provide FLIP_SWNO and public flipper outputs"},
+     "locator": "src/wpc/degames.c INITGAMES11(torp, GEN_DE, de_dispAlpha2, FLIP1516, SNDBRD_DE1S, 0, 0), two ROM definitions and four-entry display array; the initializer leaves wpc.invSw zero-initialized and src/wpc/core.c lines 2455-2456 copy that zero mask into coreGlobals.invSw; src/wpc/s11.c lines 537-554 apply Data East ssSolNo={3,4,5,1,0,2}, lines 618-623 bind handler indices 0-5; so public 17-22 are PIA 4 CA2, PIA 3 CB2, PIA 4 CB2, PIA 1 CA2, PIA 1 CB2 and PIA 3 CA2, and the SP numbers in the comments there fit no Data East board; torp_ output typing, muxSol=10 and updsol supply the relay mapping; src/wpc/core.c/core.h provide FLIP_SWNO and public flipper outputs"},
     {"id": MANUAL, "kind": "manual",
      "uri": "external:pinmame-manuals/by-machine/data-east.torpedo-alley.1988/contributor-supplied/Data_East_1988_Torpedo_Alley_Manual_English.pdf",
      "sha256": TRANSCRIPTION["document"]["sha256"],
@@ -649,6 +653,7 @@ sources = [
      "license": "NOASSERTION", "attribution": "Data East Torpedo Alley manual",
      "original_filename": "Data_East_1988_Torpedo_Alley_Manual_English.pdf", "rights": "NOASSERTION",
      "excerpts": [
+         data_east_switched_coils.TORPEDO_ALLEY.schematic_excerpt(),
          {"id": "excerpt.torpedo-alley.switch-matrix", "locator": "PDF pages 24-25, printed pages 20-21",
           "path": f"{excerpt_base}/switch-matrix.md", "sha256": EVIDENCE_HASHES["switch-matrix.md"], "method": "manual", "transcribed_by": "curator, render-decided at 400 dpi", "reviewed": True,
           # The retained manual is not publicly hosted, so the transcription alone
@@ -696,6 +701,7 @@ sources = [
             },
         ],
     },
+    data_east_switched_coils.TORPEDO_ALLEY.source(),
     {"id": RUNTIME_ATTRACT, "kind": "runtime_scenario", "uri": "internal:evidence/runtime/data-east/torpedo-alley-torp_e21-attract-lamps.json",
      "revision": RUNTIME_PINMAME_REVISION,
      "locator": "One hash-pinned LibPinMAME harness run of torp_e21 from empty NVRAM (scenario tools/harness-scenarios/data-east/torp-attract-lamps.json): 60 s of attract mode with no input. The attract lamp show lights every lamp-matrix address 1-64, lamp 24 included.",
@@ -741,8 +747,9 @@ definition = {
         {"id": "conflict.mux-bank-output-typing", "path": "/outputs/coil.driver-*",
          "description": "The manual's paired L/R wiring and retained active callbacks make public 1-8 flash lamps and 25-32 mechanisms. Torpedo Alley's pinned s11.c block instead types only public 25-32 as eight muxed #89 bulbs; the semantic map follows the manual/runtime agreement and retains the emulator typing disagreement. Resolution path: a corrected torp_ output-typing block in upstream src/wpc/s11.c, which a PinMAME contributor can submit against the manual's own printed L/R wiring, or a LibPinMAME trace against a legal torp_e21 ROM captured in both K1 relay states observing what the emulator publishes at 1-8 and at 25-32. Unresolved.",
          "source_refs": [MANUAL, CORE, SCRIPT_REF]},
-        {"id": "conflict.special-solenoid-sp1-sp2-schematic-swap", "path": "/outputs/coil.driver-17",
-         "description": "The Coil Test table and coil-location plan print SP1 Center Thumper Bumper and SP2 Right Thumper Bumper. The special-coil wiring diagram prints SP2 Center and SP1 Right. The two-against-one working labels are used without erasing the schematic cells. On 2026-10-01 the gameplay run this path used to name was made on torp_e21 and the four other Data East alpha ROMs that share the question (retained under the working root's review-artifacts/data-east-special-solenoids-2026-10-01/): each started a game, closed every thumper-bumper and slingshot switch twice and idled 60 s for ball search, and none published any of 17-22. Pinned degames.c's INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing, and s11.c's setSSSol publishes 17-22 only if the ROM itself drives a PIA special line while Game On is set; whether any gameplay path does that is undetermined. Resolution path: a photograph or continuity check of an unrestored playfield tracing the printed BLU-ORN CPU CN19-3 and BLU-RED CPU CN19-4 control leads to the center and right thumper-bumper bodies, or static analysis of the ROM's PIA special-line writes for a path that drives 17 and 22. Unresolved.",
+        {"id": "conflict.special-solenoid-sp1-sp2-schematic-swap", "path": "/outputs/coil.driver-{18,19}", "status": "ignored",
+         "rationale": "A wiring-detail disagreement, not a conflict (runbook, What is not a conflict): every page fits a center and a right thumper bumper, each fired by its own switch (51 and 50). Only the driver and wires of the two differ, and their public addresses, which follow the driver by convention, always read 0.",
+         "description": "The Coil Test table and coil-location plan print SP1 Center Thumper Bumper and SP2 Right Thumper Bumper. The special-coil wiring diagram prints SP2 Center and SP1 Right. The two-against-one working labels are used without erasing the schematic cells. On 2026-10-01 the gameplay run this path used to name was made on torp_e21 and the four other Data East alpha ROMs that share the question (retained under the working root's review-artifacts/data-east-special-solenoids-2026-10-01/): each started a game, closed every thumper-bumper and slingshot switch twice and idled 60 s for ball search, and none published any of 17-22. Pinned degames.c's INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing, and s11.c's setSSSol publishes 17-22 only if the ROM itself drives a PIA special line while Game On is set. The instrumented runs of both programs (excerpt rom-cpu-runs) show that they never do. Resolution path: a photograph or continuity check of an unrestored playfield tracing the printed BLU-ORN CPU CN19-3 and BLU-RED CPU CN19-4 control leads to the center and right thumper-bumper bodies.",
          "source_refs": [MANUAL, RENDER_REVIEW]},
         {"id": "conflict.output-11-callback-overwrite", "path": "/outputs/coil.driver-11",
          "description": "Manual and pinned s11.c identify output 11 as the general-illumination relay. The retained script assigns GIUpdate to 11, then later overwrites the same SolCallback array slot with Sol11BG, so the known-working table's effective callback is a backglass proxy. Resolution path: the disagreement is with the retained table rather than with the machine, so what would close it is a corrected build of that table, or a second independently authored known-working Torpedo Alley recreation whose SolCallback(11) survives to drive general illumination; a table author can supply either. Unresolved.",
@@ -828,7 +835,7 @@ spatial_report = {
         {"devices": [f"lamp.matrix-{address}" for address in range(1, 65)], "dimension": "physical_socket_binding", "reason": "All lamp coordinates remain candidate; 24 lacks even active shared-array membership, and addresses 1, 8, 16, 23, 24, 31 and 32 each have a manual quantity of two but only one candidate object coordinate."},
         {"devices": [f"coil.driver-{address}" for address in range(1, 9)], "dimension": "flasher_socket_quantity_placement", "reason": "The manual fits two bulbs at each 01L-08L address. The retained table exposes one usable effect anchor for 01L-06L, two disjoint helper clusters rather than a physical center for 07L and no active callback for 08L, so none supplies two independently identified physical socket centers."},
         {"devices": ["coil.driver-11"], "dimension": "gi_socket_placement", "reason": "The effective retained callback is an outside-playfield backglass proxy and UseGI=0 supplies no GI collection."},
-        {"devices": [f"coil.driver-{address}" for address in (17, 18, 19, 21, 22)], "dimension": "special_coil_placement", "reason": "Manual construction and Data East public mapping establish circuit topology, but native physics has no public SolCallback or physical effect object from which to derive an actuator center."},
+        {"devices": [f"coil.driver-{address}" for address in range(17, 22)], "dimension": "special_coil_placement", "reason": "The manual establishes the circuits, but native physics has no public SolCallback or physical effect object from which to derive an actuator center."},
     ],
     "blockers": [
         {"devices": [f"coil.driver-{address}" for address in sorted(MUX_TYPING_CONFLICTS)] + ["coil.driver-11"], "dimension": "output_semantics",
@@ -837,15 +844,15 @@ spatial_report = {
         {"devices": ["coil.driver-45", "coil.driver-46", "coil.driver-47", "coil.driver-48"], "dimension": "polarity",
          "reason": "The synthetic power/hold states have no settled winding-level mapping without a bench state capture. Switches 15/16 are no longer part of this question: core_updateSw rewrites both from the cabinet-button bits at public 82/84 on every update, so the ROM reads them exactly as a consumer writes 82/84.",
          "would_resolve": "Bench capture of the flipper windings and public power/hold states on an original machine or faithful harness."},
-        {"devices": [f"lamp.matrix-{address}" for address in range(1, 65)] + [f"coil.driver-{address}" for address in range(1, 9)] + ["coil.driver-11"] + [f"coil.driver-{address}" for address in (17, 18, 19, 21, 22)], "dimension": "spatial_placement",
+        {"devices": [f"lamp.matrix-{address}" for address in range(1, 65)] + [f"coil.driver-{address}" for address in range(1, 9)] + ["coil.driver-11"] + [f"coil.driver-{address}" for address in range(17, 22)], "dimension": "spatial_placement",
           "reason": "Candidate visual names/effects, incomplete 01L-08L two-bulb socket counts, unbound GI and special coils do not establish every socket or actuator center.",
          "would_resolve": "A socket/address and under-playfield actuator survey of an original playfield, insert board and backbox."},
         {"devices": [conflict["id"] for conflict in unresolved_conflicts(definition)], "dimension": "unresolved_conflicts",
-        "reason": "Five source disagreements remain first-class and promotion-critical. The two flipper end-of-stroke naming records are recorded as ignored: the answer cannot reach a recreation, so they are not listed here.",
+        "reason": "Four source disagreements remain first-class and promotion-critical. The two flipper end-of-stroke naming records and the SP1/SP2 swap are recorded as ignored: the answer cannot reach a recreation, so they are not listed here.",
          "would_resolve": "Corrected upstream sources or independent original-machine traces that explicitly choose each conflicting state without inference."},
     ],
     "conflicts": [conflict["id"] for conflict in definition["conflicts"]],
-    "promotion_decision": "Keep partial. Output typing, EOS/button state, special-coil semantic conflict and placement, two misrouted switches, GI behavior, the second physical bulb positions for 01L-08L, and other socket-level placements remain unresolved.",
+    "promotion_decision": "Keep partial. Output typing, EOS/button state, special-coil placement, two misrouted switches, GI behavior, the second physical bulb positions for 01L-08L, and other socket-level placements remain unresolved.",
 }
 
 
@@ -918,11 +925,11 @@ The known-working script has two additional input defects. `SW23_Hit` pulses 18,
 
 ## Output map and relay
 
-The manual's CPU Controlled Coil and Flash Lamp Connections page is the physical wiring authority. K1 at public 10 selects eight L/R pairs. Public 1-8 are the L bank: Destroyer, Release Torpedo, Flagship, Aircraft Carrier, Special and Cruiser hotdogs, Scope, and Insert Top. Their R partners are public 25-32: Laser Kicker, Left Kickback, Vertical Up Kicker, Center Kickback, 3-Bank Reset, Knocker, Outhole, and Sinking Ship. Public 9/14/15 are Left/Center/Right #89 pairs, 11 is the general-illumination relay, 12/13 are N.C., and 16 is the 23-840 trough coil. Public 17, 18, 19, 21 and 22 are the five fitted switch-triggered coils; public 20 is the unfitted SP6 slot; 23 is Game On; 24 is the reserved gap; 33-44 are inert for this GameData; 45-48 are synthetic flipper windings; 49/50 are simulator/reserved slots.
+The manual's CPU Controlled Coil and Flash Lamp Connections page is the physical wiring authority. K1 at public 10 selects eight L/R pairs. Public 1-8 are the L bank: Destroyer, Release Torpedo, Flagship, Aircraft Carrier, Special and Cruiser hotdogs, Scope, and Insert Top. Their R partners are public 25-32: Laser Kicker, Left Kickback, Vertical Up Kicker, Center Kickback, 3-Bank Reset, Knocker, Outhole, and Sinking Ship. Public 9/14/15 are Left/Center/Right #89 pairs, 11 is the general-illumination relay, 12/13 are N.C., and 16 is the 23-840 trough coil. Public 17 to 21 are the five fitted switch-triggered coils; public 22 is the unfitted SP6 slot; 23 is Game On; 24 is the reserved gap; 33-44 are inert for this GameData; 45-48 are synthetic flipper windings; 49/50 are simulator/reserved slots.
 
 Torpedo Alley's own pinned `s11.c` block types address 9 as one #89 bulb, 11 as G.I., 14-15 as #89 bulbs, and public 25-32 as eight muxed #89 bulbs, with the comment `K1 relay is solenoid #10`. That makes the R mechanism bank look like lamps and leaves manual L flashers 1-8 at the default type. The source disagreement is preserved; it is not corrected by copying another Data East game's block.
 
-The manual's Coil Test table and location plan say SP1 Center Thumper and SP2 Right Thumper, but the special-coil schematic prints SP2 Center and SP1 Right. The two agreeing manual sections supply the working labels and the swapped schematic text stays committed. The table's literal `Left Slingsho` cell is also retained in the excerpt and normalized only in the definition label. Crucially, the manual prints SP identities, not public addresses: pinned `s11.c` PIA comments identify handler indices 0-5 as SP6, SP5, SP2, SP3, SP1 and SP4; applying `ssSolNo={3,4,5,1,0,2}` derives public 17=SP1, 22=SP2, 18=SP3, 19=SP4, 21=SP5 and 20=SP6. Thus 20 is the unused special-driver state, not 22.
+The manual's Coil Test table and location plan say SP1 Center Thumper and SP2 Right Thumper, but the special-coil schematic prints SP2 Center and SP1 Right. The two agreeing manual sections supply the working labels and the swapped schematic text stays committed. The table's literal `Left Slingsho` cell is also retained in the excerpt and normalized only in the definition label. The manual prints SP identities, not public addresses, and on this CPU board only the trigger switch and the enable line reach these drivers, no PIA line does. So the wiring gives the coils no public address, and the record uses the project's convention, the order of Data East's later REV.B board (docs/PLATFORMS.md): 17=SP4, 18=SP2, 19=SP1, 20=SP3, 21=SP5 and 22=SP6, the unfitted one. An earlier version of this record had 17=SP1, 18=SP3, 19=SP4, 20=SP6, 21=SP5 and 22=SP2. **Public 17-22 always read 0**: PinMAME would publish the PIA lines there, and both programs set all six high at start-up and never let one fall. A recreation fires the coils from their switches.
 
 Output 11 has a separate retained-script defect. The script first assigns `GIUpdate` to 11, then later assigns `Sol11BG` to the same callback slot; the latter wins. S10, S11, S12, S13 and S23 are outside-playfield backglass proxies, so those callbacks do not relabel physical outputs 10-13/23. They do mean the retained table does not model physical GI 11 faithfully.
 
@@ -940,11 +947,11 @@ The retained script supplies causal topology. A drained ball enters switch 10/ou
 
 Output 32 drives the sinking-ship toy. The retained timer rocks the Ship primitive through fourteen angles and returns it to zero. Manual assembly 500-5084-00 provides the construction: a 30-800 coil, plunger/link, spring and coil bracket move a ship mounting plate carrying the periscope lens. Manual assembly 500-5067-00 similarly confirms the VUK's 23-800 coil, plunger, ball popper and return spring. These are real topology claims because script causality and construction evidence are combined.
 
-The three pop bumpers and two slingshots have source-reconciled circuit topology: manual position/construction plus the Data East PIA map gives 49→19 (left thumper), 50→22 (right thumper), 51→17 (center thumper), 52→18 (left sling) and 53→21 (right sling). No executable `SolCallback` binds those outputs to table effect objects, so this does not create a physical placement claim. Passive spinners, the manual shooter and fixed ramp are recorded without invented actuators.
+The three pop bumpers and two slingshots have source-reconciled circuit topology: switch 49 fires 17 (left thumper), 50 fires 18 (right), 51 fires 19 (center), 52 fires 20 (left sling) and 53 fires 21 (right sling). No executable `SolCallback` binds those outputs to table effect objects, so this does not create a physical placement claim. Passive spinners, the manual shooter and fixed ramp are recorded without invented actuators.
 
 ## What remains unresolved
 
-`coverage.missing` is exactly `output_semantics`, `mechanism_behavior`, `polarity`, `recreation_notes`, `spatial_placement`, and `unresolved_conflicts`. Output semantics need a PinMAME maintainer explanation or corrected `torp_` typing plus a trace across both K1 states and GI 11. Lamp 24 is settled: the manual fits it and the ROM drives it in attract mode, so the retained table's commented-out `Lights(24)` binding is that table's defect. Mechanism behavior remains conflicted where the printed EOS construction and runtime cabinet-button model disagree. Polarity needs a bench capture mapping the synthetic power/hold states 45-48 onto the flipper windings; switches 15/16 are settled, because `core_updateSw` copies the cabinet-button bits at 82/84 into them. Recreation notes remain candidate while those source conflicts prevent a complete build specification. Spatial completion needs an original-machine socket/address and under-playfield actuator survey covering the playfield, insert board and backbox; the printed quantity of two for each 01L-08L flasher branch is retained, but the table exposes only one usable effect anchor for 01L-06L, two disjoint helper clusters rather than a physical center for 07L, and no active callback for 08L, so no unsupported bulb position is fabricated. Lamp addresses 1, 8, 16, 23, 24, 31 and 32 likewise retain a printed quantity of two while publishing only one candidate object coordinate. No hash-pinned Internet Archive resource or directly verifiable IPDB resource is retained, so the manual's GameEx source URL remains recorded without archive metadata; the machine's IPDB 2603 identity comes from the pinned OPDB snapshot and ROM crosswalk in `reports/opdb-identity.json`. The five unresolved conflicts need corrected upstream evidence or independent traces that explicitly settle each disagreement; the two flipper end-of-stroke naming records are recorded as ignored, because no evidence about them could change a recreation. Until those exist, the record remains partial.
+`coverage.missing` is exactly `output_semantics`, `mechanism_behavior`, `polarity`, `recreation_notes`, `spatial_placement`, and `unresolved_conflicts`. Output semantics need a PinMAME maintainer explanation or corrected `torp_` typing plus a trace across both K1 states and GI 11. Lamp 24 is settled: the manual fits it and the ROM drives it in attract mode, so the retained table's commented-out `Lights(24)` binding is that table's defect. Mechanism behavior remains conflicted where the printed EOS construction and runtime cabinet-button model disagree. Polarity needs a bench capture mapping the synthetic power/hold states 45-48 onto the flipper windings; switches 15/16 are settled, because `core_updateSw` copies the cabinet-button bits at 82/84 into them. Recreation notes remain candidate while those source conflicts prevent a complete build specification. Spatial completion needs an original-machine socket/address and under-playfield actuator survey covering the playfield, insert board and backbox; the printed quantity of two for each 01L-08L flasher branch is retained, but the table exposes only one usable effect anchor for 01L-06L, two disjoint helper clusters rather than a physical center for 07L, and no active callback for 08L, so no unsupported bulb position is fabricated. Lamp addresses 1, 8, 16, 23, 24, 31 and 32 likewise retain a printed quantity of two while publishing only one candidate object coordinate. No hash-pinned Internet Archive resource or directly verifiable IPDB resource is retained, so the manual's GameEx source URL remains recorded without archive metadata; the machine's IPDB 2603 identity comes from the pinned OPDB snapshot and ROM crosswalk in `reports/opdb-identity.json`. The four unresolved conflicts need corrected upstream evidence or independent traces that explicitly settle each disagreement; the two flipper end-of-stroke naming records and the SP1/SP2 swap are recorded as ignored, because no evidence about them could change a recreation. Until those exist, the record remains partial.
 """
 
 

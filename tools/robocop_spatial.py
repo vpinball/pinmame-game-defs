@@ -26,7 +26,7 @@ ILLUMINATION = (*(f"gi-hole-{n:02d}" for n in range(1, 27)), "bumper-46", "bumpe
 FLASH_SOCKETS = {9: ("serve-flash-rear", "serve-flash-front"), 12: ("protect-flash-left", "protect-flash-right"), 13: ("uphold-flash-right", "uphold-flash-left")}
 # In the order of the published ids: from the front of the ramp to its rear.
 RAMP_FLASHES = {14: tuple(f"ramp-insert-red-{n}" for n in (3, 2, 1)), 15: tuple(f"ramp-insert-blue-{n}" for n in (3, 2, 1))}
-COILS = {16: "lane-slot-17", 17: "bumper-48", 18: "left-slingshot-arm", 19: "bumper-46", 21: "right-slingshot-arm", 22: "bumper-47", 25: "outhole-blade", 26: "ball-release-arm",
+COILS = {16: "lane-slot-17", 17: "bumper-46", 18: "bumper-47", 19: "bumper-48", 20: "left-slingshot-arm", 21: "right-slingshot-arm", 25: "outhole-blade", 26: "ball-release-arm",
 	27: "eject-hole-28", 28: "eject-hole-29", 29: "eject-hole-30", 30: "kicker-hole-45"}
 FLASHES = (*range(1, 7), *FLASH_SOCKETS, *RAMP_FLASHES)
 INSERTS = (*range(1, 41), 44, 45, 46, 49, 50, 51)
@@ -79,7 +79,7 @@ PROJECTIONS: dict[placements.Key, str] = {
 	("solenoid", 25): "the outhole, at the end of the switch's blade; the coil below it kicks the ball from there into the trough",
 	("solenoid", 26): "the end of the arm that lifts the ball out of the trough into the shooter lane; the coil hangs below the board",
 	**{("solenoid", n): _KICK for n in (27, 28, 29)}, ("solenoid", 30): "the kicker hole, from which the coil drives the ball upwards",
-	**{("solenoid", n): f"{_BUMPER}; the coil is in its body below the board" for n in (17, 19, 22)}, **{("solenoid", n): _ARM for n in (18, 21)},
+	**{("solenoid", n): f"{_BUMPER}; the coil is in its body below the board" for n in (17, 18, 19)}, **{("solenoid", n): _ARM for n in (20, 21)},
 }
 
 

@@ -300,7 +300,7 @@
   "machine_id": "data-east.laser-war.1987",
   "not_applicable": {
     "coil.driver-10": "internal_nonvisual",
-    "coil.driver-20": "virtual",
+    "coil.driver-22": "virtual",
     "coil.driver-24": "virtual",
     "coil.driver-27": "cabinet_or_service",
     "coil.driver-28": "cabinet_or_service",
@@ -2270,6 +2270,42 @@
       "device_id": "coil.driver-17",
       "group": "solenoid",
       "placement_id": "coil.driver-17.placement-1",
+      "position": "bumper-43",
+      "projection": "the pop bumper's centre; the coil is in its body below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.laser-war-vr-2-0",
+        "manual.data-east.laser-war.1987",
+        "photos.laser-war.owners"
+      ],
+      "status": "validated",
+      "x": 0.548,
+      "y": 0.233
+    },
+    {
+      "address": 18,
+      "basis": "measured in the photo register",
+      "device_id": "coil.driver-18",
+      "group": "solenoid",
+      "placement_id": "coil.driver-18.placement-1",
+      "position": "bumper-44",
+      "projection": "the pop bumper's centre; the coil is in its body below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.laser-war-vr-2-0",
+        "manual.data-east.laser-war.1987",
+        "photos.laser-war.owners"
+      ],
+      "status": "validated",
+      "x": 0.642,
+      "y": 0.315
+    },
+    {
+      "address": 19,
+      "basis": "measured in the photo register",
+      "device_id": "coil.driver-19",
+      "group": "solenoid",
+      "placement_id": "coil.driver-19.placement-1",
       "position": "bumper-45",
       "projection": "the pop bumper's centre; the coil is in its body below the board",
       "role": "effect",
@@ -2283,11 +2319,11 @@
       "y": 0.233
     },
     {
-      "address": 18,
+      "address": 20,
       "basis": "measured in the photo register",
-      "device_id": "coil.driver-18",
+      "device_id": "coil.driver-20",
       "group": "solenoid",
-      "placement_id": "coil.driver-18.placement-1",
+      "placement_id": "coil.driver-20.placement-1",
       "position": "left-slingshot-arm",
       "projection": "the slot of the slingshot's arm; the coil hangs below the board",
       "role": "effect",
@@ -2299,24 +2335,6 @@
       "status": "validated",
       "x": 0.205,
       "y": 0.725
-    },
-    {
-      "address": 19,
-      "basis": "measured in the photo register",
-      "device_id": "coil.driver-19",
-      "group": "solenoid",
-      "placement_id": "coil.driver-19.placement-1",
-      "position": "bumper-43",
-      "projection": "the pop bumper's centre; the coil is in its body below the board",
-      "role": "effect",
-      "source_refs": [
-        "vpx-table.laser-war-vr-2-0",
-        "manual.data-east.laser-war.1987",
-        "photos.laser-war.owners"
-      ],
-      "status": "validated",
-      "x": 0.548,
-      "y": 0.233
     },
     {
       "address": 21,
@@ -2335,24 +2353,6 @@
       "status": "validated",
       "x": 0.707,
       "y": 0.723
-    },
-    {
-      "address": 22,
-      "basis": "measured in the photo register",
-      "device_id": "coil.driver-22",
-      "group": "solenoid",
-      "placement_id": "coil.driver-22.placement-1",
-      "position": "bumper-44",
-      "projection": "the pop bumper's centre; the coil is in its body below the board",
-      "role": "effect",
-      "source_refs": [
-        "vpx-table.laser-war-vr-2-0",
-        "manual.data-east.laser-war.1987",
-        "photos.laser-war.owners"
-      ],
-      "status": "validated",
-      "x": 0.642,
-      "y": 0.315
     },
     {
       "address": 25,
@@ -7443,19 +7443,19 @@
     },
     {
       "placement_id": "coil.driver-18.placement-1",
-      "projection": "the slot of the slingshot's arm; the coil hangs below the board"
+      "projection": "the pop bumper's centre; the coil is in its body below the board"
     },
     {
       "placement_id": "coil.driver-19.placement-1",
       "projection": "the pop bumper's centre; the coil is in its body below the board"
     },
     {
-      "placement_id": "coil.driver-21.placement-1",
+      "placement_id": "coil.driver-20.placement-1",
       "projection": "the slot of the slingshot's arm; the coil hangs below the board"
     },
     {
-      "placement_id": "coil.driver-22.placement-1",
-      "projection": "the pop bumper's centre; the coil is in its body below the board"
+      "placement_id": "coil.driver-21.placement-1",
+      "projection": "the slot of the slingshot's arm; the coil hangs below the board"
     },
     {
       "placement_id": "coil.driver-25.placement-1",
@@ -8838,7 +8838,7 @@
           "worst": 0.018
         }
       },
-      "text": "The last two columns say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. The first moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a part that was read once only feels the lenses."
+      "text": "The columns Mixed and Worst say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. Mixed takes the readers' own points in every mixture, so a part that was read once only feels the lenses. Worst moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once."
     }
   },
   "read_by": {
@@ -8919,7 +8919,7 @@
   "seeds": {
     "tools/seeds/data-east/laser-war-1987-aimed-lamps.json": "8b6ea1a50edca5f3d89be825f0a4842cd13232c5e42035fa207274d69e29b93e",
     "tools/seeds/data-east/laser-war-1987-geometry.json": "0ec628a332c06a9e68f7c9def45ee03e0f4133b2c597771cb49049f9a36d8a5f",
-    "tools/seeds/data-east/laser-war-1987-photo-cameras.json": "c7dda770c70aa9612985b2e105c9b3a9159cf550b31a4056679fe4bb03b395bc",
+    "tools/seeds/data-east/laser-war-1987-photo-cameras.json": "a1c45d9ea45033bc8a03ae2417d552154d3e6745916e26355eb6417fd54075c9",
     "tools/seeds/data-east/laser-war-1987-photo-register.json": "55ee28d0054b515b355cfd51f1ee4314511abd876b9424b457cf99141ab2ae4e"
   },
   "status": "validated and promoted to machines/author-ready/data-east/laser-war-1987.json",

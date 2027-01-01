@@ -7,7 +7,6 @@
         "coil.driver-13",
         "coil.driver-14",
         "coil.driver-15",
-        "coil.driver-19",
         "coil.driver-25",
         "coil.driver-26",
         "coil.driver-27",
@@ -18,7 +17,7 @@
         "coil.driver-32"
       ],
       "dimension": "output_semantics",
-      "reason": "Callback aliases/comments disagree with printed groups, one public special-solenoid state is also a background proxy, core PWM typing disagrees with the physical C-bank fitment, and unfitted address 31 lacks a decoded-state trace.",
+      "reason": "Callback aliases/comments disagree with printed groups, core PWM typing disagrees with the physical C-bank fitment, and unfitted address 31 lacks a decoded-state trace.",
       "would_resolve": "Original-machine lamp/coil-test video synchronized with public output traces and a harness endpoint survey."
     },
     {
@@ -129,8 +128,8 @@
         "coil.driver-17",
         "coil.driver-18",
         "coil.driver-19",
+        "coil.driver-20",
         "coil.driver-21",
-        "coil.driver-22",
         "coil.driver-25",
         "coil.driver-26",
         "coil.driver-27",
@@ -150,7 +149,6 @@
         "conflict.outputs-13-through-15-script-comments-vs-manual",
         "conflict.muxed-c-bank-core-bulb-type-vs-manual-coils",
         "conflict.drop-reset-coil-type-print",
-        "conflict.special-solenoid-19-vs-background-proxy",
         "conflict.flash-location-drawing-vs-playfield-proxies"
       ],
       "dimension": "unresolved_conflicts",
@@ -269,8 +267,8 @@
         "coil.driver-17",
         "coil.driver-18",
         "coil.driver-19",
+        "coil.driver-20",
         "coil.driver-21",
-        "coil.driver-22",
         "coil.driver-25",
         "coil.driver-26",
         "coil.driver-27",
@@ -282,7 +280,7 @@
       "status": "candidate"
     }
   ],
-  "promotion_decision": "Keep partial. The record enumerates every public address and resolves the major topology, but output annotations/typing, physical polarity, special-coil behavior, lamp socket placement, and eight unresolved conflicts prevent author-ready promotion.",
+  "promotion_decision": "Keep partial. The record enumerates every public address and resolves the major topology, but output annotations/typing, physical polarity, special-coil behavior, lamp socket placement, and seven unresolved conflicts prevent author-ready promotion.",
   "resolved": [
     {
       "id": "coil.driver-1",
@@ -327,7 +325,7 @@
     {
       "id": "coil.driver-19",
       "placements": 1,
-      "status": "conflicted"
+      "status": "candidate"
     },
     {
       "id": "coil.driver-2",
@@ -335,12 +333,12 @@
       "status": "candidate"
     },
     {
-      "id": "coil.driver-21",
+      "id": "coil.driver-20",
       "placements": 1,
       "status": "candidate"
     },
     {
-      "id": "coil.driver-22",
+      "id": "coil.driver-21",
       "placements": 1,
       "status": "candidate"
     },

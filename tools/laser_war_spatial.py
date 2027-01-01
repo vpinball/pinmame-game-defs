@@ -22,7 +22,7 @@ EVIDENCE = Path(MACHINE_ID)
 PHOTO_MANIFEST = "2e69a2afd2eb007add19546af96fa4c812a4b14bfdb0ab26921e22b8601bb96d"
 RENDER_MANIFEST = "3d11eb7f4791ad8535269b424e5d41325f71756d5d4689101b0acea3ba721424"
 CAMERAS = Path("tools/seeds/data-east/laser-war-1987-photo-cameras.json")
-CAMERAS_SHA = "c7dda770c70aa9612985b2e105c9b3a9159cf550b31a4056679fe4bb03b395bc"
+CAMERAS_SHA = "a1c45d9ea45033bc8a03ae2417d552154d3e6745916e26355eb6417fd54075c9"
 CANNON = "tools/seeds/data-east/laser-war-1987-aimed-lamps.json"
 PANEL_MANIFEST = "3acd0d35e876a30dd24703e4550a8080065c60f341ea5c45b10788dc4f175c78"
 DRAWING = "drawing"
@@ -34,7 +34,7 @@ INSERTS = (*range(3, 9), *range(12, 41), *range(42, 49), *range(50, 65))
 STARS = (26, 34, 39, 48, 49, 50)
 LANES = (17, 18, 19, 20, 40, 41, 42, 52)
 EJECTS = {25: 12, 33: 13, 38: 14}
-BUMPERS = {43: 19, 44: 22, 45: 17}
+BUMPERS = {43: 17, 44: 18, 45: 19}
 HOT_DOGS = {2: 19, 3: 27, 4: 35}
 
 
@@ -52,7 +52,7 @@ def _plan() -> dict[placements.Key, str | tuple[str, ...]]:
 	plan.update({("solenoid", output): f"bumper-{switch}" for switch, output in BUMPERS.items()})
 	plan.update({("solenoid", output): f"insert-{lamp}" for output, lamp in HOT_DOGS.items()})
 	plan.update({("solenoid", 1): "insert-8", ("solenoid", 9): "trough-exit", ("solenoid", GAME_RELAY): ILLUMINATION, ("solenoid", 15): "lane-slot-17", ("solenoid", 16): "outhole-blade",
-		("solenoid", 18): "left-slingshot-arm", ("solenoid", 21): "right-slingshot-arm", ("solenoid", 25): "insert-7", ("solenoid", 26): "insert-12"})
+		("solenoid", 20): "left-slingshot-arm", ("solenoid", 21): "right-slingshot-arm", ("solenoid", 25): "insert-7", ("solenoid", 26): "insert-12"})
 	return plan
 
 
@@ -76,7 +76,7 @@ PROJECTIONS: dict[placements.Key, str] = {
 	("solenoid", 15): "the slot of the lane's rollover. The relay is on a small board below the playfield; the kickback coil that it fires stands at the foot of the lane, in front of the slot, and throws the ball back up the lane over it",
 	("solenoid", 16): "the outhole, at the end of the switch's blade; the coil below it kicks the ball from there into the trough",
 	**{("solenoid", n): "the pop bumper's centre; the coil is in its body below the board" for n in BUMPERS.values()},
-	**{("solenoid", n): "the slot of the slingshot's arm; the coil hangs below the board" for n in (18, 21)},
+	**{("solenoid", n): "the slot of the slingshot's arm; the coil hangs below the board" for n in (20, 21)},
 	("solenoid", 25): "for the front lamp, the Ramp Multiplier insert, which it shares with lamp 7", ("solenoid", 26): "for the front lamp, the Green Shield insert, which it shares with lamp 12",
 }
 PLAN = _plan()

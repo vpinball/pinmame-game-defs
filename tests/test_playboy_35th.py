@@ -197,11 +197,9 @@ class PlayboyDefinitionTests(unittest.TestCase):
         expected = {}
         expected.update({number:f"SIDE L {number:02d}" for number in range(1,9)})
         expected.update({number:str(number) for number in range(9,17)})
-        expected.update({17:"SP1",18:"SP3",19:"SP4",20:"SP6",21:"SP5",22:"SP2"})
+        expected.update({17:"SP4",18:"SP2",19:"SP1",20:"SP3",21:"SP5",22:"SP6"})
         expected.update({number:f"SIDE R {number-24:02d}" for number in range(25,33)})
-        derived = {17 + curator.SPECIAL_DE_PERMUTATION[handler]:printed for handler,printed in curator.SPECIAL_PIA_HANDLER_TO_PRINTED.items()}
-        self.assertEqual({17:1,18:3,19:4,20:6,21:5,22:2},derived)
-        self.assertEqual(derived,curator.SPECIAL_PUBLIC_TO_PRINTED)
+        self.assertEqual({17:4,18:2,19:1,20:3,21:5,22:6},curator.SPECIAL_PUBLIC_TO_PRINTED)
         manual_source = "manual.data-east.playboy-35th-anniversary.1989"
         for address,item in self.solenoids.items():
             aliases = [alias["value"] for alias in item["aliases"] if alias["namespace"] == "manual.address"]
@@ -216,9 +214,9 @@ class PlayboyDefinitionTests(unittest.TestCase):
 
     def test_control_virtual_and_synthetic_outputs_have_dispositions(self) -> None:
         self.assertEqual("control_signal",self.solenoids[23]["kind"])
-        self.assertEqual(("coil","unused","unused"),(self.solenoids[20]["kind"],self.solenoids[20]["availability"],self.solenoids[20]["spatial"]["reason"]))
+        self.assertEqual(("coil","unused","unused"),(self.solenoids[22]["kind"],self.solenoids[22]["availability"],self.solenoids[22]["spatial"]["reason"]))
         self.assertEqual(("virtual","unused","virtual"),(self.solenoids[24]["kind"],self.solenoids[24]["availability"],self.solenoids[24]["spatial"]["reason"]))
-        self.assertEqual({17:"Q8",18:"Q10",19:"Q11",20:"Q13",21:"Q12",22:"Q9"},{address:self.solenoids[address]["wiring"]["driver_transistor"] for address in range(17,23)})
+        self.assertEqual({17:"Q11",18:"Q9",19:"Q8",20:"Q10",21:"Q12",22:"Q13"},{address:self.solenoids[address]["wiring"]["driver_transistor"] for address in range(17,23)})
         self.assertEqual("unused",self.solenoids[24]["availability"])
         for address in range(33,45):
             self.assertEqual(("virtual","unused"),(self.solenoids[address]["kind"],self.solenoids[address]["availability"]),address)
@@ -251,17 +249,17 @@ class PlayboyDefinitionTests(unittest.TestCase):
         fixed = mechanisms["mechanism.playboy-standups"]
         self.assertEqual([],fixed["actuators"])
         self.assertIn("no dropping faces",fixed["behavior"])
-        self.assertEqual(["coil.driver-18"],mechanisms["mechanism.left-slingshot"]["actuators"])
-        self.assertEqual(["coil.driver-19"],mechanisms["mechanism.left-pop"]["actuators"])
-        self.assertEqual(["coil.driver-22"],mechanisms["mechanism.right-pop"]["actuators"])
+        self.assertEqual(["coil.driver-20"],mechanisms["mechanism.left-slingshot"]["actuators"])
+        self.assertEqual(["coil.driver-17"],mechanisms["mechanism.left-pop"]["actuators"])
+        self.assertEqual(["coil.driver-18"],mechanisms["mechanism.right-pop"]["actuators"])
         self.assertEqual(["switch.matrix-47"],mechanisms["mechanism.center-pop"]["sensors"])
         self.assertEqual(["switch.matrix-48"],mechanisms["mechanism.right-pop"]["sensors"])
-        self.assertEqual("candidate",mechanisms["mechanism.center-pop"]["provenance"]["status"])
-        self.assertEqual("candidate",mechanisms["mechanism.right-pop"]["provenance"]["status"])
-        self.assertEqual(self.switches[47]["spatial"]["placements"][0]["x"],self.solenoids[17]["spatial"]["placements"][0]["x"])
-        self.assertEqual(self.switches[47]["spatial"]["placements"][0]["y"],self.solenoids[17]["spatial"]["placements"][0]["y"])
-        self.assertEqual(self.switches[48]["spatial"]["placements"][0]["x"],self.solenoids[22]["spatial"]["placements"][0]["x"])
-        self.assertEqual(self.switches[48]["spatial"]["placements"][0]["y"],self.solenoids[22]["spatial"]["placements"][0]["y"])
+        self.assertEqual("validated",mechanisms["mechanism.center-pop"]["provenance"]["status"])
+        self.assertEqual("validated",mechanisms["mechanism.right-pop"]["provenance"]["status"])
+        self.assertEqual(self.switches[47]["spatial"]["placements"][0]["x"],self.solenoids[19]["spatial"]["placements"][0]["x"])
+        self.assertEqual(self.switches[47]["spatial"]["placements"][0]["y"],self.solenoids[19]["spatial"]["placements"][0]["y"])
+        self.assertEqual(self.switches[48]["spatial"]["placements"][0]["x"],self.solenoids[18]["spatial"]["placements"][0]["x"])
+        self.assertEqual(self.switches[48]["spatial"]["placements"][0]["y"],self.solenoids[18]["spatial"]["placements"][0]["y"])
 
     def test_ten_conflicts_are_exact_and_first_class(self) -> None:
         expected = {
@@ -286,7 +284,7 @@ class PlayboyDefinitionTests(unittest.TestCase):
             self.assertTrue(blocker["would_resolve"].strip(),blocker["dimension"])
         spatial_blocker = next(blocker for blocker in report["blockers"] if blocker["dimension"] == "spatial_placement")
         self.assertEqual(
-            {f"coil.driver-{number}" for number in [1,2,3,4,5,6,7,8,9,11,13,14,15,16,17,18,19,21,22,25,26,27,28,29,30]},
+            {f"coil.driver-{number}" for number in [1,2,3,4,5,6,7,8,9,11,13,14,15,16,17,18,19,20,21,25,26,27,28,29,30]},
             {device for device in spatial_blocker["devices"] if device.startswith("coil.driver-")},
         )
         placement_ids = set()
@@ -308,7 +306,7 @@ class PlayboyDefinitionTests(unittest.TestCase):
         self.assertTrue(all(item["uri"] == "https://github.com/vpinball/pinmame" for item in self.definition["sources"] if item["kind"] in {"pinmame_catalog","pinmame_core"}))
         self.assertTrue(all(item["uri"].startswith("external:pinmame-vpx-sources/") for item in self.definition["sources"] if item["kind"] in {"vpx_table","vpx_script"} and item["id"] not in {"vpx-extraction.playboy-35th-hybrid-1.1","vpm-script-library.de2-vbs"}))
         self.assertTrue(all(not item["uri"].startswith(("source-checkouts/","vpx-sources/","external:pinmame-manual-cache/")) for item in self.definition["sources"]))
-        self.assertEqual(4,len(manual["excerpts"]))
+        self.assertEqual(5,len(manual["excerpts"]))
         for excerpt in manual["excerpts"]:
             path = ROOT/excerpt["path"]
             self.assertTrue(path.is_file(),path)

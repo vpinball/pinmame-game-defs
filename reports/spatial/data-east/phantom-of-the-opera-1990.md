@@ -115,10 +115,10 @@ Every picture was then fitted to the board on its own, and all reads were compar
 - `coil.driver-13.placement-3`: the second, fourth and sixth hole from the rear in the row under the left ramp, and the amber dome in the left rear corner.
 - `coil.driver-15.placement-1`: the hole on the left side in which the red dome's socket stands, and the amber dome in the right rear corner.
 - `coil.driver-17.placement-1`: the jet bumper's centre.
-- `coil.driver-18.placement-1`: the slot of the kicker arm in the board.
+- `coil.driver-18.placement-1`: the jet bumper's centre.
 - `coil.driver-19.placement-1`: the jet bumper's centre.
+- `coil.driver-20.placement-1`: the slot of the kicker arm in the board.
 - `coil.driver-21.placement-1`: the slot of the kicker arm in the board.
-- `coil.driver-22.placement-1`: the jet bumper's centre.
 - `coil.driver-25.placement-1`: the front end of the ball trough, where the outhole kicker strikes the drained ball.
 - `coil.driver-26.placement-1`: the rear end of the ball trough's slot, from which the coil lifts the ball into the shooter lane.
 - `coil.driver-27.placement-1`: the ball's hole in the board; the coil hangs below it.

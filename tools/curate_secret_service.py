@@ -12,6 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import data_east_switched_coils
 from pinmame_flipper_column import (
     VPM_CORE_SHA256,
     VPM_DE_LIBRARY_SOURCE,
@@ -38,20 +39,13 @@ EVIDENCE_HASHES["extraction-manifest.json"] = hashlib.sha256(
     (json.dumps(MANIFEST, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
 ).hexdigest()
 
-# The Coil Test explicitly prints public 17 through 22 beside SP1 through SP6, so
-# that sequential operator numbering is the working public mapping. A tempting
-# inference from s11.c's PIA comments and Data East offsets produces a different
-# order; preserve it separately so the unresolved source disagreement is visible.
-SPECIAL_DE_PERMUTATION = (3, 4, 5, 1, 0, 2)
-SPECIAL_PIA_HANDLER_TO_PRINTED = {0: "SP6", 1: "SP5", 2: "SP2", 3: "SP3", 4: "SP1", 5: "SP4"}
-SPECIAL_PUBLIC_TO_PRINTED = {address: f"SP{address - 16}" for address in range(17, 23)}
-SPECIAL_SOURCE_INFERRED_PUBLIC_TO_PRINTED = {
-    17 + SPECIAL_DE_PERMUTATION[handler]: printed
-    for handler, printed in SPECIAL_PIA_HANDLER_TO_PRINTED.items()
-}
 SPECIAL_SCHEMATIC_TRANSISTORS = {
     "SP1": "Q11", "SP2": "Q9", "SP3": "Q8", "SP4": "Q10", "SP5": "Q12", "SP6": "Q13",
 }
+# The Coil Test prints 17 (SP1) to 22 (SP6), the same order as the project's convention.
+SPECIAL_PUBLIC_TO_PRINTED = data_east_switched_coils.by_public_address(SPECIAL_SCHEMATIC_TRANSISTORS)
+SPECIAL_SWITCHES = {17: 20, 18: 21, 19: 22, 20: 28, 21: 29}
+SWITCHED_ROM = data_east_switched_coils.SECRET_SERVICE.source_id
 RESOLUTION["excluded_helpers"]["mixed_location_single_proxies"] = (
     "S106 and S109 are single presentation proxies for outputs whose printed descriptions each name both a playfield feature and a cabinet emitter; neither can represent the complete physical placement set."
 )
@@ -62,7 +56,7 @@ for _address in ("22", "29"):
     TRANSCRIPTION["coils"][_address][1] = "coil"
 
 _old_reconciliation = "The raw cells above remain the evidence. The working public mapping follows the printed operator L/R sequence and retained runtime: printed 01L-08L are public 1-8, direct 09-16 remain public 9-16, SP1-SP6 are public 17-22, and printed 01R-08R are relay-selected public 25-32."
-_new_reconciliation = "The raw cells above remain the evidence. Printed 01L-08L are public 1-8, direct 09-16 remain public 9-16, printed 17-22 explicitly pair SP1-SP6 with those public numbers in the Coil Test, and printed 01R-08R are relay-selected public 25-32. Reading pinned `s11.c` PIA comments as physical SP identities and applying `setSSSol`'s Data East offsets would instead derive SP1, SP3, SP4, SP6, SP5 and SP2 at public 17-22. The explicit operator numbering is used; the source interpretation remains a first-class conflict pending a LibPinMAME trace."
+_new_reconciliation = "The raw cells above remain the evidence. Printed 01L-08L are public 1-8, direct 09-16 remain public 9-16, printed 17-22 explicitly pair SP1-SP6 with those public numbers in the Coil Test, and printed 01R-08R are relay-selected public 25-32. No PIA line reaches these six drivers on this board (excerpt switched-solenoid-schematic), so the wiring gives them no public address. The project's convention for them, the order of Data East's later REV.B board, agrees with the Coil Test's numbers."
 if _old_reconciliation not in EXCERPT_PAYLOADS["coil-chart.md"]:
     raise RuntimeError("Secret Service coil reconciliation source text drifted")
 EXCERPT_PAYLOADS["coil-chart.md"] = EXCERPT_PAYLOADS["coil-chart.md"].replace(_old_reconciliation, _new_reconciliation)
@@ -356,12 +350,12 @@ for address in range(1, 51):
                 "The printed description names both a playfield feature and a backbox or speaker-panel emitter; the retained table does not bind enough visual objects to place both physical locations."
             )
         if 17 <= address <= 22:
-            status = "conflicted"
-            notes.append(
-                "The Coil Test explicitly pairs public 17-22 with SP1-SP6 sequentially; a conflicting inference from pinned s11.c PIA comments and Data East offsets needs a LibPinMAME trace."
-            )
+            notes.append(data_east_switched_coils.pairing_note(address, "switched-solenoid-schematic", "rom-cpu-runs") + " The manual's Coil Test list numbers the six circuits in the same order.")
+            if address in SPECIAL_SWITCHES:
+                notes.append(f"On the machine a contact beside switch {SPECIAL_SWITCHES[address]} fires the coil while the game enables the circuit, so a recreation fires it from that switch.")
+            else:
+                notes.append("No load is fitted: both coil tables print it unused. ssvc_e40 (4.0 Europe) was not at hand, so its program was not checked.")
         if printed_number in SPECIAL_SCHEMATIC_TRANSISTORS and SPECIAL_SCHEMATIC_TRANSISTORS[printed_number] != _transistor:
-            status = "conflicted"
             notes.append(
                 f"The Coil Identification Table prints {_transistor}, while the production CPU/playfield schematics assign {printed_number} to {SPECIAL_SCHEMATIC_TRANSISTORS[printed_number]}; structured wiring follows the two agreeing schematics. "
                 "Both name the same device on the same circuit, so the transistor number is a wiring detail, not a conflict (conflict.special-coil-driver-transistors is ignored)."
@@ -390,7 +384,7 @@ for address in range(1, 51):
             "availability": "unused" if unused else "used",
             "physical": physical,
             "wiring": coil_wiring(row),
-            "provenance": prov(status, [PRODUCTION, PRODUCTION_REVIEW, CORE, SCRIPT_REF]),
+            "provenance": prov(status, [PRODUCTION, PRODUCTION_REVIEW, CORE, *([SWITCHED_ROM] if 17 <= address <= 22 else []), SCRIPT_REF]),
         }
         if unused:
             entry["spatial"] = not_applicable("unused", [PRODUCTION])
@@ -552,15 +546,15 @@ mechanisms = [
               "Output 15 drives the retained plunger1 fire/pullback callback at the Laser Kickback lane. The production parts illustration identifies Kick Back Assembly 500-5000-00; switch 32 is the lane sensor.",
               assembly_part_number="500-5000-00"),
     mechanism("mechanism.left-slingshot", "Left slingshot", "kicker", ["coil.driver-20"], ["switch.matrix-28"],
-              "The retained runtime pulses switch 28 and animates the sling. The production Coil Test explicitly pairs public 20 with SP4; a conflicting interpretation of pinned Data East source remains unresolved pending a public-output trace. Callback pulse timing and actuator placement are also unresolved.", "conflicted", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE)),
+              "A contact beside switch 28 fires the coil (SP4) without the program while the game enables the circuit. Public 20 never shows it, so a recreation fires it from switch 28. The retained script pulses that switch and animates the sling. Pulse length and actuator placement are unresolved.", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE, SWITCHED_ROM)),
     mechanism("mechanism.right-slingshot", "Right slingshot", "kicker", ["coil.driver-21"], ["switch.matrix-29"],
-              "The retained runtime pulses switch 29 and animates the sling. The production Coil Test explicitly pairs public 21 with SP5; a conflicting interpretation of pinned Data East source remains unresolved pending a public-output trace. Callback pulse timing and actuator placement are also unresolved.", "conflicted", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE)),
+              "A contact beside switch 29 fires the coil (SP5) without the program while the game enables the circuit. Public 21 never shows it, so a recreation fires it from switch 29. The retained script pulses that switch and animates the sling. Pulse length and actuator placement are unresolved.", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE, SWITCHED_ROM)),
     mechanism("mechanism.red-pop-bumper", "Red pop bumper", "kicker", ["coil.driver-17"], ["switch.matrix-20"],
-              "The retained runtime pulses switch 20. The production Coil Test explicitly pairs public 17 with SP1; a conflicting interpretation of pinned Data East source remains unresolved pending a public-output trace. The production schematics also correct the table's SP1 transistor to Q11. Callback pulse timing and actuator placement are unresolved.", "conflicted", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE)),
+              "A contact beside switch 20 fires the coil (SP1) without the program while the game enables the circuit. Public 17 never shows it, so a recreation fires it from switch 20. The retained script pulses that switch. Pulse length and actuator placement are unresolved.", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE, SWITCHED_ROM)),
     mechanism("mechanism.clear-pop-bumper", "Clear pop bumper", "kicker", ["coil.driver-18"], ["switch.matrix-21"],
-              "The retained runtime pulses switch 21. The production Coil Test explicitly pairs public 18 with SP2, and the production tables and schematic agree on the clear pop bumper circuit. A conflicting interpretation of pinned Data East source remains unresolved pending a public-output trace; callback pulse timing and actuator placement are also unresolved.", "conflicted", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE)),
+              "A contact beside switch 21 fires the coil (SP2) without the program while the game enables the circuit. Public 18 never shows it, so a recreation fires it from switch 21. The retained script pulses that switch. Pulse length and actuator placement are unresolved.", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE, SWITCHED_ROM)),
     mechanism("mechanism.blue-pop-bumper", "Blue pop bumper", "kicker", ["coil.driver-19"], ["switch.matrix-22"],
-              "The retained runtime pulses switch 22. The production Coil Test explicitly pairs public 19 with SP3, while the production schematics correct the table's SP3 transistor to Q8. A conflicting interpretation of pinned Data East source remains unresolved pending a public-output trace; callback pulse timing and actuator placement are also unresolved.", "conflicted", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE)),
+              "A contact beside switch 22 fires the coil (SP3) without the program while the game enables the circuit. Public 19 never shows it, so a recreation fires it from switch 22. The retained script pulses that switch. Pulse length and actuator placement are unresolved.", refs=(SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW, CORE, SWITCHED_ROM)),
     mechanism("mechanism.left-flipper", "Lower-left flipper", "other", ["coil.driver-47", "coil.driver-48"], ["switch.matrix-30"],
               "PinMAME synthesizes left power/hold outputs and the retained left callback moves the lower-left flipper. Address 30 is printed as the physical Left Flipper EOS but is fed player-button state by FLIP3031; the production cabinet-button circuit is separate.", "conflicted", refs=(CORE, SCRIPT_REF, PRODUCTION, PRODUCTION_REVIEW), assembly_part_number="515-5038-00"),
     mechanism("mechanism.right-flipper-pair", "Lower-right and upper-right flippers", "other", ["coil.driver-45", "coil.driver-46"], ["switch.matrix-31"],
@@ -594,15 +588,16 @@ sources = [
      "license": "BSD-3-Clause", "attribution": "PinMAME development team and contributors"},
     {"id": CORE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame",
      "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
-     "locator": "src/wpc/degames.c INITGAMES11(ssvc, GEN_DE, de_dispAlpha2, FLIP3031, SNDBRD_DE1S, 0, 0), ROM definitions and four-entry display layout; src/wpc/core.c copies the zero-initialized wpc.invSw mask; src/wpc/s11.c lines 537-554 apply Data East ssSolNo={3,4,5,1,0,2}, lines 618-623 bind handler indices 0-5, and PIA comments at lines 714-715, 737-738, and 746-747 label those handlers SP6, SP5, SP2, SP3, SP1, and SP4. Treating those comments as physical identities conflicts with the manual's explicit public 17-22/SP1-SP6 Coil Test ordering, so the manual ordering is retained pending a LibPinMAME trace. Secret Service modulation typing/mux plus s11.h and core.h provide the remaining addressing contract",
+     "locator": "src/wpc/degames.c INITGAMES11(ssvc, GEN_DE, de_dispAlpha2, FLIP3031, SNDBRD_DE1S, 0, 0), ROM definitions and four-entry display layout; src/wpc/core.c copies the zero-initialized wpc.invSw mask; src/wpc/s11.c lines 537-554 apply Data East ssSolNo={3,4,5,1,0,2}, lines 618-623 bind handler indices 0-5, so public 17-22 are PIA 4 CA2, PIA 3 CB2, PIA 4 CB2, PIA 1 CA2, PIA 1 CB2 and PIA 3 CA2; the SP numbers in the comments there fit no Data East board. Secret Service modulation typing/mux plus s11.h and core.h provide the remaining addressing contract",
      "license": "BSD-3-Clause", "attribution": "PinMAME development team and contributors"},
     {"id": PRODUCTION, "kind": "manual",
      "uri": "https://archive.org/details/Data_East__Secret_Service_Manual",
      "sha256": TRANSCRIPTION["production_document"]["sha256"],
-     "locator": "Archive.org item Data_East__Secret_Service_Manual, file Data_East_1988_Secret_Service_Manual.pdf, retained at external:pinmame-manuals/by-machine/data-east.secret-service.1988/archive-org/Data_East_1988_Secret_Service_Manual.pdf. PDF pages 20-25 and 28 were read at 400 dpi; schematic pages 30, 32-34 were read at 300 dpi.",
+     "locator": "Archive.org item Data_East__Secret_Service_Manual, file Data_East_1988_Secret_Service_Manual.pdf, retained at external:pinmame-manuals/by-machine/data-east.secret-service.1988/archive-org/Data_East_1988_Secret_Service_Manual.pdf. PDF pages 20-25 and 28 were read at 400 dpi; schematic pages 30, 32-34 were read at 300 dpi and CPU board sheet 3, page 38, at 200 dpi.",
      "license": "Copyright Data East; Archive.org item supplies no license", "attribution": "Data East Pinball, Inc.; archived by wouterdevlieger@gmail.com from IPDB",
      "source_id": "Data_East__Secret_Service_Manual", "original_filename": "Data_East_1988_Secret_Service_Manual.pdf", "rights": "NOASSERTION", "acquired_at": "2026-08-09T20:45:42Z",
      "excerpts": [
+         data_east_switched_coils.SECRET_SERVICE.schematic_excerpt(),
          {"id": "excerpt.secret-service.switch-matrix", "locator": "PDF pages 20-21, printed pages 18-19, switch matrix and description list",
            "path": f"{excerpt_base}/switch-matrix.md", "sha256": EVIDENCE_HASHES["switch-matrix.md"], "image": f"{excerpt_base}/switch-matrix.webp", "image_sha256": "1b7af81e128dc4537ac0c45be3981fffb0f65a3b2674de5b957a37184b9795be", "image_derivation": "Data_East_1988_Secret_Service_Manual.pdf page 20, crop box 0.04,0.51,0.96,0.9, scanned page rendered at its native resolution (embedded image xref 95, 2538px across 8.46in), rendered at 154 dpi, capped to 1200px wide, grayscale, 1201x659 WebP quality 65", "method": "manual", "transcribed_by": "curator, visually checked at 400 dpi", "reviewed": True},
          {"id": "excerpt.secret-service.lamp-matrix", "locator": "PDF pages 22-23, printed pages 20-21, lamp matrix and description list",
@@ -662,6 +657,7 @@ sources = [
      "locator": f"{MANIFEST['file_count']} files; algorithm: {MANIFEST_ALGORITHM}; canonical manifest SHA-256 {MANIFEST['manifest_sha256']}"},
     {"id": PRODUCTION_REVIEW, "kind": "human_review", "uri": "https://archive.org/details/Data_East__Secret_Service_Manual",
      "locator": "Exact retained PDF pages 20-25 and 28 freshly rendered with Poppler 25.12.0 at 400 dpi and read cell-by-cell on 2026-08-08; schematic pages 30 and 32-34 rendered at 300 dpi and visually reviewed on 2026-08-09. No OCR/text layer was used."},
+    data_east_switched_coils.SECRET_SERVICE.source(),
     {"id": RUNTIME_SWITCH_TEST, "kind": "runtime_scenario",
      "uri": "internal:evidence/runtime/data-east/secret-service-ssvc_a26-switch-test-names-2026-10-31.json",
      "revision": RUNTIME_PINMAME_REVISION, "sha256": hashlib.sha256(RUNTIME_SWITCH_TEST_PATH.read_bytes()).hexdigest(),
@@ -726,12 +722,13 @@ definition = {
         {"id": "conflict.output-13-description", "path": "/outputs/coil.driver-13/label",
          "description": "The production Coil Test list prints Secret Service (Backglass), Clear Mars for output 13, while the detailed production Coil Identification Table prints only Secret Service (Backglass). The detailed-table label is used and the omitted Clear Mars phrase remains unresolved. Resolution path: an original-machine run of the ROM's own Coil Test at step 13, recording whether the Clear Mars bulb lights alongside the Secret Service backglass bulbs, or a continuity check tracing output 13's printed BRN-GRN branch to see whether the Clear Mars socket hangs on it as well as on output 8's. Unresolved.",
          "source_refs": [PRODUCTION, PRODUCTION_REVIEW]},
-        {"id": "conflict.special-solenoid-public-mapping", "path": "/outputs/coil.driver-17..22",
-         "description": "The production Coil Test explicitly numbers SP1-SP6 sequentially as public outputs 17-22. Interpreting pinned s11.c PIA comments as physical SP identities and applying the Data East offsets instead yields SP1, SP3, SP4, SP6, SP5 and SP2 at public 17-22. The definition follows the explicit operator numbering and marks all six outputs conflicted until evidence ties each public address to its device; the retained Data East alpha Coil Test traces show the ROM's automatic cycle never pulsing those addresses. On 2026-10-01 the gameplay run this path used to name was made on ssvc_a26 and the four other Data East alpha ROMs that share the question (retained under the working root's review-artifacts/data-east-special-solenoids-2026-10-01/): each started a game, closed every pop-bumper and slingshot switch twice and idled 60 s for ball search, and none published any of 17-22. Pinned degames.c's INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing, and s11.c's setSSSol publishes 17-22 only if the ROM itself drives a PIA special line while Game On is set; whether any gameplay path does that is undetermined. Resolution path: a photograph or continuity check of an unrestored machine tracing each special-solenoid control lead from its CPU-board connector pin to the device it fires, or static analysis of the ROM's PIA special-line writes for a path that drives them. Unresolved.",
-         "source_refs": [PRODUCTION, PRODUCTION_REVIEW, CORE]},
+        {"id": "conflict.special-solenoid-public-mapping", "path": "/outputs/coil.driver-17..22", "status": "ignored",
+         "rationale": "Nothing about the machine is in doubt: every source gives the same five coils, transistors and trigger switches. The CPU board leads no PIA line to these drivers, so neither order can be read off the game, and 17-22 always read 0. Which number names which coil is a convention, and the project has settled it on the order of Data East's later REV.B board, which is the Coil Test's own order.",
+         "description": "The production Coil Test explicitly numbers SP1-SP6 sequentially as public outputs 17-22. Interpreting pinned s11.c PIA comments as physical SP identities and applying the Data East offsets instead yields SP1, SP3, SP4, SP6, SP5 and SP2 at public 17-22. The definition follows the explicit operator numbering. The retained Data East alpha Coil Test traces show the ROM's automatic cycle never pulsing those addresses. On 2026-10-01 the gameplay run this path used to name was made on ssvc_a26 and the four other Data East alpha ROMs that share the question (retained under the working root's review-artifacts/data-east-special-solenoids-2026-10-01/): each started a game, closed every pop-bumper and slingshot switch twice and idled 60 s for ball search, and none published any of 17-22. Pinned degames.c's INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing, and s11.c's setSSSol publishes 17-22 only if the ROM itself drives a PIA special line while Game On is set. The instrumented runs of ssvc_a26, ssvc_b26 and ssvc_a42 (excerpt rom-cpu-runs) show that the program never does, and the CPU board's sheet 3 (excerpt switched-solenoid-schematic) that no such line reaches these coils. Resolution path: none is needed for a recreation; the order is the project's convention in docs/PLATFORMS.md.",
+         "source_refs": [PRODUCTION, PRODUCTION_REVIEW, CORE, SWITCHED_ROM]},
         {"id": "conflict.special-coil-driver-transistors", "path": "/outputs/coil.driver-{17,19,20}/wiring/driver_transistor",
          "description": "The production Coil Identification Table prints SP1/SP3/SP4 at Q8/Q10/Q11, while the production CPU/playfield schematics assign those circuits to Q11/Q8/Q10. Both pages give the same device and control wire for each SP circuit. Structured wiring follows the two agreeing schematics and preserves the literal table values in the excerpt and physical notes. Resolution path: a photograph or continuity check of an unrestored CPU board tracing SP1, SP3 and SP4's printed BLU-BRN, BLU-ORN and BLU-YEL control lines back to the transistor that drives each; a machine owner or board repairer can do that with the board in hand.",
-         "status": "ignored", "rationale": "A wiring-detail disagreement, not a conflict (runbook, What is not a conflict): the table and the schematics differ only in the driver transistor designator of SP1, SP3 and SP4 and agree on each circuit's device, control wire and fitment, so nothing a recreation consumes is in doubt. Which public output fires each SP circuit is a separate question, kept open as conflict.special-solenoid-public-mapping.",
+         "status": "ignored", "rationale": "A wiring-detail disagreement, not a conflict (runbook, What is not a conflict): the table and the schematics differ only in the driver transistor designator of SP1, SP3 and SP4 and agree on each circuit's device, control wire and fitment, so nothing a recreation consumes is in doubt. The same transistors tie each circuit to its public address (docs/PLATFORMS.md).",
          "source_refs": [PRODUCTION, PRODUCTION_REVIEW]},
         {"id": "conflict.synthetic-flipper-public-state", "path": "/outputs/coil.driver-45..48",
          "description": "PinMAME synthesizes public power/hold states 45-48 for FLIP3031 even though the production machine uses three physical dual-winding flipper coils and no corresponding CPU driver outputs. The retained script combines both right flippers under one callback, so the mapping from synthetic public state to physical windings remains unresolved. Resolution path: a LibPinMAME harness trace against a legal ssvc_a26 ROM holding each flipper button and reading the idle and held state of 45-48, paired with a bench continuity check on an unrestored machine's three 23-620/30-2600 flipper assemblies showing which winding each button feed energises, which stays energised past end of stroke, and whether the upper right assembly follows the lower right one. Unresolved.",
@@ -786,14 +783,14 @@ spatial_report = {
          "reason": "Object-name lamp candidates, mixed GI helpers, unresolved mixed-location output emitters, unplaced mechanisms and one missing switch object prevent validated socket-level placement.",
          "would_resolve": "A socket-address survey of an original playfield/back panel and a corrected retained table object for switch 27."},
         {"devices": ["coil.driver-17", "coil.driver-18", "coil.driver-19", "coil.driver-20", "coil.driver-21"], "dimension": "mechanism_behavior",
-         "reason": "The manual identifies each fitted special-coil circuit, but the public 17-22 source interpretation is disputed and the retained script provides no SolCallback pulse timing or actuator-center evidence.",
-         "would_resolve": "A runtime trace that captures each public special-solenoid pulse while its trigger switch is exercised, plus an under-playfield actuator survey."},
+         "reason": "Public 17-22 always read 0 and the retained script binds no callback there, so nothing records how long each coil is energized, and no source gives the actuators' centers.",
+         "would_resolve": "An under-playfield survey of the five actuators and a measurement of the trigger pulse on a machine."},
         {"devices": ["coil.driver-45", "coil.driver-46", "coil.driver-47", "coil.driver-48"], "dimension": "polarity",
          "reason": "The synthetic power/hold states have no settled winding-level mapping, and the right callback combines lower and upper flippers. Switches 30/31 are no longer part of this question: core_updateSw rewrites both from the cabinet-button bits at public 82/84 on every update, so the ROM reads them exactly as a consumer writes 82/84.",
          "would_resolve": "Bench capture of the flipper windings and public power/hold outputs on an original machine or faithful PinMAME harness."},
     ],
     "conflicts": [conflict["id"] for conflict in definition["conflicts"]],
-    "promotion_decision": "Keep partial. Mux-bank output typing, traced special-coil public mapping and timing, flipper/EOS behavior, and validated physical placements remain authoring-critical blockers.",
+    "promotion_decision": "Keep partial. Mux-bank output typing, the timing of the switched coils, flipper/EOS behavior, and validated physical placements remain authoring-critical blockers.",
 }
 
 
@@ -864,9 +861,7 @@ The retained script supplies real causal topology. A three-ball trough occupies 
 
 The production parts page identifies Ramp Assembly 515-5068-00, Russian Embassy Assembly 515-5073-00, Flipper Assembly 515-5038-00, Kick Back Assembly 500-5000-00, White House Assembly 515-5072-00, and both spinner assemblies. Three physical flippers are printed: lower left, lower right and upper right. The retained right callback moves both right flippers together; no separate upper-right EOS address is printed.
 
-Production maps SP1-SP5 to red/clear/blue pop bumpers and left/right slingshots, with SP6 unfitted, and the Coil Test explicitly numbers SP1-SP6 as public 17-22. The structured mechanisms therefore bind red pop 17, clear pop 18, blue pop 19, left sling 20, and right sling 21; public 22 is the unfitted SP6 physical driver. Pinned `s11.c` PIA comments plus `setSSSol`'s Data East offsets can be read as a conflicting SP1, SP3, SP4, SP6, SP5, SP2 public order, so all six mappings remain conflicted pending a LibPinMAME trace. The retained script has no `SolCallback` for these switch-triggered outputs, leaving pulse timing and actuator placement unresolved too.
-
-This is an explicit exception to the repository runbook's former unconditional Data East permutation rule and to the working source-derived contracts in the merged Playboy, Time Machine, and Torpedo Alley definitions. Those siblings do not carry Secret Service's game-specific Coil Test pairing each public number with an SP identity. The runbook now conditions the source-derived rule on the available primary evidence; it does not resolve the cross-game disagreement, and a LibPinMAME trace remains mandatory.
+Production maps SP1-SP5 to red/clear/blue pop bumpers and left/right slingshots, with SP6 unfitted, and the Coil Test numbers SP1-SP6 as 17-22. The structured mechanisms therefore bind red pop 17, clear pop 18, blue pop 19, left sling 20, and right sling 21; public 22 is the unfitted SP6 physical driver. On this CPU board only the trigger switch and the enable line reach these drivers, no PIA line does, so the wiring gives the coils no public address. The record uses the project's convention, the order of Data East's later REV.B board (docs/PLATFORMS.md), and the Coil Test's numbers agree with it. **Public 17-22 always read 0**: PinMAME would publish the PIA lines there, and the programs at hand (2.6 and 4.2; 4.0 Europe was not) set all six high at start-up and never let one fall. A recreation fires the coils from switches 20, 21, 22, 28 and 29. Pulse length and actuator placement stay unresolved.
 
 The Coil Identification Table prints SP1/SP3/SP4 at Q8/Q10/Q11, while both production schematic views assign those circuits to Q11/Q8/Q10. Structured `wiring.driver_transistor` values follow the agreeing schematics; the literal table cells remain in the coil excerpt and each affected output note.
 
@@ -886,9 +881,9 @@ The production switch matrix and following list differ at addresses 3, 11-13, 18
 
 ## Failure modes and what would complete the record
 
-Likely service checks follow the proven topology: balls can jam across the three trough positions, the two White House lock positions, top-right eject, and KGB eater; the five-bank must return all targets; the up-post timer must restore its down switch; and the relay/coil compounds for kickback and Kickbig each include a 24 V relay plus 24-900 coil. Exact pulse widths, post dwell on hardware, special-solenoid public callbacks/timing, and flipper/EOS polarity were not captured and must not be invented.
+Likely service checks follow the proven topology: balls can jam across the three trough positions, the two White House lock positions, top-right eject, and KGB eater; the five-bank must return all targets; the up-post timer must restore its down switch; and the relay/coil compounds for kickback and Kickbig each include a 24 V relay plus 24-900 coil. Exact pulse widths, post dwell on hardware and flipper/EOS polarity were not captured and must not be invented.
 
-Completion needs a PinMAME/controller trace across both L/R relay states, public-output and pulse-timing observation of outputs 17-22 while their switches fire, bench capture mapping the synthetic power/hold states 45-48 onto the three flippers' windings (switches 30/31 are settled, because `core_updateSw` copies the cabinet-button bits at 82/84 into them), and a socket-address survey of the original playfield/back panel including GI. Until then the record remains partial.
+Completion needs a PinMAME/controller trace across both L/R relay states, a measurement of the switched coils' pulse on a machine, bench capture mapping the synthetic power/hold states 45-48 onto the three flippers' windings (switches 30/31 are settled, because `core_updateSw` copies the cabinet-button bits at 82/84 into them), and a socket-address survey of the original playfield/back panel including GI. Until then the record remains partial.
 """
 
 

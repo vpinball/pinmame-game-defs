@@ -22,6 +22,7 @@ from pinmame_flipper_column import flipper_column_inputs, flipper_column_relatio
 from build_external_evidence_manifest import check_manifest
 from build_phantom_organ_evidence import build as build_organ_evidence
 from build_phantom_runtime_evidence import build as build_service_evidence
+import data_east_switched_coils
 import phantom_of_the_opera_spatial as spatial
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +73,10 @@ INPUT_HASHES = {
     MANUAL_DATA: "2917ec81b87aea75a265fe83d202534b0d63fc4062abd1bb20f72390a8e8cfb1",
     READINGS: "f8d8d01926a2db0d060e18b3c93ecb6726025596e7a687d782cbd57822ec0741",
 }
-SPECIAL_PUBLIC = {17: 1, 18: 3, 19: 4, 20: 6, 21: 5, 22: 2}
+# Printed SP number of each public address; the transistors are checked against the manual's rows below.
+SPECIAL_PUBLIC = data_east_switched_coils.by_public_address({1: "Q8", 2: "Q9", 3: "Q10", 4: "Q11", 5: "Q12", 6: "Q13"})
+SPECIAL_SWITCHES = {17: 46, 18: 47, 19: 48, 20: 21, 21: 22}
+SWITCHED_ROM = data_east_switched_coils.PHANTOM.source_id
 BACKBOX_LAMPS = {39, 40, 47, 48}
 BACKBOX_FLASH = {1: 3, 2: 1, 3: 0, 4: 2, 5: 3, 6: 2, 7: 2, 8: 2, 9: 0, 12: 0, 13: 0, 15: 2}
 FLASH = set(BACKBOX_FLASH)
@@ -304,7 +308,7 @@ Method: direct source/decoded-instruction review by project curator. Reviewed: y
 
 Target: authorized poto_a32.zip SHA-256 7e90f6a0547d1a83b6aff8492ba0f0e8767a0f87345b9c2b47095a78764bf4e7. DE_ROMSTART48 loads potob5.3-2 at $4000 (16384 bytes; SHA-256 8cc90253c0d4808865eebb6d6d9a009703706e8f8012dda574d0fd3a4ff3e952) and potoc5.3-2 at $8000 (32768 bytes; SHA-256 406dba207a46c69301e6bb13a3b9cc6f27e0987e75eeceb5297b011ef89a43df). Python 3.13.5 used the opcode metadata from pinned PinMAME 6800dasm.c. Its SHA-256 is c2bd5d12fa01b9543529471f83b3cfd966a956e50bdcf1cec80b1353de0557a2. All source is pinned to {PIN}.
 
-Source contract: s11.c maps PIA1 to $2400-$2403 in standard order, so CRA is $2401. Its CA2 callback calls setSSSol(data,0); Data East permutation index 3 plus CORE_FIRSTSSSOL 17 selects public 20. Low requests activation, gated by ssEn. PIA0 CB2 at $2103 controls that enable. The alpha ssSw array supplies no switch-synthesis route for SP6.
+Source contract: s11.c maps PIA1 to $2400-$2403 in standard order, so CRA is $2401. Its CA2 callback calls setSSSol(data,0); Data East permutation index 3 plus CORE_FIRSTSSSOL 17 selects public 20. Low requests activation, gated by ssEn. PIA0 CB2 at $2103 controls that enable. The alpha ssSw array supplies no switch-synthesis route.
 
 Observed static bytes, decoded without byte columns: reset initializes shadow $0102 to $38 at $42E2. Routine $4C29, called at reset $42F4 and periodically from IRQ $435A, loads that shadow and stores it to CRA at $4C96 with bit 2 cleared, then $4CA3 with bit 2 set. These are the only raw extended stores found to CRA; the only raw extended shadow references are the initialization and two reads. Conditional inference: if the shadow remains $38, CRA receives $38/$3C, both CA2 high/inactive in set/reset mode. No startup activation follows from these writes.
 
@@ -516,6 +520,8 @@ def sources(data: dict) -> list[dict]:
         "excerpts": [source_excerpt(EXCERPTS / "cpu-runs.md", (ROOT / EXCERPTS / "cpu-runs.md").read_text(encoding="utf-8"),
                                     "Method, checks and results for the jumper J8 and for output 20")]
     })
+    manual_record["excerpts"].append(data_east_switched_coils.PHANTOM.schematic_excerpt())
+    result.append(data_east_switched_coils.PHANTOM.source())
     result.append({
         "id": ORGAN,
         "kind": "runtime_scenario",
@@ -814,13 +820,17 @@ def outputs(data: dict) -> list[dict]:
         elif n in SPECIAL_PUBLIC:
             sp = SPECIAL_PUBLIC[n]
             r = data['special_coils'][sp - 1]
+            if r[6] != data_east_switched_coils.TRANSISTORS[n]:
+                raise ValueError(f'{r[0]} is not driven by {data_east_switched_coils.TRANSISTORS[n]}')
             item['label'] = r[1] if sp != 6 else 'Unfitted Special-Solenoid Driver SP6'
             item['aliases'] = aliases('pinmame.solenoid', n, r[0])
-            item['provenance'] = prov(MANUAL, CORE)
+            item['provenance'] = prov(MANUAL, CORE, SWITCHED_ROM)
             item['availability'] = 'unused' if sp == 6 else 'used'
             item['kind'] = 'virtual' if sp == 6 else 'coil'
             item['physical'] = {
-                'notes': f"Printed {r[0]}; s11.c handler slots 0-5 name SP6,SP5,SP2,SP3,SP1,SP4 and apply the Data East permutation 3,4,5,1,0,2. This derives public {n} from the own-game wiring, not from sequential SP numbering. INITGAMES11 leaves ssSw empty, so PinMAME does not synthesize switch-triggered alpha firings. The table performs its own sling/bumper physics."
+                'notes': f"Printed {r[0]}. " + data_east_switched_coils.pairing_note(n, 'switched-solenoid-schematic', 'rom-cpu-runs') + (
+                    " The only direct stores to $2401 stand at $4C96 and $4CA3; they write $38 and $3C from shadow $0102, whose only direct store is in the reset routine. Reset jumps over the self-test that could switch the line (excerpts output20-rom-analysis and cpu-runs)." if n == 20 else ""
+                )
             }
             item['wiring'] = {'board': 'CPU Board', 'driver_transistor': r[6]}
             if sp != 6:
@@ -833,13 +843,13 @@ def outputs(data: dict) -> list[dict]:
                                       power_wire='RED',
                                       power_connection='PS CN3-6')
                 item['physical'][
-                    'notes'] += ' The contact/coil on the named bumper or sling is a physical direct reflex; the public address may remain quiet in play. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only.'
+                    'notes'] += f' On the machine a contact beside switch {SPECIAL_SWITCHES[n]} fires the coil while the game enables the circuit, so a recreation fires it from that switch. The table performs its own sling/bumper physics. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only.'
             else:
                 item['physical'][
-                    'notes'] += ' The manual fits no coil. The line behind this address is CA2 of PIA1. The only direct stores to its register, CRA $2401, stand at $4C96 and $4CA3; they write $38 and $3C, which hold the line off, from shadow $0102, whose only direct store is in the reset routine. Reset jumps over the self-test that could switch the line. In instrumented runs of the 2.9 and the 3.2 CPU through attract mode, a game and the service menu, no indexed store reached the register or its shadow, and the address was never published on; nor was it in the LibPinMAME walks through the service menu of 3.2. A path that no run took is not ruled out. 3.1 was not at hand.'
-                item['provenance']['source_refs'].append(CPU_RUNS)
-                item['provenance']['source_refs'].append(ROM_ANALYSIS)
+                    'notes'] += ' The manual fits no coil. Reset jumps over the self-test that could switch the line, and in instrumented runs of the 2.9 and the 3.2 CPU through attract mode, a game and the service menu the address was never published on. A path that no run took is not ruled out. 3.1 was not at hand.'
                 item['spatial'] = na('no_physical_device', MANUAL, CORE)
+            if n == 20:
+                item['provenance']['source_refs'] += [CPU_RUNS, ROM_ANALYSIS]
         elif n == 23:
             item.update(label='Game On / Flipper and Special-Solenoid Enable',
                         kind='control_signal',
@@ -893,19 +903,19 @@ def mechanisms() -> list[dict]:
         ('kickback', 'Left-outlane Laser Kick', 'kicker', [16], [17],
          "The left outlane ball switch 17 reports a ball. When ROM rules allow, 16 fires the kickback to return that ball to play; otherwise it drains. The script fires/pulls back Plunger1. A sensed ball does not mechanically force a coil command."
          ),
-        ('left-sling', 'Left Slingshot', 'kicker', [18], [21],
+        ('left-sling', 'Left Slingshot', 'kicker', [20], [21],
          "Special SP3 drives the left sling 23-800 coil; the manual separately lists trigger and matrix-point contacts. A physical trigger reflex acts while enabled. PinMAME alpha omits ssSw synthesis, so the VPX sling collision both rebounds the ball and pulses 21."
          ),
         ('right-sling', 'Right Slingshot', 'kicker', [21], [22],
          "Special SP5 drives the right sling 23-800 coil with distinct trigger and point contacts; enabled hardware reflex. The VPX sling collision supplies physics and pulses 22 rather than awaiting an alpha special callback."
          ),
-        ('left-bumper', 'Left Pop Bumper', 'kicker', [19], [46],
+        ('left-bumper', 'Left Pop Bumper', 'kicker', [17], [46],
          "Special SP4, 23-800 coil, skirt/trigger and point contact on the left bumper. The retained Bumper1 pulses 46 and performs its own recoil/lighting."
          ),
-        ('center-bumper', 'Center Pop Bumper', 'kicker', [22], [47],
+        ('center-bumper', 'Center Pop Bumper', 'kicker', [18], [47],
          "Special SP2, 23-800 coil, skirt/trigger and point contact on the lower center bumper. The retained Bumper3 pulses 47; object numbering is not switch numbering."
          ),
-        ('right-bumper', 'Right Pop Bumper', 'kicker', [17], [48],
+        ('right-bumper', 'Right Pop Bumper', 'kicker', [19], [48],
          "Special SP1, 23-800 coil, skirt/trigger and point contact on the right bumper. The retained Bumper2 pulses 48."
          ),
         ('left-flipper', 'Left Cabinet-wired Flipper', 'other', [], [84],

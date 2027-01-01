@@ -133,10 +133,10 @@ Parts that the first census did not settle, the trough, the shooter lane and the
 - `coil.driver-15.placement-3`: the three blue inserts in front of the right ramp, the front one first; a bulb stands below each.
 - `coil.driver-16.placement-1`: the slot of the lane's rollover. The coil stands behind the foot of the lane, about 0.05 of the board's length in front of the slot, and throws the ball back up the lane over it.
 - `coil.driver-17.placement-1`: the turbo bumper's centre; the coil is in its body below the board.
-- `coil.driver-18.placement-1`: the slot of the slingshot's arm; the coil hangs below the board.
+- `coil.driver-18.placement-1`: the turbo bumper's centre; the coil is in its body below the board.
 - `coil.driver-19.placement-1`: the turbo bumper's centre; the coil is in its body below the board.
+- `coil.driver-20.placement-1`: the slot of the slingshot's arm; the coil hangs below the board.
 - `coil.driver-21.placement-1`: the slot of the slingshot's arm; the coil hangs below the board.
-- `coil.driver-22.placement-1`: the turbo bumper's centre; the coil is in its body below the board.
 - `coil.driver-25.placement-1`: the outhole, at the end of the switch's blade; the coil below it kicks the ball from there into the trough.
 - `coil.driver-26.placement-1`: the end of the arm that lifts the ball out of the trough into the shooter lane; the coil hangs below the board.
 - `coil.driver-27.placement-1`: the eject hole, where the coil's arm strikes the ball; the coil hangs below the board.

@@ -61,8 +61,8 @@ SOLENOIDS = [
     "Destroyer Hotdog", "Release Torpedo Hotdog", "Flagship Hotdog", "Aircraft Carrier Hotdog",
     "Special Hotdog", "Cruiser Hotdog", "Scope", "Insert Top", "Left Pair", "Left/Right Coil Relay",
     "General Illumination Relay", "Unused Solenoid 12", "Unused Solenoid 13", "Center Pair", "Right Pair",
-    "Trough", "Center Thumper Bumper", "Left Slingshot", "Left Thumper Bumper", "Unused SP6 Driver",
-    "Right Slingshot", "Right Thumper Bumper", "Game On / Flipper and Special-Solenoid Enable",
+    "Trough", "Left Thumper Bumper", "Right Thumper Bumper", "Center Thumper Bumper", "Left Slingshot",
+    "Right Slingshot", "Unused SP6 Driver", "Game On / Flipper and Special-Solenoid Enable",
     "Unused Solenoid 24", "Laser Kicker", "Left Kickback", "Vertical Up Kicker", "Center Kickback",
     "3-Bank Drop Target Reset", "Knocker", "Outhole", "Sinking Ship", "Inert Solenoid Address 33",
     "Inert Solenoid Address 34", "Inert Solenoid Address 35", "Inert Solenoid Address 36",
@@ -197,12 +197,12 @@ class TorpedoAlleyDefinitionTests(unittest.TestCase):
         self.assertEqual("relay", solenoids[10]["kind"])
         self.assertEqual("gi", solenoids[11]["kind"])
         self.assertTrue(all(solenoids[address]["kind"] == "flasher" for address in (14, 15)))
-        self.assertTrue(all(solenoids[address]["kind"] == "coil" for address in (16, 17, 18, 19, 21, 22)))
-        self.assertTrue(all(solenoids[address]["kind"] == "coil" for address in (12, 13, 20)))
-        self.assertTrue(all("quantity" not in solenoids[address]["physical"] for address in (12, 13, 20)))
+        self.assertTrue(all(solenoids[address]["kind"] == "coil" for address in range(16, 22)))
+        self.assertTrue(all(solenoids[address]["kind"] == "coil" for address in (12, 13, 22)))
+        self.assertTrue(all("quantity" not in solenoids[address]["physical"] for address in (12, 13, 22)))
         self.assertTrue(all(solenoids[address]["kind"] == "coil" for address in range(25, 33)))
         self.assertTrue(all(solenoids[address]["provenance"]["status"] == "conflicted" for address in set(range(1, 9)) | set(range(25, 33))))
-        self.assertEqual({12, 13, 20, 24}, {address for address in range(1, 33) if solenoids[address]["availability"] == "unused"})
+        self.assertEqual({12, 13, 22, 24}, {address for address in range(1, 33) if solenoids[address]["availability"] == "unused"})
         self.assertTrue(all(solenoids[address]["availability"] == "unused" and solenoids[address]["kind"] == "virtual" for address in range(33, 45)))
         self.assertTrue(all(solenoids[address]["availability"] == "used" and solenoids[address]["kind"] == "virtual" for address in range(45, 49)))
         self.assertTrue(all(solenoids[address]["availability"] == "unused" and solenoids[address]["kind"] == "virtual" for address in (49, 50)))
@@ -210,9 +210,9 @@ class TorpedoAlleyDefinitionTests(unittest.TestCase):
         self.assertEqual(["playfield.general-illumination"], solenoids[11]["roles"])
         self.assertTrue(all(solenoids[address]["physical"]["quantity"] == 2 for address in range(1, 9)))
         self.assertTrue(all(len(solenoids[address]["spatial"]["placements"]) == 1 for address in range(1, 7)))
-        self.assertTrue(all("spatial" not in solenoids[address] for address in (17, 18, 19, 21, 22)))
-        self.assertEqual("not_applicable", solenoids[20]["spatial"]["status"])
-        self.assertEqual("unused", solenoids[20]["spatial"]["reason"])
+        self.assertTrue(all("spatial" not in solenoids[address] for address in range(17, 22)))
+        self.assertEqual("not_applicable", solenoids[22]["spatial"]["status"])
+        self.assertEqual("unused", solenoids[22]["spatial"]["reason"])
         self.assertEqual("internal_nonvisual", solenoids[23]["spatial"]["reason"])
         self.assertEqual("virtual", solenoids[24]["spatial"]["reason"])
         for address in range(45, 49):
@@ -256,10 +256,10 @@ class TorpedoAlleyDefinitionTests(unittest.TestCase):
         self.assertIn("fourteen-step", mechanisms["mechanism.ship-tilt"]["behavior"])
         self.assertEqual(["coil.driver-47", "coil.driver-48"], mechanisms["mechanism.left-flipper"]["actuators"])
         self.assertEqual(["coil.driver-45", "coil.driver-46"], mechanisms["mechanism.right-flippers"]["actuators"])
-        self.assertEqual(["coil.driver-19"], mechanisms["mechanism.left-pop-bumper"]["actuators"])
-        self.assertEqual(["coil.driver-22"], mechanisms["mechanism.right-pop-bumper"]["actuators"])
-        self.assertEqual(["coil.driver-17"], mechanisms["mechanism.center-pop-bumper"]["actuators"])
-        self.assertEqual(["coil.driver-18"], mechanisms["mechanism.left-slingshot"]["actuators"])
+        self.assertEqual(["coil.driver-17"], mechanisms["mechanism.left-pop-bumper"]["actuators"])
+        self.assertEqual(["coil.driver-18"], mechanisms["mechanism.right-pop-bumper"]["actuators"])
+        self.assertEqual(["coil.driver-19"], mechanisms["mechanism.center-pop-bumper"]["actuators"])
+        self.assertEqual(["coil.driver-20"], mechanisms["mechanism.left-slingshot"]["actuators"])
         self.assertEqual(["coil.driver-21"], mechanisms["mechanism.right-slingshot"]["actuators"])
 
     def test_relay_relationships_cover_public_25_through_32(self) -> None:
@@ -277,11 +277,11 @@ class TorpedoAlleyDefinitionTests(unittest.TestCase):
         self.assertTrue(all(item["source"] == "coil.driver-10" for item in relay))
         self.assertTrue(all(item["provenance"]["status"] == "validated" for item in relay))
         self.assertEqual({
-            ("switch.matrix-49", "coil.driver-19"), ("switch.matrix-50", "coil.driver-22"),
-            ("switch.matrix-51", "coil.driver-17"), ("switch.matrix-52", "coil.driver-18"),
+            ("switch.matrix-49", "coil.driver-17"), ("switch.matrix-50", "coil.driver-18"),
+            ("switch.matrix-51", "coil.driver-19"), ("switch.matrix-52", "coil.driver-20"),
             ("switch.matrix-53", "coil.driver-21"),
         }, {(item["source"], item["destination"]) for item in special})
-        self.assertEqual({"conflicted", "validated"}, {item["provenance"]["status"] for item in special})
+        self.assertEqual({"validated"}, {item["provenance"]["status"] for item in special})
 
     def _check_retained_attract_run(self, evidence: dict) -> None:
         import hashlib
@@ -366,7 +366,7 @@ class TorpedoAlleyDefinitionTests(unittest.TestCase):
 
     def test_evidence_excerpts_hash_and_preserve_literal_cells(self) -> None:
         excerpts = self.sources["manual.data-east.torpedo-alley.1988"]["excerpts"]
-        self.assertEqual(4, len(excerpts))
+        self.assertEqual(5, len(excerpts))
         for excerpt in excerpts:
             path = ROOT / excerpt["path"]
             self.assertTrue(path.is_file(), path)
@@ -435,7 +435,7 @@ class TorpedoAlleyDefinitionTests(unittest.TestCase):
         self.assertEqual(set(), machine_tokens & other_machine_ids)
 
         own_locator = self.sources["pinmame.core.4ec52ff0ac13"]["locator"]
-        for fragment in ("lines 714-715", "737-738", "746-747", "SP6, SP5, SP2, SP3, SP1, and SP4"):
+        for fragment in ("lines 537-554", "lines 618-623"):
             self.assertIn(fragment, own_locator)
         own_generations = set(re.findall(r"\bGEN_[A-Z0-9_]+\b", own_locator))
         self.assertEqual({"GEN_DE"}, own_generations)
@@ -482,9 +482,8 @@ class TorpedoAlleyDefinitionTests(unittest.TestCase):
         self.assertIn("shared VPM core loaded through DE.VBS", knowledge)
         self.assertIn("left=0 top=0 right=1000 bottom=2000", knowledge)
         self.assertIn("record remains partial", knowledge)
-        self.assertIn("Public 17, 18, 19, 21 and 22 are the five fitted switch-triggered coils; public 20 is the unfitted SP6 slot", knowledge)
-        self.assertNotIn("Outputs 17-21 are the five fitted switch-triggered coils; 22 is SP6 Not Used", knowledge)
-        self.assertIn("17=SP1, 22=SP2, 18=SP3, 19=SP4, 21=SP5 and 20=SP6", knowledge)
+        self.assertIn("Public 17 to 21 are the five fitted switch-triggered coils; public 22 is the unfitted SP6 slot", knowledge)
+        self.assertIn("17=SP4, 18=SP2, 19=SP1, 20=SP3, 21=SP5 and 22=SP6", knowledge)
         self.assertIn("IPDB 2603 identity comes from the pinned OPDB snapshot", knowledge)
         self.assertEqual(2603, self.definition["machine"]["ipdb_id"])
         self.assertEqual("https://github.com/vpinball/pinmame", self.sources["pinmame.core.4ec52ff0ac13"]["uri"])
@@ -513,10 +512,8 @@ class TorpedoAlleyCuratorTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 self.curator._check(target_root)
 
-    def test_special_solenoid_mapping_is_derived_from_pia_comments_and_offsets(self) -> None:
-        derived = {17 + self.curator._SPECIAL_DE_PERMUTATION[handler]: printed for handler, printed in self.curator._SPECIAL_PIA_HANDLER_TO_PRINTED.items()}
-        self.assertEqual({17:"SP1",18:"SP3",19:"SP4",20:"SP6",21:"SP5",22:"SP2"}, derived)
-        self.assertEqual(derived, self.curator._SPECIAL_PUBLIC_TO_PRINTED)
+    def test_switched_coils_follow_the_rev_b_order(self) -> None:
+        self.assertEqual({17:"SP4",18:"SP2",19:"SP1",20:"SP3",21:"SP5",22:"SP6"}, self.curator._SPECIAL_PUBLIC_TO_PRINTED)
 
     def test_regenerator_refuses_existing_author_ready_artifact(self) -> None:
         with tempfile.TemporaryDirectory() as scratch:

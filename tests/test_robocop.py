@@ -33,7 +33,7 @@ LAMP_DRIVE_CODES = [41, 42, 43, 40, 45, 46, 47, 48]
 LAMP_RETURN_CODES = [21, 20, 23, 24, 25, 26, 27, 28]
 UNUSED_SWITCHES = {2, 8, 9, 24, 39, 40, *range(49, 65)}
 FLASH_SPLIT = {1: (4, 3), 2: (1, 0), 3: (3, 2), 4: (2, 1), 5: (2, 1), 6: (2, 1), 7: (4, 3), 8: (1, 0), 9: (4, 2), 12: (4, 2), 13: (4, 2), 14: (4, 1), 15: (4, 1)}
-SPECIAL = {17: ("SP1", "Right Turbo Bumper"), 18: ("SP3", "Left Slingshot"), 19: ("SP4", "Left Turbo Bumper"), 20: ("SP6", "Unfitted Special-Solenoid Driver SP6"), 21: ("SP5", "Right Slingshot"), 22: ("SP2", "Center Turbo Bumper")}
+SPECIAL = {17: ("SP4", "Left Turbo Bumper", "Q11"), 18: ("SP2", "Center Turbo Bumper", "Q9"), 19: ("SP1", "Right Turbo Bumper", "Q8"), 20: ("SP3", "Left Slingshot", "Q10"), 21: ("SP5", "Right Slingshot", "Q12"), 22: ("SP6", "Unfitted Special-Solenoid Driver SP6", "Q13")}
 
 
 def load_json(path: Path) -> dict:
@@ -95,7 +95,7 @@ class RoboCopDefinitionTests(unittest.TestCase):
         self.assertEqual(UNUSED_SWITCHES, {number for number in range(1, 65) if self.switches[number]["availability"] == "unused"})
         self.assertEqual({56}, {number for number, item in self.lamps.items() if item["availability"] == "unused"})
         self.assertEqual(set(), {number for number, item in self.solenoids.items() if item["availability"] == "unknown"})
-        self.assertEqual({20, 24, *range(31, 45), 49, 50}, {number for number, item in self.solenoids.items() if item["availability"] == "unused"})
+        self.assertEqual({22, 24, *range(31, 45), 49, 50}, {number for number, item in self.solenoids.items() if item["availability"] == "unused"})
         self.assertTrue(all(self.switches[number].get("initial_active") is True for number in (11, 12, 13)))
         self.assertTrue(all(self.switches[number]["normally_closed"] is False for number in range(1, 65) if number not in (15, 16)))
 
@@ -140,15 +140,17 @@ class RoboCopDefinitionTests(unittest.TestCase):
         self.assertEqual(19, sum(backbox for _total, backbox in FLASH_SPLIT.values()))
         self.assertEqual(("relay", "gi"), (self.solenoids[10]["kind"], self.solenoids[11]["kind"]))
 
-    def test_special_solenoid_mapping_follows_the_de_permutation(self) -> None:
-        for number, (printed, label) in SPECIAL.items():
+    def test_switched_coils_follow_the_rev_b_order(self) -> None:
+        for number, (printed, label, transistor) in SPECIAL.items():
             item = self.solenoids[number]
             self.assertEqual(label, item["label"], number)
             self.assertIn({"namespace": "manual.address", "value": printed}, item["aliases"], number)
             self.assertEqual("validated", item["provenance"]["status"], number)
+            self.assertEqual(transistor, item["wiring"]["driver_transistor"], number)
             self.assertIn("always reads 0", item["physical"]["notes"], number)
+            self.assertIn(f"The pairing of {transistor} with public {number} is a convention of this project", item["physical"]["notes"], number)
             self.assertIn("rom.robocop.pia-control-registers", item["provenance"]["source_refs"], number)
-        self.assertEqual("virtual", self.solenoids[20]["kind"])
+        self.assertEqual(("virtual", "unused"), (self.solenoids[22]["kind"], self.solenoids[22]["availability"]))
         self.assertEqual([], [item for item in self.definition["relationships"] if item["destination"] in {f"coil.driver-{n}" for n in (31, 32)}])
         relay = sorted(item["destination"] for item in self.definition["relationships"] if item["source"] == "coil.driver-10")
         self.assertEqual(sorted(f"coil.driver-{number}" for number in range(25, 31)), relay)

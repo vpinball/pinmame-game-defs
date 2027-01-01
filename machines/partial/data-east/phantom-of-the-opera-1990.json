@@ -5047,7 +5047,7 @@
     },
     {
       "actuators": [
-        "coil.driver-18"
+        "coil.driver-20"
       ],
       "behavior": "Special SP3 drives the left sling 23-800 coil; the manual separately lists trigger and matrix-point contacts. A physical trigger reflex acts while enabled. PinMAME alpha omits ssSw synthesis, so the VPX sling collision both rebounds the ball and pulses 21.",
       "id": "mechanism.left-sling",
@@ -5087,7 +5087,7 @@
     },
     {
       "actuators": [
-        "coil.driver-19"
+        "coil.driver-17"
       ],
       "behavior": "Special SP4, 23-800 coil, skirt/trigger and point contact on the left bumper. The retained Bumper1 pulses 46 and performs its own recoil/lighting.",
       "id": "mechanism.left-bumper",
@@ -5107,7 +5107,7 @@
     },
     {
       "actuators": [
-        "coil.driver-22"
+        "coil.driver-18"
       ],
       "behavior": "Special SP2, 23-800 coil, skirt/trigger and point contact on the lower center bumper. The retained Bumper3 pulses 47; object numbering is not switch numbering.",
       "id": "mechanism.center-bumper",
@@ -5127,7 +5127,7 @@
     },
     {
       "actuators": [
-        "coil.driver-17"
+        "coil.driver-19"
       ],
       "behavior": "Special SP1, 23-800 coil, skirt/trigger and point contact on the right bumper. The retained Bumper2 pulses 48.",
       "id": "mechanism.right-bumper",
@@ -10956,7 +10956,7 @@
         },
         {
           "namespace": "manual.address",
-          "value": "SP1"
+          "value": "SP4"
         }
       ],
       "availability": "used",
@@ -10966,16 +10966,17 @@
       },
       "id": "coil.driver-17",
       "kind": "coil",
-      "label": "Right Pop Bumper",
+      "label": "Left Pop Bumper",
       "physical": {
-        "notes": "Printed SP1; s11.c handler slots 0-5 name SP6,SP5,SP2,SP3,SP1,SP4 and apply the Data East permutation 3,4,5,1,0,2. This derives public 17 from the own-game wiring, not from sequential SP numbering. INITGAMES11 leaves ssSw empty, so PinMAME does not synthesize switch-triggered alpha firings. The table performs its own sling/bumper physics. The contact/coil on the named bumper or sling is a physical direct reflex; the public address may remain quiet in play. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the jet bumper's centre.",
+        "notes": "Printed SP4. The pairing of Q11 with public 17 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CA2 here; the program sets that line high at start-up through $3001 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 46 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The table performs its own sling/bumper physics. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the jet bumper's centre.",
         "part_number": "23-800",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.data-east.phantom-of-the-opera.1990",
-          "pinmame.core.46e1a01a0f73"
+          "pinmame.core.46e1a01a0f73",
+          "rom.phantom.cpu-runs-20270101"
         ],
         "status": "validated"
       },
@@ -10983,130 +10984,6 @@
         "placements": [
           {
             "id": "coil.driver-17.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.phantom-of-the-opera-1.25",
-                "photos.phantom-pinside",
-                "manual.data-east.phantom-of-the-opera.1990"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.505,
-            "y": 0.195
-          }
-        ],
-        "status": "validated"
-      },
-      "wiring": {
-        "board": "CPU Board",
-        "control_connection": "CPU CN19-3",
-        "control_wire": "BLU-ORN",
-        "drive_connection": "CPU CN18-2",
-        "drive_wire": "ORN-BLK",
-        "driver_transistor": "Q8",
-        "power_connection": "PS CN3-6",
-        "power_wire": "RED"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "18"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "SP3"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 18,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-18",
-      "kind": "coil",
-      "label": "Left Slingshot",
-      "physical": {
-        "notes": "Printed SP3; s11.c handler slots 0-5 name SP6,SP5,SP2,SP3,SP1,SP4 and apply the Data East permutation 3,4,5,1,0,2. This derives public 18 from the own-game wiring, not from sequential SP numbering. INITGAMES11 leaves ssSw empty, so PinMAME does not synthesize switch-triggered alpha firings. The table performs its own sling/bumper physics. The contact/coil on the named bumper or sling is a physical direct reflex; the public address may remain quiet in play. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the slot of the kicker arm in the board.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.data-east.phantom-of-the-opera.1990",
-          "pinmame.core.46e1a01a0f73"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-18.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.phantom-of-the-opera-1.25",
-                "photos.phantom-pinside",
-                "manual.data-east.phantom-of-the-opera.1990"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.224,
-            "y": 0.709
-          }
-        ],
-        "status": "validated"
-      },
-      "wiring": {
-        "board": "CPU Board",
-        "control_connection": "CPU CN19-6",
-        "control_wire": "BLU-YEL",
-        "drive_connection": "CPU CN18-4",
-        "drive_wire": "ORN-YEL",
-        "driver_transistor": "Q10",
-        "power_connection": "PS CN3-6",
-        "power_wire": "RED"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "19"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "SP4"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 19,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-19",
-      "kind": "coil",
-      "label": "Left Pop Bumper",
-      "physical": {
-        "notes": "Printed SP4; s11.c handler slots 0-5 name SP6,SP5,SP2,SP3,SP1,SP4 and apply the Data East permutation 3,4,5,1,0,2. This derives public 19 from the own-game wiring, not from sequential SP numbering. INITGAMES11 leaves ssSw empty, so PinMAME does not synthesize switch-triggered alpha firings. The table performs its own sling/bumper physics. The contact/coil on the named bumper or sling is a physical direct reflex; the public address may remain quiet in play. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the jet bumper's centre.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.data-east.phantom-of-the-opera.1990",
-          "pinmame.core.46e1a01a0f73"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-19.placement-1",
             "provenance": {
               "source_refs": [
                 "vpx-table.phantom-of-the-opera-1.25",
@@ -11138,47 +11015,191 @@
       "aliases": [
         {
           "namespace": "pinmame.solenoid",
-          "value": "20"
+          "value": "18"
         },
         {
           "namespace": "manual.address",
-          "value": "SP6"
+          "value": "SP2"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
-        "device": 20,
+        "device": 18,
         "group": "pinmame.output.solenoid"
       },
-      "id": "coil.driver-20",
-      "kind": "virtual",
-      "label": "Unfitted Special-Solenoid Driver SP6",
+      "id": "coil.driver-18",
+      "kind": "coil",
+      "label": "Center Pop Bumper",
       "physical": {
-        "notes": "Printed SP6; s11.c handler slots 0-5 name SP6,SP5,SP2,SP3,SP1,SP4 and apply the Data East permutation 3,4,5,1,0,2. This derives public 20 from the own-game wiring, not from sequential SP numbering. INITGAMES11 leaves ssSw empty, so PinMAME does not synthesize switch-triggered alpha firings. The table performs its own sling/bumper physics. The manual fits no coil. The line behind this address is CA2 of PIA1. The only direct stores to its register, CRA $2401, stand at $4C96 and $4CA3; they write $38 and $3C, which hold the line off, from shadow $0102, whose only direct store is in the reset routine. Reset jumps over the self-test that could switch the line. In instrumented runs of the 2.9 and the 3.2 CPU through attract mode, a game and the service menu, no indexed store reached the register or its shadow, and the address was never published on; nor was it in the LibPinMAME walks through the service menu of 3.2. A path that no run took is not ruled out. 3.1 was not at hand."
+        "notes": "Printed SP2. The pairing of Q9 with public 18 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CB2 here; the program sets that line high at start-up through $2C03 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 47 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The table performs its own sling/bumper physics. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the jet bumper's centre.",
+        "part_number": "23-800",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.data-east.phantom-of-the-opera.1990",
           "pinmame.core.46e1a01a0f73",
+          "rom.phantom.cpu-runs-20270101"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "coil.driver-18.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.phantom-of-the-opera-1.25",
+                "photos.phantom-pinside",
+                "manual.data-east.phantom-of-the-opera.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.448,
+            "y": 0.299
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "CPU Board",
+        "control_connection": "CPU CN19-4",
+        "control_wire": "BLU-RED",
+        "drive_connection": "CPU CN18-3",
+        "drive_wire": "ORN-RED",
+        "driver_transistor": "Q9",
+        "power_connection": "PS CN3-6",
+        "power_wire": "RED"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "19"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "SP1"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-19",
+      "kind": "coil",
+      "label": "Right Pop Bumper",
+      "physical": {
+        "notes": "Printed SP1. The pairing of Q8 with public 19 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CB2 here; the program sets that line high at start-up through $3003 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 48 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The table performs its own sling/bumper physics. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the jet bumper's centre.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.data-east.phantom-of-the-opera.1990",
+          "pinmame.core.46e1a01a0f73",
+          "rom.phantom.cpu-runs-20270101"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "coil.driver-19.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.phantom-of-the-opera-1.25",
+                "photos.phantom-pinside",
+                "manual.data-east.phantom-of-the-opera.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.505,
+            "y": 0.195
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "CPU Board",
+        "control_connection": "CPU CN19-3",
+        "control_wire": "BLU-ORN",
+        "drive_connection": "CPU CN18-2",
+        "drive_wire": "ORN-BLK",
+        "driver_transistor": "Q8",
+        "power_connection": "PS CN3-6",
+        "power_wire": "RED"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "20"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "SP3"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 20,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-20",
+      "kind": "coil",
+      "label": "Left Slingshot",
+      "physical": {
+        "notes": "Printed SP3. The pairing of Q10 with public 20 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CA2 here; the program sets that line high at start-up through $2401 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. The only direct stores to $2401 stand at $4C96 and $4CA3; they write $38 and $3C from shadow $0102, whose only direct store is in the reset routine. Reset jumps over the self-test that could switch the line (excerpts output20-rom-analysis and cpu-runs). On the machine a contact beside switch 21 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The table performs its own sling/bumper physics. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the slot of the kicker arm in the board.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.data-east.phantom-of-the-opera.1990",
+          "pinmame.core.46e1a01a0f73",
+          "rom.phantom.cpu-runs-20270101",
           "rom-static.phantom-cpu-runs",
           "human-review.phantom-output20-rom-analysis"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.data-east.phantom-of-the-opera.1990",
-            "pinmame.core.46e1a01a0f73"
-          ],
-          "status": "validated"
-        },
-        "reason": "no_physical_device",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "coil.driver-20.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.phantom-of-the-opera-1.25",
+                "photos.phantom-pinside",
+                "manual.data-east.phantom-of-the-opera.1990"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.224,
+            "y": 0.709
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU Board",
-        "driver_transistor": "Q13"
+        "control_connection": "CPU CN19-6",
+        "control_wire": "BLU-YEL",
+        "drive_connection": "CPU CN18-4",
+        "drive_wire": "ORN-YEL",
+        "driver_transistor": "Q10",
+        "power_connection": "PS CN3-6",
+        "power_wire": "RED"
       }
     },
     {
@@ -11201,14 +11222,15 @@
       "kind": "coil",
       "label": "Right Slingshot",
       "physical": {
-        "notes": "Printed SP5; s11.c handler slots 0-5 name SP6,SP5,SP2,SP3,SP1,SP4 and apply the Data East permutation 3,4,5,1,0,2. This derives public 21 from the own-game wiring, not from sequential SP numbering. INITGAMES11 leaves ssSw empty, so PinMAME does not synthesize switch-triggered alpha firings. The table performs its own sling/bumper physics. The contact/coil on the named bumper or sling is a physical direct reflex; the public address may remain quiet in play. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the slot of the kicker arm in the board.",
+        "notes": "Printed SP5. The pairing of Q12 with public 21 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CB2 here; the program sets that line high at start-up through $2403 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 22 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The table performs its own sling/bumper physics. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the slot of the kicker arm in the board.",
         "part_number": "23-800",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.data-east.phantom-of-the-opera.1990",
-          "pinmame.core.46e1a01a0f73"
+          "pinmame.core.46e1a01a0f73",
+          "rom.phantom.cpu-runs-20270101"
         ],
         "status": "validated"
       },
@@ -11251,58 +11273,42 @@
         },
         {
           "namespace": "manual.address",
-          "value": "SP2"
+          "value": "SP6"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": 22,
         "group": "pinmame.output.solenoid"
       },
       "id": "coil.driver-22",
-      "kind": "coil",
-      "label": "Center Pop Bumper",
+      "kind": "virtual",
+      "label": "Unfitted Special-Solenoid Driver SP6",
       "physical": {
-        "notes": "Printed SP2; s11.c handler slots 0-5 name SP6,SP5,SP2,SP3,SP1,SP4 and apply the Data East permutation 3,4,5,1,0,2. This derives public 22 from the own-game wiring, not from sequential SP numbering. INITGAMES11 leaves ssSw empty, so PinMAME does not synthesize switch-triggered alpha firings. The table performs its own sling/bumper physics. The contact/coil on the named bumper or sling is a physical direct reflex; the public address may remain quiet in play. The special drawing prints CN16 on its trigger header where the own-game table/backbox list print CN18; wiring-note disagreement only. Position: the jet bumper's centre.",
-        "part_number": "23-800",
-        "quantity": 1
+        "notes": "Printed SP6. The pairing of Q13 with public 22 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CA2 here; the program sets that line high at start-up through $2C01 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. The manual fits no coil. Reset jumps over the self-test that could switch the line, and in instrumented runs of the 2.9 and the 3.2 CPU through attract mode, a game and the service menu the address was never published on. A path that no run took is not ruled out. 3.1 was not at hand."
       },
       "provenance": {
         "source_refs": [
           "manual.data-east.phantom-of-the-opera.1990",
-          "pinmame.core.46e1a01a0f73"
+          "pinmame.core.46e1a01a0f73",
+          "rom.phantom.cpu-runs-20270101"
         ],
         "status": "validated"
       },
       "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-22.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.phantom-of-the-opera-1.25",
-                "photos.phantom-pinside",
-                "manual.data-east.phantom-of-the-opera.1990"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.448,
-            "y": 0.299
-          }
-        ],
-        "status": "validated"
+        "provenance": {
+          "source_refs": [
+            "manual.data-east.phantom-of-the-opera.1990",
+            "pinmame.core.46e1a01a0f73"
+          ],
+          "status": "validated"
+        },
+        "reason": "no_physical_device",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "CPU Board",
-        "control_connection": "CPU CN19-4",
-        "control_wire": "BLU-RED",
-        "drive_connection": "CPU CN18-3",
-        "drive_wire": "ORN-RED",
-        "driver_transistor": "Q9",
-        "power_connection": "PS CN3-6",
-        "power_wire": "RED"
+        "driver_transistor": "Q13"
       }
     },
     {
@@ -12629,6 +12635,15 @@
           "reviewed": true,
           "sha256": "6b928b906183b10a455ab62b0b7fe8470fe76728aa1730035bf6a5fff0360df0",
           "transcribed_by": "project curator"
+        },
+        {
+          "id": "excerpt.phantom.switched-solenoid-schematic",
+          "locator": "CPU board sheet 3 of 4, PDF page 54, printed page 49",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.phantom-of-the-opera.1990/switched-solenoid-schematic.md",
+          "reviewed": true,
+          "sha256": "46f5b1d17a384d7dca8a6df40c310c1fe5a6ad9dbba86deb0fc5a4f3bf4a9504",
+          "transcribed_by": "curator 2027-01-01"
         }
       ],
       "id": "manual.data-east.phantom-of-the-opera.1990",
@@ -12792,6 +12807,26 @@
       "uri": "external:pinmame-review-artifacts/phantom-of-the-opera-1990/cpu-runs-2026-12-26/manifest.json"
     },
     {
+      "attribution": "Data East game code; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.phantom.rom-cpu-runs",
+          "locator": "Which PIA line belongs to which public address, and what the programs write to it",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.phantom-of-the-opera.1990/rom-cpu-runs.md",
+          "reviewed": true,
+          "sha256": "63acb7323745621048fc37dc955c60c58988b6a35f9eeb2dc3475dcbd1edf3b1",
+          "transcribed_by": "curator 2027-01-01"
+        }
+      ],
+      "id": "rom.phantom.cpu-runs-20270101",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "poto_a29 and poto_a32: every store to the control registers behind public 17 to 22, in an instrumented run of the CPU program; manifest 373a1c59c76bea6af272201d7052be5f536d2e1ddf3a66004a609fe67306f014",
+      "sha256": "37c8d15abd9163be4ac011dc633240fa33c8545c18d187f60493f251326e7a1f",
+      "uri": "local:review-artifacts/phantom-of-the-opera-1990/cpu-runs-20270101/special-lines.txt"
+    },
+    {
       "acquired_at": "2026-11-06T13:34:48Z",
       "attribution": "Authorized local ROM; PinMAME contributors; project curator synthetic host model",
       "id": "runtime.phantom.organ-probe",
@@ -12821,7 +12856,7 @@
           "method": "manual",
           "path": "evidence/excerpts/data-east.phantom-of-the-opera.1990/output20-rom-analysis.md",
           "reviewed": true,
-          "sha256": "b635ec0e241fdc292c4b500b58177a95f157982707379db7ee673760521e5152",
+          "sha256": "2cba565eeb7b3880bf04f4677396fc2793a239e24373512735a058030671b6e0",
           "transcribed_by": "project curator"
         }
       ],

@@ -20,6 +20,7 @@ from pinmame_flipper_column import (
 	vpm_staged_flipper_notes,
 )
 import aimed_lamps
+import data_east_switched_coils
 import laser_war_spatial as spatial
 
 
@@ -149,11 +150,10 @@ DRIVES = {
 }
 # public address -> (label, transistor, coil wire, output pin, trigger wire, trigger pin, number on the wiring page, switch)
 SPECIAL = {
-	17: ("Blue Pop Bumper", "Q8", "BLU-ORN", "CN19-3", "ORN-BLK", "CN18-2", "L19", 45), 18: ("Left Slingshot", "Q10", "BLU-YEL", "CN19-6", "ORN-YEL", "CN18-4", "L20", 15),
-	19: ("Red Pop Bumper", "Q11", "BLU-BRN", "CN19-7", "ORN-BRN", "CN18-5", "L17", 43), 20: ("Unfitted Switched-Coil Driver", "Q13", None, "CN19-9", None, "CN18-9", None, None),
-	21: ("Right Slingshot", "Q12", "BLU-GRN", "CN19-8", "ORN-GRN", "CN18-8", "L21", 14), 22: ("Yellow Pop Bumper", "Q9", "BLU-RED", "CN19-4", "ORN-RED", "CN18-3", "L18", 44),
+	17: ("Red Pop Bumper", "Q11", "BLU-BRN", "CN19-7", "ORN-BRN", "CN18-5", "L17", 43), 18: ("Yellow Pop Bumper", "Q9", "BLU-RED", "CN19-4", "ORN-RED", "CN18-3", "L18", 44),
+	19: ("Blue Pop Bumper", "Q8", "BLU-ORN", "CN19-3", "ORN-BLK", "CN18-2", "L19", 45), 20: ("Left Slingshot", "Q10", "BLU-YEL", "CN19-6", "ORN-YEL", "CN18-4", "L20", 15),
+	21: ("Right Slingshot", "Q12", "BLU-GRN", "CN19-8", "ORN-GRN", "CN18-8", "L21", 14), 22: ("Unfitted Switched-Coil Driver", "Q13", None, "CN19-9", None, "CN18-9", None, None),
 }
-SPECIAL_ORDER = (3, 4, 5, 1, 0, 2)
 SOLENOID_LABELS = {
 	1: "Explosion Flash", 2: "Red Hot Dog Flash", 3: "Yellow Hot Dog Flash", 4: "Blue Hot Dog Flash", 5: "Ion Cannon Flash", 6: "Mars Yellow Flash", 7: "Mars Red Flash", 8: "Mars Blue Flash",
 	9: "Ball Trough Eject", 10: "L/R Power Relay", 11: "General Illumination Relay", 12: "Red Eject", 13: "Yellow Eject", 14: "Blue Eject", 15: "Laser Kick (Relay)", 16: "Outhole Kicker",
@@ -217,7 +217,7 @@ def switch_input(number: int) -> dict[str, object]:
 	if number in (10, 11, 12):
 		notes += " From the outhole to the shooter lane the switches stand in the order 10, 11, 12."
 	if number in (14, 15):
-		notes += f" Two leaf switches behind the rubber. Contacts of their own trigger the coil at {21 if number == 14 else 18}."
+		notes += f" Two leaf switches behind the rubber. Contacts of their own trigger the coil at {next(public for public, entry in SPECIAL.items() if entry[7] == number)}."
 	if number in (43, 44, 45):
 		notes += f" A second contact triggers the coil at {next(public for public, entry in SPECIAL.items() if entry[7] == number)}."
 	if not unused:
@@ -334,8 +334,7 @@ def switched_output(number: int) -> dict[str, object]:
 	"""The six coils that a contact of their own fires: 17 to 22."""
 	_, transistor, wire, output, trigger_wire, trigger, printed, switch = SPECIAL[number]
 	notes = (
-		f"{transistor}, output {output}, trigger {trigger}. s11.c publishes its six lines in the Data East order {SPECIAL_ORDER}. **This address always reads 0.** "
-		"On the CPU board only the trigger and the enable line reach a gate, no PIA line does. The program sets the PIA lines that PinMAME would publish here high at start-up and never lets one fall, and INITGAMES11 names no switch for them. "
+		f"{transistor}, output {output}, trigger {trigger}. {data_east_switched_coils.pairing_note(number, 'coil-chart', 'rom-pia-control-registers')} "
 	)
 	result: dict[str, object] = {"provenance": provenance(CORE, WIRING, ROM, *((CHART, RUNTIME) if switch else (CHART,)))}
 	if switch:
@@ -393,7 +392,7 @@ def mechanisms() -> list[dict[str, object]]:
 	for colour, (path, coil, switch) in paths.items():
 		result.append(mechanism(f"{colour}-eject", f"{colour.capitalize()} eject saucer", "kicker", (coil,), (switch,), f"A hole that holds one ball on switch {switch}. Output {coil} throws it out. {path} In the retained game the program fires all three ejects together at the start of the game and at the end of each ball.", MANUAL, WIRING, SCRIPT, RUNTIME, PHOTOS))
 	result.append(mechanism("kickback", "Left outlane kickback", "kicker", (15,), (17,), "Output 15 is a relay whose contact grounds the kickback coil at the foot of the left outlane. While lamp 47 is lit, the program answers switch 17 with output 15 at once and the coil throws the ball back up the lane. While 47 is dark, the ball drains. Adjustment 45 lights it at the start of each ball.", MANUAL, WIRING, CHART, SCRIPT, RUNTIME))
-	for name, label, coil in (("left-slingshot", "Left slingshot", 18), ("right-slingshot", "Right slingshot", 21), ("red-pop-bumper", "Red pop bumper", 19), ("yellow-pop-bumper", "Yellow pop bumper", 22), ("blue-pop-bumper", "Blue pop bumper", 17)):
+	for name, label, coil in (("left-slingshot", "Left slingshot", 20), ("right-slingshot", "Right slingshot", 21), ("red-pop-bumper", "Red pop bumper", 17), ("yellow-pop-bumper", "Yellow pop bumper", 18), ("blue-pop-bumper", "Blue pop bumper", 19)):
 		switch = SPECIAL[coil][7]
 		result.append(mechanism(name, label, "kicker", (coil,), (switch,), f"A contact beside switch {switch} fires the coil without the program while Game On (23) is on. Public {coil} never shows it, so a recreation fires it from switch {switch}.", *switched))
 	for side, outputs, switch, button in (("left", (47, 48), 47, 84), ("right", (45, 46), 46, 82)):
@@ -492,16 +491,16 @@ Laser War was Data East's first pinball machine: May 1987, 2,569 units (IPDB 141
 
 | Public | Coil | Transistor | Fires from switch | Number on the wiring page |
 | ---: | --- | --- | ---: | --- |
-| 17 | Blue pop bumper | Q8 | 45 | L19 |
-| 18 | Left slingshot | Q10 | 15 | L20 |
-| 19 | Red pop bumper | Q11 | 43 | L17 |
-| 20 | not fitted | Q13 | | |
+| 17 | Red pop bumper | Q11 | 43 | L17 |
+| 18 | Yellow pop bumper | Q9 | 44 | L18 |
+| 19 | Blue pop bumper | Q8 | 45 | L19 |
+| 20 | Left slingshot | Q10 | 15 | L20 |
 | 21 | Right slingshot | Q12 | 14 | L21 |
-| 22 | Yellow pop bumper | Q9 | 44 | L18 |
+| 22 | not fitted | Q13 | | |
 
-Three numberings are in use. The wiring page counts L17 to L21, a community chart counts 17 to 22 by transistor, and PinMAME has its own order. The transistors tie them together.
+Transistor, switch and printed number are this game's. The public number is a convention of this project (docs/PLATFORMS.md). On the CPU board only the trigger contact and the enable line reach a coil's gate, so the wiring gives the coils no public address. This record uses the order of Data East's later REV.B board, whose PIA lines do reach the gates. The wiring page counts the five coils in the same order, L17 to L21. A community chart counts by transistor instead, Q8 to Q13 as 17 to 22. An earlier version of this record used the order of the comments in `s11.c`, which fits no Data East board.
 
-On the CPU board only the trigger contact and the enable line reach a coil's gate. PinMAME would publish the six PIA lines instead. All three programs set these lines high at start-up and never let one fall, so nothing ever appears at 17 to 22. An earlier version of this record followed the community chart's numbers and had four of the coils at the wrong address.
+PinMAME would publish the six PIA lines here. All three programs set these lines high at start-up and never let one fall, so nothing ever appears at 17 to 22.
 
 ## Playfield
 

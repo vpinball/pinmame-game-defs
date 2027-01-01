@@ -113,8 +113,8 @@
         "coil.driver-17",
         "coil.driver-18",
         "coil.driver-19",
-        "coil.driver-21",
-        "coil.driver-22"
+        "coil.driver-20",
+        "coil.driver-21"
       ],
       "dimension": "spatial_placement",
       "reason": "Candidate visual names/effects, incomplete 01L-08L two-bulb socket counts, unbound GI and special coils do not establish every socket or actuator center.",
@@ -123,13 +123,12 @@
     {
       "devices": [
         "conflict.mux-bank-output-typing",
-        "conflict.special-solenoid-sp1-sp2-schematic-swap",
         "conflict.output-11-callback-overwrite",
         "conflict.switch-23-runtime-misroute",
         "conflict.switch-36-runtime-misroute"
       ],
       "dimension": "unresolved_conflicts",
-      "reason": "Five source disagreements remain first-class and promotion-critical. The two flipper end-of-stroke naming records are recorded as ignored: the answer cannot reach a recreation, so they are not listed here.",
+      "reason": "Four source disagreements remain first-class and promotion-critical. The two flipper end-of-stroke naming records and the SP1/SP2 swap are recorded as ignored: the answer cannot reach a recreation, so they are not listed here.",
       "would_resolve": "Corrected upstream sources or independent original-machine traces that explicitly choose each conflicting state without inference."
     }
   ],
@@ -196,7 +195,7 @@
     "output_8": "the manual fits 08L, but the retained output-8 callback is whole-line commented",
     "scope_flasher_group": "The output-7 callback drives six VPX lights in two widely separated clusters. Their arithmetic centroid lands in empty playfield, so it is not published as a physical Scope bulb position.",
     "shared_vpm_consumer": "UseLamps=1 delegates ChangedLamps consumption to the shared VPM core; this table script only populates the shared Lights() array",
-    "special_coils": "The manual and Data East PIA routing establish the five public special-coil mappings, but native bumper/slingshot physics has no executable SolCallback or physical effect object from which to derive an actuator center."
+    "special_coils": "The manual gives the five switched coils and their triggers, but native bumper/slingshot physics has no executable SolCallback or physical effect object from which to derive an actuator center."
   },
   "format": "pinmame-spatial-blockers",
   "machine_id": "data-east.torpedo-alley.1988",
@@ -382,7 +381,7 @@
       "status": "candidate"
     }
   ],
-  "promotion_decision": "Keep partial. Output typing, EOS/button state, special-coil semantic conflict and placement, two misrouted switches, GI behavior, the second physical bulb positions for 01L-08L, and other socket-level placements remain unresolved.",
+  "promotion_decision": "Keep partial. Output typing, EOS/button state, special-coil placement, two misrouted switches, GI behavior, the second physical bulb positions for 01L-08L, and other socket-level placements remain unresolved.",
   "resolved": [
     {
       "id": "switch.matrix-14",
@@ -1052,11 +1051,11 @@
         "coil.driver-17",
         "coil.driver-18",
         "coil.driver-19",
-        "coil.driver-21",
-        "coil.driver-22"
+        "coil.driver-20",
+        "coil.driver-21"
       ],
       "dimension": "special_coil_placement",
-      "reason": "Manual construction and Data East public mapping establish circuit topology, but native physics has no public SolCallback or physical effect object from which to derive an actuator center."
+      "reason": "The manual establishes the circuits, but native physics has no public SolCallback or physical effect object from which to derive an actuator center."
     }
   ],
   "version": 1

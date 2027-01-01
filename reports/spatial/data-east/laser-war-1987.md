@@ -122,10 +122,10 @@ Two readers read the features that the first census did not settle, the front en
 - `coil.driver-15.placement-1`: the slot of the lane's rollover. The relay is on a small board below the playfield; the kickback coil that it fires stands at the foot of the lane, in front of the slot, and throws the ball back up the lane over it.
 - `coil.driver-16.placement-1`: the outhole, at the end of the switch's blade; the coil below it kicks the ball from there into the trough.
 - `coil.driver-17.placement-1`: the pop bumper's centre; the coil is in its body below the board.
-- `coil.driver-18.placement-1`: the slot of the slingshot's arm; the coil hangs below the board.
+- `coil.driver-18.placement-1`: the pop bumper's centre; the coil is in its body below the board.
 - `coil.driver-19.placement-1`: the pop bumper's centre; the coil is in its body below the board.
+- `coil.driver-20.placement-1`: the slot of the slingshot's arm; the coil hangs below the board.
 - `coil.driver-21.placement-1`: the slot of the slingshot's arm; the coil hangs below the board.
-- `coil.driver-22.placement-1`: the pop bumper's centre; the coil is in its body below the board.
 - `coil.driver-25.placement-1`: for the front lamp, the Ramp Multiplier insert, which it shares with lamp 7.
 - `coil.driver-26.placement-1`: for the front lamp, the Green Shield insert, which it shares with lamp 12.
 - `switch.matrix-10.placement-1`: the point where the switch's wire enters the ball trough; the switch stands beside it below the board.
@@ -233,7 +233,7 @@ The two rear domes stand upright on one plate of the ramp and carry the same cap
 | target-36 | 0.759 | 0.475 | 38 | 3 | 8.3 | sw36, 0.017 | 0.005 | 0.019 | - |
 | target-37 | 0.772 | 0.498 | 26 | 3 | 6.1 | sw37, 0.011 | 0.006 | 0.018 | - |
 
-The last two columns say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. The first moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a part that was read once only feels the lenses.
+The columns Mixed and Worst say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. Mixed takes the readers' own points in every mixture, so a part that was read once only feels the lenses. Worst moves all reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once.
 
 The focal lengths tried, in lengths of each photograph's long side: `ad-195043-21` 0.762 to 0.83; `ad-162015-3` 0.5 to 0.803; `ad-140894-3` 0.758 to 0.86; `archive-254e2675a91c` 0.83 to 0.892; `ad-195043-19` 0.81 to 0.857; `archive-5e4d6e68ccb6` 0.885 to 0.934; `archive-c3e3ddf88116` 0.845 to 0.879; `ad-200502-5` 0.732 to 0.755; `ad-226602-4` 0.913 to 0.96; `ad-162015-2` 0.5 to 1.166; `ad-195043-20` 0.822 to 0.884; `ad-195043-22` 0.687 to 0.79; `ad-195043-31` 0.768 to 0.82; `ad-195043-32` 0.716 to 0.784; `post-2937701` 0.711 to 0.753. A range ends where the residual of the controls has grown by 10 %, or at the edge of the ordinary lenses.
 

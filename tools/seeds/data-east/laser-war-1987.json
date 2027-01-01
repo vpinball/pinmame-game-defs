@@ -1257,7 +1257,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Chart column 2, row 7, `Sling Shot Left`. The Switch Test prints `LEFT SLING`. Two leaf switches behind the rubber. Contacts of their own trigger the coil at 18. The contact is open at rest. Position: the two holes for the leaf switches behind the slingshot's rubber, the rear one first.",
+        "notes": "Chart column 2, row 7, `Sling Shot Left`. The Switch Test prints `LEFT SLING`. Two leaf switches behind the rubber. Contacts of their own trigger the coil at 20. The contact is open at rest. Position: the two holes for the leaf switches behind the slingshot's rubber, the rear one first.",
         "part_number": "180-5014-00",
         "quantity": 2
       },
@@ -2998,7 +2998,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Chart column 6, row 3, `Pop Bumper Red`. The Switch Test prints `RED POP`. A second contact triggers the coil at 19. The contact is open at rest. Position: the pop bumper's centre.",
+        "notes": "Chart column 6, row 3, `Pop Bumper Red`. The Switch Test prints `RED POP`. A second contact triggers the coil at 17. The contact is open at rest. Position: the pop bumper's centre.",
         "part_number": "180-5015-01",
         "quantity": 1
       },
@@ -3060,7 +3060,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Chart column 6, row 4, `Pop Bumper Yellow`. The Switch Test prints `YELLOW POP`. A second contact triggers the coil at 22. The contact is open at rest. Position: the pop bumper's centre.",
+        "notes": "Chart column 6, row 4, `Pop Bumper Yellow`. The Switch Test prints `YELLOW POP`. A second contact triggers the coil at 18. The contact is open at rest. Position: the pop bumper's centre.",
         "part_number": "180-5015-01",
         "quantity": 1
       },
@@ -3122,7 +3122,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Chart column 6, row 5, `Pop Bumper Blue`. The Switch Test prints `BLUE POP`. A second contact triggers the coil at 17. The contact is open at rest. Position: the pop bumper's centre.",
+        "notes": "Chart column 6, row 5, `Pop Bumper Blue`. The Switch Test prints `BLUE POP`. A second contact triggers the coil at 19. The contact is open at rest. Position: the pop bumper's centre.",
         "part_number": "180-5015-01",
         "quantity": 1
       },
@@ -4672,9 +4672,9 @@
     },
     {
       "actuators": [
-        "coil.driver-18"
+        "coil.driver-20"
       ],
-      "behavior": "A contact beside switch 15 fires the coil without the program while Game On (23) is on. Public 18 never shows it, so a recreation fires it from switch 15.",
+      "behavior": "A contact beside switch 15 fires the coil without the program while Game On (23) is on. Public 20 never shows it, so a recreation fires it from switch 15.",
       "id": "mechanism.left-slingshot",
       "kind": "kicker",
       "label": "Left slingshot",
@@ -4716,9 +4716,9 @@
     },
     {
       "actuators": [
-        "coil.driver-19"
+        "coil.driver-17"
       ],
-      "behavior": "A contact beside switch 43 fires the coil without the program while Game On (23) is on. Public 19 never shows it, so a recreation fires it from switch 43.",
+      "behavior": "A contact beside switch 43 fires the coil without the program while Game On (23) is on. Public 17 never shows it, so a recreation fires it from switch 43.",
       "id": "mechanism.red-pop-bumper",
       "kind": "kicker",
       "label": "Red pop bumper",
@@ -4738,9 +4738,9 @@
     },
     {
       "actuators": [
-        "coil.driver-22"
+        "coil.driver-18"
       ],
-      "behavior": "A contact beside switch 44 fires the coil without the program while Game On (23) is on. Public 22 never shows it, so a recreation fires it from switch 44.",
+      "behavior": "A contact beside switch 44 fires the coil without the program while Game On (23) is on. Public 18 never shows it, so a recreation fires it from switch 44.",
       "id": "mechanism.yellow-pop-bumper",
       "kind": "kicker",
       "label": "Yellow pop bumper",
@@ -4760,9 +4760,9 @@
     },
     {
       "actuators": [
-        "coil.driver-17"
+        "coil.driver-19"
       ],
-      "behavior": "A contact beside switch 45 fires the coil without the program while Game On (23) is on. Public 17 never shows it, so a recreation fires it from switch 45.",
+      "behavior": "A contact beside switch 45 fires the coil without the program while Game On (23) is on. Public 19 never shows it, so a recreation fires it from switch 45.",
       "id": "mechanism.blue-pop-bumper",
       "kind": "kicker",
       "label": "Blue pop bumper",
@@ -6395,7 +6395,7 @@
         },
         {
           "namespace": "manual.address",
-          "value": "L19"
+          "value": "L17"
         }
       ],
       "availability": "used",
@@ -6405,10 +6405,10 @@
       },
       "id": "coil.driver-17",
       "kind": "coil",
-      "label": "Blue Pop Bumper",
+      "label": "Red Pop Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Q8, output CN19-3, trigger CN18-2. s11.c publishes its six lines in the Data East order (3, 4, 5, 1, 0, 2). **This address always reads 0.** On the CPU board only the trigger and the enable line reach a gate, no PIA line does. The program sets the PIA lines that PinMAME would publish here high at start-up and never lets one fall, and INITGAMES11 names no switch for them. The wiring page calls the coil L19. On the machine a contact beside switch 45 (ORN-BLK) fires it while Game On enables the circuit, so a recreation fires it from switch 45. The retained script does so too and binds no callback here. Position: the pop bumper's centre; the coil is in its body below the board.",
+        "notes": "Q11, output CN19-7, trigger CN18-5. The pairing of Q11 with public 17 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt coil-chart), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CA2 here; the program sets that line high at start-up through $3001 and never lets it fall (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The wiring page calls the coil L17. On the machine a contact beside switch 43 (ORN-BRN) fires it while Game On enables the circuit, so a recreation fires it from switch 43. The retained script does so too and binds no callback here. Position: the pop bumper's centre; the coil is in its body below the board.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -6426,140 +6426,6 @@
         "placements": [
           {
             "id": "coil.driver-17.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.laser-war-vr-2-0",
-                "manual.data-east.laser-war.1987",
-                "photos.laser-war.owners"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.754,
-            "y": 0.233
-          }
-        ],
-        "status": "validated"
-      },
-      "wiring": {
-        "board": "CPU board 520-5003-00",
-        "control_connection": "CN18-2",
-        "control_wire": "ORN-BLK",
-        "drive_connection": "CN19-3",
-        "drive_wire": "BLU-ORN",
-        "driver_transistor": "Q8",
-        "nominal_voltage_v": 32,
-        "power_wire": "RED",
-        "voltage_type": "dc"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "18"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "L20"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 18,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-18",
-      "kind": "coil",
-      "label": "Left Slingshot",
-      "physical": {
-        "location": "playfield",
-        "notes": "Q10, output CN19-6, trigger CN18-4. s11.c publishes its six lines in the Data East order (3, 4, 5, 1, 0, 2). **This address always reads 0.** On the CPU board only the trigger and the enable line reach a gate, no PIA line does. The program sets the PIA lines that PinMAME would publish here high at start-up and never lets one fall, and INITGAMES11 names no switch for them. The wiring page calls the coil L20. On the machine a contact beside switch 15 (ORN-YEL) fires it while Game On enables the circuit, so a recreation fires it from switch 15. The retained script does so too and binds no callback here. Position: the slot of the slingshot's arm; the coil hangs below the board.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "pinmame.core.46e1a01a0f73",
-          "manual.data-east.laser-war.1987.wiring-pages",
-          "rom.laser-war.pia-control-registers",
-          "tech-chart.pinballrebel.data-east-laser-war",
-          "runtime.laser-war.service-walk"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-18.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.laser-war-vr-2-0",
-                "photos.laser-war.owners",
-                "manual.data-east.laser-war.1987"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.205,
-            "y": 0.725
-          }
-        ],
-        "status": "validated"
-      },
-      "wiring": {
-        "board": "CPU board 520-5003-00",
-        "control_connection": "CN18-4",
-        "control_wire": "ORN-YEL",
-        "drive_connection": "CN19-6",
-        "drive_wire": "BLU-YEL",
-        "driver_transistor": "Q10",
-        "nominal_voltage_v": 32,
-        "power_wire": "RED",
-        "voltage_type": "dc"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "19"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "L17"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 19,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-19",
-      "kind": "coil",
-      "label": "Red Pop Bumper",
-      "physical": {
-        "location": "playfield",
-        "notes": "Q11, output CN19-7, trigger CN18-5. s11.c publishes its six lines in the Data East order (3, 4, 5, 1, 0, 2). **This address always reads 0.** On the CPU board only the trigger and the enable line reach a gate, no PIA line does. The program sets the PIA lines that PinMAME would publish here high at start-up and never lets one fall, and INITGAMES11 names no switch for them. The wiring page calls the coil L17. On the machine a contact beside switch 43 (ORN-BRN) fires it while Game On enables the circuit, so a recreation fires it from switch 43. The retained script does so too and binds no callback here. Position: the pop bumper's centre; the coil is in its body below the board.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "pinmame.core.46e1a01a0f73",
-          "manual.data-east.laser-war.1987.wiring-pages",
-          "rom.laser-war.pia-control-registers",
-          "tech-chart.pinballrebel.data-east-laser-war",
-          "runtime.laser-war.service-walk"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-19.placement-1",
             "provenance": {
               "source_refs": [
                 "vpx-table.laser-war-vr-2-0",
@@ -6592,44 +6458,201 @@
       "aliases": [
         {
           "namespace": "pinmame.solenoid",
-          "value": "20"
+          "value": "18"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "L18"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
-        "device": 20,
+        "device": 18,
         "group": "pinmame.output.solenoid"
       },
-      "id": "coil.driver-20",
-      "kind": "virtual",
-      "label": "Unfitted Switched-Coil Driver",
+      "id": "coil.driver-18",
+      "kind": "coil",
+      "label": "Yellow Pop Bumper",
       "physical": {
-        "notes": "Q13, output CN19-9, trigger CN18-9. s11.c publishes its six lines in the Data East order (3, 4, 5, 1, 0, 2). **This address always reads 0.** On the CPU board only the trigger and the enable line reach a gate, no PIA line does. The program sets the PIA lines that PinMAME would publish here high at start-up and never lets one fall, and INITGAMES11 names no switch for them. No load is fitted: the wiring page draws five coils, and a community chart prints Not Used for this transistor."
+        "location": "playfield",
+        "notes": "Q9, output CN19-4, trigger CN18-3. The pairing of Q9 with public 18 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt coil-chart), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CB2 here; the program sets that line high at start-up through $2C03 and never lets it fall (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The wiring page calls the coil L18. On the machine a contact beside switch 44 (ORN-RED) fires it while Game On enables the circuit, so a recreation fires it from switch 44. The retained script does so too and binds no callback here. Position: the pop bumper's centre; the coil is in its body below the board.",
+        "part_number": "23-800",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.46e1a01a0f73",
           "manual.data-east.laser-war.1987.wiring-pages",
           "rom.laser-war.pia-control-registers",
-          "tech-chart.pinballrebel.data-east-laser-war"
+          "tech-chart.pinballrebel.data-east-laser-war",
+          "runtime.laser-war.service-walk"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.data-east.laser-war.1987.wiring-pages",
-            "pinmame.core.46e1a01a0f73"
-          ],
-          "status": "validated"
-        },
-        "reason": "virtual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "coil.driver-18.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.laser-war-vr-2-0",
+                "manual.data-east.laser-war.1987",
+                "photos.laser-war.owners"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.642,
+            "y": 0.315
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board 520-5003-00",
-        "drive_connection": "CN19-9",
-        "driver_transistor": "Q13"
+        "control_connection": "CN18-3",
+        "control_wire": "ORN-RED",
+        "drive_connection": "CN19-4",
+        "drive_wire": "BLU-RED",
+        "driver_transistor": "Q9",
+        "nominal_voltage_v": 32,
+        "power_wire": "RED",
+        "voltage_type": "dc"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "19"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "L19"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-19",
+      "kind": "coil",
+      "label": "Blue Pop Bumper",
+      "physical": {
+        "location": "playfield",
+        "notes": "Q8, output CN19-3, trigger CN18-2. The pairing of Q8 with public 19 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt coil-chart), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CB2 here; the program sets that line high at start-up through $3003 and never lets it fall (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The wiring page calls the coil L19. On the machine a contact beside switch 45 (ORN-BLK) fires it while Game On enables the circuit, so a recreation fires it from switch 45. The retained script does so too and binds no callback here. Position: the pop bumper's centre; the coil is in its body below the board.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "pinmame.core.46e1a01a0f73",
+          "manual.data-east.laser-war.1987.wiring-pages",
+          "rom.laser-war.pia-control-registers",
+          "tech-chart.pinballrebel.data-east-laser-war",
+          "runtime.laser-war.service-walk"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "coil.driver-19.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.laser-war-vr-2-0",
+                "manual.data-east.laser-war.1987",
+                "photos.laser-war.owners"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.754,
+            "y": 0.233
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "CPU board 520-5003-00",
+        "control_connection": "CN18-2",
+        "control_wire": "ORN-BLK",
+        "drive_connection": "CN19-3",
+        "drive_wire": "BLU-ORN",
+        "driver_transistor": "Q8",
+        "nominal_voltage_v": 32,
+        "power_wire": "RED",
+        "voltage_type": "dc"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "20"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "L20"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 20,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-20",
+      "kind": "coil",
+      "label": "Left Slingshot",
+      "physical": {
+        "location": "playfield",
+        "notes": "Q10, output CN19-6, trigger CN18-4. The pairing of Q10 with public 20 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt coil-chart), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CA2 here; the program sets that line high at start-up through $2401 and never lets it fall (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The wiring page calls the coil L20. On the machine a contact beside switch 15 (ORN-YEL) fires it while Game On enables the circuit, so a recreation fires it from switch 15. The retained script does so too and binds no callback here. Position: the slot of the slingshot's arm; the coil hangs below the board.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "pinmame.core.46e1a01a0f73",
+          "manual.data-east.laser-war.1987.wiring-pages",
+          "rom.laser-war.pia-control-registers",
+          "tech-chart.pinballrebel.data-east-laser-war",
+          "runtime.laser-war.service-walk"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "coil.driver-20.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.laser-war-vr-2-0",
+                "photos.laser-war.owners",
+                "manual.data-east.laser-war.1987"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.205,
+            "y": 0.725
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "CPU board 520-5003-00",
+        "control_connection": "CN18-4",
+        "control_wire": "ORN-YEL",
+        "drive_connection": "CN19-6",
+        "drive_wire": "BLU-YEL",
+        "driver_transistor": "Q10",
+        "nominal_voltage_v": 32,
+        "power_wire": "RED",
+        "voltage_type": "dc"
       }
     },
     {
@@ -6653,7 +6676,7 @@
       "label": "Right Slingshot",
       "physical": {
         "location": "playfield",
-        "notes": "Q12, output CN19-8, trigger CN18-8. s11.c publishes its six lines in the Data East order (3, 4, 5, 1, 0, 2). **This address always reads 0.** On the CPU board only the trigger and the enable line reach a gate, no PIA line does. The program sets the PIA lines that PinMAME would publish here high at start-up and never lets one fall, and INITGAMES11 names no switch for them. The wiring page calls the coil L21. On the machine a contact beside switch 14 (ORN-GRN) fires it while Game On enables the circuit, so a recreation fires it from switch 14. The retained script does so too and binds no callback here. Position: the slot of the slingshot's arm; the coil hangs below the board.",
+        "notes": "Q12, output CN19-8, trigger CN18-8. The pairing of Q12 with public 21 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt coil-chart), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CB2 here; the program sets that line high at start-up through $2403 and never lets it fall (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The wiring page calls the coil L21. On the machine a contact beside switch 14 (ORN-GRN) fires it while Game On enables the circuit, so a recreation fires it from switch 14. The retained script does so too and binds no callback here. Position: the slot of the slingshot's arm; the coil hangs below the board.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -6704,66 +6727,43 @@
         {
           "namespace": "pinmame.solenoid",
           "value": "22"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "L18"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": 22,
         "group": "pinmame.output.solenoid"
       },
       "id": "coil.driver-22",
-      "kind": "coil",
-      "label": "Yellow Pop Bumper",
+      "kind": "virtual",
+      "label": "Unfitted Switched-Coil Driver",
       "physical": {
-        "location": "playfield",
-        "notes": "Q9, output CN19-4, trigger CN18-3. s11.c publishes its six lines in the Data East order (3, 4, 5, 1, 0, 2). **This address always reads 0.** On the CPU board only the trigger and the enable line reach a gate, no PIA line does. The program sets the PIA lines that PinMAME would publish here high at start-up and never lets one fall, and INITGAMES11 names no switch for them. The wiring page calls the coil L18. On the machine a contact beside switch 44 (ORN-RED) fires it while Game On enables the circuit, so a recreation fires it from switch 44. The retained script does so too and binds no callback here. Position: the pop bumper's centre; the coil is in its body below the board.",
-        "part_number": "23-800",
-        "quantity": 1
+        "notes": "Q13, output CN19-9, trigger CN18-9. The pairing of Q13 with public 22 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt coil-chart), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CA2 here; the program sets that line high at start-up through $2C01 and never lets it fall (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. No load is fitted: the wiring page draws five coils, and a community chart prints Not Used for this transistor."
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.46e1a01a0f73",
           "manual.data-east.laser-war.1987.wiring-pages",
           "rom.laser-war.pia-control-registers",
-          "tech-chart.pinballrebel.data-east-laser-war",
-          "runtime.laser-war.service-walk"
+          "tech-chart.pinballrebel.data-east-laser-war"
         ],
         "status": "validated"
       },
       "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-22.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.laser-war-vr-2-0",
-                "manual.data-east.laser-war.1987",
-                "photos.laser-war.owners"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.642,
-            "y": 0.315
-          }
-        ],
-        "status": "validated"
+        "provenance": {
+          "source_refs": [
+            "manual.data-east.laser-war.1987.wiring-pages",
+            "pinmame.core.46e1a01a0f73"
+          ],
+          "status": "validated"
+        },
+        "reason": "virtual",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "CPU board 520-5003-00",
-        "control_connection": "CN18-3",
-        "control_wire": "ORN-RED",
-        "drive_connection": "CN19-4",
-        "drive_wire": "BLU-RED",
-        "driver_transistor": "Q9",
-        "nominal_voltage_v": 32,
-        "power_wire": "RED",
-        "voltage_type": "dc"
+        "drive_connection": "CN19-9",
+        "driver_transistor": "Q13"
       }
     },
     {
@@ -12060,7 +12060,7 @@
           "method": "manual",
           "path": "evidence/excerpts/data-east.laser-war.1987/community-chart-coil-types.md",
           "reviewed": true,
-          "sha256": "d64bf3d502fe8e1e66d732739025117c4b8355efcefb89dba9ed1f7ace6e41e6",
+          "sha256": "1ca4a663e5b9ff64f816384cb2d9740caaddff7ea90edcc8ad6e1ec0cc9268d8",
           "transcribed_by": "curator 2027-01-01"
         }
       ],

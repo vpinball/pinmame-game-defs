@@ -56,11 +56,14 @@ left VUK 27, top super VUK 28 and right super VUK 29. Public 11 controls the pow
 The retained table switches its GI collection from both 10 and 11; that extra 10 handler is a table
 simplification, not another physical GI circuit. No separate GI callback group exists here.
 
-Special solenoids must not be numbered from the SP suffix. The own-game wiring and pinned PIA
-permutation give SP1 right bumper 17, SP2 center bumper 22, SP3 left sling 18, SP4 left bumper 19,
-SP5 right sling 21, SP6 unfitted 20. Alpha INITGAMES11 leaves ssSw empty: PinMAME does not synthesize
-these switch-triggered hardware firings, and a quiet gameplay trace does not disprove the fitted
-coil. The VPX collision objects supply bumper/sling recoil themselves. Their separate point and
+On this CPU board only the trigger contact and the enable line reach the six switched drivers, no PIA
+line does, so the wiring gives these coils no public address. The record uses the project's convention,
+the order of Data East's later REV.B board (`docs/PLATFORMS.md`): SP4 left bumper 17, SP2 center bumper
+18, SP1 right bumper 19, SP3 left sling 20, SP5 right sling 21, SP6 unfitted 22. An earlier version of
+this record had SP1 17, SP3 18, SP4 19, SP6 20, SP5 21 and SP2 22. **Public 17-22 always read 0.**
+PinMAME would publish the PIA lines there; the 2.9 and 3.2 programs set all six high at start-up and
+never let one fall (`rom-cpu-runs.md`), and INITGAMES11 leaves ssSw empty. So a recreation fires the
+coils from switches 46, 47, 48, 21 and 22. The VPX collision objects supply bumper/sling recoil themselves. Their separate point and
 trigger contacts are not duplicate public sensors. The own-game special schematic's CN16 trigger
 header differs from the table/backbox list's CN18; this is a retained wiring note, not a different
 physical device.
@@ -188,17 +191,18 @@ N.U. and drawing no load. The isolated R08 label on the coil-location drawing id
 knocker and does not outweigh the connector and direct inspection evidence. The table's 32 knocker
 sound is a recreation addition. Physical absence is settled separately from the public address:
 the ROM service sweep names R06/R07/R08 UNUSED COIL and pulses them, explaining public 30-32
-without physical fitment. Public 20 is unused: no SP6 load is fitted, and nothing found in the code
-or in the runs turns on the line behind it, as follows.
+without physical fitment. Public 22 is unused: no SP6 load is fitted, and no run turned on the line
+behind it, CA2 of PIA3.
 
-A bounded static ROM pass now accounts for the known control-register writes. PIA1 CRA is `$2401`;
+The line behind public 20, the left sling, was followed further. PIA1 CRA is `$2401`;
 the normal configuration routine writes it from shadow `$0102`, initialized to `$38`. Its `$38/$3C`
 values hold CA2 high/inactive. An adjacent indexed PIA test can toggle CA2, but its straight-line
 sequence disables the special-solenoid gate first, and normal reset jumps over that test.
 That jump makes the test unreachable at reset. Instrumented runs of the 2.9 and the 3.2 CPU went through
 attract mode, every contact, a game and the service menu. They followed every indirect call and recorded
 every indexed store: none reached the shadow or the register, and the line stayed off. That does not
-rule out a path that no run took, and the 3.1 CPU was not at hand. `cpu-runs.md` gives the method and the figures.
+rule out a path that no run took, and the 3.1 CPU was not at hand. `cpu-runs.md` gives the method and the
+figures for this line and `rom-cpu-runs.md` for all six.
 
 ## Retained evidence and reproduction
 

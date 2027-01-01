@@ -19,6 +19,7 @@ from pinmame_flipper_column import (
 	flipper_column_relationships,
 	vpm_staged_flipper_notes,
 )
+import data_east_switched_coils
 import robocop_spatial as spatial
 
 
@@ -135,9 +136,6 @@ LAMP_LIST_LABELS = [
 BACK_PANEL_LAMPS = {41, 42, 43}
 LAMP_OBJECTS = {44: "L24a", 52: "Light44", 53: "Light46", 54: "Light48", 55: "Light50"}
 
-SPECIAL_DE_PERMUTATION = (3, 4, 5, 1, 0, 2)
-SPECIAL_PIA_HANDLER_TO_PRINTED = {0: 6, 1: 5, 2: 2, 3: 3, 4: 1, 5: 4}
-SPECIAL_PUBLIC_TO_PRINTED = {17 + SPECIAL_DE_PERMUTATION[handler]: printed for handler, printed in SPECIAL_PIA_HANDLER_TO_PRINTED.items()}
 SPECIAL_PRINTED = {
 	1: ("Right Turbo Bumper", "Q8", "BLU-ORN", "CPU CN19-3", "ORN-BLK", "CPU CN18-2"),
 	2: ("Center Turbo Bumper", "Q9", "BLU-RED", "CPU CN19-4", "ORN-RED", "CPU CN18-3"),
@@ -147,6 +145,7 @@ SPECIAL_PRINTED = {
 	6: ("Unused SP6 Driver", "Q13", None, "CPU CN19-9", None, "CPU CN18-9"),
 }
 SPECIAL_SWITCHES = {1: 48, 2: 47, 3: 21, 4: 46, 5: 22}
+SPECIAL_PUBLIC_TO_PRINTED = data_east_switched_coils.by_public_address({printed: row[1] for printed, row in SPECIAL_PRINTED.items()})
 
 # (printed device, transistor, drive wire, part or bulbs)
 DRIVER_ROWS = {
@@ -168,7 +167,7 @@ SOLENOID_LABELS = {
 	9: "Middle Blue Flash", 10: "A/B Coil Relay K1", 11: "General Illumination Relay K1", 12: "Middle Red Flash", 13: "Right Blue Flash", 14: "Ramp Red Flash",
 	15: "Ramp Blue Flash", 16: "Laser Kick", **{public: SPECIAL_PRINTED[printed][0] for public, printed in SPECIAL_PUBLIC_TO_PRINTED.items()},
 	24: "Unused Solenoid 24", 25: "Outhole Kicker", 26: "Trough Eject", 27: "Left (Middle) Eject", 28: "Top (Ball Guide) Eject", 29: "Right Eject",
-	30: "Vertical Up Kicker", 31: "Unfitted Mux Branch R07", 32: "Unfitted Mux Branch R08", 20: "Unfitted Special-Solenoid Driver SP6",
+	30: "Vertical Up Kicker", 31: "Unfitted Mux Branch R07", 32: "Unfitted Mux Branch R08", 22: "Unfitted Special-Solenoid Driver SP6",
 	45: "Synthetic Right Flipper Power", 46: "Synthetic Right Flipper Hold", 47: "Synthetic Left Flipper Power", 48: "Synthetic Left Flipper Hold",
 	49: "Simulation Ball Shooter", 50: "Reserved Solenoid 50",
 }
@@ -653,14 +652,14 @@ def solenoid_output(number: int) -> dict[str, object]:
 		}
 	label = SOLENOID_LABELS[number]
 	coil_test = readings()["coil_test"].get(str(number))
-	unused = number in {20, 24, 31, 32} | set(range(33, 45)) | {49, 50}
+	unused = number in {22, 24, 31, 32} | set(range(33, 45)) | {49, 50}
 	if number in FLASH_OUTPUTS:
 		kind = "flasher"
 	elif number == 10:
 		kind = "relay"
 	elif number == 11:
 		kind = "gi"
-	elif number in {20, 24} | set(range(31, 51)):
+	elif number in {22, 24} | set(range(31, 51)):
 		kind = "virtual"
 	else:
 		kind = "coil"
@@ -707,22 +706,19 @@ def solenoid_output(number: int) -> dict[str, object]:
 		printed = SPECIAL_PUBLIC_TO_PRINTED[number]
 		device, transistor, control, control_pin, trigger, trigger_pin = SPECIAL_PRINTED[printed]
 		physical["notes"] += (
-			f" Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East permutation "
-			f"{SPECIAL_DE_PERMUTATION}, so printed SP{printed} ({transistor}, control {control_pin}, trigger {trigger_pin}) publishes at {number}."
+			f" Printed SP{printed}: {transistor}, control {control_pin}, trigger {trigger_pin}. "
+			+ data_east_switched_coils.pairing_note(number, "switched-solenoid-schematic", "rom-pia-control-registers", lambda register: f"the program makes that line an input at start-up through {register} and never writes the register again")
 		)
 		if printed != 6:
 			physical["part_number"] = "23-800"
 			physical["quantity"] = 1
 			physical["notes"] += (
-				f" The trigger wire closes from switch {SPECIAL_SWITCHES[printed]}, so the coil fires from that switch: on the CPU board only that line and the enable line reach its gate, no PIA line does (excerpt switched-solenoid-schematic). "
-				"The program sets the six PIA lines that PinMAME would publish here to inputs at start-up and never writes them again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty, so PinMAME models no "
-				"switch-driven firing either. The address therefore always reads 0 while the coil works: fire it from the switch. The retained script binds no callback here and fires "
-				"the bumper or slingshot from the table's own physics."
+				f" The trigger wire closes from switch {SPECIAL_SWITCHES[printed]} while the game enables the circuit, so a recreation fires the coil from that switch. "
+				"The retained script binds no callback here and fires the bumper or slingshot from the table's own physics."
 			)
 		else:
 			physical["notes"] += (
-				" The manual prints SP6 NOT USED with no coil, so no physical load is fitted. The address always reads 0: the program sets the PIA line that PinMAME would publish "
-				"here to an input at start-up and never writes it again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty."
+				" The manual prints SP6 NOT USED with no coil, so no physical load is fitted. The register was read in the 3.4 and 3.0 programs; 2.9 was not at hand."
 			)
 		source_refs = [MANUAL_SOURCE, CORE_SOURCE, ROM_SOURCE]
 	if number in (31, 32):
@@ -793,11 +789,11 @@ def mechanisms() -> list[dict[str, object]]:
 		{"id": "mechanism.laser-kick", "label": "Left-outlane Laser Kick", "kind": "kicker", "actuators": ["coil.driver-16"], "sensors": ["switch.matrix-17"], "behavior": "A kickback at the foot of the left outlane. Switch 17 reports the ball in the lane; when lit (lamp 20 Relite Laser Kick, lamp 45 Laser Kick Outlane) the ROM fires output 16 (23-800 through Q5 TIP36C) to return the ball to play.", "assembly_part_number": "500-5080-00", "provenance": provenance("validated", m, r, s)},
 		{"id": "mechanism.left-flipper", "label": "Lower-left flipper", "kind": "other", "actuators": ["coil.driver-47", "coil.driver-48"], "sensors": ["switch.matrix-15"], "behavior": "One 22-900 dual-winding coil on the solid-state flipper board moves the left flipper. FLIP1516 makes core_updateSw copy the left cabinet button, public 84, into switch 15 and fabricate 47/48.", "assembly_part_number": "500-5177-02", "provenance": provenance("validated", m, CORE_SOURCE, r)},
 		{"id": "mechanism.right-flipper", "label": "Lower-right flipper", "kind": "other", "actuators": ["coil.driver-45", "coil.driver-46"], "sensors": ["switch.matrix-16"], "behavior": "One 22-900 dual-winding coil on the solid-state flipper board moves the right flipper. FLIP1516 makes core_updateSw copy the right cabinet button, public 82, into switch 16 and fabricate 45/46.", "assembly_part_number": "500-5177-01", "provenance": provenance("validated", m, CORE_SOURCE, r)},
-		{"id": "mechanism.left-slingshot", "label": "Left slingshot", "kind": "other", "actuators": ["coil.driver-18"], "sensors": ["switch.matrix-21"], "behavior": "Trigger and point switches at 21 close the SP3 trigger wire, firing the left slingshot coil through the CPU's switched-solenoid circuit while the game enables it. Public 18 never shows it, so a recreation fires the slingshot from switch 21.", "assembly_part_number": "500-5077-00", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
+		{"id": "mechanism.left-slingshot", "label": "Left slingshot", "kind": "other", "actuators": ["coil.driver-20"], "sensors": ["switch.matrix-21"], "behavior": "Trigger and point switches at 21 close the SP3 trigger wire, firing the left slingshot coil through the CPU's switched-solenoid circuit while the game enables it. Public 20 never shows it, so a recreation fires the slingshot from switch 21.", "assembly_part_number": "500-5077-00", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
 		{"id": "mechanism.right-slingshot", "label": "Right slingshot", "kind": "other", "actuators": ["coil.driver-21"], "sensors": ["switch.matrix-22"], "behavior": "Trigger and point switches at 22 close the SP5 trigger wire, firing the right slingshot coil through the same circuit. Public 21 never shows it, so a recreation fires the slingshot from switch 22.", "assembly_part_number": "500-5077-00", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
-		{"id": "mechanism.left-turbo-bumper", "label": "Left turbo bumper", "kind": "other", "actuators": ["coil.driver-19"], "sensors": ["switch.matrix-46"], "behavior": "Switch 46 closes the SP4 trigger wire, firing the left turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 19 never shows it, so a recreation fires the bumper from switch 46.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
-		{"id": "mechanism.center-turbo-bumper", "label": "Center turbo bumper", "kind": "other", "actuators": ["coil.driver-22"], "sensors": ["switch.matrix-47"], "behavior": "Switch 47 closes the SP2 trigger wire, firing the center turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 22 never shows it, so a recreation fires the bumper from switch 47.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
-		{"id": "mechanism.right-turbo-bumper", "label": "Right turbo bumper", "kind": "other", "actuators": ["coil.driver-17"], "sensors": ["switch.matrix-48"], "behavior": "Switch 48 closes the SP1 trigger wire, firing the right turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 17 never shows it, so a recreation fires the bumper from switch 48.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
+		{"id": "mechanism.left-turbo-bumper", "label": "Left turbo bumper", "kind": "other", "actuators": ["coil.driver-17"], "sensors": ["switch.matrix-46"], "behavior": "Switch 46 closes the SP4 trigger wire, firing the left turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 17 never shows it, so a recreation fires the bumper from switch 46.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
+		{"id": "mechanism.center-turbo-bumper", "label": "Center turbo bumper", "kind": "other", "actuators": ["coil.driver-18"], "sensors": ["switch.matrix-47"], "behavior": "Switch 47 closes the SP2 trigger wire, firing the center turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 18 never shows it, so a recreation fires the bumper from switch 47.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
+		{"id": "mechanism.right-turbo-bumper", "label": "Right turbo bumper", "kind": "other", "actuators": ["coil.driver-19"], "sensors": ["switch.matrix-48"], "behavior": "Switch 48 closes the SP1 trigger wire, firing the right turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 19 never shows it, so a recreation fires the bumper from switch 48.", "assembly_part_number": "500-5034-10", "provenance": provenance("validated", m, CORE_SOURCE, ROM_SOURCE)},
 		{"id": "mechanism.green-standups", "label": "Left four-bank green standup targets", "kind": "other", "actuators": [], "sensors": ["switch.matrix-33", "switch.matrix-34", "switch.matrix-35", "switch.matrix-36"], "behavior": "Four fixed standup targets, Green Target 1 (left) to 4 (right), each with its own switch and lamp (4 down to 1). The parts list prints 4 Bank S.U. Tgt. Assy. 515-5211-14; there is no reset coil.", "assembly_part_number": "515-5211-14", "provenance": provenance("validated", m, r, s)},
 		{"id": "mechanism.yellow-standups", "label": "Center three-bank yellow standup targets", "kind": "other", "actuators": [], "sensors": ["switch.matrix-41", "switch.matrix-42", "switch.matrix-43"], "behavior": "Three fixed standup targets, Yellow Target 1 (left) to 3 (right), each with a switch and lamp 9-11. The parts list prints 3 Bank S.U. Tgt. Assy 500-5103-16; there is no reset coil.", "assembly_part_number": "500-5103-16", "provenance": provenance("validated", m, r, s)},
 		{"id": "mechanism.ten-point-switches", "label": "Two 10-point standup switches", "kind": "other", "actuators": [], "sensors": ["switch.matrix-37", "switch.matrix-38"], "behavior": "Two fixed 10 Point S.U. Switches (500-5069-00), top and bottom, on the board to the left of the turbo bumpers. The retained table has no object for either.", "assembly_part_number": "500-5069-00", "provenance": provenance("validated", m, r, PHOTO_SOURCE)},
@@ -896,7 +892,7 @@ Pinned PinMAME publishes three drivers for the one physical machine: root `robo_
 - Outputs: lamps 1-64 and public solenoids 1-50.
 - Solenoid 10 is the A/B relay K1. The eight L/R pairs share a driver: L01-L08 publish at 1-8 and R01-R08 at 25-32. Only R01-R06 carry coils. 31 and 32 are `unused`: pins 2 and 1 of PPB connector J2, where their branches end, have no wire. PinMAME still publishes state there, the driver bits of the fitted L07 and L08 flash lamps whenever K1 is energized. Ignore it.
 - Solenoid 11 is the G.I. relay; 23 is Game On; 24 and 33-44 are unused; 45-48 are synthetic flipper winding states; 49 is a simulation shooter; 50 is reserved.
-- Public 17-22 are the six switch-triggered special solenoids. Pinned `s11.c` permutes the PIA handlers so printed SP1 Right Turbo Bumper lands at 17, SP3 Left Slingshot at 18, SP4 Left Turbo Bumper at 19, unfitted SP6 at 20 (`unused`), SP5 Right Slingshot at 21 and SP2 Center Turbo Bumper at 22. **These addresses always read 0.** On the CPU board only the switch and the enable line reach a coil's gate; the program sets the PIA lines that PinMAME would publish to inputs at start-up and never writes them again; and `sxx.ssSw` is empty. So a recreation fires the bumpers and slingshots from its own switch events.
+- Public 17-22 are the six switch-triggered special solenoids. The Left, Center and Right Turbo Bumpers (printed SP4, SP2 and SP1) are 17, 18 and 19, the Left and Right Slingshots (SP3, SP5) 20 and 21, and the unfitted SP6 is 22 (`unused`). **These addresses always read 0.** On the CPU board only the switch and the enable line reach a coil's gate, so the wiring gives the coils no public address; the order is a convention of this project, taken from Data East's later REV.B board (docs/PLATFORMS.md). The program sets the PIA lines that PinMAME would publish to inputs at start-up and never writes them again; and `sxx.ssSw` is empty. An earlier version of this record had the order 17 right bumper, 18 left slingshot, 19 left bumper, 20 unfitted, 21 right slingshot, 22 center bumper. So a recreation fires the bumpers and slingshots from its own switch events.
 
 Every matrix switch rests open. The ROM's Active Switch test reads NONE with all public switches at 0 and names each switch as it closes, so `normally_closed` is false for all of them.
 

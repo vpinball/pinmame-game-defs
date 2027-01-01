@@ -11,17 +11,17 @@ Both extents are asserted, and no other machine geometry was reused.
 
 ## Promotion decision
 
-Keep partial. The record enumerates every public address and resolves the major topology, but output annotations/typing, physical polarity, special-coil behavior, lamp socket placement, and eight unresolved conflicts prevent author-ready promotion.
+Keep partial. The record enumerates every public address and resolves the major topology, but output annotations/typing, physical polarity, special-coil behavior, lamp socket placement, and seven unresolved conflicts prevent author-ready promotion.
 
 ## Blockers
 
 ### output_semantics
 
-Callback aliases/comments disagree with printed groups, one public special-solenoid state is also a background proxy, core PWM typing disagrees with the physical C-bank fitment, and unfitted address 31 lacks a decoded-state trace.
+Callback aliases/comments disagree with printed groups, core PWM typing disagrees with the physical C-bank fitment, and unfitted address 31 lacks a decoded-state trace.
 
 Would resolve: Original-machine lamp/coil-test video synchronized with public output traces and a harness endpoint survey.
 
-Devices: `coil.driver-4`, `coil.driver-5`, `coil.driver-13`, `coil.driver-14`, `coil.driver-15`, `coil.driver-19`, `coil.driver-25`, `coil.driver-26`, `coil.driver-27`, `coil.driver-28`, `coil.driver-29`, `coil.driver-30`, `coil.driver-31`, `coil.driver-32`
+Devices: `coil.driver-4`, `coil.driver-5`, `coil.driver-13`, `coil.driver-14`, `coil.driver-15`, `coil.driver-25`, `coil.driver-26`, `coil.driver-27`, `coil.driver-28`, `coil.driver-29`, `coil.driver-30`, `coil.driver-31`, `coil.driver-32`
 
 ### mechanism_behavior
 
@@ -45,7 +45,7 @@ Lamp and mechanism coordinates remain retained-table candidates; the manual supp
 
 Would resolve: A dimensionally registered original playfield/backbox survey or address-by-address photographs correlated with lamp, coil, and mechanism tests.
 
-Devices: `lamp.matrix-1`, `lamp.matrix-2`, `lamp.matrix-3`, `lamp.matrix-4`, `lamp.matrix-5`, `lamp.matrix-6`, `lamp.matrix-7`, `lamp.matrix-8`, `lamp.matrix-9`, `lamp.matrix-10`, `lamp.matrix-11`, `lamp.matrix-12`, `lamp.matrix-13`, `lamp.matrix-14`, `lamp.matrix-15`, `lamp.matrix-16`, `lamp.matrix-17`, `lamp.matrix-18`, `lamp.matrix-19`, `lamp.matrix-20`, `lamp.matrix-21`, `lamp.matrix-22`, `lamp.matrix-23`, `lamp.matrix-24`, `lamp.matrix-25`, `lamp.matrix-26`, `lamp.matrix-27`, `lamp.matrix-28`, `lamp.matrix-29`, `lamp.matrix-30`, `lamp.matrix-31`, `lamp.matrix-32`, `lamp.matrix-33`, `lamp.matrix-34`, `lamp.matrix-35`, `lamp.matrix-36`, `lamp.matrix-37`, `lamp.matrix-38`, `lamp.matrix-39`, `lamp.matrix-40`, `lamp.matrix-41`, `lamp.matrix-42`, `lamp.matrix-43`, `lamp.matrix-44`, `lamp.matrix-45`, `lamp.matrix-46`, `lamp.matrix-47`, `lamp.matrix-48`, `lamp.matrix-49`, `lamp.matrix-50`, `lamp.matrix-51`, `lamp.matrix-52`, `lamp.matrix-53`, `lamp.matrix-54`, `lamp.matrix-55`, `lamp.matrix-56`, `lamp.matrix-57`, `lamp.matrix-58`, `lamp.matrix-59`, `lamp.matrix-60`, `lamp.matrix-61`, `lamp.matrix-62`, `lamp.matrix-63`, `lamp.matrix-64`, `coil.driver-1`, `coil.driver-2`, `coil.driver-3`, `coil.driver-4`, `coil.driver-5`, `coil.driver-6`, `coil.driver-7`, `coil.driver-8`, `coil.driver-9`, `coil.driver-11`, `coil.driver-13`, `coil.driver-14`, `coil.driver-15`, `coil.driver-16`, `coil.driver-17`, `coil.driver-18`, `coil.driver-19`, `coil.driver-21`, `coil.driver-22`, `coil.driver-25`, `coil.driver-26`, `coil.driver-27`, `coil.driver-28`, `coil.driver-29`, `coil.driver-30`
+Devices: `lamp.matrix-1`, `lamp.matrix-2`, `lamp.matrix-3`, `lamp.matrix-4`, `lamp.matrix-5`, `lamp.matrix-6`, `lamp.matrix-7`, `lamp.matrix-8`, `lamp.matrix-9`, `lamp.matrix-10`, `lamp.matrix-11`, `lamp.matrix-12`, `lamp.matrix-13`, `lamp.matrix-14`, `lamp.matrix-15`, `lamp.matrix-16`, `lamp.matrix-17`, `lamp.matrix-18`, `lamp.matrix-19`, `lamp.matrix-20`, `lamp.matrix-21`, `lamp.matrix-22`, `lamp.matrix-23`, `lamp.matrix-24`, `lamp.matrix-25`, `lamp.matrix-26`, `lamp.matrix-27`, `lamp.matrix-28`, `lamp.matrix-29`, `lamp.matrix-30`, `lamp.matrix-31`, `lamp.matrix-32`, `lamp.matrix-33`, `lamp.matrix-34`, `lamp.matrix-35`, `lamp.matrix-36`, `lamp.matrix-37`, `lamp.matrix-38`, `lamp.matrix-39`, `lamp.matrix-40`, `lamp.matrix-41`, `lamp.matrix-42`, `lamp.matrix-43`, `lamp.matrix-44`, `lamp.matrix-45`, `lamp.matrix-46`, `lamp.matrix-47`, `lamp.matrix-48`, `lamp.matrix-49`, `lamp.matrix-50`, `lamp.matrix-51`, `lamp.matrix-52`, `lamp.matrix-53`, `lamp.matrix-54`, `lamp.matrix-55`, `lamp.matrix-56`, `lamp.matrix-57`, `lamp.matrix-58`, `lamp.matrix-59`, `lamp.matrix-60`, `lamp.matrix-61`, `lamp.matrix-62`, `lamp.matrix-63`, `lamp.matrix-64`, `coil.driver-1`, `coil.driver-2`, `coil.driver-3`, `coil.driver-4`, `coil.driver-5`, `coil.driver-6`, `coil.driver-7`, `coil.driver-8`, `coil.driver-9`, `coil.driver-11`, `coil.driver-13`, `coil.driver-14`, `coil.driver-15`, `coil.driver-16`, `coil.driver-17`, `coil.driver-18`, `coil.driver-19`, `coil.driver-20`, `coil.driver-21`, `coil.driver-25`, `coil.driver-26`, `coil.driver-27`, `coil.driver-28`, `coil.driver-29`, `coil.driver-30`
 
 ### unresolved_conflicts
 
@@ -53,7 +53,7 @@ Eight machine-specific source disagreements remain first-class and promotion-cri
 
 Would resolve: Independent original-machine observations or corrected authoritative sources that explicitly settle each recorded conflict.
 
-Devices: `conflict.shared-port-position-2-vs-unfitted`, `conflict.shooter-laser-switch-part-numbers`, `conflict.outputs-4-and-5-share-pseudo-lamp-105`, `conflict.outputs-13-through-15-script-comments-vs-manual`, `conflict.muxed-c-bank-core-bulb-type-vs-manual-coils`, `conflict.drop-reset-coil-type-print`, `conflict.special-solenoid-19-vs-background-proxy`, `conflict.flash-location-drawing-vs-playfield-proxies`
+Devices: `conflict.shared-port-position-2-vs-unfitted`, `conflict.shooter-laser-switch-part-numbers`, `conflict.outputs-4-and-5-share-pseudo-lamp-105`, `conflict.outputs-13-through-15-script-comments-vs-manual`, `conflict.muxed-c-bank-core-bulb-type-vs-manual-coils`, `conflict.drop-reset-coil-type-print`, `conflict.flash-location-drawing-vs-playfield-proxies`
 
 ## Resolver controls
 

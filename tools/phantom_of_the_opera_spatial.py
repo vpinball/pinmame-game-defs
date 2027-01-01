@@ -24,9 +24,9 @@ WINDOWS = {
 ROLLOVERS = {14: "slot-shooter", 17: "slot-out-left", 18: "slot-return-left", 19: "slot-out-right", 20: "slot-return-right", 25: "slot-lane-1", 26: "slot-lane-2", 27: "slot-lane-3"}
 # Each bank of three targets stands in one slot; the outer two are the middles of its front and rear third.
 TARGETS = (33, 34, 35, 49, 50, 51)
-BUMPERS = {"bumper-left": (46, 19), "bumper-front": (47, 22), "bumper-right": (48, 17)}
+BUMPERS = {"bumper-left": (46, 17), "bumper-front": (47, 18), "bumper-right": (48, 19)}
 KICK_HOLES = {"hole-left-vuk": ((28, 29), 27), "hole-top-vuk": ((36,), 28), "hole-right-vuk": ((44,), 29)}
-SLINGSHOTS = {"slot-sling-left": (21, 18), "slot-sling-right": (22, 21)}
+SLINGSHOTS = {"slot-sling-left": (21, 20), "slot-sling-right": (22, 21)}
 TROUGH = (11, 12, 13)
 # The playfield's illumination bulbs, each with the number of its published placement; number 9 was a flash lamp's hole and stays retired.
 ILLUMINATION = {

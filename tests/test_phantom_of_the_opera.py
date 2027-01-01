@@ -195,10 +195,10 @@ class PhantomDefinitionTests(unittest.TestCase):
         self.assertIn("coil.driver-14", organ["actuators"])
 
     def test_special_mapping_and_no_matrix_to_special_coil_causality(self):
-        # Public addresses are a Data East permutation, not SP-number order.
+        # The order of Data East's REV.B board; docs/PLATFORMS.md explains the convention.
         for public, sp, transistor in (
-            (17, 1, "Q8"), (18, 3, "Q10"), (19, 4, "Q11"),
-            (20, 6, "Q13"), (21, 5, "Q12"), (22, 2, "Q9"),
+            (17, 4, "Q11"), (18, 2, "Q9"), (19, 1, "Q8"),
+            (20, 3, "Q10"), (21, 5, "Q12"), (22, 6, "Q13"),
         ):
             output = self.solenoids[public]
             aliases = {(a["namespace"], a["value"]) for a in output["aliases"]}
@@ -207,7 +207,7 @@ class PhantomDefinitionTests(unittest.TestCase):
             self.assertEqual("unused" if sp == 6 else "used",
                              output["availability"])
         matrix = {f"switch.matrix-{n}" for n in (21, 22, 46, 47, 48)}
-        special = {f"coil.driver-{n}" for n in (17, 18, 19, 21, 22)}
+        special = {f"coil.driver-{n}" for n in range(17, 22)}
         for relation in self.machine["relationships"]:
             self.assertFalse(relation["source"] in matrix
                              and relation["destination"] in special, relation)
@@ -265,12 +265,15 @@ class PhantomDefinitionTests(unittest.TestCase):
         self.assertEqual("cabinet_or_service",
                          self.solenoids[1]["spatial"]["reason"])
 
-    def test_output20_is_unused_and_its_state_explained(self):
+    def test_the_line_behind_output20_is_explained(self):
+        unfitted = self.solenoids[22]
+        self.assertEqual(("virtual", "unused"), (unfitted["kind"], unfitted["availability"]))
+        self.assertIn("fits no coil", unfitted["physical"]["notes"])
         output = self.solenoids[20]
-        self.assertEqual("unused", output["availability"])
+        self.assertEqual("used", output["availability"])
         self.assertEqual("validated", output["provenance"]["status"])
         self.assertLessEqual({curator.ROM_ANALYSIS, curator.CPU_RUNS}, set(output["provenance"]["source_refs"]))
-        for fact in ("fits no coil", "$2401", "$38 and $3C", "$0102", "Reset jumps over the self-test"):
+        for fact in ("$2401", "$38 and $3C", "$0102", "Reset jumps over the self-test"):
             self.assertIn(fact, output["physical"]["notes"])
         sources = {s["id"]: s for s in self.machine["sources"]}
         for source_id, addresses in ((curator.ROM_ANALYSIS, ("$2401", "$0102", "$4C96", "$4CA3", "$45ED")),

@@ -14,4 +14,4 @@ Source: the 2021 technical chart by Inkochnito, page 1 (SHA-256 `30a1def10178a2c
 | - | Left flipper | - | CN19-2 | 23-620/30-2600 (090-5000-00) |
 | - | Right flipper | - | CN19-1 | 23-620/30-2600 (090-5000-00) |
 
-The chart numbers the switched coils by transistor, and the manual's wiring diagram by another order (L17 red bumper, L18 yellow, L19 blue, L20 left, L21 right slingshot). Transistors, connectors and devices agree. Neither number is PinMAME's public address.
+The chart numbers the switched coils by transistor, and the manual's wiring diagram by another order (L17 red bumper, L18 yellow, L19 blue, L20 left, L21 right slingshot). Transistors, connectors and devices agree. Neither number comes from PinMAME.

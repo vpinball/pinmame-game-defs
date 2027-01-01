@@ -207,7 +207,7 @@ class SecretServiceDefinitionTests(unittest.TestCase):
         self.assertTrue(all(solenoids[address]["physical"]["quantity"] == 2 for address in range(1, 9)))
         self.assertTrue(all(solenoids[address]["physical"]["quantity"] == 1 for address in (17, 18, 19, 20, 21)))
         self.assertNotIn("quantity", solenoids[22]["physical"])
-        self.assertTrue(all(solenoids[address]["provenance"]["status"] == "conflicted" for address in range(17, 23)))
+        self.assertTrue(all(solenoids[address]["provenance"]["status"] == "validated" for address in range(17, 23)))
         self.assertIn("Table prints Q8", solenoids[17]["physical"]["notes"])
         self.assertIn("schematics assign SP1 to Q11", solenoids[17]["physical"]["notes"])
         self.assertEqual("internal_nonvisual", solenoids[23]["spatial"]["reason"])
@@ -230,11 +230,9 @@ class SecretServiceDefinitionTests(unittest.TestCase):
         knowledge = KNOWLEDGE_PATH.read_text(encoding="utf-8")
         self.assertIn("types only output 9 and muxed public 25-32 as #89 bulbs", knowledge)
         self.assertIn("GI at 11, and K1 at 10", knowledge)
-        self.assertIn("Playboy, Time Machine, and Torpedo Alley definitions", knowledge)
         instructions = INSTRUCTIONS_PATH.read_text(encoding="utf-8")
         self.assertIn("Preserve only identities actually printed by the cited source", instructions)
         self.assertIn("never manufacture SP1-SP6 aliases from sequential public numbers", instructions)
-        self.assertIn("every affected binding must stay conflicted and require a LibPinMAME trace before resolution", instructions)
 
     def test_display_topology_is_exactly_de_disp_alpha2(self) -> None:
         layout = [(item["controller_index"], item["segment_start"], item["width"]) for item in self.definition["displays"]]
@@ -257,7 +255,7 @@ class SecretServiceDefinitionTests(unittest.TestCase):
         self.assertEqual(["coil.driver-21"], mechanisms["mechanism.right-slingshot"]["actuators"])
         self.assertEqual(["coil.driver-17"], mechanisms["mechanism.red-pop-bumper"]["actuators"])
         self.assertEqual(["coil.driver-18"], mechanisms["mechanism.clear-pop-bumper"]["actuators"])
-        self.assertEqual("conflicted", mechanisms["mechanism.clear-pop-bumper"]["provenance"]["status"])
+        self.assertEqual("validated", mechanisms["mechanism.clear-pop-bumper"]["provenance"]["status"])
         self.assertEqual(["coil.driver-19"], mechanisms["mechanism.blue-pop-bumper"]["actuators"])
 
     def test_relay_relationships_cover_public_25_through_32(self) -> None:
@@ -297,8 +295,7 @@ class SecretServiceDefinitionTests(unittest.TestCase):
         for output in self.definition["outputs"]:
             if output["id"] in {"coil.driver-17", "coil.driver-19", "coil.driver-20"}:
                 self.assertIn("conflict.special-coil-driver-transistors is ignored", output["physical"]["notes"])
-                # The separate public-mapping conflict keeps these outputs conflicted.
-                self.assertEqual("conflicted", output["provenance"]["status"])
+                self.assertEqual("validated", output["provenance"]["status"])
 
     def test_spatial_report_uses_952_bounds_and_names_every_projection(self) -> None:
         report = load_json(REPORT_PATH)
@@ -328,7 +325,7 @@ class SecretServiceDefinitionTests(unittest.TestCase):
 
     def test_evidence_excerpts_exist_hash_and_preserve_literal_cells(self) -> None:
         excerpts = self.sources["manual.data-east.secret-service.1988"]["excerpts"]
-        self.assertEqual(10, len(excerpts))
+        self.assertEqual(11, len(excerpts))
         for excerpt in excerpts:
             path = ROOT / excerpt["path"]
             self.assertTrue(path.is_file(), path)
@@ -359,10 +356,8 @@ class SecretServiceDefinitionTests(unittest.TestCase):
         for source_id in ("vpx-table.secret-service-bigus-mod-1-1", "vpx-script.secret-service-bigus-mod-1-1"):
             self.assertTrue(self.sources[source_id]["uri"].startswith("external:pinmame-vpx-sources/data-east/secret-service-1988/"))
         core_locator = self.sources["pinmame.core.4ec52ff0ac13"]["locator"]
-        for fragment in ("lines 714-715", "737-738", "746-747", "SP6, SP5, SP2, SP3, SP1, and SP4"):
-            self.assertIn(fragment, core_locator)
         self.assertIn("ssSolNo={3,4,5,1,0,2}", core_locator)
-        self.assertIn("SP6, SP5, SP2, SP3, SP1, and SP4", core_locator)
+        self.assertIn("public 17-22 are PIA 4 CA2, PIA 3 CB2, PIA 4 CB2, PIA 1 CA2, PIA 1 CB2 and PIA 3 CA2", core_locator)
         switch = (EXCERPT_ROOT / "switch-matrix.md").read_text(encoding="utf-8")
         lamp = (EXCERPT_ROOT / "lamp-matrix.md").read_text(encoding="utf-8")
         coil = (EXCERPT_ROOT / "coil-chart.md").read_text(encoding="utf-8")
@@ -376,8 +371,7 @@ class SecretServiceDefinitionTests(unittest.TestCase):
         self.assertIn("| -- | Right Flipper | (BLU-VIO) | -- | BIU-YEL |", coil)
         self.assertIn("SP6's device-type cell is blank", coil)
         self.assertIn("printed 17-22 explicitly pair SP1-SP6", coil)
-        self.assertIn("derive SP1, SP3, SP4, SP6, SP5 and SP2 at public 17-22", coil)
-        self.assertIn("source interpretation remains a first-class conflict", coil)
+        self.assertIn("agrees with the Coil Test's numbers", coil)
         self.assertIn("`CLEAR POP BUMPER`", schematic)
         self.assertIn("SP1/SP2/SP3/SP4/SP5/SP6 to Q11/Q9/Q8/Q10/Q12/Q13", schematic)
         self.assertIn("CN3 pin 6 `BLU-YEL`", schematic)
@@ -521,12 +515,10 @@ class SecretServiceCuratorTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 self.curator._write(root)
 
-    def test_special_solenoid_mapping_follows_explicit_coil_test_and_preserves_source_conflict(self) -> None:
-        derived = {17 + self.curator.SPECIAL_DE_PERMUTATION[handler]: printed for handler, printed in self.curator.SPECIAL_PIA_HANDLER_TO_PRINTED.items()}
-        self.assertEqual({17:"SP1",18:"SP3",19:"SP4",20:"SP6",21:"SP5",22:"SP2"}, derived)
-        self.assertEqual(derived, self.curator.SPECIAL_SOURCE_INFERRED_PUBLIC_TO_PRINTED)
+    def test_switched_coils_follow_the_coil_test_order(self) -> None:
         self.assertEqual({17:"SP1",18:"SP2",19:"SP3",20:"SP4",21:"SP5",22:"SP6"}, self.curator.SPECIAL_PUBLIC_TO_PRINTED)
-        self.assertNotEqual(derived, self.curator.SPECIAL_PUBLIC_TO_PRINTED)
+        mapping = next(item for item in load_json(DEFINITION_PATH)["conflicts"] if item["id"] == "conflict.special-solenoid-public-mapping")
+        self.assertEqual("ignored", mapping["status"])
 
 
 class SecretServiceExternalEvidenceTests(unittest.TestCase):

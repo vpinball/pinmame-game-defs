@@ -22,16 +22,16 @@ Laser War was Data East's first pinball machine: May 1987, 2,569 units (IPDB 141
 
 | Public | Coil | Transistor | Fires from switch | Number on the wiring page |
 | ---: | --- | --- | ---: | --- |
-| 17 | Blue pop bumper | Q8 | 45 | L19 |
-| 18 | Left slingshot | Q10 | 15 | L20 |
-| 19 | Red pop bumper | Q11 | 43 | L17 |
-| 20 | not fitted | Q13 | | |
+| 17 | Red pop bumper | Q11 | 43 | L17 |
+| 18 | Yellow pop bumper | Q9 | 44 | L18 |
+| 19 | Blue pop bumper | Q8 | 45 | L19 |
+| 20 | Left slingshot | Q10 | 15 | L20 |
 | 21 | Right slingshot | Q12 | 14 | L21 |
-| 22 | Yellow pop bumper | Q9 | 44 | L18 |
+| 22 | not fitted | Q13 | | |
 
-Three numberings are in use. The wiring page counts L17 to L21, a community chart counts 17 to 22 by transistor, and PinMAME has its own order. The transistors tie them together.
+Transistor, switch and printed number are this game's. The public number is a convention of this project (docs/PLATFORMS.md). On the CPU board only the trigger contact and the enable line reach a coil's gate, so the wiring gives the coils no public address. This record uses the order of Data East's later REV.B board, whose PIA lines do reach the gates. The wiring page counts the five coils in the same order, L17 to L21. A community chart counts by transistor instead, Q8 to Q13 as 17 to 22. An earlier version of this record used the order of the comments in `s11.c`, which fits no Data East board.
 
-On the CPU board only the trigger contact and the enable line reach a coil's gate. PinMAME would publish the six PIA lines instead. All three programs set these lines high at start-up and never let one fall, so nothing ever appears at 17 to 22. An earlier version of this record followed the community chart's numbers and had four of the coils at the wrong address.
+PinMAME would publish the six PIA lines here. All three programs set these lines high at start-up and never let one fall, so nothing ever appears at 17 to 22.
 
 ## Playfield
 

@@ -35,8 +35,8 @@ UNUSED_SWITCHES = {8, 16, 28, *range(53, 65)}
 PROGRAM_SWITCHES = {17: "LEFT KICKBCK", 29: "RAMP", 46: "RIGHT EOS", 47: "LEFT EOS"}
 # public address -> (transistor, coil wire, pin, trigger pin, switch, label, number on the wiring page)
 SPECIAL = {
-	17: ("Q8", "BLU-ORN", "CN19-3", "CN18-2", 45, "Blue Pop Bumper", "L19"), 18: ("Q10", "BLU-YEL", "CN19-6", "CN18-4", 15, "Left Slingshot", "L20"), 19: ("Q11", "BLU-BRN", "CN19-7", "CN18-5", 43, "Red Pop Bumper", "L17"),
-	21: ("Q12", "BLU-GRN", "CN19-8", "CN18-8", 14, "Right Slingshot", "L21"), 22: ("Q9", "BLU-RED", "CN19-4", "CN18-3", 44, "Yellow Pop Bumper", "L18"),
+	17: ("Q11", "BLU-BRN", "CN19-7", "CN18-5", 43, "Red Pop Bumper", "L17"), 18: ("Q9", "BLU-RED", "CN19-4", "CN18-3", 44, "Yellow Pop Bumper", "L18"), 19: ("Q8", "BLU-ORN", "CN19-3", "CN18-2", 45, "Blue Pop Bumper", "L19"),
+	20: ("Q10", "BLU-YEL", "CN19-6", "CN18-4", 15, "Left Slingshot", "L20"), 21: ("Q12", "BLU-GRN", "CN19-8", "CN18-8", 14, "Right Slingshot", "L21"),
 }
 FLASHES = {1: 4, **{number: 2 for number in (2, 3, 4, 5, 6, 7, 8, 25, 26)}}
 MORE_THAN_ONE = {"coil.driver-6": 2, "coil.driver-7": 2, "coil.driver-8": 2, "coil.driver-11": 29, "coil.driver-25": 2, "coil.driver-26": 2, "lamp.matrix-41": 2, "switch.matrix-14": 2, "switch.matrix-15": 2, "switch.matrix-21": 2}
@@ -94,7 +94,7 @@ class LaserWarDefinitionTests(unittest.TestCase):
 		self.assertEqual([(0, 1, 7), (1, 9, 7), (2, 21, 7), (3, 29, 7), (4, 20, 1), (5, 28, 1), (6, 0, 1), (7, 8, 1)], [(item["controller_index"], item["segment_start"], item["width"]) for item in self.definition["displays"]])
 		self.assertEqual(UNUSED_SWITCHES | {81, 83, 85, 86, 87, 88}, {number for number, item in self.switches.items() if item["availability"] == "unused"})
 		self.assertEqual({"used"}, {item["availability"] for item in self.lamps.values()})
-		self.assertEqual({20, 24, *range(30, 45), 49, 50}, {number for number, item in self.solenoids.items() if item["availability"] == "unused"})
+		self.assertEqual({22, 24, *range(30, 45), 49, 50}, {number for number, item in self.solenoids.items() if item["availability"] == "unused"})
 		self.assertFalse(any(item["availability"] == "unknown" for item in [*self.switches.values(), *self.solenoids.values()]))
 		self.assertEqual({-6}, {number for number, item in self.switches.items() if item.get("normally_closed")})
 		self.assertEqual({10, 11, 12}, {number for number, item in self.switches.items() if item.get("initial_active")})
@@ -119,13 +119,15 @@ class LaserWarDefinitionTests(unittest.TestCase):
 			self.assertEqual((label, transistor, wire, pin, trigger), (item["label"], *(item["wiring"][key] for key in ("driver_transistor", "drive_wire", "drive_connection", "control_connection"))), number)
 			self.assertIn({"namespace": "manual.address", "value": printed}, item["aliases"])
 			self.assertIn("always reads 0", item["physical"]["notes"])
+			self.assertIn(f"The pairing of {transistor} with public {number} is a convention of this project", item["physical"]["notes"])
+			self.assertIn(f"the coil at {number}.", self.switches[switch]["physical"]["notes"])
 			self.assertIn(f"fires it from switch {switch}.", item["physical"]["notes"])
 			self.assertIn(([f"coil.driver-{number}"], [f"switch.matrix-{switch}"]), [(m["actuators"], m["sensors"]) for m in self.mechanisms.values()])
 			# The coil stands at the contact that fires it.
 			contacts = [self.point(self.switches, switch, n) for n in range(len(self.switches[switch]["spatial"]["placements"]))]
 			x, y = self.point(self.solenoids, number)
 			self.assertLess(min(abs(x - a) + abs(y - b) for a, b in contacts), 0.12, number)
-		self.assertEqual(("virtual", "unused", "Q13"), (self.solenoids[20]["kind"], self.solenoids[20]["availability"], self.solenoids[20]["wiring"]["driver_transistor"]))
+		self.assertEqual(("virtual", "unused", "Q13"), (self.solenoids[22]["kind"], self.solenoids[22]["availability"], self.solenoids[22]["wiring"]["driver_transistor"]))
 
 	def test_no_special_line_appears_in_the_runs(self) -> None:
 		for name, run in load_json(RUNTIME_PATH)["runtime"]["observations"]["runs"].items():

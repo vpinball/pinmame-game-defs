@@ -82,15 +82,17 @@
       ]
     },
     {
-      "description": "Pinned Data East setSSSol maps the manual's SP4 left-pop-bumper circuit to public 19. The active table additionally maps public 19 to pseudo-lamp 119 and off-playfield FL19 as a background flasher. The proxy is recorded as a consumer side effect, not a physical coil location. The retained play_a24 diagnostic run cannot show it, because the ROM's automatic Coil Test never reaches 17-22. On 2026-10-01 the gameplay run this path used to name was made on play_a24 and the four other Data East alpha ROMs that share the question (retained under the working root's review-artifacts/data-east-special-solenoids-2026-10-01/): each started a game, closed every pop-bumper and slingshot switch twice and idled 60 s for ball search, and none published any of 17-22. Pinned degames.c's INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing, and s11.c's setSSSol publishes 17-22 only if the ROM itself drives a PIA special line while Game On is set; whether any gameplay path does that is undetermined. Resolution path: a photograph or continuity check of an unrestored machine tracing the SP4 control lead from its CPU-board connector pin to the left pop bumper, or static analysis of the ROM's PIA special-line writes for a path that drives 19. Unresolved.",
+      "description": "Public 19 is the center pop bumper by the project's convention (docs/PLATFORMS.md), and an earlier version of this record had the left one there. The active table maps public 19 to pseudo-lamp 119 and off-playfield FL19 as a background flasher. The proxy is recorded as a consumer side effect, not a physical coil location. The retained play_a24 diagnostic run cannot show it, because the ROM's automatic Coil Test never reaches 17-22. On 2026-10-01 the gameplay run this path used to name was made on play_a24 and the four other Data East alpha ROMs that share the question (retained under the working root's review-artifacts/data-east-special-solenoids-2026-10-01/): each started a game, closed every pop-bumper and slingshot switch twice and idled 60 s for ball search, and none published any of 17-22. Pinned degames.c's INITGAMES11 leaves sxx.ssSw empty, so PinMAME does not model the switch-driven firing, and s11.c's setSSSol publishes 17-22 only if the ROM itself drives a PIA special line while Game On is set. The instrumented run of play_a24 (excerpt rom-cpu-runs) shows that the program never does, so the flasher never lights. Resolution path: none is needed for a recreation; the binding is the table's own.",
       "id": "conflict.special-solenoid-19-vs-background-proxy",
       "path": "/outputs/coil.driver-19",
+      "rationale": "A defect of the retained table, not a doubt about the machine: public 19 always reads 0, the manual fits no flash lamp to any of the six switched drivers, and the three pop bumpers fire from their own switches.",
       "source_refs": [
         "manual.data-east.playboy-35th-anniversary.1989",
         "pinmame.core.4ec52ff0ac13",
         "vpx-script.playboy-35th-hybrid-1.1",
         "vpx-table.playboy-35th-hybrid-1.1"
-      ]
+      ],
+      "status": "ignored"
     },
     {
       "description": "The manual's separate backbox inset clearly assigns bulbs to outputs 3, 4, 8, 9, 12, 14 and 15, while every retained VPX effect for those outputs is located in playfield space. Output 12 alone has four clear backbox symbols, equal to its complete schematic quantity, yet three playfield effect objects. Small 5/6-like and 13/16-like inset glyphs remain unassigned. Each output note preserves the certain minimum; VPX effects are not promoted into extra physical sockets. Resolution path: a higher-resolution scan of printed page 26's backbox inset from a second copy of this manual, resolving the small unassigned 5/6-like and 13/16-like glyphs, or a photograph or socket survey of an unrestored backbox counting the flash bulbs actually wired to each of outputs 3, 4, 8, 9, 12, 14 and 15. Unresolved.",
@@ -4350,10 +4352,10 @@
     },
     {
       "actuators": [
-        "coil.driver-18"
+        "coil.driver-20"
       ],
       "assembly_part_number": "500-5077-00",
-      "behavior": "The native left-slingshot event pulses switch 21. The manual maps hardware-triggered SP3 to the left slingshot, and pinned Data East setSSSol publishes SP3 as public 18; public callback pulse timing is not exposed.",
+      "behavior": "A contact beside switch 21 fires the coil (SP3) without the program while the game enables the circuit. Public 20 never shows it, so a recreation fires it from switch 21. The native left-slingshot event pulses switch 21.",
       "id": "mechanism.left-slingshot",
       "kind": "other",
       "label": "Left slingshot",
@@ -4361,9 +4363,10 @@
         "source_refs": [
           "vpx-script.playboy-35th-hybrid-1.1",
           "manual.data-east.playboy-35th-anniversary.1989",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-21"
@@ -4374,7 +4377,7 @@
         "coil.driver-21"
       ],
       "assembly_part_number": "500-5077-00",
-      "behavior": "The native right-slingshot event pulses switch 22. The manual maps hardware-triggered SP5 to the right slingshot, and pinned Data East setSSSol publishes SP5 as public 21; public callback pulse timing is not exposed.",
+      "behavior": "A contact beside switch 22 fires the coil (SP5) without the program while the game enables the circuit. Public 21 never shows it, so a recreation fires it from switch 22. The native right-slingshot event pulses switch 22.",
       "id": "mechanism.right-slingshot",
       "kind": "other",
       "label": "Right slingshot",
@@ -4382,9 +4385,10 @@
         "source_refs": [
           "vpx-script.playboy-35th-hybrid-1.1",
           "manual.data-east.playboy-35th-anniversary.1989",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-22"
@@ -4392,10 +4396,10 @@
     },
     {
       "actuators": [
-        "coil.driver-19"
+        "coil.driver-17"
       ],
       "assembly_part_number": "500-5034-00",
-      "behavior": "Bumper1_Hit pulses switch 46; the rendered manual maps SP4 to the left pop, and pinned Data East setSSSol publishes SP4 as public 19. The physical assembly is one of three 500-5034-00 pop bumpers.",
+      "behavior": "A contact beside switch 46 fires the coil (SP4) without the program while the game enables the circuit. Public 17 never shows it, so a recreation fires it from switch 46. The script's Bumper1_Hit pulses switch 46. The physical assembly is one of three 500-5034-00 pop bumpers.",
       "id": "mechanism.left-pop",
       "kind": "other",
       "label": "Left pop bumper",
@@ -4403,9 +4407,10 @@
         "source_refs": [
           "vpx-script.playboy-35th-hybrid-1.1",
           "manual.data-east.playboy-35th-anniversary.1989",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-46"
@@ -4413,10 +4418,10 @@
     },
     {
       "actuators": [
-        "coil.driver-17"
+        "coil.driver-19"
       ],
       "assembly_part_number": "500-5034-00",
-      "behavior": "The working VPX script's Bumper2_Hit pulses switch 47 and uses the middle-bumper sound path. Its retained position matches the manual's SP1 center-pop location bubble. The pinned PIA comments plus setSSSol permutation derive SP1 as public 17.",
+      "behavior": "A contact beside switch 47 fires the coil (SP1) without the program while the game enables the circuit. Public 19 never shows it, so a recreation fires it from switch 47. The script's Bumper2_Hit pulses switch 47 and uses the middle-bumper sound path. Its retained position matches the manual's SP1 center-pop location bubble.",
       "id": "mechanism.center-pop",
       "kind": "other",
       "label": "Center pop bumper",
@@ -4425,9 +4430,10 @@
           "vpx-script.playboy-35th-hybrid-1.1",
           "manual.data-east.playboy-35th-anniversary.1989",
           "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101",
           "vpx-table.playboy-35th-hybrid-1.1"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-47"
@@ -4435,10 +4441,10 @@
     },
     {
       "actuators": [
-        "coil.driver-22"
+        "coil.driver-18"
       ],
       "assembly_part_number": "500-5034-00",
-      "behavior": "The working VPX script's Bumper3_Hit pulses switch 48. Its retained position matches the manual's SP2 right-pop location bubble. The pinned PIA comments plus setSSSol permutation derive SP2 as public 22.",
+      "behavior": "A contact beside switch 48 fires the coil (SP2) without the program while the game enables the circuit. Public 18 never shows it, so a recreation fires it from switch 48. The script's Bumper3_Hit pulses switch 48. Its retained position matches the manual's SP2 right-pop location bubble.",
       "id": "mechanism.right-pop",
       "kind": "other",
       "label": "Right pop bumper",
@@ -4447,9 +4453,10 @@
           "vpx-script.playboy-35th-hybrid-1.1",
           "manual.data-east.playboy-35th-anniversary.1989",
           "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101",
           "vpx-table.playboy-35th-hybrid-1.1"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-48"
@@ -6189,7 +6196,7 @@
         },
         {
           "namespace": "manual.address",
-          "value": "SP1"
+          "value": "SP4"
         }
       ],
       "availability": "used",
@@ -6199,9 +6206,9 @@
       },
       "id": "coil.driver-17",
       "kind": "coil",
-      "label": "Center Pop Bumper",
+      "label": "Left Pop Bumper",
       "physical": {
-        "notes": "Public solenoid 17. Manual printed address SP1. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East offset permutation (3, 4, 5, 1, 0, 2), deriving printed SP1 at public 17.",
+        "notes": "Public solenoid 17. Manual printed address SP4. The pairing of Q11 with public 17 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CA2 here; the program sets that line high at start-up through $3001 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 46 fires the coil while the game enables the circuit, so a recreation fires it from that switch.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -6209,14 +6216,131 @@
         "source_refs": [
           "manual.data-east.playboy-35th-anniversary.1989",
           "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101",
           "vpx-script.playboy-35th-hybrid-1.1"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
           {
             "id": "coil.driver-17.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.playboy-35th-hybrid-1.1",
+                "vpx-script.playboy-35th-hybrid-1.1",
+                "manual.data-east.playboy-35th-anniversary.1989"
+              ],
+              "status": "candidate"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.446656,
+            "y": 0.175392
+          }
+        ],
+        "status": "candidate"
+      },
+      "wiring": {
+        "board": "CPU Board / PPB",
+        "driver_transistor": "Q11"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "18"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "SP2"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 18,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-18",
+      "kind": "coil",
+      "label": "Right Pop Bumper",
+      "physical": {
+        "notes": "Public solenoid 18. Manual printed address SP2. The pairing of Q9 with public 18 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CB2 here; the program sets that line high at start-up through $2C03 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 48 fires the coil while the game enables the circuit, so a recreation fires it from that switch.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.data-east.playboy-35th-anniversary.1989",
+          "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101",
+          "vpx-script.playboy-35th-hybrid-1.1"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "coil.driver-18.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.playboy-35th-hybrid-1.1",
+                "vpx-script.playboy-35th-hybrid-1.1",
+                "manual.data-east.playboy-35th-anniversary.1989"
+              ],
+              "status": "candidate"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.570641,
+            "y": 0.273069
+          }
+        ],
+        "status": "candidate"
+      },
+      "wiring": {
+        "board": "CPU Board / PPB",
+        "driver_transistor": "Q9"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "19"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "SP1"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-19",
+      "kind": "coil",
+      "label": "Center Pop Bumper",
+      "physical": {
+        "notes": "Public solenoid 19. Manual printed address SP1. The pairing of Q8 with public 19 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CB2 here; the program sets that line high at start-up through $3003 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 47 fires the coil while the game enables the circuit, so a recreation fires it from that switch. The retained table binds public 19 to off-playfield FL19, a background flasher of its own that never lights.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.data-east.playboy-35th-anniversary.1989",
+          "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101",
+          "vpx-script.playboy-35th-hybrid-1.1"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "coil.driver-19.placement-1",
             "provenance": {
               "source_refs": [
                 "vpx-table.playboy-35th-hybrid-1.1",
@@ -6242,7 +6366,7 @@
       "aliases": [
         {
           "namespace": "pinmame.solenoid",
-          "value": "18"
+          "value": "20"
         },
         {
           "namespace": "manual.address",
@@ -6251,14 +6375,14 @@
       ],
       "availability": "used",
       "binding": {
-        "device": 18,
+        "device": 20,
         "group": "pinmame.output.solenoid"
       },
-      "id": "coil.driver-18",
+      "id": "coil.driver-20",
       "kind": "coil",
       "label": "Left Slingshot",
       "physical": {
-        "notes": "Public solenoid 18. Manual printed address SP3. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East offset permutation (3, 4, 5, 1, 0, 2), deriving printed SP3 at public 18.",
+        "notes": "Public solenoid 20. Manual printed address SP3. The pairing of Q10 with public 20 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CA2 here; the program sets that line high at start-up through $2401 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 21 fires the coil while the game enables the circuit, so a recreation fires it from that switch.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -6266,14 +6390,15 @@
         "source_refs": [
           "manual.data-east.playboy-35th-anniversary.1989",
           "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101",
           "vpx-script.playboy-35th-hybrid-1.1"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
           {
-            "id": "coil.driver-18.placement-1",
+            "id": "coil.driver-20.placement-1",
             "provenance": {
               "source_refs": [
                 "vpx-table.playboy-35th-hybrid-1.1",
@@ -6299,109 +6424,6 @@
       "aliases": [
         {
           "namespace": "pinmame.solenoid",
-          "value": "19"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "SP4"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 19,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-19",
-      "kind": "coil",
-      "label": "Left Pop Bumper",
-      "physical": {
-        "notes": "Public solenoid 19. Manual printed address SP4. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East offset permutation (3, 4, 5, 1, 0, 2), deriving printed SP4 at public 19. The manual makes this hardware-triggered left-pop-bumper coil; the active table also maps its public state to off-playfield FL19 as a background flasher proxy.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.data-east.playboy-35th-anniversary.1989",
-          "pinmame.core.4ec52ff0ac13",
-          "vpx-script.playboy-35th-hybrid-1.1"
-        ],
-        "status": "conflicted"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-19.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.playboy-35th-hybrid-1.1",
-                "vpx-script.playboy-35th-hybrid-1.1",
-                "manual.data-east.playboy-35th-anniversary.1989"
-              ],
-              "status": "conflicted"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.446656,
-            "y": 0.175392
-          }
-        ],
-        "status": "conflicted"
-      },
-      "wiring": {
-        "board": "CPU Board / PPB",
-        "driver_transistor": "Q11"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "20"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "SP6"
-        }
-      ],
-      "availability": "unused",
-      "binding": {
-        "device": 20,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-20",
-      "kind": "coil",
-      "label": "Unused SP6 Driver",
-      "physical": {
-        "notes": "Public solenoid 20. Manual printed address SP6. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East offset permutation (3, 4, 5, 1, 0, 2), deriving printed SP6 at public 20."
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.data-east.playboy-35th-anniversary.1989",
-          "pinmame.core.4ec52ff0ac13",
-          "vpx-script.playboy-35th-hybrid-1.1"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.data-east.playboy-35th-anniversary.1989",
-            "pinmame.core.4ec52ff0ac13"
-          ],
-          "status": "validated"
-        },
-        "reason": "unused",
-        "status": "not_applicable"
-      },
-      "wiring": {
-        "board": "CPU Board / PPB",
-        "driver_transistor": "Q13"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
           "value": "21"
         },
         {
@@ -6418,7 +6440,7 @@
       "kind": "coil",
       "label": "Right Slingshot",
       "physical": {
-        "notes": "Public solenoid 21. Manual printed address SP5. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East offset permutation (3, 4, 5, 1, 0, 2), deriving printed SP5 at public 21.",
+        "notes": "Public solenoid 21. Manual printed address SP5. The pairing of Q12 with public 21 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CB2 here; the program sets that line high at start-up through $2403 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. On the machine a contact beside switch 22 fires the coil while the game enables the circuit, so a recreation fires it from that switch.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -6426,9 +6448,10 @@
         "source_refs": [
           "manual.data-east.playboy-35th-anniversary.1989",
           "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101",
           "vpx-script.playboy-35th-hybrid-1.1"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -6463,53 +6486,44 @@
         },
         {
           "namespace": "manual.address",
-          "value": "SP2"
+          "value": "SP6"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": 22,
         "group": "pinmame.output.solenoid"
       },
       "id": "coil.driver-22",
       "kind": "coil",
-      "label": "Right Pop Bumper",
+      "label": "Unused SP6 Driver",
       "physical": {
-        "notes": "Public solenoid 22. Manual printed address SP2. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East offset permutation (3, 4, 5, 1, 0, 2), deriving printed SP2 at public 22.",
-        "part_number": "23-800",
-        "quantity": 1
+        "notes": "Public solenoid 22. Manual printed address SP6. The pairing of Q13 with public 22 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CA2 here; the program sets that line high at start-up through $2C01 and never lets it fall (excerpt rom-cpu-runs), and INITGAMES11 names no switch for it. No load is fitted: the coil table prints it unused."
       },
       "provenance": {
         "source_refs": [
           "manual.data-east.playboy-35th-anniversary.1989",
           "pinmame.core.4ec52ff0ac13",
+          "rom.playboy-35th.cpu-runs-20270101",
           "vpx-script.playboy-35th-hybrid-1.1"
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-22.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.playboy-35th-hybrid-1.1",
-                "vpx-script.playboy-35th-hybrid-1.1",
-                "manual.data-east.playboy-35th-anniversary.1989"
-              ],
-              "status": "candidate"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.570641,
-            "y": 0.273069
-          }
-        ],
-        "status": "candidate"
+        "provenance": {
+          "source_refs": [
+            "manual.data-east.playboy-35th-anniversary.1989",
+            "pinmame.core.4ec52ff0ac13",
+            "rom.playboy-35th.cpu-runs-20270101"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "CPU Board / PPB",
-        "driver_transistor": "Q9"
+        "driver_transistor": "Q13"
       }
     },
     {
@@ -11286,7 +11300,7 @@
       "id": "pinmame.core.4ec52ff0ac13",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
-      "locator": "src/wpc/degames.c lines 77 and 237-245 decode INITGAMES11(play, GEN_DE, de_dispAlpha2, FLIP1516, SNDBRD_DE1S, 0, S11_MUXDELAY) into core_tGameData hardware fields, leave wpc.invSw zero-initialized, leave sxx.ssSw empty, and set sxx.muxSol=10; src/wpc/core.c lines 2455-2456 copy that zero inversion mask into coreGlobals.invSw; src/wpc/s11.h line 229 defines one-IRQ mux delay; src/wpc/s11.c lines 193-195 skip empty ssSw entries, lines 537-554 apply Data East permutation {3,4,5,1,0,2}, lines 579 and 618-623 establish the PIA setSSSol path and bind handler indices 0-5, and the PIA board comments at lines 714-715, 737-738, and 746-747 identify those handlers as printed SP6, SP5, SP2, SP3, SP1, and SP4 respectively; pia0b_w/updsol and lines 1145-1149 implement prior-byte timing and output types.",
+      "locator": "src/wpc/degames.c lines 77 and 237-245 decode INITGAMES11(play, GEN_DE, de_dispAlpha2, FLIP1516, SNDBRD_DE1S, 0, S11_MUXDELAY) into core_tGameData hardware fields, leave wpc.invSw zero-initialized, leave sxx.ssSw empty, and set sxx.muxSol=10; src/wpc/core.c lines 2455-2456 copy that zero inversion mask into coreGlobals.invSw; src/wpc/s11.h line 229 defines one-IRQ mux delay; src/wpc/s11.c lines 193-195 skip empty ssSw entries, lines 537-554 apply Data East permutation {3,4,5,1,0,2}, lines 579 and 618-623 establish the PIA setSSSol path and bind handler indices 0-5, and the PIA board comments at lines 714-715, 737-738, and 746-747 number those handlers SP6, SP5, SP2, SP3, SP1, and SP4, which fits no Data East board; pia0b_w/updsol and lines 1145-1149 implement prior-byte timing and output types.",
       "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
       "uri": "https://github.com/vpinball/pinmame"
     },
@@ -11340,6 +11354,15 @@
           "reviewed": true,
           "sha256": "d0c67bfafee3ff1ba3538e76ffa6272e23fd90cc09db3700d375500eb587c1d9",
           "transcribed_by": "primary curator; PDF text/OCR located or cross-checked, Poppler render decided"
+        },
+        {
+          "id": "excerpt.playboy-35th.switched-solenoid-schematic",
+          "locator": "CPU board sheet 3 of 4, PDF pages 50 and 51, printed pages 38 and 39",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.playboy-35th-anniversary.1989/switched-solenoid-schematic.md",
+          "reviewed": true,
+          "sha256": "3ee53fe2e583ea95f50937c5ae16bd4e5c0b52bd417c6f24722a051f62ebe5fb",
+          "transcribed_by": "curator 2027-01-01"
         }
       ],
       "id": "manual.data-east.playboy-35th-anniversary.1989",
@@ -11410,6 +11433,26 @@
       "rights": "NOASSERTION",
       "sha256": "96fc634c7d6529a0566c753e296b287a1402636b38aa9bef63afebbf49f20b04",
       "uri": "external:pinmame-review-artifacts/vpm-script-libs/de2.vbs"
+    },
+    {
+      "attribution": "Data East game code; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.playboy-35th.rom-cpu-runs",
+          "locator": "Which PIA line belongs to which public address, and what the programs write to it",
+          "method": "manual",
+          "path": "evidence/excerpts/data-east.playboy-35th-anniversary.1989/rom-cpu-runs.md",
+          "reviewed": true,
+          "sha256": "cc644a6e0c00c78d97f1c329fa128bd15eb1e75b29fc692c7497f41e417058b5",
+          "transcribed_by": "curator 2027-01-01"
+        }
+      ],
+      "id": "rom.playboy-35th.cpu-runs-20270101",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "play_a24: every store to the control registers behind public 17 to 22, in an instrumented run of the CPU program; manifest 46120d82c497816a528e2841c1d2d454200be0e3a714e42b3fbe2b26bfd2f6ce",
+      "sha256": "0a5cdcdcc8747507f0ff099e5beca8e28992a188adb9b8a4395e8e3ef8d32db4",
+      "uri": "local:review-artifacts/data-east.playboy-35th-anniversary.1989/cpu-runs-20270101/special-lines.txt"
     },
     {
       "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",

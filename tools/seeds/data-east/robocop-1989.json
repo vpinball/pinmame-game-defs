@@ -4370,10 +4370,10 @@
     },
     {
       "actuators": [
-        "coil.driver-18"
+        "coil.driver-20"
       ],
       "assembly_part_number": "500-5077-00",
-      "behavior": "Trigger and point switches at 21 close the SP3 trigger wire, firing the left slingshot coil through the CPU's switched-solenoid circuit while the game enables it. Public 18 never shows it, so a recreation fires the slingshot from switch 21.",
+      "behavior": "Trigger and point switches at 21 close the SP3 trigger wire, firing the left slingshot coil through the CPU's switched-solenoid circuit while the game enables it. Public 20 never shows it, so a recreation fires the slingshot from switch 21.",
       "id": "mechanism.left-slingshot",
       "kind": "other",
       "label": "Left slingshot",
@@ -4412,10 +4412,10 @@
     },
     {
       "actuators": [
-        "coil.driver-19"
+        "coil.driver-17"
       ],
       "assembly_part_number": "500-5034-10",
-      "behavior": "Switch 46 closes the SP4 trigger wire, firing the left turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 19 never shows it, so a recreation fires the bumper from switch 46.",
+      "behavior": "Switch 46 closes the SP4 trigger wire, firing the left turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 17 never shows it, so a recreation fires the bumper from switch 46.",
       "id": "mechanism.left-turbo-bumper",
       "kind": "other",
       "label": "Left turbo bumper",
@@ -4433,10 +4433,10 @@
     },
     {
       "actuators": [
-        "coil.driver-22"
+        "coil.driver-18"
       ],
       "assembly_part_number": "500-5034-10",
-      "behavior": "Switch 47 closes the SP2 trigger wire, firing the center turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 22 never shows it, so a recreation fires the bumper from switch 47.",
+      "behavior": "Switch 47 closes the SP2 trigger wire, firing the center turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 18 never shows it, so a recreation fires the bumper from switch 47.",
       "id": "mechanism.center-turbo-bumper",
       "kind": "other",
       "label": "Center turbo bumper",
@@ -4454,10 +4454,10 @@
     },
     {
       "actuators": [
-        "coil.driver-17"
+        "coil.driver-19"
       ],
       "assembly_part_number": "500-5034-10",
-      "behavior": "Switch 48 closes the SP1 trigger wire, firing the right turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 17 never shows it, so a recreation fires the bumper from switch 48.",
+      "behavior": "Switch 48 closes the SP1 trigger wire, firing the right turbo bumper coil through the CPU's switched-solenoid circuit while the game enables it. Public 19 never shows it, so a recreation fires the bumper from switch 48.",
       "id": "mechanism.right-turbo-bumper",
       "kind": "other",
       "label": "Right turbo bumper",
@@ -6066,7 +6066,7 @@
         },
         {
           "namespace": "manual.address",
-          "value": "SP1"
+          "value": "SP4"
         }
       ],
       "availability": "used",
@@ -6076,9 +6076,9 @@
       },
       "id": "coil.driver-17",
       "kind": "coil",
-      "label": "Right Turbo Bumper",
+      "label": "Left Turbo Bumper",
       "physical": {
-        "notes": "Public solenoid 17. Manual printed address SP1. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East permutation (3, 4, 5, 1, 0, 2), so printed SP1 (Q8, control CPU CN19-3, trigger CPU CN18-2) publishes at 17. The trigger wire closes from switch 48, so the coil fires from that switch: on the CPU board only that line and the enable line reach its gate, no PIA line does (excerpt switched-solenoid-schematic). The program sets the six PIA lines that PinMAME would publish here to inputs at start-up and never writes them again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty, so PinMAME models no switch-driven firing either. The address therefore always reads 0 while the coil works: fire it from the switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the turbo bumper's centre; the coil is in its body below the board.",
+        "notes": "Public solenoid 17. Manual printed address SP4. Printed SP4: Q11, control CPU CN19-7, trigger CPU CN18-5. The pairing of Q11 with public 17 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CA2 here; the program makes that line an input at start-up through $3001 and never writes the register again (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The trigger wire closes from switch 46 while the game enables the circuit, so a recreation fires the coil from that switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the turbo bumper's centre; the coil is in its body below the board.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -6094,122 +6094,6 @@
         "placements": [
           {
             "id": "coil.driver-17.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.robocop-drakkon-mod-1.2",
-                "manual.data-east.robocop.1989",
-                "photos.robocop.owners"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.669,
-            "y": 0.276
-          }
-        ],
-        "status": "validated"
-      },
-      "wiring": {
-        "board": "CPU Board",
-        "drive_wire": "BLU-ORN",
-        "driver_transistor": "Q8"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "18"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "SP3"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 18,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-18",
-      "kind": "coil",
-      "label": "Left Slingshot",
-      "physical": {
-        "notes": "Public solenoid 18. Manual printed address SP3. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East permutation (3, 4, 5, 1, 0, 2), so printed SP3 (Q10, control CPU CN19-6, trigger CPU CN18-4) publishes at 18. The trigger wire closes from switch 21, so the coil fires from that switch: on the CPU board only that line and the enable line reach its gate, no PIA line does (excerpt switched-solenoid-schematic). The program sets the six PIA lines that PinMAME would publish here to inputs at start-up and never writes them again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty, so PinMAME models no switch-driven firing either. The address therefore always reads 0 while the coil works: fire it from the switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the slot of the slingshot's arm; the coil hangs below the board.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.data-east.robocop.1989",
-          "pinmame.core.46e1a01a0f73",
-          "rom.robocop.pia-control-registers"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-18.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.robocop-drakkon-mod-1.2",
-                "photos.robocop.owners",
-                "manual.data-east.robocop.1989"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.221,
-            "y": 0.736
-          }
-        ],
-        "status": "validated"
-      },
-      "wiring": {
-        "board": "CPU Board",
-        "drive_wire": "BLU-YEL",
-        "driver_transistor": "Q10"
-      }
-    },
-    {
-      "aliases": [
-        {
-          "namespace": "pinmame.solenoid",
-          "value": "19"
-        },
-        {
-          "namespace": "manual.address",
-          "value": "SP4"
-        }
-      ],
-      "availability": "used",
-      "binding": {
-        "device": 19,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "coil.driver-19",
-      "kind": "coil",
-      "label": "Left Turbo Bumper",
-      "physical": {
-        "notes": "Public solenoid 19. Manual printed address SP4. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East permutation (3, 4, 5, 1, 0, 2), so printed SP4 (Q11, control CPU CN19-7, trigger CPU CN18-5) publishes at 19. The trigger wire closes from switch 46, so the coil fires from that switch: on the CPU board only that line and the enable line reach its gate, no PIA line does (excerpt switched-solenoid-schematic). The program sets the six PIA lines that PinMAME would publish here to inputs at start-up and never writes them again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty, so PinMAME models no switch-driven firing either. The address therefore always reads 0 while the coil works: fire it from the switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the turbo bumper's centre; the coil is in its body below the board.",
-        "part_number": "23-800",
-        "quantity": 1
-      },
-      "provenance": {
-        "source_refs": [
-          "manual.data-east.robocop.1989",
-          "pinmame.core.46e1a01a0f73",
-          "rom.robocop.pia-control-registers"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-19.placement-1",
             "provenance": {
               "source_refs": [
                 "vpx-table.robocop-drakkon-mod-1.2",
@@ -6236,23 +6120,25 @@
       "aliases": [
         {
           "namespace": "pinmame.solenoid",
-          "value": "20"
+          "value": "18"
         },
         {
           "namespace": "manual.address",
-          "value": "SP6"
+          "value": "SP2"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
-        "device": 20,
+        "device": 18,
         "group": "pinmame.output.solenoid"
       },
-      "id": "coil.driver-20",
-      "kind": "virtual",
-      "label": "Unfitted Special-Solenoid Driver SP6",
+      "id": "coil.driver-18",
+      "kind": "coil",
+      "label": "Center Turbo Bumper",
       "physical": {
-        "notes": "Public solenoid 20. Manual printed address SP6. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East permutation (3, 4, 5, 1, 0, 2), so printed SP6 (Q13, control CPU CN19-9, trigger CPU CN18-9) publishes at 20. The manual prints SP6 NOT USED with no coil, so no physical load is fitted. The address always reads 0: the program sets the PIA line that PinMAME would publish here to an input at start-up and never writes it again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty."
+        "notes": "Public solenoid 18. Manual printed address SP2. Printed SP2: Q9, control CPU CN19-4, trigger CPU CN18-3. The pairing of Q9 with public 18 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CB2 here; the program makes that line an input at start-up through $2C03 and never writes the register again (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The trigger wire closes from switch 47 while the game enables the circuit, so a recreation fires the coil from that switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the turbo bumper's centre; the coil is in its body below the board.",
+        "part_number": "23-800",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -6263,20 +6149,145 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.data-east.robocop.1989",
-            "pinmame.core.46e1a01a0f73",
-            "rom.robocop.pia-control-registers"
-          ],
-          "status": "validated"
-        },
-        "reason": "virtual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "coil.driver-18.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.robocop-drakkon-mod-1.2",
+                "manual.data-east.robocop.1989",
+                "photos.robocop.owners"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.556,
+            "y": 0.367
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU Board",
-        "driver_transistor": "Q13"
+        "drive_wire": "BLU-RED",
+        "driver_transistor": "Q9"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "19"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "SP1"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 19,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-19",
+      "kind": "coil",
+      "label": "Right Turbo Bumper",
+      "physical": {
+        "notes": "Public solenoid 19. Manual printed address SP1. Printed SP1: Q8, control CPU CN19-3, trigger CPU CN18-2. The pairing of Q8 with public 19 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 4 CB2 here; the program makes that line an input at start-up through $3003 and never writes the register again (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The trigger wire closes from switch 48 while the game enables the circuit, so a recreation fires the coil from that switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the turbo bumper's centre; the coil is in its body below the board.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.data-east.robocop.1989",
+          "pinmame.core.46e1a01a0f73",
+          "rom.robocop.pia-control-registers"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "coil.driver-19.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.robocop-drakkon-mod-1.2",
+                "manual.data-east.robocop.1989",
+                "photos.robocop.owners"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.669,
+            "y": 0.276
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "CPU Board",
+        "drive_wire": "BLU-ORN",
+        "driver_transistor": "Q8"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.solenoid",
+          "value": "20"
+        },
+        {
+          "namespace": "manual.address",
+          "value": "SP3"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 20,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "coil.driver-20",
+      "kind": "coil",
+      "label": "Left Slingshot",
+      "physical": {
+        "notes": "Public solenoid 20. Manual printed address SP3. Printed SP3: Q10, control CPU CN19-6, trigger CPU CN18-4. The pairing of Q10 with public 20 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CA2 here; the program makes that line an input at start-up through $2401 and never writes the register again (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The trigger wire closes from switch 21 while the game enables the circuit, so a recreation fires the coil from that switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the slot of the slingshot's arm; the coil hangs below the board.",
+        "part_number": "23-800",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.data-east.robocop.1989",
+          "pinmame.core.46e1a01a0f73",
+          "rom.robocop.pia-control-registers"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "coil.driver-20.placement-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.robocop-drakkon-mod-1.2",
+                "photos.robocop.owners",
+                "manual.data-east.robocop.1989"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.221,
+            "y": 0.736
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "CPU Board",
+        "drive_wire": "BLU-YEL",
+        "driver_transistor": "Q10"
       }
     },
     {
@@ -6299,7 +6310,7 @@
       "kind": "coil",
       "label": "Right Slingshot",
       "physical": {
-        "notes": "Public solenoid 21. Manual printed address SP5. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East permutation (3, 4, 5, 1, 0, 2), so printed SP5 (Q12, control CPU CN19-8, trigger CPU CN18-8) publishes at 21. The trigger wire closes from switch 22, so the coil fires from that switch: on the CPU board only that line and the enable line reach its gate, no PIA line does (excerpt switched-solenoid-schematic). The program sets the six PIA lines that PinMAME would publish here to inputs at start-up and never writes them again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty, so PinMAME models no switch-driven firing either. The address therefore always reads 0 while the coil works: fire it from the switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the slot of the slingshot's arm; the coil hangs below the board.",
+        "notes": "Public solenoid 21. Manual printed address SP5. Printed SP5: Q12, control CPU CN19-8, trigger CPU CN18-8. The pairing of Q12 with public 21 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 1 CB2 here; the program makes that line an input at start-up through $2403 and never writes the register again (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The trigger wire closes from switch 22 while the game enables the circuit, so a recreation fires the coil from that switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the slot of the slingshot's arm; the coil hangs below the board.",
         "part_number": "23-800",
         "quantity": 1
       },
@@ -6345,21 +6356,19 @@
         },
         {
           "namespace": "manual.address",
-          "value": "SP2"
+          "value": "SP6"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": 22,
         "group": "pinmame.output.solenoid"
       },
       "id": "coil.driver-22",
-      "kind": "coil",
-      "label": "Center Turbo Bumper",
+      "kind": "virtual",
+      "label": "Unfitted Special-Solenoid Driver SP6",
       "physical": {
-        "notes": "Public solenoid 22. Manual printed address SP2. Pinned s11.c PIA comments identify handlers 0-5 as printed SP6, SP5, SP2, SP3, SP1, SP4; setSSSol applies the Data East permutation (3, 4, 5, 1, 0, 2), so printed SP2 (Q9, control CPU CN19-4, trigger CPU CN18-3) publishes at 22. The trigger wire closes from switch 47, so the coil fires from that switch: on the CPU board only that line and the enable line reach its gate, no PIA line does (excerpt switched-solenoid-schematic). The program sets the six PIA lines that PinMAME would publish here to inputs at start-up and never writes them again (excerpt rom-pia-control-registers), and INITGAMES11 leaves sxx.ssSw empty, so PinMAME models no switch-driven firing either. The address therefore always reads 0 while the coil works: fire it from the switch. The retained script binds no callback here and fires the bumper or slingshot from the table's own physics. Position: the turbo bumper's centre; the coil is in its body below the board.",
-        "part_number": "23-800",
-        "quantity": 1
+        "notes": "Public solenoid 22. Manual printed address SP6. Printed SP6: Q13, control CPU CN19-9, trigger CPU CN18-9. The pairing of Q13 with public 22 is a convention of this project, taken from Data East's later REV.B CPU board. On this game's CPU board only the trigger and the enable line reach a gate, no PIA line does (excerpt switched-solenoid-schematic), so its wiring gives the coil no public address. **This address always reads 0.** PinMAME publishes PIA 3 CA2 here; the program makes that line an input at start-up through $2C01 and never writes the register again (excerpt rom-pia-control-registers), and INITGAMES11 names no switch for it. The manual prints SP6 NOT USED with no coil, so no physical load is fitted. The register was read in the 3.4 and 3.0 programs; 2.9 was not at hand."
       },
       "provenance": {
         "source_refs": [
@@ -6370,29 +6379,20 @@
         "status": "validated"
       },
       "spatial": {
-        "placements": [
-          {
-            "id": "coil.driver-22.placement-1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.robocop-drakkon-mod-1.2",
-                "manual.data-east.robocop.1989",
-                "photos.robocop.owners"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.556,
-            "y": 0.367
-          }
-        ],
-        "status": "validated"
+        "provenance": {
+          "source_refs": [
+            "manual.data-east.robocop.1989",
+            "pinmame.core.46e1a01a0f73",
+            "rom.robocop.pia-control-registers"
+          ],
+          "status": "validated"
+        },
+        "reason": "virtual",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "CPU Board",
-        "drive_wire": "BLU-RED",
-        "driver_transistor": "Q9"
+        "driver_transistor": "Q13"
       }
     },
     {
