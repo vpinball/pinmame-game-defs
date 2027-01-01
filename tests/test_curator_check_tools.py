@@ -179,7 +179,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Airborne now has a game-specific manual/table/photo/runtime seed.
 		# Space Invaders now has a game-specific manual/table/photo/runtime seed.
 		# The Amazing Spider-Man now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(549, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Super Mario Bros. now has a game-specific table/photo/runtime seed.
+		self.assertEqual(548, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -240,7 +241,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Airborne likewise replaces its promotion identity-only marker.
 		# Space Invaders likewise replaces its promotion identity-only marker.
 		# The Amazing Spider-Man likewise replaces its promotion identity-only marker.
-		self.assertEqual(549, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Super Mario Bros. likewise replaces its promotion identity-only marker.
+		self.assertEqual(548, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

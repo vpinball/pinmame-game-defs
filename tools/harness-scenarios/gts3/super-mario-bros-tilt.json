@@ -1,0 +1,220 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "The tilt switch -7 pulsed four times during ball 1, then a pop bumper, a kicking rubber and a flipper button, a drain and ball 2.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "shield down: rollover drop target switch 30 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 34 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 33 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the outhole ball into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "outhole empty"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 34 opens: two balls left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "shooter button 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left pop bumper 10 before the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "tilt switch -7 pulse 1"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "tilt switch -7 pulse 2"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "tilt switch -7 pulse 3"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "tilt switch -7 pulse 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left pop bumper 10 after the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "left kicking rubber 13 after the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 500,
+      "settle_s": 1,
+      "label": "left flipper button 143 after the tilt",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 1 on the outhole switch 33"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "the ROM kicks ball 1 from the outhole into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "ball 1 leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 1 closes the trough switch 34"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 60,
+      "active_only": true,
+      "label": "the ROM releases ball 2 (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1,
+      "label": "trough switch 34 opens for ball 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "ball 2"
+    }
+  ]
+}

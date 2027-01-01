@@ -1,0 +1,308 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game from the initialized NVRAM: the spot targets, rollovers and optos in turn, which light multiball (lamp 23), the right upkicker, then a ball held in the left upkicker (16) while the ROM releases a second ball, which the host takes through the shooter lane; after the ROM has kicked the first ball out (10), the top right rollover and the two cave optos.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "shield down: rollover drop target switch 30 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 34 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 33 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the outhole ball into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "outhole empty"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 34 opens: two balls left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "shooter button 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "left spot target 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "top spot target 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "bottom spot target 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "left ramp spot target 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "upper spot target 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "top right rollover 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "upper rollover 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "top ramp opto 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 100,
+      "settle_s": 1.5,
+      "label": "lower trough opto 27"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball 1 in the left upkicker 16"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM releases ball 2 (28)"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "ball 2 released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball 2 on the shooter lane rollover 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "shooter button 5 for ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball 2 leaves the shooter lane"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        10
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the left upkicker (10)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 2,
+      "label": "left upkicker 16 empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top right rollover 40 in multiball"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top ramp opto 17 in multiball"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "lower trough opto 27 in multiball"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball 0"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "multiball 5"
+    }
+  ]
+}

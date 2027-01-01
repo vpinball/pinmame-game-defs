@@ -1,0 +1,182 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Self-test 5 SWITCH MATRIX TEST: one address from each end of matrix columns 5, 8 and 11, which smb2 does not name, each followed by switch 10 to show that the test still runs, then a 30 s wait without a closure.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot to attract"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "test button: TEST MODE"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "test button: self-test 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "let SELF-TEST 1 MEMORY TEST finish"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "test button: self-test 2"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "test button: self-test 3"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "test button: self-test 4"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "test button: self-test 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 45,
+      "label": "inoperative switch list finishes; SWITCH MATRIX TEST: ALL SWITCHES OPEN"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 10",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 50",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 10 after 50",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 57",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 10 after 57",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 80,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 80",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 10 after 80",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 87,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 87",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 10 after 87",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 110,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 110",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 10 after 110",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 117,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 117",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 10 after 117",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "30 s with no switch closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 400,
+      "settle_s": 0.8,
+      "label": "close switch 10 after the wait",
+      "snapshot_while_held": true
+    }
+  ]
+}

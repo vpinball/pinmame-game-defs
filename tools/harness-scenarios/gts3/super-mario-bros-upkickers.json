@@ -1,0 +1,233 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game from the initialized NVRAM: the host closes the right (26), left (16) and upper (36) upkicker switches in turn and opens each after the ROM has fired its kicker (11, 10, 12), then pulses the lower trough opto (27) before the right upkicker.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "shield down: rollover drop target switch 30 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 34 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 33 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the outhole ball into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "outhole empty"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 34 opens: two balls left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "shooter button 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "after the right upkicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the left upkicker 16"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        10
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the left upkicker (10)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 2,
+      "label": "left upkicker 16 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "after the left upkicker"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the upper upkicker 36"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the upper upkicker (12)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 2,
+      "label": "upper upkicker 36 empty"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "after the upper upkicker"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "lower trough opto 27"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26 from the cave"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11) from the cave"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty from the cave"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "after the cave"
+    }
+  ]
+}

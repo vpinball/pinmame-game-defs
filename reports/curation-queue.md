@@ -205,7 +205,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 199 | 1992 | Star Wars | Data East | partial | 81% |
 | 200 | 1992 | Cue Ball Wizard | Gottlieb | partial | 13% |
 | 201 | 1992 | Operation: Thunder | Gottlieb | partial | 13% |
-| 202 | 1992 | Super Mario Bros. | Gottlieb | partial | 13% |
+| 202 | 1992 | Super Mario Bros. | Gottlieb | partial | 94% |
 | 203 | 1992 | Super Mario Bros. Mushroom World | Gottlieb | partial | 13% |
 | 204 | 1992 | 250 c.c. | Inder (Spain) | partial | 6% |
 | 205 | 1992 | Metal Man | Inder (Spain) | partial | 6% |

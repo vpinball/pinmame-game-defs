@@ -1,0 +1,887 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "The same fourteen rounds with the rollover drop target switch (30) open from the plunge on, as when the shield stands up.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "shield down: rollover drop target switch 30 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 34 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 33 closed: all balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the outhole ball into the trough (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "outhole empty"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 34 opens: two balls left"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "shooter button 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 1,
+      "label": "rollover drop target switch 30 opens: shield up"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 0"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 0"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 0"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 0"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 0"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 1"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 2"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 3"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 4"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 5"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 6"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 6"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 6"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 7"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 8"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 8"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 8"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 9"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 9"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 9"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 10"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 11"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 12"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 12"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 12"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top ramp opto 17, round 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "top right rollover 40, round 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the right upkicker 26, round 13"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        11
+      ],
+      "timeout_s": 30,
+      "active_only": true,
+      "label": "the ROM kicks the right upkicker (11), round 13"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right upkicker 26 empty, round 13"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the kick, round 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "left pop bumper 10, round 13"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "end of round 13"
+    }
+  ]
+}

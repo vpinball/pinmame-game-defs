@@ -1,0 +1,60 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "NVRAM initialization from an empty state directory: a first power-up shows REPLAY AT 00 and accepts no credit. One Test (-8) press shows TEST MODE, the left flipper (143) opens the game adjustments, whose first page reads CREDIT BUTTON LOADS FACTORY SETTINGS, and the credit button (4) loads them, then answers CREDIT BUTTON LOADS ENGLISH on the next page. Every other run starts from a new state directory holding only this run's NVRAM.",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot to attract"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "test button: TEST MODE"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left flipper: GAME ADJUSTMENTS"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "credit button: load factory settings"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "credit button: load English"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "test button: first adjustment"
+    },
+    {
+      "type": "pulse",
+      "switch": -8,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "test button: second adjustment"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "settle"
+    }
+  ]
+}

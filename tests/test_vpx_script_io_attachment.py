@@ -89,9 +89,10 @@ CORPUS_REPOSITORIES = (
 # Lost World's curation replaces its 61 imported candidate devices from one corpus script.
 # Space Invaders's curation replaces its 24 imported candidate devices from one corpus script.
 # The Amazing Spider-Man's curation replaces its 62 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 203
-EXPECTED_ATTACHED_DEVICES = 8793
-EXPECTED_ATTACHED_SCRIPTS = 235
+# Super Mario Bros.' curation replaces its 113 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 202
+EXPECTED_ATTACHED_DEVICES = 8680
+EXPECTED_ATTACHED_SCRIPTS = 234
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
