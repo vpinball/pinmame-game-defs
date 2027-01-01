@@ -1,0 +1,166 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genie",
+  "notes": "The four lanes in the order the name gives, the left extra ball target twice, one lane again and the next ball.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "005 D rollover lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "006 B rollover lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 C rollover lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 A rollover lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "009 left extra ball target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "010 left extra ball target again"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 D rollover lit again"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "012 B rollover lit again"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "013 C rollover lit again"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "014 A rollover lit again"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "015 left extra ball target after the second set"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 14,
+      "label": "016 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "017 ball 1 shot again"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "018 10-point contact after the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "019 A rollover on the next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 8,
+      "label": "020 next ball in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "021 ball after that leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "022 B rollover on the ball after that"
+    }
+  ]
+}

@@ -666,7 +666,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 660 | 1979 | Star Trip | Game Plan | partial | 13% |
 | 661 | 1979 | Vegas | Game Plan | partial | 13% |
 | 662 | 1979 | Count-Down | Gottlieb | author_ready | 100% |
-| 663 | 1979 | Genie | Gottlieb | partial | 13% |
+| 663 | 1979 | Genie | Gottlieb | author_ready | 100% |
 | 664 | 1979 | Pinball Pool | Gottlieb | partial | 13% |
 | 665 | 1979 | Solar Ride | Gottlieb | partial | 13% |
 | 666 | 1979 | The Incredible Hulk | Gottlieb | partial | 13% |

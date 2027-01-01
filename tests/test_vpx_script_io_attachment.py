@@ -83,9 +83,10 @@ CORPUS_REPOSITORIES = (
 # Future Spa's curation replaces its 67 imported candidate devices from two corpus scripts.
 # Flash's curation replaces its 38 imported candidate devices from two corpus scripts.
 # Dolly Parton's curation replaces its 52 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 209
-EXPECTED_ATTACHED_DEVICES = 9100
-EXPECTED_ATTACHED_SCRIPTS = 244
+# Genie's curation replaces its 25 imported candidate devices from two corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 208
+EXPECTED_ATTACHED_DEVICES = 9075
+EXPECTED_ATTACHED_SCRIPTS = 242
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

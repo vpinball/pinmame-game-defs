@@ -1,0 +1,89 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genie",
+  "notes": "One red target drops, then the ball is lost: the banks at the ball change, and both banks on ball 2.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "005 red target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "006 yellow target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 8,
+      "label": "007 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "008 ball 2 leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "009 red target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 2,
+      "label": "010 yellow target 1 raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 10-point contact on ball 2"
+    }
+  ]
+}

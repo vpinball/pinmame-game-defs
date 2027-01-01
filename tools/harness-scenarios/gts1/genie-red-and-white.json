@@ -1,0 +1,418 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genie",
+  "notes": "Two white targets, then the whole red bank, the special target twice, the white bank, the right extra ball target twice, and the red bank a second time in the same ball.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "005 white target 2 drops unlit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "006 red target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "007 red target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "008 red target 5 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "009 red target 7 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "010 first reset, 7-target bank switch 30 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "011 first reset, 7-target bank switch 31 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "012 first reset, 7-target bank switch 60 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "013 first reset, 7-target bank switch 61 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "014 first reset, 7-target bank switch 70 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "015 first reset, 7-target bank switch 71 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 2.2,
+      "label": "016 first reset, 7-target bank switch 74 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "017 special target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "018 special target again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 1,
+      "settle_s": 2,
+      "label": "019 white target 2 drops lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 2,
+      "label": "020 white target 4 drops lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 1,
+      "label": "021 white target 6 drops lit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "022 second reset, 7-target bank switch 30 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "023 second reset, 7-target bank switch 31 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "024 second reset, 7-target bank switch 60 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "025 second reset, 7-target bank switch 61 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "026 second reset, 7-target bank switch 70 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "027 second reset, 7-target bank switch 71 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 2.2,
+      "label": "028 second reset, 7-target bank switch 74 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "029 right extra ball target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "030 right extra ball target again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "031 again red target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "032 again red target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "033 again red target 5 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "034 again red target 7 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "035 third reset, 7-target bank switch 30 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "036 third reset, 7-target bank switch 31 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "037 third reset, 7-target bank switch 60 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "038 third reset, 7-target bank switch 61 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "039 third reset, 7-target bank switch 70 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "040 third reset, 7-target bank switch 71 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 2.2,
+      "label": "041 third reset, 7-target bank switch 74 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "042 special target after the second red bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 20,
+      "label": "043 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "044 ball 1 shot again"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "045 10-point contact after the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "046 special target on the next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "047 next ball red target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "048 next ball red target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "049 next ball red target 5 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "050 next ball red target 7 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "051 fourth reset, 7-target bank switch 30 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "052 fourth reset, 7-target bank switch 31 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 60,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "053 fourth reset, 7-target bank switch 60 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "054 fourth reset, 7-target bank switch 61 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 70,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "055 fourth reset, 7-target bank switch 70 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "056 fourth reset, 7-target bank switch 71 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 2.2,
+      "label": "057 fourth reset, 7-target bank switch 74 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "058 special target lit on the next ball"
+    }
+  ]
+}

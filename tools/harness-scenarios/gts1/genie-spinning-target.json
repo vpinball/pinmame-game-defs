@@ -1,0 +1,229 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "genie",
+  "notes": "The spinning target with its lamp lit by a bottom rollover button: four turns, then each switch that may put the lamp out, lighting it again every time.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "005 bottom rollover button lights the spinning target"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "006 spinning target lit, turn 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 spinning target lit, turn 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 spinning target lit, turn 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "009 spinning target lit, turn 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "010 10-point contact with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 lit again after the 10-point contact"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "012 bottom pop bumper with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "013 lit again after the bottom pop bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "014 bottom rollover button with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "015 lit again after the bottom rollover button"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "016 3000-point rollover with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "017 lit again after the 3000-point rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "018 500-point rollover with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "019 lit again after the 500-point rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "020 outside rollover with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "021 lit again after the outside rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "022 special target with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "023 lit again after the special target"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "024 left extra ball target with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "025 lit again after the left extra ball target"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "026 right extra ball target with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "027 lit again after the right extra ball target"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "028 A rollover with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "029 lit again after the A rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "030 top pop bumper or button with the spinning target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "031 lit again after the top pop bumper or button"
+    }
+  ]
+}

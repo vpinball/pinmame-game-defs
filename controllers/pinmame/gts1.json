@@ -31,9 +31,9 @@
       "direction": "configuration",
       "kind": "dip_switch",
       "label": "CPU and optional sound-board DIP bits",
-      "address_rules": [{"minimum": 1, "maximum": 28}],
+      "address_rules": [{"minimum": 1, "maximum": 32}],
       "transports": {"libpinmame": {"channel": "dip"}},
-      "notes": "GTS1C/GTS1T declare 24 bits; sound-board modules declare 26 or 28. port_w device 3 reads core_getDip(strobe) for strobe 0..2. Public bit n is bank*8+bit+1. GTS1_COMPORTS labels S1..S4 at bits 3..0 and S5..S8 at bits 7..4, so public 1..8 are S4,S3,S2,S1,S8,S7,S6,S5; public 9..24 follow S9..S24. Game-specific switch meanings and fitted optional sound bits require the game's own documentation."
+      "notes": "GTS1C/GTS1T declare 24 bits; sound-board modules declare 26 or 28. On the games with a sound board snd_w adds core_getDip(3) & 0x90 to every sound command, which makes public 29 and 32 the two option switches of the multi-mode sound board; gts80s_data_w hands all eight bits to the board because a System 1 machine declares fewer than 32 option bits. port_w device 3 reads core_getDip(strobe) for strobe 0..2. Public bit n is bank*8+bit+1. GTS1_COMPORTS labels S1..S4 at bits 3..0 and S5..S8 at bits 7..4, so public 1..8 are S4,S3,S2,S1,S8,S7,S6,S5; public 9..24 follow S9..S24. With that board public 25..28, 30 and 31 are masked out; the boards of tabart.c read option bits of their own. Game-specific switch meanings and fitted optional sound bits require the game's own documentation."
     },
     {
       "id": "pinmame.output.solenoid",
@@ -58,16 +58,16 @@
       "direction": "input",
       "kind": "switch",
       "label": "Hard-wired physical contacts the CPU does not read",
-      "address_rules": [{"minimum": 1, "maximum": 6}],
+      "address_rules": [{"minimum": 1, "maximum": 8}],
       "transports": {},
-      "notes": "Machine-local physical identities for contacts in the 24 V circuits of the playfield, such as those that fire a pop bumper or a kicking rubber and the end-of-stroke contacts of the flippers. A number has no meaning of its own: the machine definition names the part and its side. They are not PinMAME switch addresses and have no controller transport. The CPU sees at most a separate scoring contact."
+      "notes": "Machine-local physical identities for contacts in the 24 V circuits of the playfield, such as those that fire a pop bumper or a kicking rubber, the contacts on one flipper that feed another, and the end-of-stroke contacts of the flippers. A number has no meaning of its own: the machine definition names the part and its side. They are not PinMAME switch addresses and have no controller transport. The CPU sees at most a separate scoring contact."
     },
     {
       "id": "physical.output.direct",
       "direction": "controlled_device",
       "kind": "solenoid",
       "label": "Hard-wired physical coils without a CPU output",
-      "address_rules": [{"minimum": 1, "maximum": 4}],
+      "address_rules": [{"minimum": 1, "maximum": 5}],
       "transports": {},
       "notes": "Machine-local physical identities for coils that a contact or the supply itself powers, such as pop bumpers, kicking rubbers and the coin lockout. A number has no meaning of its own: the machine definition names the part, its side and what fires it. They are not PinMAME output addresses and have no controller transport."
     },
@@ -94,7 +94,7 @@
     {
       "uri": "https://github.com/vpinball/pinmame",
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
-      "locator": "src/wpc/gts1.c GTS1_sw2m/GTS1_m2sw, port_w, lamp_w, GTS1_vblank, SWITCH_UPDATE, machine drivers; src/wpc/gts1.h GTS1_COMPORTS; src/wpc/gts1games.c INIT_S1; src/wpc/core.c core_updateSw/core_getSol; src/wpc/core.h CORE_STDLAMPCOLS; src/wpc/vpintf.c vp_getLampIndex; src/libpinmame/libpinmame.cpp SetupMsgApi switch enumeration"
+      "locator": "src/wpc/gts1.c GTS1_sw2m/GTS1_m2sw, port_w, snd_w, lamp_w, GTS1_vblank, SWITCH_UPDATE, machine drivers; src/wpc/gts1.h GTS1_COMPORTS; src/wpc/gts1games.c INIT_S1; src/wpc/gts80s.c gts80s_data_w; src/wpc/core.c core_updateSw/core_getSol; src/wpc/core.h CORE_STDLAMPCOLS; src/wpc/vpintf.c vp_getLampIndex; src/libpinmame/libpinmame.cpp SetupMsgApi switch enumeration"
     }
   ]
 }

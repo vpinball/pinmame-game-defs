@@ -129,17 +129,18 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# FunHouse returned too: its spotlight stands alike on the machines that hold it on the factory's post.
 		# Shrek returned too: its left spot light is placed at the screw that holds it.
 		# Dolly Parton moved from partial to author_ready.
+		# Genie moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
 				# Bobby Orr's Power Play moved from partial to author_ready.
-				"author_ready_count": 103,
+				"author_ready_count": 104,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 716,
+				"partial_count": 715,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

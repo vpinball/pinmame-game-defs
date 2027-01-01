@@ -381,7 +381,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Black Hole moved from partial to author_ready.
 		# Bobby Orr's Power Play moved from partial to author_ready.
 		# Dolly Parton moved from partial to author_ready.
-		self.assertEqual(103, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# Genie moved from partial to author_ready.
+		self.assertEqual(104, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -416,7 +417,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Black Hole moved from partial to author_ready.
 		# Bobby Orr's Power Play moved from partial to author_ready.
 		# Dolly Parton moved from partial to author_ready.
-		self.assertEqual(103, report["author_ready_count"])
+		# Genie moved from partial to author_ready.
+		self.assertEqual(104, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -511,7 +513,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Black Hole moved from partial to author_ready.
 		# Bobby Orr's Power Play moved from partial to author_ready.
 		# Dolly Parton moved from partial to author_ready.
-		self.assertEqual(702, report["partial_count"])
+		# Genie moved from partial to author_ready.
+		self.assertEqual(701, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(845, report["catalog_record_count"])
@@ -739,7 +742,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Black Hole moved from partial to author_ready.
 		# Bobby Orr's Power Play moved from partial to author_ready.
 		# Dolly Parton moved from partial to author_ready.
-		self.assertEqual(686, report["missing_requirement_counts"]["spatial_placement"])
+		# Genie moved from partial to author_ready.
+		self.assertEqual(685, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -880,7 +884,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Black Hole moved from partial to author_ready.
 		# Bobby Orr's Power Play moved from partial to author_ready.
 		# Dolly Parton moved from partial to author_ready.
-		self.assertEqual(103, catalog["summary"]["author_ready_count"])
+		# Genie moved from partial to author_ready.
+		self.assertEqual(104, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -961,7 +966,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Shrek returned too: its left spot light is placed at the screw that holds it.
 		# Bobby Orr's Power Play moved from partial to author_ready.
 		# Dolly Parton moved from partial to author_ready.
-		self.assertEqual(716, catalog["summary"]["partial_count"])
+		# Genie moved from partial to author_ready.
+		self.assertEqual(715, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(2, len(note_paths))
