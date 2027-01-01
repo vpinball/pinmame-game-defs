@@ -1,0 +1,240 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Big Buck Hunter Pro: coins, Start and one plunged ball, then E-L-K and the left orbit to start Elk Multiball. Public 85 stands for the contact on the Elk's flipper mechanism: closed while the arm is in, opened when the ROM has pulsed solenoid 14, closed again where a ball would knock the arm back.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 71 closed (Buck home)"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 500,
+      "settle_s": 6,
+      "label": "Start button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "trough: the served ball leaves and switch 18 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball plunged out of the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "contact at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "skill: right top lane 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "skill: left bumper 30"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "quiet"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk A: (E)LK lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk A: E(L)K lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk A: EL(K) lane 33"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "hurry-up 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 0.5,
+      "label": "left orbit 6, hurry-up shot"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 0,
+      "settle_s": 3,
+      "label": "arm out 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 1,
+      "settle_s": 0.15,
+      "label": "ball knocks the arm back 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 0,
+      "settle_s": 3,
+      "label": "arm out again 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 1,
+      "settle_s": 0.15,
+      "label": "ball knocks the arm back 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 0,
+      "settle_s": 3,
+      "label": "arm out again 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 1,
+      "settle_s": 1,
+      "label": "arm falls in, stays in"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "arm in"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 0,
+      "settle_s": 1,
+      "label": "arm out 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "arm stays out"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "left orbit 6 in multiball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 1,
+      "settle_s": 0.15,
+      "label": "ball knocks the arm back 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 85,
+      "state": 0,
+      "settle_s": 4,
+      "label": "arm out again 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "end"
+    }
+  ]
+}

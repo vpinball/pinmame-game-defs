@@ -1,0 +1,154 @@
+{
+  "driver_ids": [
+    "bbh_160"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.big-buck-hunter-pro.2010"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game bbh_160 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/sam-switch-test-73-80.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The control switch 1 is held before and after the eight addresses",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "bbh_160",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / BUCK HIT / LAST SW. #1 / GRN-BRN / RED-YEL",
+          "label": "control before (held)",
+          "nonzero_pixels": 661,
+          "pixel_sha256": "e2961f6b8d972bc3f7fae1aec4dfafa056f7bbbd82ab84affe045d8729dd6fe8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "control before",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 73 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 74 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 75 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 76 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 77 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 78 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 79 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "hold 80 (held)",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / BUCK HIT / LAST SW. #1 / GRN-BRN / RED-YEL",
+          "label": "control after (held)",
+          "nonzero_pixels": 661,
+          "pixel_sha256": "e2961f6b8d972bc3f7fae1aec4dfafa056f7bbbd82ab84affe045d8729dd6fe8"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SWITCH TEST / NONE / LAST SW. #1",
+          "label": "control after",
+          "nonzero_pixels": 507,
+          "pixel_sha256": "f8d487584bad6deb721cc7c43f3c3fcedbf318bf0500e42e9033747c637ee732"
+        }
+      ],
+      "named_action_observations": []
+    },
+    "raw_runs": [
+      {
+        "action_count": 17,
+        "initial_switches": [],
+        "name": "switch-test-73-80-bbh_160",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/big-buck-hunter-pro-2010/harness-2027-01-01/switch-test-73-80-bbh_160/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/sam-switch-test-73-80.json",
+        "scenario_sha256": "9f236b8e877a6e127db11a7d7afdd98b20ee5c7d23870d526cbbbd7dc2a77427",
+        "self_test_pulses": 0,
+        "sha256": "a7acfc85d2ac4612bc0db9c97eb243db5ab20e219c6a7903e5f8bad3dfb13a07",
+        "snapshot_count": 28
+      }
+    ],
+    "rom_archive_sha256": "82f0101cc2dc1a8888a7ef6e5ccb0bcdd98eb15257caa3cc864c02b7a3e6b94b"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest switch-test-73-80-bbh_160/manifest.json SHA-256 393475e255d9b68f0416bcb98ded3e6c1f8378737bdb49c3735cc671b54d29c9.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/big-buck-hunter-pro-2010/harness-2027-01-01/switch-test-73-80-bbh_160",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "a7acfc85d2ac4612bc0db9c97eb243db5ab20e219c6a7903e5f8bad3dfb13a07"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

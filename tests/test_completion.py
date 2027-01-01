@@ -60,11 +60,9 @@ class CompletionScoreTests(unittest.TestCase):
 		self.assertEqual(94, by_id["data-east.guns-n-roses.1994"]["completion_score"])
 		# Jurassic Park resolves fifteen requirements; the places of the two switches on its subway remain open.
 		self.assertEqual(94, by_id["data-east.jurassic-park.1993"]["completion_score"])
-		# The Big Buck Hunter Pro curation replaced its generated stub with an honest partial:
-		# six of the sixteen requirements (input/output semantics, polarity, recreation notes,
-		# spatial placement, unresolved conflicts) are missing, so the equal-credit score is 63.
+		# Big Buck Hunter Pro resolves fifteen requirements; a part of its places rests on one weak source each.
 		self.assertNotIn("stub.pinmame.bbh_170", by_id)
-		self.assertEqual(63, by_id["stern.big-buck-hunter-pro.2010"]["completion_score"])
+		self.assertEqual(94, by_id["stern.big-buck-hunter-pro.2010"]["completion_score"])
 
 	def test_repository_validation_rejects_a_hand_edited_score(self) -> None:
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")

@@ -1,0 +1,789 @@
+{
+  "driver_ids": [
+    "bbh_160"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.big-buck-hunter-pro.2010"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game bbh_160 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/bbh-2010-buck-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. In the menu, GAME-SPECIFIC TESTS is four Plus presses after the switch menu",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "bbh_160",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "GAME-SPECIFIC TESTS",
+          "label": "Plus 4",
+          "nonzero_pixels": 2000,
+          "pixel_sha256": "21213be0ebdf3507e66cbd20c43c6779225567b6c9ffb65eee2ed62f1e117b32"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUCK MOTOR TEST",
+          "label": "Select 4: Buck menu",
+          "nonzero_pixels": 1347,
+          "pixel_sha256": "e893cbcd642713cc10c934207248b2775f161d715e67f8fed205b15a24c43565"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUCK MOTOR TEST / D-8 empty D-7 filled / 0 over 0 / USE -/+ OR 'SELECT' TO TEST",
+          "label": "Select 5: Buck Motor Test",
+          "nonzero_pixels": 710,
+          "pixel_sha256": "7e1dd0ffce097d7d21f78a7e20bbc4f90be30d50b53ea2a53be801e1ac677050"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUCK MOTOR TEST / D-8 empty D-7 filled / 0 over 0 / MOVING TO SWITCH D-8",
+          "label": "away: Select",
+          "nonzero_pixels": 691,
+          "pixel_sha256": "b421649ae211b280385f01e65b95b9deb63e252f2f4bf5c39537fd943ec777e9"
+        },
+        {
+          "active_solenoid_addresses": [
+            4,
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUCK MOTOR TEST / D-8 empty D-7 empty / 0 over 0 / MOVING TO SWITCH D-8",
+          "label": "away: the Buck leaves switch 71",
+          "nonzero_pixels": 596,
+          "pixel_sha256": "4ca11eb130a4a3bafc60a2cbab42a81c4aea73e3196a9adca4eb97abf0af86bb"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUCK MOTOR TEST / D-8 filled D-7 empty / 200 over 0 / USE -/+ OR 'SELECT' TO TEST",
+          "label": "away: the Buck reaches switch 72",
+          "nonzero_pixels": 719,
+          "pixel_sha256": "5aea2618ed0b2dc10b0c0afe6af6e4ab9f90b02a66b52801d13d92dfd15bac00"
+        },
+        {
+          "active_solenoid_addresses": [
+            3
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUCK MOTOR TEST / D-8 filled D-7 empty / 200 over 0 / MOVING TO SWITCH D-7",
+          "label": "home: Select",
+          "nonzero_pixels": 698,
+          "pixel_sha256": "6aa52d2c085ebb9ab711a81429a0c663fda5348cbc2d058289ac816a85151b29"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "BUCK MOTOR TEST / D-8 empty D-7 filled / 0 over 0 / USE -/+ OR 'SELECT' TO TEST",
+          "label": "home: the Buck reaches switch 71",
+          "nonzero_pixels": 710,
+          "pixel_sha256": "7e1dd0ffce097d7d21f78a7e20bbc4f90be30d50b53ea2a53be801e1ac677050"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "BUCK MOTOR TEST / D-8 empty D-7 filled / 0 over 0 / MOVE TO SWITCH D-8: FAILED / USE -/+ OR 'SELECT' TO TEST",
+          "label": "blocked: Select with no switch change",
+          "nonzero_pixels": 923,
+          "pixel_sha256": "e09a0e61795f1026d36759b605c87699b079149364064d35aa9ef4ac76cf7d06"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            71
+          ],
+          "input_address": 71,
+          "input_kind": "switch",
+          "label": "Buck at home: switch 71 closed: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            71
+          ],
+          "input_address": 71,
+          "input_kind": "switch",
+          "label": "away: the Buck leaves switch 71: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 1, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 1, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 1, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 1, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 2, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 2, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 2, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 2, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 3, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 3, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 3, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 3, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 4, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 4, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 4, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 4, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 5, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 5, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 5, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 5, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 6, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 6, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "away: wheel turn 6, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "away: wheel turn 6, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            72
+          ],
+          "input_address": 72,
+          "input_kind": "switch",
+          "label": "away: the Buck reaches switch 72: public 4 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            72
+          ],
+          "input_address": 72,
+          "input_kind": "switch",
+          "label": "home: the Buck leaves switch 72: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 1, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 1, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 1, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 1, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 2, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 2, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 2, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 2, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 3, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 3, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 3, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 3, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 4, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 4, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 4, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 4, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 5, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 5, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 5, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 5, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 6, opto 45 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 6, opto 37 on: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "home: wheel turn 6, opto 45 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "home: wheel turn 6, opto 37 off: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            71
+          ],
+          "input_address": 71,
+          "input_kind": "switch",
+          "label": "home: the Buck reaches switch 71: public 3 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 67,
+        "initial_switches": [],
+        "name": "buck-test-bbh_160",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/big-buck-hunter-pro-2010/harness-2027-01-01/buck-test-bbh_160/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/bbh-2010-buck-test.json",
+        "scenario_sha256": "10ca689b144692a4a39e5b58eedc27d6521b6e6c57ca53b86cff18fcf0145da2",
+        "self_test_pulses": 0,
+        "sha256": "5bf4f23f0548c3f827dd34c145df32099ce30a3ccacc80da55447272f0f72577",
+        "snapshot_count": 68
+      }
+    ],
+    "rom_archive_sha256": "82f0101cc2dc1a8888a7ef6e5ccb0bcdd98eb15257caa3cc864c02b7a3e6b94b"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest buck-test-bbh_160/manifest.json SHA-256 de34e3daf41dbcf857e7c209e46d3284657b74b5d58b84ba9957b29d5d3e86d4.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/big-buck-hunter-pro-2010/harness-2027-01-01/buck-test-bbh_160",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "5bf4f23f0548c3f827dd34c145df32099ce30a3ccacc80da55447272f0f72577"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

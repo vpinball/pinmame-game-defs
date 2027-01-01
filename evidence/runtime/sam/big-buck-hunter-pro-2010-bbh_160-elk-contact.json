@@ -1,0 +1,505 @@
+{
+  "driver_ids": [
+    "bbh_160"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.big-buck-hunter-pro.2010"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game bbh_160 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/bbh-2010-elk-contact.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The harness writes public 85 where the contact of a real arm would open and close",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "bbh_160",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "ELK HURRY-UP 300,000",
+          "label": "elk A: EL(K) lane 33",
+          "nonzero_pixels": 2438,
+          "pixel_sha256": "0b696ea8ecf69307ed9b4948e840a222525ef58cc848ff7641082bf02f9e5300"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            8,
+            14,
+            25,
+            26,
+            27,
+            29,
+            31,
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "score 560,750",
+          "label": "left orbit 6, hurry-up shot",
+          "nonzero_pixels": 2139,
+          "pixel_sha256": "eead627bb9ddc2a4d57956fb855226b1e9b7a5bbdf2e915b81cf11f918210b4f"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            14
+          ],
+          "display_index": 0,
+          "interpreted_text": "ELK MULTIBALL, score 560,750",
+          "label": "arm out 1",
+          "nonzero_pixels": 938,
+          "pixel_sha256": "481983ba659af17e9f5e07f5de5b5d4dbd88a8d039125ee77539ac50957e65c1"
+        },
+        {
+          "active_solenoid_addresses": [
+            5,
+            8,
+            14,
+            19,
+            20
+          ],
+          "display_index": 0,
+          "interpreted_text": "score 851,000, 290,250 added",
+          "label": "ball knocks the arm back 1",
+          "nonzero_pixels": 1360,
+          "pixel_sha256": "40af252df2db362b19860765f6a46a41f49d9f3b8eb17fd70d5ca2f3a8056795"
+        },
+        {
+          "active_solenoid_addresses": [
+            2,
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "ELK MULTIBALL / ELK=290,250, score 851,000",
+          "label": "arm out again 1",
+          "nonzero_pixels": 912,
+          "pixel_sha256": "d6cf6b00f6762fddab6a18f9bdb707f90fd366f3a04a39459c44c735361ce82d"
+        },
+        {
+          "active_solenoid_addresses": [
+            5
+          ],
+          "display_index": 0,
+          "interpreted_text": "ELK MULTIBALL / SHOOT L. ORBIT / ELK=290,250, score 851,000",
+          "label": "ball knocks the arm back 2",
+          "nonzero_pixels": 1028,
+          "pixel_sha256": "50bf2f7ef0676f29b13f13f3341e8a786c866686f0cfbe6f3d2e264158e203e7"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "coin 1: public 24 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "coin 2: public 24 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            65
+          ],
+          "input_address": 65,
+          "input_kind": "switch",
+          "label": "coin 3: public 24 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "Start button: public 1 changed 16 times, public 24 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            24
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "trough: the served ball leaves and switch 18 opens: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "ball in the shooter lane: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "ball plunged out of the shooter lane: public 23 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            23
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "contact at rest: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            9
+          ],
+          "input_address": 9,
+          "input_kind": "switch",
+          "label": "skill: right top lane 9: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "skill: left bumper 30: public 9 changed 2 times, public 19 changed 22 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "elk A: (E)LK lane 25: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "elk A: E(L)K lane 28: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "elk A: EL(K) lane 33: public 8 changed 2 times, public 19 changed 16 times, public 20 changed 15 times, public 22 changed 17 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8,
+            19,
+            20,
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "left orbit 6, hurry-up shot: public 4 changed 1 times, public 8 changed 1 times, public 14 changed 5 times, public 19 changed 17 times, public 20 changed 17 times, public 21 changed 17 times, public 22 changed 17 times, public 25 changed 13 times, public 26 changed 13 times, public 27 changed 6 times, public 29 changed 6 times, public 31 changed 1 times, public 32 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4,
+            8,
+            14,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            27,
+            29,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "arm out 1: public 8 changed 3 times, public 14 changed 30 times, public 19 changed 48 times, public 20 changed 48 times, public 21 changed 32 times, public 22 changed 32 times, public 25 changed 37 times, public 26 changed 37 times, public 27 changed 42 times, public 29 changed 42 times, public 31 changed 49 times, public 32 changed 49 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8,
+            14,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            27,
+            29,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "ball knocks the arm back 1: public 8 changed 1 times, public 14 changed 2 times, public 19 changed 4 times, public 20 changed 4 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8,
+            14,
+            19,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "arm out again 1: public 1 changed 2 times, public 2 changed 1 times, public 8 changed 1 times, public 14 changed 1 times, public 19 changed 64 times, public 20 changed 64 times, public 21 changed 48 times, public 22 changed 48 times, public 25 changed 49 times, public 26 changed 49 times, public 27 changed 49 times, public 29 changed 49 times, public 31 changed 52 times, public 32 changed 52 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2,
+            8,
+            14,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            27,
+            29,
+            31,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "ball knocks the arm back 2: public 2 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "arm out again 2: public 1 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "arm falls in, stays in: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "arm out 3: public 1 changed 2 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "left orbit 6 in multiball: public 1 changed 2 times, public 2 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "ball knocks the arm back 3: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            85
+          ],
+          "input_address": 85,
+          "input_kind": "switch",
+          "label": "arm out again 3: public 2 changed 4 times, public 9 changed 2 times, public 10 changed 2 times, public 11 changed 2 times, public 12 changed 2 times, public 17 changed 2 times, public 18 changed 1 times, public 23 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2,
+            9,
+            10,
+            11,
+            12,
+            17,
+            18,
+            23
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 35,
+        "initial_switches": [],
+        "name": "elk-contact-bbh_160",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/big-buck-hunter-pro-2010/harness-2027-01-01/elk-contact-bbh_160/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/bbh-2010-elk-contact.json",
+        "scenario_sha256": "eb495f7c8b2292febb391c915719262f63079fdaedb42a732a98b83d9462e55e",
+        "self_test_pulses": 0,
+        "sha256": "a6d08bd66e5f27972853dcf6e7f010f6ff82c84ec45f14a74f1664422e6de831",
+        "snapshot_count": 36
+      }
+    ],
+    "rom_archive_sha256": "82f0101cc2dc1a8888a7ef6e5ccb0bcdd98eb15257caa3cc864c02b7a3e6b94b"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest elk-contact-bbh_160/manifest.json SHA-256 d939da5ed1eb34a49441c9b92060b5e997664e892e6a0f6763d486173cd31bad.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/big-buck-hunter-pro-2010/harness-2027-01-01/elk-contact-bbh_160",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "a6d08bd66e5f27972853dcf6e7f010f6ff82c84ec45f14a74f1664422e6de831"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

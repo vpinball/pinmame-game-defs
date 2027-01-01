@@ -1,0 +1,507 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Big Buck Hunter Pro: four balls in the trough and the Buck at home (switch 71), 30 s for the boot, four coins, Start, one plunged ball, then the playfield switches in the order a ball meets them, twice where the ROM counts. Shows which coils and flash lamps the rules answer each switch with. No ball is returned, so the run ends in the ROM's ball search.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 71 closed (Buck home)"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 500,
+      "settle_s": 6,
+      "label": "Start button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "trough: the served ball leaves and switch 18 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball plunged out of the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "a: left top lane 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "a: center top lane 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "a: right top lane 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "a: left bumper 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "a: right bumper 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "a: bottom bumper 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "a: left slingshot 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "a: right slingshot 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "orbit 1: left orbit 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "orbit 1: right orbit 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "orbit 2: right orbit 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "orbit 2: left orbit 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "ramp 1: left ramp entrance 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "ramp 1: left ramp exit 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "ramp 2: left ramp entrance 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "ramp 2: left ramp exit 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "ram 1: Ram opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "ram 2: Ram opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "bird 1: Bird opto 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "bird 1: Bird target 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "bird 2: Bird opto 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "bird 2: Bird target 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk spell: (E)LK lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk spell: E(L)K lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk spell: EL(K) lane 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk spell 2: (E)LK lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk spell 2: E(L)K lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk spell 2: EL(K) lane 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck spell: (B)UCK target 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck spell: B(U)CK target 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck spell: BU(C)K target 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck spell: BUC(K) target 39"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck spell 2: (B)UCK target 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck spell 2: B(U)CK target 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck spell 2: BU(C)K target 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck spell 2: BUC(K) target 39"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "jugs: jug 1 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "jugs: jug 2 41"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "jugs: jug 3 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "spin: spinner 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "spin: spinner 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "spin: spinner 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck: Buck hit 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck: Buck hit 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "buck: Buck hit 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "flip: left flipper button 84"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "flip: right flipper button 82"
+    },
+    {
+      "type": "pulse",
+      "switch": 85,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "flip: Elk flipper open contact 85"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: left orbit 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: right orbit 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: left ramp entrance 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: left ramp exit 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: Ram opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: Bird opto 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: Bird target 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: right orbit 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "b: left orbit 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 10,
+      "label": "end"
+    }
+  ]
+}

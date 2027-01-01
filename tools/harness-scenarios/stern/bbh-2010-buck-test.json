@@ -1,0 +1,474 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Big Buck Hunter Pro's own Buck Motor Test (Diagnostics, game-specific tests). The scenario plays the Buck: switch 71 stands for the home end and 72 for the away end, and optos 37 and 45 are toggled as the motor's disc would while the Buck travels. Select orders a move to the away end, then one home, and a last one with no switch change, which the ROM must report as failed. Shows which outputs drive each direction, and that the ROM stops the motor at the limit switches.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "Buck at home: switch 71 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_green",
+      "hold_ms": 400,
+      "settle_s": 3.0,
+      "label": "Back"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 700,
+      "settle_s": 3.0,
+      "label": "Select 1: SERVICE MENU splash"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 700,
+      "settle_s": 3.0,
+      "label": "Select 2: icon menu, DIAG highlighted"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 700,
+      "settle_s": 5,
+      "label": "Select 3: diagnostics menu, SW highlighted"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 400,
+      "settle_s": 2,
+      "label": "Plus 1"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 400,
+      "settle_s": 2,
+      "label": "Plus 2"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 400,
+      "settle_s": 2,
+      "label": "Plus 3"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 400,
+      "settle_s": 2,
+      "label": "Plus 4"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 700,
+      "settle_s": 4,
+      "label": "Select 4: Buck menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 700,
+      "settle_s": 4,
+      "label": "Select 5: Buck Motor Test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 0.3,
+      "label": "away: Select"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "away: the Buck leaves switch 71"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 1, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 1, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 1, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 1, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 2, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 2, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 2, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 2, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 3, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 3, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 3, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 3, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 4, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 4, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 4, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 4, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 5, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 5, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 5, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 5, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 6, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 6, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 6, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "away: wheel turn 6, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 3,
+      "label": "away: the Buck reaches switch 72"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 0.3,
+      "label": "home: Select"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "home: the Buck leaves switch 72"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 1, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 1, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 1, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 1, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 2, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 2, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 2, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 2, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 3, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 3, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 3, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 3, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 4, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 4, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 4, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 4, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 5, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 5, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 5, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 5, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 6, opto 45 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 6, opto 37 on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 6, opto 45 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 0.04,
+      "label": "home: wheel turn 6, opto 37 off"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 3,
+      "label": "home: the Buck reaches switch 71"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 8,
+      "label": "blocked: Select with no switch change"
+    }
+  ]
+}

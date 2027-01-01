@@ -55,8 +55,8 @@ AP-A note (printed): "Item AP-A secured to the playfield by: #8 X 1/2" SHWH AB (
 
 The drawing shows the trough from the left entry end to the right kicker end with these
 printed labels: the three roller microswitches (item 9, "Qty. 3", with item 10 protect plates
-"Qty. 3") are labelled SW. 18, SW. 19 and a third unlabelled-but-shown switch of the same item
-under the guide plate; the Dual OPTO boards are labelled SW. 22 (on board 12, transmitter) and
+"Qty. 3") are labelled SW. 18, SW. 19 and SW. 20 (the last two in
+small type on the guide plate); the Dual OPTO boards are labelled SW. 22 (on board 12, transmitter) and
 SW. 21 (on board 13, receiver side of the same dual board pair at the kicker end). The coil
 (item 4) is labelled Q1 with the vertical text "26-1200 / NO DIODE". Item AP-A is drawn as the
 "Enter / Exit Scoop" and item AP-B as four steel balls "Qty. 4".

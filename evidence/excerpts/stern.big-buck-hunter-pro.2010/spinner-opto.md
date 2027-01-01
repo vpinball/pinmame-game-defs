@@ -1,4 +1,4 @@
-# Motor/Brackets Assembly 511-5224-00 (the spinner drive, with its opto disk and opto board)
+# Motor/Brackets Assembly 511-5224-00 (the Buck's motor, with its opto disk and opto board)
 
 Transcribed from the retained partial manual's "Assemblies & Ramps" section, PDF page 15
 (printed "p 15"). Header table:

@@ -155,7 +155,8 @@ def seal(root: Path, stem: str) -> None:
 	for entry in seed["runs"]:
 		path, _ = load_run(root, seed, entry)
 		if (path.parent / "manifest.json").exists():
-			raise SystemExit(f"{path.parent}: already sealed")
+			print(entry["kind"], "is sealed already")
+			continue
 		shutil.copyfile(ROOT / SCENARIO_ROOT / entry["scenario"], path.parent / "scenario.json")
 		print(entry["kind"], manifest.write_manifest(path.parent, seed["driver"]))
 

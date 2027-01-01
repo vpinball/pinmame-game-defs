@@ -897,7 +897,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# WHO dunnit's settled coil parts remove one.
 		# Last Action Hero's settled captive-ball lamp and tar-pit flash lamps, and its harmless supply conflict, remove one.
 		# Laser War's eight conflicts are settled.
-		self.assertEqual(17, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# Big Buck Hunter Pro's conflict about public 85 is settled.
+		self.assertEqual(16, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

@@ -1,192 +1,115 @@
-# Stern Big Buck Hunter Pro (2010) — recreation knowledge
+# Big Buck Hunter Pro (Stern, 2010)
 
-Status: observed. This note records what a table author needs to recreate the machine and
-where the evidence stops. The one-paragraph version: a Stern S.A.M. machine whose retained
-factory documentation is a 41-page mechanical partial with **no electrical tables** — no
-switch matrix, no lamp matrix, no coil table, no schematics — a gap PinMAME's own driver
-source acknowledges (`sam.c`'s bbh block: "Did not find a complete manual anywhere (even
-Stern's downloads do not have the schematics/solenoids) so this is from the VPX table,
-completed with the backglass flasher map"). Everything below is therefore anchored to one
-of five authorities: the two retained known-working tables' scripts (runtime), the
-partial manual's assembly drawings (construction), pinned PinMAME source (topology), a
-hash-pinned attract-mode harness run (availability observation), and the ROM's own switch test
-(names and opto polarity).
+Coverage: **partial - every address, name, wire, mechanism and firmware revision is settled; some places, mostly in the trough, along the edges, on the back panel and above the playfield, are observed only**
 
-## Identity and family
+## Identity and sources
 
-Stern Big Buck Hunter Pro, manufactured January 2010 (IPDB 5513; project date 2009),
-S.A.M. hardware, designed by John Borg, sound by Ken Hale, software by Lonnie D. Ropp and
-Lyman F. Sheats Jr. The PinMAME family is four firmware revisions — `bbh_140` (1.4,
-02/10), `bbh_150` (1.5, 02/10), `bbh_160` (1.6, 05/10) and the clone-tree parent `bbh_170`
-(1.7, 11/10) — all sharing the one static `bbhGameData`, all physically identical. There is
-one physical edition; no Premium/LE split exists in the pinned catalog, and no other Big
-Buck Hunter title appears in PinMAME at this revision (the later Open Season machine is not
-in the catalog). `bbh_170` alone carries a FastFlips watch address, so PinMAME's synthetic
-game-on output (public solenoid 33) is only expected to toggle on 1.7.
+This is Stern's S.A.M. machine of January 2010 (IPDB 5513, OPDB `G4N6n-MLxER`) with a 128x32 dot-matrix display. The drivers `bbh_140`, `bbh_150`, `bbh_160` and `bbh_170` are firmware revisions of this one machine. There is no Premium or Limited Edition.
 
-ROM evidence note: the contributor's library matches the pinned SHA-1s exactly for 1.4,
-1.5 and 1.6; the 1.7 zip carries a differently-built dump (29,069,268 bytes,
-SHA-1 `5c292f80…`) that matches neither the pinned byte range nor any simple offset of it.
-The definition makes no assertion that depends on which 1.7 dump a runtime carries. Two
-runtime facts for future harness work: this libpinmame build loads ROMs from **zip
-archives** (loose `.bin` staging never reaches a running state), and `bbh_160` boots
-cleanly from the exact-bytes staging copy under `roms/stern/big-buck-hunter-pro/zips/`.
+Only part of the service manual has turned up, a scan of 41 pages with the assemblies and parts and without the switch, lamp and coil charts. The gaps are filled this way:
 
-## The evidence hierarchy on this machine
+- The names and wire colours of all switches, coils and lamps come from the ROM's own tests, run on V1.6.
+- The connector pins that every S.A.M. board shares come from the manual of a later machine with the same boards.
+- Runs of the ROM show what it does with the switches, the Buck's motor and the Elk.
+- Owners' photographs show how the Buck and the Elk are built.
 
-1. **Runtime semantics** — the two retained table scripts. The retained v1.11 table
-   (37.6 kB, 32assassin's VPX rebuild of an 85vette VP9) binds: trough solenoid 1 (pulsing
-   the exit opto 22), auto-launch 2, Buck drive 3/4/5 (bodies commented away), posts 7 and
-   23, kickback 12 (body commented away), Elk diverter 14 off switch 85, flippers 15/16,
-   flasher channels 19-22 and 25-27/29/31/32 as `Setlamp 119…132` pseudo-lamps, maintained
-   rollover handlers, and the trough ball stack (21, 20, 19, 18). The retained v1.10
-   "Modern Upgrade" (144 kB, TastyWasps, December 2023) binds the **same set** — every
-   `SolCallback` line matches — which independently corroborates those runtime bindings,
-   and adds three writes the v1.11 table never makes (see the 73-80 block below).
-2. **Construction** — the partial manual's assembly pages. The decisive one is PDF page 3:
-   the trough cut-away labels its own switches SW. 18/SW. 19 (roller microswitches,
-   180-5119-02) and SW. 21/SW. 22 (dual opto boards, 515-0173-00/515-0174-00), which is the
-   only place in the retained evidence where printed labels meet public addresses.
-3. **Topology** — pinned `sam.c`: `INITGAME(bbh, GEN_SAM, sam_dmd128x32, SAM_2COL,
-   SAM_NO_AUX)`, sequential switch numbering, 80 lamps, 66 enumerated solenoids, one GI
-   channel, the dedicated-switch comment map, and the EOS mirror that copies each flipper
-   button bit to its EOS bit.
-4. **Runtime observation** — the hash-pinned attract-mode harness run of `bbh_160`
-   (source `runtime-scenario.bbh-attract-observe`): the ROM's attract lamp chase drives
-   **78 of 80 lamp addresses** (everything except 1 and 2), the single GI channel is
-   active, no solenoid fires, and the watched switch candidates idle low. A driven matrix
-   bit proves the ROM uses the address, never that a bulb is fitted.
-5. **The ROM's switch test** — hash-pinned sweeps of `bbh_160` and `bbh_170` that hold every
-   matrix switch 1-64 in turn (`tools/harness-scenarios/stern/bbh-switch-test-sweep.json`,
-   evidence `evidence/runtime/sam/big-buck-hunter-pro-bbh_1*0-switch-test-sweep.json`). The
-   test prints the ROM's own name for each switch while it reads it as active; the full table
-   is below.
+Some letterings in the manual's drawings are left over from other games, such as D-10 and Q15 on the Elk's assembly and Q5, Q12 and Q30 on the up/down posts. The ROM's names decide.
 
-## Mechanisms a recreation needs
+## Balls, trough and shooter
 
-- **Four-ball trough** — the clean case, fully cross-derived (manual labels + script
-  ball stack). Three roller microswitches and a dual-opto pair at the kicker end; coil
-  26-1200 NO DIODE on solenoid 1; the served ball crosses opto 22 on the way out.
-- **Buck target** — the headline mechanism and the least-documented. A deer target
-  traverses a track across the upper playfield, driven by a motor plus two direction
-  circuits (script names: 3 = "right or backwards", 4 = "left or forwards", 5 = motor).
-  Position feedback: drive-track optos the commented-out code names as "opto switch 37"
-  and "opto switch 45", and the ROM's switch test names BUCK WHEEL OPTO #1 and #2. Hit detection: switch 1, physically wherever the target currently
-  is. **Both retained tables drive none of this**: they animate the Buck by following the
-  flashing Buck path lamps (16-20, super jackpot 57), detect hits through a 31-segment
-  wall ladder, and write endpoints to the unfitted UK post-save addresses 71/72 (v1.11)
-  while v1.10 additionally comments out the magna-save 37/6 advances. A recreation that
-  wants the ROM's own Buck logic must drive 37/45 and the drive coils the way the ROM
-  expects — which needs a harness trace of the ROM's own feedback path. The service-menu
-  diagnostics include a dedicated **BUCK** test item (see below), which is the natural
-  harness entry point for the drive coils.
-- **Elk diverter** — a mini-flipper gate feeding the Elk ramp, driven on solenoid 14 by
-  the cabinet control wired to public switch 85 (the hardware D-13 upper-left-flipper
-  position). The gate swaps between two ball-guide walls (`sw85`/`sw85a`); the v1.10
-  table pulses 85 from both walls' hit handlers, corroborating the binding. Which
-  physical cabinet control feeds D-13 on a machine that fits no upper flipper is the
-  second unresolved conflict — the cabinet parts tables list only the two red flipper
-  buttons, start, and tournament.
-- **Kickback ram** — coil 23-800 NO DIODE (solenoid 12) behind the ball-sense switch 34,
-  which the ROM's switch test names RAM OPTO; holding 34 there fires solenoid 12. The ram toy
-  is a separate assembly (860-5110-04-ASY) riding above the kicker.
-- **Up/down posts** — solenoids 7 and 23 raise/lower the two orbit posts; assembly family
-  500-7153-04 (coil 26-1200 NO DIODE drawn Q12). No position sensor anywhere.
-- **Spinner/spinning disk** — switch 44 pulses per rotation; the manual's assembly is a
-  *motorized* spinning disk with an opto disk and opto board (511-5224-00 family), and the
-  ball-guide assemblies carry additional opto transceivers (500-6775-01) whose switch
-  addresses the manual does not state. The ROM's switch test names exactly two optos besides
-  the trough and Buck-wheel pairs, 34 RAM OPTO and 43 BIRD OPTO, but nothing retained says
-  which ball guide carries which. Treat the switch-44-to-assembly mapping as unproven.
-- **Cabinet** — start button (3S, public 16) and tournament button (4T, public 15), both
-  switch+lamp assemblies (500-6388-44-TL / 500-6587-06-TL); two red flipper buttons on
-  single-stack switches (500-6889-01; the double-stack 500-6890-01 is qty 0, so **no EOS
-  contacts are fitted anywhere** — all EOS states are PinMAME's synthesized mirrors); a
-  two-chute coin door whose two chutes map to two of D-1..D-4 by an unknown choice.
+Four balls rest in the trough. Roller microswitches 18, 19 and 20 report the three to the left, and the dual opto at the up-kicker reports the fourth (21) and a ball stuck on top of it (22). Coil 1 lifts the ball at 21 into the shooter lane, where it holds switch 23. The player plunges it, or coil 2 fires it. As the ball leaves the lane, the ROM raises the post at the top of the orbit (coil 23), so that it falls into the top lanes.
 
-## The 73-80 extended switch block (new question raised by the v1.10 table)
+## The running Buck
 
-The shared S.A.M. profile's declared input ranges are -7..72 plus 81-88. But `sam.c`'s
-matrix read returns `MAKE16BIT(swMatrix[2+sw_stb*2], swMatrix[1+sw_stb*2])`, so strobe bit
-4 reads swMatrix[9] (the coin block, 65-72) **and swMatrix[10] (public 73-80)** as one
-16-bit word — the block is reachable hardware the profile never had to name because no
-prior retained source used it. The v1.10 table maintains `Controller.Switch(73)` from the
-**left flipper key** and `Controller.Switch(75)` from the **right flipper key**, and pulses
-switch 79 from its front key — while core.vbs simultaneously drives the real flipper
-column (81/83). Whether this machine's ROM reads its flipper buttons from the flipper
-column, from the 73-80 block, or from both is an open question; the definition enumerates
-all eight block addresses as availability unknown. The switch test (below) settles it.
+A Buck runs across the playfield on a track while the player shoots at it.
 
-## Service-menu navigation (mapped by harness exploration)
+| Address | Part |
+| --- | --- |
+| Coil 5 | relay that selects the direction: on for out, off for back |
+| Coil 4 | motor on, out to the left (with coil 5 on) |
+| Coil 3 | motor on, back to the right (with coil 5 off) |
+| Switch 71 | home, at the right end beneath the Deer Blind |
+| Switch 72 | away, at the left end |
+| Switches 37 and 45 | two optos on a slotted disk on the motor's lead screw |
+| Switch 1 | a hit on the Buck |
 
-Back (coin-door green, harness key `service_green`) → "SERVICE MENU / PRESS 'SELECT' TO
-CONTINUE" splash → Select (`service_select`) → icon menu **DIAG | AUD | ADJ | UTIL | TOUR |
-QUIT** → Select on DIAG → diagnostics submenu **SW | COIL | FLASH | LAMP | BUCK | MORE**
-(captions "GO TO SWITCH MENU" etc.; Plus/Minus move the highlight). From a fresh boot,
-Back and then five 700 ms Select presses with 3-5 s settles reach the running switch test:
-splash, icon menu, diagnostics submenu, switch submenu (TEST | ACT | ALRT | PREV | QUIT | HELP)
-and the test itself. The coil test should be reachable the same way from the COIL icon.
-Committed scenarios: `tools/harness-scenarios/stern/bbh-attract-observe.json` (the
-availability run), `bbh-switch-test-sweep.json` (the matrix sweep below) and
-`bbh-switch-test.json` (an older sweep of 73/75/79/81/83/85/37/45 that never reached the test).
+The ROM runs the motor until the switch at the end closes, and the disk's slots tell it how far the Buck has gone. If a move does not arrive, it tries four times. It looks for the home switch at power-up, so a recreation has to start with 71 closed, open it as the Buck leaves, pulse 37 and 45 while it moves and close 72 or 71 at the end. While 71 stays closed during a game, the ROM keeps switching coil 4 on.
 
-## Opto polarity and the ROM's switch names (2026-10-01)
+Both retained tables leave the motor out. They move their Buck after the lamps of its path and never work 37 and 45. That plays, but it is not what the machine does.
 
-S.A.M. applies no inverted-switch mask, so the old `conflict.sam-invsw-never-populated` asked
-how the optos read. The S.A.M. switch test settles it: it names a switch and marks it in its
-grid while the ROM reads it as active, and a control run on the Avengers Limited Edition ROM
-shows this is the ROM's logical reading (its active-low Loki optos are named at public 0).
-Here, with every switch at 0 the grid marks none active, and each held switch is named, so
-the six optos the ROM names (21, 22, 34, 37, 43, 45) read active at public 1, record
-`normally_closed: false`, and are never inverted. Holding 23, 26, 27, 30, 31, 32 and 34 in
-the test also fires solenoids 2, 17, 18, 9, 10, 11 and 12, the coils the ROM pairs with them.
+The Buck's figure hangs loose on the carriage, and a hit swings a metal plate against a contact that travels along (switch 1). Five inserts in the shape of shotgun shells, lamps 16 (shell 5, left) to 20 (shell 1, right), lie along the track. A hit collects a shell, and the display asks for all five for a multiball. In the probes the shell was 1 or 2 with no clear link to the order of the hits, so how the ROM picks it is open.
 
-The ROM's names for the whole matrix (1.6 and 1.7 draw identical pages; positions it calls
-`SWITCH #n` carry no game-specific name):
+The Buck Motor Test is in the ROM's service menu: press Back and then Select to get to the icons, then DIAG, GAME-SPECIFIC TESTS (four steps with Plus) and the Buck's menu. In the test, each press of Select moves the Buck to the other end.
 
-| Switch | ROM name | Switch | ROM name | Switch | ROM name |
-| --- | --- | --- | --- | --- | --- |
-| 1 | BUCK HIT | 16 | START BUTTON | 31 | RIGHT BUMPER |
-| 2-4 | SWITCH #n | 17 | SWITCH #17 | 32 | BOTTOM BUMPER |
-| 5 | L. RAMP ENTRANCE | 18 | TROUGH #4 (L) | 33 | EL(K) |
-| 6 | LEFT ORBIT | 19 | TROUGH #3 | 34 | RAM OPTO |
-| 7 | LEFT TOP LANE | 20 | TROUGH #2 | 35 | BIRD TARGET |
-| 8 | CENTER TOP LANE | 21 | TROUGH #1 (R) | 36 | B(U)CK |
-| 9 | RIGHT TOP LANE | 22 | TROUGH JAM | 37 | BUCK WHEEL OPTO #1 |
-| 10 | BU(C)K | 23 | SHOOTER LANE | 38 | (B)UCK |
-| 11, 12 | SWITCH #n | 24 | LEFT OUTLANE | 39 | BUC(K) |
-| 13 | RIGHT ORBIT | 25 | (E)LK | 40 | JUG 1 (TOP) |
-| 14 | L. RAMP EXIT | 26 | LEFT SLINGSHOT | 41 | JUG 2 |
-| 15 | TOURNAMENT START | 27 | RIGHT SLINGSHOT | 42 | JUG 3 (BOT) |
-| | | 28 | E(L)K | 43 | BIRD OPTO |
-| | | 29 | RIGHT OUTLANE | 44 | SPINNER |
-| | | 30 | LEFT BUMPER | 45 | BUCK WHEEL OPTO #2 |
+## The Elk
 
-Positions 46-64 are `SWITCH #46`-`SWITCH #64`. Only the six opto labels were changed from these
-names in this pass. Several current labels disagree with the ROM and should be revisited in a
-semantic pass, for example 5 (recorded as the upper-left orbit gate, named L. RAMP ENTRANCE),
-11 (recorded as the shooter-lane launch, named SWITCH #11), 25 and 28 (recorded as inlane
-rollovers, named (E)LK and E(L)K) and 22 (recorded as the trough exit, named TROUGH JAM).
+The Elk is a figure on a platform that a flipper mechanism turns into the way of a ball coming round the left orbit. Spelling E-L-K with 25, 28 and 33 starts a hurry-up, and the left orbit collects it and starts Elk Multiball. The ROM then holds the Elk out with a train of short pulses on coil 14.
 
-## Lamp and flasher shape
+The mechanism has an end-of-stroke contact on dedicated input D-16, public 85. It is closed while the Elk is in and opens when the Elk is all the way out. A ball that hits the Elk knocks it back, the contact closes, and the ROM scores the jackpot. So a recreation holds public 85 at 1, sets it to 0 when the Elk has swung out and back to 1 when a ball hits it. Public 86 must stay at 0, because PinMAME copies it into 85.
 
-The script's `UpdateLamps` binds 57 of the 80 lamp addresses, and the attract-mode harness
-run observed the ROM driving all but lamps 1-2 — so twenty lamp addresses the tables never
-render are nonetheless live ROM outputs. Distinctive facts: lamps 16-20 are the Buck path
-inserts (the tables' substitute Buck driver consumes them as inputs); lamp 57 is the Buck
-Super Jackpot; lamps 27-30 render as four colored bulb primitives stacked at one position
-(no honest per-address placement exists); lamps 65-70 are the auxiliary lamp columns (SAM
-`lampCol = 2`, rows 9-10 of the transport) the script binds to named playfield lights.
-The ten solenoid-driven flasher strings use script-internal `Setlamp 119…132` channels
-above the real 80-address transport — those numbers are table render channels, not
-controller addresses.
+## Ram, Bird, posts, ramp and the rest
 
-## What blocks promotion
+- **Ram.** A ball in front of the Ram interrupts the opto 34, and the ROM throws the Ram forward with coil 12 at once. Hits light double scoring.
+- **Bird.** Target 35 stands behind an up/down post (coil 7), and hits count down to Bird Multiball. In the probe the ROM fired the post with the first two hits and not with the third. The opto 43 across the shot did nothing by itself in the probe. Lamps 27 to 30 light four bird figures that stand one above the other.
+- **Left ramp.** The gate at the entrance is 5. The gate at the exit, 14, carries the Moose.
+- **Jugs.** Targets 40, 41 and 42 at the left edge give a mystery award.
+- **B-U-C-K.** Targets 38, 36, 10 and 39 raise the Buck's jackpot.
+- **Spinner.** Switch 44 closes once a turn. The spinner has no motor.
+- **Bumpers.** Coil 9 goes with switch 30 (left), 10 with 31 (right) and 11 with 32 (bottom). The retained tables pulse 32, 30 and 31 instead and so fire the wrong coils.
+- **Slingshots.** Coil 17 with 26 and coil 18 with 27. Each has two blade switches on its one address.
+- **Flippers.** Coils 15 and 16 with buttons 84 and 82 and normally closed end-of-stroke contacts 83 and 81.
 
-See `coverage.missing` and the remaining conflict in the definition. The concrete path forward:
+Coil 8 runs an optional shaker motor and coil 24 an optional coin meter.
 
-1. Apply the ROM's switch names above in a semantic pass, run the **coil test** (it names the
-   eleven unknown solenoid addresses by observation), and hold 73-80 in the switch test to
-   settle the flipper-block question.
-2. Resolve the Elk button question with cabinet wiring evidence from a real machine.
-3. A complete factory manual, if one ever surfaces, supersedes the inference above.
+## Lamps
+
+The ROM's test names the inserts 3 to 26 (not 4, 12 and 13), 31 to 59 (not 34, 36, 37, 44, 48, 56 and 58), 63 and 65 to 70, the cabinet buttons 1 and 2, the birds 27 to 30 and the bumper caps 60 to 62. The attract mode drives 78 of the 80 addresses, those without a lamp included, so a driven address says nothing about a fitted lamp.
+
+The flash lamps are coils 19 (two between the bumpers), 20 and 22 (the ramp's domes), 21 (Bird), 25 (left side), 26 (Deer Blind), 27 (Ram), 29 (right side), 31 and 32 (slingshots). Pinned PinMAME also types coil 28 as a bulb; the game has no such output.
+
+One relay switches the general illumination, public G.I. 0. Its record has 38 lamps: 31 sockets in the playfield, two reflector lamps and five in the back panel.
+
+## Address notes
+
+- Public 73 to 80 are no inputs of this board. Held in the ROM's switch test, none of them shows up. Version 1.10 of the table writes 73, 75 and 79 without effect.
+- PinMAME publishes a synthetic game-on state as solenoid 33. It knows the address for it in V1.7 only.
+- Public 51 to 66 belong to auxiliary boards that this game does not have.
+- Held in the switch test, the flipper buttons 84 and 82 show the name of the end-of-stroke contact, because PinMAME copies the button into that bit.
+
+## Placements
+
+`tools/big_buck_hunter_register.py` measures the places. Every page is fitted to the table's flat picture of the playfield:
+
+| Page | Controls | Worst residual | Worst leave-one-out |
+| --- | ---: | ---: | ---: |
+| photograph 1 of a playfield from above | 51 | 0.0067 | 0.0077 |
+| photograph 2 of a playfield from above | 49 | 0.0065 | 0.0074 |
+| photograph 3 of a playfield from above | 49 | 0.0034 | 0.0039 |
+| photograph 4 of a playfield from above | 49 | 0.0049 | 0.0053 |
+| the underside of machine 1 | 31 | 0.0098 | 0.0146 |
+| the underside of machine 2 | 27 | 0.0142 | 0.0187 |
+| the underside of machine 3 | 28 | 0.0166 | 0.0192 |
+| the manual's drawing of the top (PDF page 31) | 53 | 0.0123 | 0.0129 |
+| the manual's drawing of the underside (PDF page 32) | 64 | 0.0182 | 0.0193 |
+
+A place counts as validated when two independent sources put it at the same point within .025, for example the table's object and a drawing, or the undersides of two machines. Parts above the board were also located with eight photographs of five machines: the bumpers, the flippers, four domes, the spinner and the Deer Blind.
+
+These places are observed only, because one weak source gives them:
+
+| Parts | Source | What would settle it |
+| --- | --- | --- |
+| Trough switches 18 to 22 and up-kicker 1 | the drawing of the top, beyond its controls | undersides whose controls enclose the trough |
+| Gates 5 and 14, lane switches 6, 13 and 23, launcher 2 | the table | photographs of two machines with the parts in view |
+| The Buck's contact 1, Bird 35 and 43, jugs 40 and 42, bird lamps 27 to 30 | the table | photographs from above of two machines |
+| The Buck's motor (3, 4, 37 and 45) and relays 5 | the drawing of the underside | undersides without the cover over the motor |
+| The Ram's slot (34 and 12), slingshot switches and coils | the drawing of the underside | reads on two undersides |
+| Post 23 and 16 sockets of the general illumination | the drawing of the underside, mostly beyond its controls | undersides with controls out to the edges |
+| The left dome 20 and two reflector lamps | the drawing of the top | photographs from above of two machines |
+| The lamp of the Deer Blind (26) | photographs, which show the hut and not the lamp | a photograph of the lamp |
+| Five lamps of the back panel | the panel's drawing | a photograph of the panel with controls on both sides |
+
+The parts list has four reflectors and the drawing shows two; the others have no place here.
+
+## Firmware
+
+The tables of names in the four images are the same. The tests and probes ran on V1.6, and V1.7's switch test prints the same names. The V1.7 image in the library differs from the one PinMAME pins, so nothing here rests on that revision alone.

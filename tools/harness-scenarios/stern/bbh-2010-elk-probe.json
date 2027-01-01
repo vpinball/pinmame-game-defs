@@ -1,0 +1,403 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Big Buck Hunter Pro: coins, Start and one plunged ball, then E-L-K and the left orbit to start Elk Multiball, in which the ROM moves the Elk; switch 85, the contact on the Elk's flipper mechanism, is pulsed during the hurry-up and the multiball. Afterwards the Buck is hit five times while away from home.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 71 closed (Buck home)"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 500,
+      "settle_s": 6,
+      "label": "Start button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "trough: the served ball leaves and switch 18 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball plunged out of the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "skill: right top lane 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "skill: left bumper 30"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "quiet"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk A: (E)LK lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk A: E(L)K lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk A: EL(K) lane 33"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "hurry-up 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 85,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "elk A: 85 pulsed 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 85,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "elk A: 85 pulsed 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "elk A: right orbit 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 4,
+      "label": "elk A: left orbit 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk B: (E)LK lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk B: E(L)K lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 40,
+      "settle_s": 2.0,
+      "label": "elk B: EL(K) lane 33"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "hurry-up 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 0.5,
+      "label": "elk B: left orbit 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "elk B: right orbit 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 85,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "elk B: 85 pulsed"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 40,
+      "settle_s": 4,
+      "label": "elk B2: left orbit 6"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 1: leaves home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 1: away"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "buck 1: hit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 1: leaves away"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 1: home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 2: leaves home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 2: away"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "buck 2: hit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 2: leaves away"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 2: home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 3: leaves home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 3: away"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "buck 3: hit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 3: leaves away"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 3: home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 4: leaves home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 4: away"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "buck 4: hit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 4: leaves away"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 4: home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 5: leaves home"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 5: away"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 40,
+      "settle_s": 3,
+      "label": "buck 5: hit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "buck 5: leaves away"
+    },
+    {
+      "type": "set_switch",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "buck 5: home"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "end"
+    }
+  ]
+}

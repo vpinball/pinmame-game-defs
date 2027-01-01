@@ -1,0 +1,134 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "S.A.M. switch test with public 73-80 held in turn, between two holds of public 1 as controls. The test shows whether the ROM reads any of the eight addresses.",
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 30.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 400,
+      "key": "service_green",
+      "label": "Back",
+      "settle_s": 3.0,
+      "type": "pulse_key"
+    },
+    {
+      "hold_ms": 700,
+      "key": "service_select",
+      "label": "Select 1: SERVICE MENU splash",
+      "settle_s": 3.0,
+      "type": "pulse_key"
+    },
+    {
+      "hold_ms": 700,
+      "key": "service_select",
+      "label": "Select 2: icon menu, DIAG highlighted",
+      "settle_s": 3.0,
+      "type": "pulse_key"
+    },
+    {
+      "hold_ms": 700,
+      "key": "service_select",
+      "label": "Select 3: diagnostics menu, SW highlighted",
+      "settle_s": 5.0,
+      "type": "pulse_key"
+    },
+    {
+      "hold_ms": 700,
+      "key": "service_select",
+      "label": "Select 4: switch menu, TEST highlighted",
+      "settle_s": 4.0,
+      "type": "pulse_key"
+    },
+    {
+      "hold_ms": 700,
+      "key": "service_select",
+      "label": "Select 5: switch test",
+      "settle_s": 4.0,
+      "type": "pulse_key"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "control before"
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "hold 73"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "hold 74"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "hold 75"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "hold 76"
+    },
+    {
+      "type": "pulse",
+      "switch": 77,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "hold 77"
+    },
+    {
+      "type": "pulse",
+      "switch": 78,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "hold 78"
+    },
+    {
+      "type": "pulse",
+      "switch": 79,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "hold 79"
+    },
+    {
+      "type": "pulse",
+      "switch": 80,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "hold 80"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 1200,
+      "settle_s": 0.6,
+      "snapshot_while_held": true,
+      "label": "control after"
+    }
+  ]
+}
