@@ -1,0 +1,12 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Initialize factory defaults in one newly created state directory: a Game Show ROM booted from empty NVRAM stops on FACTORY SETTING, so this run supplies the only NVRAM that the other runs inherit. No host switches.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "allow factory-settings initialization"
+    }
+  ]
+}

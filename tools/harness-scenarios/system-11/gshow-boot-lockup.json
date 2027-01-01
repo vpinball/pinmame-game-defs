@@ -1,0 +1,30 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Game Show booted from the retained initialized NVRAM with one ball in the trough (11) and one in the left lockup (23). The run shows which coils the ROM fires by itself.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 23,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    11,
+    23
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "observe the power-up"
+    }
+  ]
+}

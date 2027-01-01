@@ -240,7 +240,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 234 | 1990 | Pool Sharks | Bally | partial | 13% |
 | 235 | 1990 | Radical! | Bally | partial | 94% |
 | 236 | 1990 | Radical! (Prototype) | Bally | partial | 88% |
-| 237 | 1990 | The Bally Game Show | Bally | partial | 13% |
+| 237 | 1990 | The Bally Game Show | Bally | partial | 94% |
 | 238 | 1990 | Back to the Future | Data East | partial | 19% |
 | 239 | 1990 | King Kong | Data East | partial | 19% |
 | 240 | 1990 | Phantom of the Opera | Data East | partial | 94% |

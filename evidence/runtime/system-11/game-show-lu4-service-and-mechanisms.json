@@ -1,0 +1,997 @@
+{
+  "driver_ids": [
+    "gs_lu4"
+  ],
+  "extractor": {
+    "id": "system11-service-evidence",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.the-bally-game-show.1990"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game <set> --rom-path <vpinmame-roms> --work-dir <run>/state --scenario <scenario> --output <run>/run.json. The initialization run starts from an empty state directory; every other run starts from a new one that holds only the NVRAM file the initialization wrote. Service scenarios set Manual-Down (-6 = 0), pulse Advance (-7) to enter the tests, set Auto-Up (-6 = 1) and pulse Advance until the test's title is displayed.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "gs_lu4",
+    "observations": {
+      "named_output_addresses": {
+        "coil-01-outhole": 1,
+        "coil-01c-top-center-lane": 25,
+        "coil-02-trough": 2,
+        "coil-02c-bp-ins-flsh-2": 26,
+        "coil-03-not-used": 3,
+        "coil-03c-left-flsh-2": 27,
+        "coil-04-not-used": 4,
+        "coil-04c-right-flsh-2": 28,
+        "coil-05-ball-locker": 5,
+        "coil-05c-upper-left-flsh": 29,
+        "coil-06-not-used": 6,
+        "coil-06c-bp-ins-flsh-2": 30,
+        "coil-07-knocker": 7,
+        "coil-07c-applause-flsh-2": 31,
+        "coil-08-car-drop-target": 8,
+        "coil-08c-applause-flsh-2": 32,
+        "coil-09-playfield-g-i": 9,
+        "coil-10-top-ramp-gate": 10,
+        "coil-11-cen-ramp-flsh": 11,
+        "coil-12-a-c-select": 12,
+        "coil-13-bell": 13,
+        "coil-14-ball-popper": 14,
+        "coil-15-backbox-g-i": 15,
+        "coil-16-i-teeth-flsh-4": 16,
+        "coil-17-left-jet": 17,
+        "coil-18-left-sling": 18,
+        "coil-19-right-jet": 19,
+        "coil-20-right-sling": 20,
+        "coil-21-bottom-jet": 21,
+        "coil-22-not-used": 22,
+        "lamp-01-shoot-again": 1,
+        "lamp-02-wheel-5x": 2,
+        "lamp-03-bonus-mult-1x": 3,
+        "lamp-04-bonus-mult-2x": 4,
+        "lamp-05-bonus-mult-4x": 5,
+        "lamp-06-bonus-mult-8x": 6,
+        "lamp-07-center-spin": 7,
+        "lamp-08-center-nudge": 8,
+        "lamp-09-bonus-1k": 9,
+        "lamp-10-bonus-2k": 10,
+        "lamp-11-bonus-4k": 11,
+        "lamp-12-bonus-8k": 12,
+        "lamp-13-bonus-16k": 13,
+        "lamp-14-bonus-32k": 14,
+        "lamp-15-bonus-64k": 15,
+        "lamp-16-bonus-128k": 16,
+        "lamp-17-wheel-5k": 17,
+        "lamp-18-wheel-10k": 18,
+        "lamp-19-wheel-15k": 19,
+        "lamp-20-wheel-20k": 20,
+        "lamp-21-wheel-25k": 21,
+        "lamp-22-wheel-30k": 22,
+        "lamp-23-wheel-35k": 23,
+        "lamp-24-wheel-40k": 24,
+        "lamp-25-wheel-45k": 25,
+        "lamp-26-wheel-50k": 26,
+        "lamp-27-tv-letter-t": 27,
+        "lamp-28-tv-letter-v": 28,
+        "lamp-29-trip-letter-t": 29,
+        "lamp-30-trip-letter-r": 30,
+        "lamp-31-trip-letter-i": 31,
+        "lamp-32-trip-letter-p": 32,
+        "lamp-33-truck-letter-t": 33,
+        "lamp-34-truck-letter-r": 34,
+        "lamp-35-truck-letter-u": 35,
+        "lamp-36-truck-letter-c": 36,
+        "lamp-37-truck-letter-k": 37,
+        "lamp-38-wheel-250000": 38,
+        "lamp-39-wheel-hold-bonus": 39,
+        "lamp-40-wheel-1-million": 40,
+        "lamp-41-big-bucks": 41,
+        "lamp-42-top-lane-red": 42,
+        "lamp-43-top-lane-red": 43,
+        "lamp-44-bk-panel-car": 44,
+        "lamp-45-left-extra-ball": 45,
+        "lamp-46-wheel-4-million": 46,
+        "lamp-47-wheel-extra-ball": 47,
+        "lamp-48-right-extra-ball": 48,
+        "lamp-49-2-mill-left": 49,
+        "lamp-50-l-spot-letter": 50,
+        "lamp-51-left-extra-ball": 51,
+        "lamp-52-2-mill-right": 52,
+        "lamp-53-r-spot-letter": 53,
+        "lamp-54-right-spinner": 54,
+        "lamp-55-top-ln-left": 55,
+        "lamp-56-top-ln-middle": 56,
+        "lamp-57-top-ln-right": 57,
+        "lamp-58-grand-prize": 58,
+        "lamp-59-collect-tv": 59,
+        "lamp-60-collect-trip": 60,
+        "lamp-61-collect-truck": 61,
+        "lamp-62-collect-car": 62,
+        "lamp-63-collect-prizes": 63,
+        "lamp-64-right-lock": 64
+      },
+      "runs": {
+        "boot-baseline-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe the power-up (0.0-25.02 s: 9 at 0.23, 10 at 0.23, 11 at 0.23, 12 at 0.23 (4 times, last 1.98), 13 at 0.23, 14 at 0.23 (2 times, last 1.61), 15 at 0.23, 16 at 0.23, 5 at 1.52, 1 at 1.89; ? | ?). On-times by address: 1: 1.89-2.01 s; 5: 1.52-1.61 s; 9: 0.23-0.27 s; 10: 0.23-0.27 s; 11: 0.23-0.27 s; 12: 0.23-0.27 s, 1.16-1.45 s, 1.7-1.82 s, 1.98-end s; 13: 0.23-0.27 s; 14: 0.23-0.27 s, 1.61-1.73 s; 15: 0.23-0.27 s; 16: 0.23-0.27 s (observed to 25.09 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-car-down-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 12 = 1, 39 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe the power-up (0.0-25.07 s: 9 at 0.28, 10 at 0.28, 11 at 0.28, 12 at 0.28 (2 times, last 1.21), 13 at 0.28, 14 at 0.28, 15 at 0.28, 16 at 0.28;  | ????). On-times by address: 9: 0.28-0.33 s; 10: 0.28-0.33 s; 11: 0.28-0.33 s; 12: 0.28-0.33 s, 1.21-end s; 13: 0.28-0.33 s; 14: 0.28-0.33 s; 15: 0.28-0.33 s; 16: 0.28-0.33 s (observed to 25.12 s).",
+          "solenoid_addresses_seen": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-lockup-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 23 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe the power-up (0.0-25.02 s: 9 at 0.22, 10 at 0.22, 11 at 0.22, 12 at 0.22 (3 times, last 1.85), 13 at 0.22, 14 at 0.22 (2 times, last 1.62), 15 at 0.22, 16 at 0.22, 5 at 1.52 (2 times, last 1.70), 1 at 1.77;  | ?). On-times by address: 1: 1.77-1.88 s; 5: 1.52-1.62 s, 1.7-1.8 s; 9: 0.22-0.27 s; 10: 0.22-0.27 s; 11: 0.22-0.27 s; 12: 0.22-0.27 s, 1.15-1.46 s, 1.85-end s; 13: 0.22-0.27 s; 14: 0.22-0.27 s, 1.62-1.73 s; 15: 0.22-0.27 s; 16: 0.22-0.27 s (observed to 25.07 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-outhole-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 10 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe the power-up (0.0-25.03 s: 9 at 0.24, 10 at 0.24, 11 at 0.24, 12 at 0.24 (15 times, last 23.29), 13 at 0.24, 14 at 0.24 (2 times, last 1.62), 15 at 0.24, 16 at 0.24, 5 at 1.54, 1 at 1.91 (12 times, last 23.18);  | ?). On-times by address: 1: 12 pulses from 1.91 to 23.18 s, 1.86-2.0 s apart; 5: 1.54-1.62 s; 9: 0.24-0.28 s; 10: 0.24-0.28 s; 11: 0.24-0.28 s; 12: 15 pulses from 0.24 to 23.29 s, 0.28-2.0 s apart; 13: 0.24-0.28 s; 14: 0.24-0.28 s, 1.62-1.74 s; 15: 0.24-0.28 s; 16: 0.24-0.28 s (observed to 25.1 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-popper-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 21 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe the power-up (0.0-25.05 s: 9 at 0.26, 10 at 0.26, 11 at 0.26, 12 at 0.26 (3 times, last 1.90), 13 at 0.26, 14 at 0.26 (2 times, last 1.64), 15 at 0.26, 16 at 0.26, 5 at 1.55, 1 at 1.82; ? | ?). On-times by address: 1: 1.82-1.95 s; 5: 1.55-1.64 s; 9: 0.26-0.31 s; 10: 0.26-0.31 s; 11: 0.26-0.31 s; 12: 0.26-0.31 s, 1.19-1.48 s, 1.9-end s; 13: 0.26-0.31 s; 14: 0.26-0.31 s, 1.64-1.86 s; 15: 0.26-0.31 s; 16: 0.26-0.31 s (observed to 25.13 s).",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-rest-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 12 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe the power-up (0.0-25.03 s: 9 at 0.23, 10 at 0.23, 11 at 0.23, 12 at 0.23 (2 times, last 1.17), 13 at 0.23, 14 at 0.23, 15 at 0.23, 16 at 0.23;  | ????). On-times by address: 9: 0.23-0.28 s; 10: 0.23-0.28 s; 11: 0.23-0.28 s; 12: 0.23-0.28 s, 1.17-end s; 13: 0.23-0.28 s; 14: 0.23-0.28 s; 15: 0.23-0.28 s; 16: 0.23-0.28 s (observed to 25.09 s).",
+          "solenoid_addresses_seen": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "boot-shooter-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 14 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): observe the power-up (0.0-25.03 s: 9 at 0.24, 10 at 0.24, 11 at 0.24, 12 at 0.24 (2 times, last 1.17), 13 at 0.24, 14 at 0.24, 15 at 0.24, 16 at 0.24;  | ????). On-times by address: 9: 0.24-0.28 s; 10: 0.24-0.28 s; 11: 0.24-0.28 s; 12: 0.24-0.28 s, 1.17-end s; 13: 0.24-0.28 s; 14: 0.24-0.28 s; 15: 0.24-0.28 s; 16: 0.24-0.28 s (observed to 25.11 s).",
+          "solenoid_addresses_seen": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "coil-test-lu4": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 4,
+              "matched_text": "COIL"
+            }
+          ],
+          "limitation": "A pulsed address is ROM activity, not proof that a load is fitted.",
+          "note": "Coil Test, 30 pulses a cycle. Address = display: 1 = OUTHOLE | 'A' SIDE O4 O1; 25 = TOP CENTER LANE | 'C' SIDE O4 O1; 2 = TROUGH | 'A' SIDE O4 O2; 26 = BP + INS. FLSH 2 | 'C' SIDE O4 O2; 3 = NOT USED | 'A' SIDE O4 O3; 27 = LEFT FLSH 2 | 'C' SIDE O4 O3; 4 = NOT USED | 'A' SIDE O4 O4; 28 = RIGHT FLSH 2 | 'C' SIDE O4 O4; 5 = BALL LOCKER | 'A' SIDE O4 OS; 29 = UPPER LEFT FLSH | 'C' SIDE O4 OS; 6 = NOT USED | 'A' SIDE O4 O6; 30 = BP + INS. FLSH 2 | 'C' SIDE O4 O6; 7 = KNOCKER | 'A' SIDE O4 O7; 31 = APPLAUSE FLSH 2 | 'C' SIDE O4 O7; 8 = CAR DROP TARGET | 'A' SIDE O4 O8; 32 = APPLAUSE FLSH 2 | 'C' SIDE O4 O8; 9 = PLAYFIELD G.I. | O4 O9; 10 = TOP RAMP GATE | O4 1O; 11 = CEN. RAMP FLSH | O4 11; 12 = A/C SELECT | O4 12; 13 = BELL | O4 13; 14 = BALL POPPER | O4 14; 15 = BACKBOX G.I. | O4 1S; 16 = I. TEETH FLSH 4 | O4 16; 17 = LEFT JET | O4 17; 18 = LEFT SLING | O4 18; 19 = RIGHT JET | O4 19; 20 = RIGHT SLING | O4 2O; 21 = BOTTOM JET | O4 21; 22 = NOT USED | O4 22. Steps 01-08 pulse address n with the A/C select relay (12) off and then n + 24 with it on.",
+          "ordered_solenoid_on_sequence": [
+            1,
+            25,
+            2,
+            26,
+            3,
+            27,
+            4,
+            28,
+            5,
+            29,
+            6,
+            30,
+            7,
+            31,
+            8,
+            32,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        "gameplay-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "named_action_observations": [
+            {
+              "host_stimulus_switch_addresses": [
+                60
+              ],
+              "input_address": 60,
+              "input_kind": "switch",
+              "label": "close 60 (left jet)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                17,
+                25,
+                28,
+                29
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                61
+              ],
+              "input_address": 61,
+              "input_kind": "switch",
+              "label": "close 61 (right jet)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                19,
+                28
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                62
+              ],
+              "input_address": 62,
+              "input_kind": "switch",
+              "label": "close 62 (bottom jet)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                21,
+                28
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                63
+              ],
+              "input_address": 63,
+              "input_kind": "switch",
+              "label": "close 63 (left slingshot)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                18
+              ]
+            },
+            {
+              "host_stimulus_switch_addresses": [
+                64
+              ],
+              "input_address": 64,
+              "input_kind": "switch",
+              "label": "close 64 (right slingshot)",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                20
+              ]
+            }
+          ],
+          "note": "Held from power-up: -6 = 1, 11 = 1, 12 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): attract mode (0.0-10.02 s: 9 at 0.23, 10 at 0.23, 11 at 0.23, 12 at 0.23 (2 times, last 1.16), 13 at 0.23, 14 at 0.23, 15 at 0.23, 16 at 0.23; DRUG USERS | DON'T GET THE); left coin (10.02-11.67 s: 9 at 11.26; CREDITS | 1); left coin (11.67-13.33 s: none; CREDITS | 2); Start raises game-on (23) (13.33-14.49 s: 23 at 13.43, 15 at 13.46;  | BALL 1); shooter lane feeder fires (14.49-15.44 s: 8 at 14.66, 12 at 14.74, 9 at 14.95, 16 at 14.97 (2 times, last 15.11), 27 at 14.97, 28 at 15.20, 2 at 15.43; OO | ACCOUNT 1,OOO); trough right switch opens as the ball leaves (15.44-15.55 s: 12 at 15.52; OO | ACCOUNT 1,OOO); the other ball rolls on (15.55-15.65 s: 16 at 15.62; OO | ACCOUNT 1,OOO); and rests on the right switch (15.65-15.76 s: 30 at 15.71; OO | ACCOUNT 1,OOO); ball in the shooter lane (15.76-17.26 s: 26 at 15.79 (4 times, last 16.62), 30 at 15.85 (3 times, last 16.53), 16 at 15.93 (3 times, last 16.30), 27 at 16.01, 28 at 16.16 (2 times, last 16.75), 25 at 16.70 (2 times, last 16.86);  | BALL 1); ball plunged (17.26-18.27 s: 25 at 17.70 (3 times, last 18.22), 28 at 17.74; OO | BALL 1); close 17 (top lane left) (18.27-19.99 s: 28 at 18.27 (3 times, last 19.18), 25 at 18.36 (5 times, last 19.31); 2O,OOO | ACCOUNT 3,OOO); close 18 (top lane middle) (19.99-21.71 s: none; 41,OOO | ACCOUNT S,OOO); close 19 (top lane right) (21.71-23.43 s: 30 at 21.79 (5 times, last 23.42), 31 at 21.79 (5 times, last 23.42), 25 at 21.88 (4 times, last 23.14), 29 at 21.88 (4 times, last 23.15), 32 at 21.94 (4 times, last 23.20), 11 at 21.96 (4 times, last 23.23), 27 at 22.04 (4 times, last 23.31); B O N U S | B O N U S); close 60 (left jet) (23.43-25.17 s: 17 at 23.46, 28 at 23.52, 25 at 23.56, 29 at 23.59; 62,OOO | BALL 1); close 61 (right jet) (25.17-26.89 s: 19 at 25.17, 28 at 25.18; ????? | BALL 1); close 62 (bottom jet) (26.89-28.61 s: 21 at 26.89, 28 at 26.92; 64,OOO | BALL 1); close 63 (left slingshot) (28.61-30.33 s: 18 at 28.63; 64,O1O | BALL 1); close 64 (right slingshot) (30.33-32.05 s: 20 at 30.35; 64,O2O | BALL 1); close 43 (spot letter) (32.05-33.78 s: none; 84,O2O | ACCOUNT 8,OOO); close 42 (right spinner) (33.78-35.5 s: 27 at 33.91 (2 times, last 34.19), 28 at 33.91 (2 times, last 34.20), 26 at 34.02 (2 times, last 34.30), 29 at 34.02 (2 times, last 34.28), 30 at 34.10 (2 times, last 34.41); 9S,O2O | BALL 1); close 20 (right ramp) (35.5-37.22 s: 9 at 35.52; 9S,O2O | BALL 1); close 26 (center ramp) (37.22-38.94 s: 11 at 37.24 (5 times, last 38.22), 27 at 37.41, 29 at 37.52, 30 at 37.52, 28 at 37.65; 96,O2O | BALL 1); close 41 (spin wheel) (38.94-40.66 s: 9 at 39.00, 27 at 39.00 (2 times, last 39.15), 28 at 39.00 (2 times, last 39.15), 25 at 39.57 (2 times, last 40.33), 30 at 39.57 (2 times, last 40.33); ---------------- | 2S,O 2O,OOO --); close 41 (spin wheel) (40.66-42.38 s: 27 at 40.69 (2 times, last 40.83), 28 at 40.69 (2 times, last 40.83), 25 at 41.07 (2 times, last 41.83), 30 at 41.07 (2 times, last 41.83); ---------------- | - 1O,OOO --); close 25 (easy spin) (42.38-44.1 s: none; 1O6,O2O | BALL 1); close 46 (left return lane) (44.1-45.82 s: none; 111,O2O | ACCOUNT 11,OOO); close 26 (center ramp) (45.82-47.54 s: 11 at 45.86 (6 times, last 46.78), 27 at 46.00, 29 at 46.13, 30 at 46.13, 28 at 46.25; 112,O2O | BALL 1); close 41 (spin wheel) (47.54-49.26 s: 9 at 47.58, 27 at 47.58 (4 times, last 48.05), 28 at 47.58 (4 times, last 48.05); OLEE?T | $288,O,O); close 47 (right return lane) (49.26-50.99 s: none; ...,... | BALL 1); close 26 (center ramp) (50.99-52.71 s: 11 at 51.01 (6 times, last 51.94), 27 at 51.16, 29 at 51.29, 30 at 51.29, 28 at 51.38; ???,??? | BALL 1); close 41 (spin wheel) (52.71-54.43 s: 9 at 52.75, 27 at 52.75 (4 times, last 53.18), 28 at 52.75 (4 times, last 53.19); ???,??U | BALL 1); close 16 (big bucks, bottom ramp) (54.43-56.15 s: 26 at 54.45 (3 times, last 55.40), 9 at 54.47, 13 at 54.47 (2 times, last 55.77), 27 at 54.47 (7 times, last 55.58), 28 at 54.54 (3 times, last 55.68), 30 at 54.54 (3 times, last 55.60), 29 at 54.71 (4 times, last 55.68), 25 at 54.74 (3 times, last 55.36), 32 at 54.84 (6 times, last 56.05), 31 at 55.78 (4 times, last 56.14); BIG $ BUCKS | $ 1OO,1OO); ball in the ball popper (21) (56.15-56.35 s: 9 at 56.16, 32 at 56.20; BIG $ BUCKS | $ 1OO,1OO); ball popper fires (56.35-57.31 s: 13 at 56.45, 9 at 56.50 (4 times, last 57.22), 31 at 56.64 (3 times, last 56.98), 32 at 56.70 (2 times, last 57.02), 30 at 57.15, 26 at 57.18, 14 at 57.31; B I G B ?UC K S | $ 1OO,1OO); ball popped (57.31-59.31 s: 9 at 57.36 (3 times, last 58.00), 26 at 57.41 (4 times, last 57.83), 30 at 57.41 (4 times, last 57.74), 31 at 57.47 (6 times, last 59.29), 32 at 57.55 (7 times, last 58.85); ?1?1?? | BALL 1); close 27 (T of TV) (59.31-61.03 s: 32 at 59.35 (3 times, last 59.67), 31 at 59.63; S43,12O | ACCOUNT 16,OOO); close 28 (V of TV) (61.03-62.75 s: 9 at 61.95 (3 times, last 62.65), 10 at 61.95, 15 at 61.95 (3 times, last 62.65); ? | ?); close 29 (T of TRIP) (62.75-64.47 s: 9 at 62.96 (4 times, last 63.52), 15 at 62.96 (4 times, last 63.52); ? COLLECT | IS LIT); close 30 (R of TRIP) (64.47-66.2 s: 31 at 64.60 (6 times, last 65.84), 32 at 64.63 (6 times, last 65.89); 633,12O | ACCOUNT 22,OOO); close 31 (I of TRIP) (66.2-67.92 s: 31 at 66.23 (6 times, last 67.40), 32 at 66.28 (6 times, last 67.45); 663,12O | ACCOUNT 24,OOO); close 32 (P of TRIP) (67.92-69.64 s: 9 at 68.83 (3 times, last 69.53), 15 at 68.83 (3 times, last 69.53); ???? | ); close 33 (T of TRUCK) (69.64-71.36 s: 9 at 69.84 (5 times, last 70.54), 15 at 69.84 (6 times, last 70.74); ???? COLLECT | IS LIT); close 34 (R of TRUCK) (71.36-73.08 s: 31 at 71.49 (6 times, last 72.72), 32 at 71.52 (6 times, last 72.77); 7S3,12O | ACCOUNT 3O,OOO); close 35 (U of TRUCK) (73.08-74.8 s: 31 at 73.11 (6 times, last 74.31), 32 at 73.16 (6 times, last 74.35); 783,12O | ACCOUNT 32,OOO); close 36 (C of TRUCK) (74.8-76.52 s: none; 813,12O | ACCOUNT 34,OOO); close 37 (K of TRUCK) (76.52-78.25 s: 9 at 77.44 (3 times, last 78.15), 15 at 77.44 (3 times, last 78.15); ??9=? | ); car drop target falls (39) (78.25-84.25 s: 27 at 78.29 (12 times, last 83.20), 29 at 78.29 (11 times, last 83.05), 9 at 78.44 (6 times, last 79.70), 15 at 78.44 (6 times, last 79.70), 31 at 78.74 (25 times, last 83.92), 32 at 78.83 (25 times, last 83.96), 30 at 79.64 (7 times, last 82.83), 25 at 79.81 (7 times, last 83.05), 11 at 79.92 (7 times, last 83.16); 873,12O | BALL 1); close 20 (right ramp) with all prizes lit (84.25-88.37 s: 9 at 84.27, 31 at 84.37 (6 times, last 85.65), 32 at 84.43 (5 times, last 85.74); 873,12O | BALL 1); ball on the ramp (88.37-92.37 s: none; 873,12O | BALL 1); ball in the left lockup (23) (92.37-92.87 s: none; 873,12O | BALL 1); second ball is fed (92.87-108.17 s: 1 at 92.95, 14 at 93.08, 12 at 93.18 (2 times, last 107.26), 11 at 93.26 (11 times, last 103.10), 31 at 93.28 (57 times, last 105.94), 32 at 93.32 (57 times, last 105.63), 30 at 94.15 (7 times, last 102.83), 26 at 94.16 (7 times, last 102.92), 25 at 94.21 (7 times, last 102.93), 27 at 94.22 (7 times, last 102.98), 28 at 94.27 (7 times, last 103.00), 29 at 94.32 (7 times, last 103.05), 9 at 103.94 (9 times, last 107.09), 8 at 107.17, 2 at 108.16; :????????????:?? | :????:??:????:??); trough empty (108.17-108.27 s: 12 at 108.23; ????:??:????:??: | ????:??:????:??:); second ball in the shooter lane (108.27-109.77 s: 25 at 109.21 (2 times, last 109.38), 28 at 109.24, 31 at 109.27 (2 times, last 109.43), 32 at 109.29 (2 times, last 109.46); ?,???,??? | BALL 1); second ball plunged (109.77-109.97 s: 9 at 109.82, 31 at 109.83, 32 at 109.92; 1,273,12O | BALL 1); ball locker fires (109.97-135.68 s: 31 at 109.97 (9 times, last 112.23), 32 at 110.06 (9 times, last 112.26), 25 at 110.20 (17 times, last 114.00), 28 at 110.25 (9 times, last 113.89), 1 at 123.58, 14 at 123.72, 12 at 123.81, 5 at 135.67; 1,273,12O | BALL 1); locked ball is released (135.68-137.18 s: 1 at 135.76, 14 at 135.87, 12 at 135.98; ,. ., .. | BALL 1); close 20 (right ramp) for the Grand Prize (137.18-145.3 s: 9 at 137.20; 1,273,12O | BALL 1); first ball in the outhole (10) (145.3-145.5 s: none; 1,273,12O | BALL 1); outhole kicker fires (145.5-145.88 s: 1 at 145.87; 1?7?1?? | BALL 1); ball kicked to the trough (145.88-146.08 s: 12 at 145.95; ?,???,??? | BALL 1); ball rests on trough right (146.08-154.08 s: 10 at 147.03, 9 at 147.12, 5 at 147.14 (2 times, last 147.74), 12 at 147.22 (2 times, last 148.07), 1 at 147.85, 14 at 147.96; GRAND PRIZE | $3,OOO,OOO); close 45 (left outlane) (154.08-155.8 s: none; GRAND PRIZE | $3,OOO,OOO); close 48 (right outlane) (155.8-157.52 s: none; GRAND PRIZE | $3,OOO,OOO); right flipper button (157.52-159.12 s: 45 at 157.52, 46 at 157.52; GRAND PRIZE | ); left flipper button (159.12-160.72 s: 47 at 159.14, 48 at 159.14; GRAND PRIZE | $2,9OO,OOO); second ball in the outhole (10) (160.72-160.92 s: none; GRAND PRIZE | $2,9OO,OOO); outhole kicker fires again (160.92-161.28 s: 1 at 161.28; 1,313,12O | BALL 1); ball kicked to the trough (161.28-161.48 s: 12 at 161.38; 1,313,12O | BALL 1); both balls in the trough (161.48-162.48 s: none; 1,313,12O IZE | BALL 1); ball 2 is fed (162.48-167.13 s: 9 at 163.74 (2 times, last 165.29), 15 at 165.29, 8 at 166.39, 12 at 166.48, 2 at 167.11; 1,39S,12O | ACCOUNT 1,OOO); trough right switch opens as the ball leaves (167.13-167.23 s: 12 at 167.21; 1,39S,12O | ACCOUNT 1,OOO); the other ball rolls on (167.23-167.33 s: none; 1,39S,12O | ACCOUNT 1,OOO); and rests on the right switch (167.33-167.43 s: none; 1,39S,12O | ACCOUNT 1,OOO); ball in the shooter lane (167.43-168.93 s: none;  | BALL 2); ball plunged (168.93-169.93 s: 9 at 169.00, 25 at 169.33 (3 times, last 169.90), 28 at 169.39;  | BALL 2); close 39 (car drop target) on ball 2 (169.93-173.53 s: 28 at 169.93 (8 times, last 173.05), 25 at 170.04 (13 times, last 173.16); 1,39S,12O | BALL 2); plumb bob tilt (173.53-175.25 s: 9 at 173.56;  | OUT); plumb bob tilt (175.25-176.98 s: 9 at 175.30;  | OUT); plumb bob tilt (176.98-178.7 s: 9 at 177.08, 15 at 177.08, 5 at 177.17, 12 at 177.22;  | RUPT); plumb bob tilt (178.7-180.42 s: none;  | RUPT); jet while tilted (180.42-182.14 s: none; BANK | ); ball in the outhole (10) (182.14-182.34 s: 1 at 182.30;  | RUPT); outhole kicker after the tilt (182.34-184.18 s: 14 at 182.41, 12 at 182.52, 1 at 184.18; BANK | ); ball kicked to the trough (184.18-184.38 s: 12 at 184.30;  | RUPT); both balls in the trough (184.38-194.38 s: 23 at 185.53, 8 at 186.55, 12 at 186.63 (5 times, last 193.65), 2 at 187.01 (4 times, last 193.57); 9S, BALL 3 | REPLAY 7,OOO,OOO). On-times by address: 1: 8 pulses from 92.95 to 184.18 s, 1.88-30.63 s apart; 2: 7 pulses from 15.43 to 193.57 s, 2.18-92.73 s apart; 5: 135.67-135.76 s, 147.14-147.23 s, 147.74-147.85 s, 177.17-177.26 s; 8: 14.66-14.77 s, 107.17-107.31 s, 166.39-166.51 s, 186.55-186.66 s; 9: 59 pulses from 0.23 to 177.08 s, 0.11-27.38 s apart; 10: 0.23-0.27 s, 61.95-92.91 s, 147.03-163.75 s; 11: 40 pulses from 0.23 to 103.1 s, 0.12-27.98 s apart; 12: 23 pulses from 0.23 to 193.65 s, 0.48-77.66 s apart; 13: 0.23-0.27 s, 54.47-54.76 s, 55.77-56.22 s, 56.45-56.74 s; 14: 7 pulses from 0.23 to 182.41 s, 12.09-57.08 s apart; 15: 29 pulses from 0.23 to 177.08 s, 0.11-85.59 s apart; 16: 7 pulses from 0.23 to 16.3 s, 0.14-14.74 s apart; 17: 23.46-23.6 s; 18: 28.63-28.76 s; 19: 25.17-25.32 s; 20: 30.35-30.5 s; 21: 26.89-27.04 s; 23: 13.43-177.05 s, 185.53-end s; 25: 71 pulses from 16.7 to 173.16 s, 0.12-55.33 s apart; 26: 21 pulses from 15.79 to 102.92 s, 0.09-36.33 s apart; 27: 49 pulses from 14.97 to 102.98 s, 0.11-22.71 s apart; 28: 56 pulses from 15.2 to 173.05 s, 0.12-55.5 s apart; 29: 32 pulses from 21.88 to 103.05 s, 0.12-22.61 s apart; 30: 40 pulses from 15.71 to 102.83 s, 0.1-21.9 s apart; 31: 143 pulses from 21.79 to 112.23 s, 0.1-32.36 s apart; 32: 146 pulses from 21.94 to 112.26 s, 0.09-31.64 s apart; 45: 157.52-158.13 s; 46: 157.52-158.13 s; 47: 159.14-159.73 s; 48: 159.14-159.73 s (observed to 194.42 s).",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            5,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        "multiball-lu4": {
+          "limitation": "The host answers the ROM's drives only with the scripted switch changes; an output the ROM raises proves that the address changed under these conditions, not a mechanism's travel time or the identity of the load.",
+          "note": "Held from power-up: -6 = 1, 11 = 1, 12 = 1. Steps (window; outputs that rose, with their times in seconds; display at the end): attract mode (0.0-10.01 s: 9 at 0.22, 10 at 0.22, 11 at 0.22, 12 at 0.22 (2 times, last 1.15), 13 at 0.22, 14 at 0.22, 15 at 0.22, 16 at 0.22; DRUG USERS | DON'T GET THE); left coin (10.01-11.66 s: 9 at 11.25; CREDITS | 1); left coin (11.66-13.32 s: none; CREDITS | 2); Start raises game-on (23) (13.32-14.49 s: 23 at 13.41, 15 at 13.45;  | BALL 1); shooter lane feeder fires (14.49-15.46 s: 8 at 14.66, 12 at 14.75, 9 at 14.98, 16 at 14.98 (2 times, last 15.13), 27 at 14.98, 28 at 15.22, 2 at 15.46; OO | ACCOUNT 1,OOO); trough right switch opens as the ball leaves (15.46-15.56 s: 12 at 15.56; OO | ACCOUNT 1,OOO); the other ball rolls on (15.56-15.66 s: 16 at 15.63; OO | ACCOUNT 1,OOO); and rests on the right switch (15.66-15.76 s: 30 at 15.73; OO | ACCOUNT 1,OOO); ball in the shooter lane (15.76-17.26 s: 26 at 15.82 (3 times, last 16.66), 30 at 15.88 (3 times, last 16.57), 16 at 15.98 (3 times, last 16.33), 27 at 16.07, 28 at 16.19 (2 times, last 16.75), 25 at 16.71 (2 times, last 16.88);  | BALL 1); ball plunged (17.26-18.26 s: 25 at 17.69 (2 times, last 17.89), 28 at 17.76;  | BALL 1); close 27 (T of TV) (18.26-19.99 s: 25 at 18.26 (7 times, last 19.69), 28 at 18.31 (4 times, last 19.59); 2O,OOO | ACCOUNT 3,OOO); close 28 (V of TV) (19.99-21.71 s: 10 at 20.87, 9 at 20.89 (3 times, last 21.60), 15 at 20.89 (3 times, last 21.60); ? | ?); close 29 (T of TRIP) (21.71-23.43 s: 9 at 21.91 (5 times, last 23.01), 15 at 21.93 (4 times, last 22.47); ? COLLECT | IS); close 30 (R of TRIP) (23.43-25.15 s: 31 at 23.54 (6 times, last 24.81), 32 at 23.58 (6 times, last 24.84); 8O,OOO | ACCOUNT 9,OOO); close 31 (I of TRIP) (25.15-26.87 s: 31 at 25.20 (6 times, last 26.36), 32 at 25.23 (5 times, last 26.27); 1OO,OOO | ACCOUNT 11,OOO); close 32 (P of TRIP) (26.87-28.59 s: 9 at 27.80 (3 times, last 28.50), 15 at 27.80 (3 times, last 28.50); ????? | ); close 33 (T of TRUCK) (28.59-30.31 s: 9 at 28.82 (6 times, last 29.68), 15 at 28.82 (6 times, last 29.68); ???? COLLECT | IS LIT); close 34 (R of TRUCK) (30.31-32.03 s: 31 at 30.45 (6 times, last 31.66), 32 at 30.48 (6 times, last 31.71); 16O,OOO | ACCOUNT 17,OOO); close 35 (U of TRUCK) (32.03-33.75 s: 31 at 32.06 (5 times, last 33.12), 32 at 32.09 (6 times, last 33.32); 18O,OOO | ACCOUNT 19,OOO); close 36 (C of TRUCK) (33.75-35.47 s: none; 2OO,OOO | ACCOUNT 21,OOO); close 37 (K of TRUCK) (35.47-37.2 s: 9 at 36.39 (3 times, last 37.10), 15 at 36.39 (3 times, last 37.10); ???9?? | ); car drop target falls (39) (37.2-43.2 s: 27 at 37.22 (12 times, last 42.11), 29 at 37.22 (11 times, last 41.94), 9 at 37.43 (5 times, last 38.62), 15 at 37.43 (5 times, last 38.62), 31 at 37.69 (28 times, last 43.16), 32 at 37.70 (26 times, last 43.07), 30 at 38.57 (8 times, last 42.23), 25 at 38.70 (7 times, last 41.92), 11 at 38.78 (7 times, last 42.08); 24O,OOO | BALL 1); close 20 (right ramp) with all prizes lit (43.2-46.32 s: 9 at 43.22, 32 at 43.22 (5 times, last 44.39), 31 at 43.67 (4 times, last 44.36); ?4???? | BALL 1); ball in the left lockup (23) (46.32-46.82 s: none; 24O,OOO | BALL 1); second ball is fed (46.82-62.08 s: 11 at 46.88 (11 times, last 56.93), 31 at 46.88 (61 times, last 60.05), 32 at 46.95 (56 times, last 60.07), 26 at 47.83 (8 times, last 57.78), 30 at 47.83 (8 times, last 57.78), 25 at 47.89 (7 times, last 56.76), 27 at 47.96 (7 times, last 56.83), 28 at 47.96 (7 times, last 56.86), 29 at 48.01 (7 times, last 56.88), 9 at 57.86 (10 times, last 61.00), 8 at 61.09, 12 at 61.19, 2 at 62.07; ????:??:????:??: | ????:??:????:??:); trough empty (62.08-62.18 s: 12 at 62.15; ????:??:????:??: | ????:??:????:??:); second ball in the shooter lane (62.18-63.68 s: 25 at 63.11 (2 times, last 63.30), 28 at 63.14, 31 at 63.19 (2 times, last 63.33), 32 at 63.21 (2 times, last 63.38); ?4U,UUU | BALL 1); second ball plunged (63.68-64.68 s: 9 at 63.72, 31 at 63.76 (4 times, last 64.51), 32 at 63.81 (4 times, last 64.54), 25 at 64.10 (3 times, last 64.63), 28 at 64.15 (2 times, last 64.66); 64O,OOO | BALL 1); close 17 (top lane left), the second ball's first switch (64.68-64.9 s: 10 at 64.74, 5 at 64.87; 66O,OOO | BONU$ BUCK$ ON); ball locker fires (64.9-66.96 s: 12 at 64.93, 25 at 65.02 (4 times, last 65.70), 31 at 65.04 (6 times, last 66.31), 32 at 65.10 (6 times, last 66.34), 28 at 65.17 (2 times, last 65.64), 5 at 66.96; 66O,OOO | BALL 1); locked ball is released (66.96-71.96 s: 12 at 67.05; 66?,8?? PRIZ | BALL 1); close 20 (right ramp) for the Grand Prize (71.96-74.08 s: 9 at 71.98; GRAND PRIZE | $3,OOO,OOO); the ball from the right ramp in the left lockup (23) (74.08-74.28 s: none; GRAND PRIZE | $3,OOO,OOO); ball locker fires again (74.28-83.37 s: 13 at 76.23 (6 times, last 82.47), 31 at 76.23 (32 times, last 83.05), 9 at 76.24 (31 times, last 83.36), 32 at 76.26 (31 times, last 82.98), 29 at 76.63 (7 times, last 82.21), 28 at 76.67 (7 times, last 82.24), 30 at 76.69 (6 times, last 82.27), 26 at 76.72 (6 times, last 82.30), 27 at 76.77 (6 times, last 82.36), 25 at 77.02 (3 times, last 82.64), 16 at 77.22 (3 times, last 82.94), 5 at 83.37; G R A N D | P R I Z E); and is released (83.37-89.37 s: 12 at 83.45, 28 at 83.54 (3 times, last 86.52), 29 at 83.54 (3 times, last 86.52), 30 at 83.59 (3 times, last 86.58), 32 at 83.59 (14 times, last 86.39), 31 at 83.68 (12 times, last 86.35), 26 at 83.70 (3 times, last 86.58), 27 at 83.79 (3 times, last 86.64), 25 at 85.51, 16 at 85.79, 1 at 89.35; 3,66O,OOO | BALL 1); close 41 (spin wheel) (89.37-91.5 s: 9 at 89.40, 14 at 89.52, 12 at 89.60, 27 at 89.73 (2 times, last 89.88), 28 at 89.73 (2 times, last 89.88), 25 at 89.99 (3 times, last 91.49), 30 at 89.99 (3 times, last 91.49); ----- SO,OOO | ----------------); first ball in the outhole (10) (91.5-91.7 s: none; ---------------- | ----- 1S,OOO); outhole kicker fires (91.7-92.08 s: 1 at 92.08; 4O,OOO ------ | ----------------); ball kicked to the trough (92.08-92.28 s: 12 at 92.21; ----- SO,OOO | ----------------); ball rests on trough right (92.28-100.29 s: 25 at 92.30, 30 at 92.30; 3,67O,OOO | BALL 1). On-times by address: 1: 89.35-89.48 s, 92.08-92.19 s; 2: 15.46-15.59 s, 62.07-62.18 s; 5: 64.87-64.96 s, 66.96-67.07 s, 83.37-83.48 s; 8: 14.66-14.78 s, 61.09-61.23 s; 9: 73 pulses from 0.22 to 89.4 s, 0.06-14.64 s apart; 10: 0.22-0.27 s, 20.87-46.85 s, 64.74-74.6 s; 11: 19 pulses from 0.22 to 56.93 s, 0.31-38.56 s apart; 12: 11 pulses from 0.22 to 92.21 s, 0.81-45.63 s apart; 13: 7 pulses from 0.22 to 82.47 s, 0.68-76.01 s apart; 14: 0.22-0.27 s, 89.52-89.63 s; 15: 26 pulses from 0.22 to 38.62 s, 0.1-13.23 s apart; 16: 11 pulses from 0.22 to 85.79 s, 0.14-60.89 s apart; 23: 13.41-end s; 25: 42 pulses from 16.71 to 92.3 s, 0.12-19.01 s apart; 26: 20 pulses from 15.82 to 86.58 s, 0.14-31.17 s apart; 27: 32 pulses from 14.98 to 89.88 s, 0.14-21.15 s apart; 28: 32 pulses from 15.22 to 89.88 s, 0.15-28.37 s apart; 29: 28 pulses from 37.22 to 86.52 s, 0.14-19.75 s apart; 30: 33 pulses from 15.73 to 92.3 s, 0.15-22.0 s apart; 31: 172 pulses from 23.54 to 86.35 s, 0.09-9.92 s apart; 32: 167 pulses from 23.58 to 86.39 s, 0.09-9.92 s apart (observed to 100.32 s).",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            5,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        "single-lamps-lu4": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 3,
+              "matched_text": "SINGLE"
+            }
+          ],
+          "note": "Single Lamps: each Credit press (3) steps the designator, and designator n blinks public lamp n alone for every n from 1 to 64. Lamp = display: 1 = SHOOT AGAIN | O3 O1; 2 = WHEEL SX ** | O3 O2; 3 = BONUS MULT 1X | O3 O3; 4 = BONUS MULT 2X | O3 O4; 5 = BONUS MULT 4X | O3 OS; 6 = BONUS MULT 8X | O3 O6; 7 = CENTER SPIN | O3 O7; 8 = CENTER NUDGE | O3 O8; 9 = BONUS 1K | O3 O9; 10 = BONUS 2K | O3 1O; 11 = BONUS 4K | O3 11; 12 = BONUS 8K | O3 12; 13 = BONUS 16K | O3 13; 14 = BONUS 32K | O3 14; 15 = BONUS 64K | O3 1S; 16 = BONUS 128K | O3 16; 17 = WHEEL SK | O3 17; 18 = WHEEL 1OK | O3 18; 19 = WHEEL 1SK | O3 19; 20 = WHEEL 2OK | O3 2O; 21 = WHEEL 2SK | O3 21; 22 = WHEEL 3OK | O3 22; 23 = WHEEL 3SK | O3 23; 24 = WHEEL 4OK | O3 24; 25 = WHEEL 4SK | O3 2S; 26 = WHEEL SOK | O3 26; 27 = TV LETTER- T | O3 27; 28 = TV LETTER- V | O3 28; 29 = TRIP LETTER- T | O3 29; 30 = TRIP LETTER- R | O3 3O; 31 = TRIP LETTER- I | O3 31; 32 = TRIP LETTER- P | O3 32; 33 = TRUCK LETTER- T | O3 33; 34 = TRUCK LETTER- R | O3 34; 35 = TRUCK LETTER- U | O3 3S; 36 = TRUCK LETTER- C | O3 36; 37 = TRUCK LETTER- K | O3 37; 38 = WHEEL 2SOOOO | O3 38; 39 = WHEEL HOLD BONUS | O3 39; 40 = WHEEL 1 MILLION | O3 4O; 41 = BIG BUCKS ** | O3 41; 42 = TOP LANE RED | O3 42; 43 = TOP LANE RED | O3 43; 44 = BK PANEL CAR ** | O3 44; 45 = LEFT EXTRA BALL | O3 4S; 46 = WHEEL 4 MILLION | O3 46; 47 = WHEEL EXTRA BALL | O3 47; 48 = RIGHT EXTRA BALL | O3 48; 49 = 2 MILL LEFT | O3 49; 50 = L. SPOT LETTER | O3 SO; 51 = LEFT EXTRA BALL | O3 S1; 52 = 2 MILL RIGHT | O3 S2; 53 = R. SPOT LETTER | O3 S3; 54 = RIGHT SPINNER | O3 S4; 55 = TOP LN LEFT ** | O3 SS; 56 = TOP LN MIDDLE ** | O3 S6; 57 = TOP LN RIGHT ** | O3 S7; 58 = GRAND PRIZE ** | O3 S8; 59 = COLLECT TV | O3 S9; 60 = COLLECT TRIP | O3 6O; 61 = COLLECT TRUCK | O3 61; 62 = COLLECT CAR | O3 62; 63 = COLLECT PRIZES | O3 63; 64 = RIGHT LOCK | O3 64.",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            23
+          ]
+        },
+        "switch-levels-lu4": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 5,
+              "matched_text": "LEVELS"
+            }
+          ],
+          "limitation": "A name shown while public n is held at 1 means that the ROM reads that address as active at 1.",
+          "note": "Switch Levels: each public address 1-64 and 81-88 held at 1 alone for 1.5 s. Address = display while held: 1 = PLUMB TILT | OS O1; 2 = NOT USED | OS O2; 3 = CREDIT BUTTON | OS O3; 4 = RIGHT COIN SW. | OS O4; 5 = CENTER COIN SW. | OS OS; 6 = LEFT COIN SW. | OS O6; 7 = SLAM TILT | OS O7; 8 = HI. SCORE RESET | OS O8; 9 = NOT USED | OS O9; 10 = OUTHOLE | OS 1O; 11 = TROUGH 1 RIGHT | OS 11; 12 = TROUGH 2 LEFT | OS 12; 13 = NOT USED | OS 13; 14 = SHOOTER LANE | OS 14; 15 = NOT USED | OS 1S; 16 = BIG BUCKS | OS 16; 17 = TOP LANE LEFT | OS 17; 18 = TOP LANE MID. | OS 18; 19 = TOP LANE RITE | OS 19; 20 = RIGHT RAMP | OS 2O; 21 = BALL POPPER | OS 21; 22 = NOT USED | OS 22; 23 = LEFT LOCKUP | OS 23; 24 = NOT USED | OS 24; 25 = EASY SPIN | OS 2S; 26 = CENTER RAMP | OS 26; 27 = PRIZE LETTER-T | OS 27; 28 = PRIZE LETTER-V | OS 28; 29 = PRIZE LETTER-T | OS 29; 30 = PRIZE LETTER-R | OS 3O; 31 = PRIZE LETTER-I | OS 31; 32 = PRIZE LETTER-P | OS 32; 33 = PRIZE LETTER-T | OS 33; 34 = PRIZE LETTER-R | OS 34; 35 = PRIZE LETTER-U | OS 3S; 36 = PRIZE LETTER-C | OS 36; 37 = PRIZE LETTER-K | OS 37; 38 = NOT USED | OS 38; 39 = DROP TARGET-CAR | OS 39; 40 = NOT USED | OS 4O; 41 = SPIN WHEEL | OS 41; 42 = RIGHT SPINNER | OS 42; 43 = SPOT LETTER | OS 43; 44 = NOT USED | OS 44; 45 = LEFT OUTLANE | OS 4S; 46 = LEFT RETURN | OS 46; 47 = RIGHT RETURN | OS 47; 48 = RIGHT OUTLANE | OS 48; 49 = NOT USED | OS 49; 50 = NOT USED | OS SO; 51 = NOT USED | OS S1; 52 = NOT USED | OS S2; 53 = NOT USED | OS S3; 54 = NOT USED | OS S4; 55 = NOT USED | OS SS; 56 = NOT USED | OS S6; 57 = RIGHT FLIPPER | OS S7; 58 = LEFT FLIPPER | OS S8; 59 = NOT USED | OS S9; 60 = LEFT JET | OS 6O; 61 = RIGHT JET | OS 61; 62 = BOTTOM JET | OS 62; 63 = LEFT SLING | OS 63; 64 = RIGHT SLING | OS 64; 81 = SWITCH LEVELS | OS; 82 = RIGHT FLIPPER | OS S7; 83 = SWITCH LEVELS | OS; 84 = LEFT FLIPPER | OS S8; 85 = SWITCH LEVELS | OS; 86 = SWITCH LEVELS | OS; 87 = SWITCH LEVELS | OS; 88 = SWITCH LEVELS | OS.",
+          "solenoid_addresses_seen": [
+            1,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      },
+      "service_language": "English",
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 6,
+        "boot_wait_s": 0,
+        "name": "coil-test-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-coil-test.json",
+        "scenario_sha256": "a6a2654b63e6a4c1991fafd13e3b281bac9f23d731f654c75c11e6bfc1ffd1c3",
+        "self_test_pulses": 5,
+        "sha256": "2c97f7b0069e5b38bf95758e8973f208ae113cf5e3c5a5d8a41985c48c4100eb",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          -6
+        ]
+      },
+      {
+        "action_count": 69,
+        "boot_wait_s": 0,
+        "name": "single-lamps-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-single-lamps.json",
+        "scenario_sha256": "66020b938d62f8b29c0bbccd7bc8c1e1238fe33f75200aa6779c8239c2bdbf34",
+        "self_test_pulses": 4,
+        "sha256": "cad482dc63e6b2c8ce4e205a5ccc3fa2d1ed2208e070f5885dd78118823e6b42",
+        "snapshot_count": 70,
+        "watch_switches": [
+          -7,
+          -6,
+          3
+        ]
+      },
+      {
+        "action_count": 78,
+        "boot_wait_s": 0,
+        "name": "switch-levels-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-switch-levels.json",
+        "scenario_sha256": "784811d26e3d1fc3418f096fc04b2ab8481e8546eaa3ee1c28e5dc9ab6bafa23",
+        "self_test_pulses": 6,
+        "sha256": "3965c17c9b16b5f46019063f3c44b4b76361be260866317d2d76caff8b57ce4b",
+        "snapshot_count": 151,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88
+        ]
+      },
+      {
+        "action_count": 85,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          }
+        ],
+        "name": "gameplay-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-gameplay.json",
+        "scenario_sha256": "6deb3d5734a849a4e6afd5c61e3dfd1603fcacf56dc9850dff4cf7c74eeff1c2",
+        "self_test_pulses": 0,
+        "sha256": "f007cde23602f12ef0dc63990c8cee57c1cd9f5a6be045d93f24a4ef26157be4",
+        "snapshot_count": 86,
+        "watch_switches": [
+          -6,
+          1,
+          3,
+          6,
+          10,
+          11,
+          12,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          39,
+          41,
+          42,
+          43,
+          45,
+          46,
+          47,
+          48,
+          60,
+          61,
+          62,
+          63,
+          64,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 40,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          }
+        ],
+        "name": "multiball-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-multiball.json",
+        "scenario_sha256": "7fe4499b0351834ba91b4a95a6cccf0d998b70274a436d0fe34bb077c444ba90",
+        "self_test_pulses": 0,
+        "sha256": "ff2aa8e49c36d630a74cd06b7983ddbadb6fac57e36a9b6f71a6fbec29b982ab",
+        "snapshot_count": 41,
+        "watch_switches": [
+          -6,
+          1,
+          3,
+          6,
+          10,
+          11,
+          12,
+          14,
+          16,
+          17,
+          20,
+          21,
+          23,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          39,
+          41
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          }
+        ],
+        "name": "boot-baseline-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-boot-baseline.json",
+        "scenario_sha256": "f8fbc8c89c607ddd9975f439c455ea5e4f435d24db8dd71d9a9d7e5580924a9f",
+        "self_test_pulses": 0,
+        "sha256": "02f4b5fe984af65bf098eaaa08f14570f188c7a076944ca00ae585de7f59e00c",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -6,
+          11
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          }
+        ],
+        "name": "boot-rest-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-boot-rest.json",
+        "scenario_sha256": "fcc015016cd3d2ffd5c55aa345a09611a5bcaf5d8c9da47417ba087bf2ceac18",
+        "self_test_pulses": 0,
+        "sha256": "f74d33c299e8f4ec26218fa4e76da079a95e3538ae591a8db502ec4c2cded688",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -6,
+          11,
+          12
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 10
+          }
+        ],
+        "name": "boot-outhole-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-boot-outhole.json",
+        "scenario_sha256": "8cd5071bd942383af44e78cbf3441d7d1bb029e043545c2b22435cc6a3c101a8",
+        "self_test_pulses": 0,
+        "sha256": "a071397bccdfc33ea2831bc11626f75b804fb318d14a410a90e34e37d19133f8",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -6,
+          10,
+          11
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 14
+          }
+        ],
+        "name": "boot-shooter-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-boot-shooter.json",
+        "scenario_sha256": "bd91885b4898079ba1a427e98ed9b96e4baa77aae6492fadee2113a9ef087d40",
+        "self_test_pulses": 0,
+        "sha256": "664da46ba49e39f73a611d11e525a45803844d36a98e1837414fe3e9fa4263e8",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -6,
+          11,
+          14
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 21
+          }
+        ],
+        "name": "boot-popper-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-boot-popper.json",
+        "scenario_sha256": "6b271bcd17da253237e04af420caab38f39cbbcb767e35d2a1a403a0fe2499eb",
+        "self_test_pulses": 0,
+        "sha256": "48362d0d52130cd11b1e96de76134f69b21cb9698441ab1b7e9d48ef7c539a18",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -6,
+          11,
+          21
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 23
+          }
+        ],
+        "name": "boot-lockup-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-boot-lockup.json",
+        "scenario_sha256": "8727220c21a0d09349e67e76e5cbe1280f74f180aca15b0344bcb7883f626fce",
+        "self_test_pulses": 0,
+        "sha256": "fa2f7dce4bdc6991a36e76080431a1eeeab9a80c130c1081d18097520921df21",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -6,
+          11,
+          23
+        ]
+      },
+      {
+        "action_count": 1,
+        "boot_wait_s": 0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 39
+          }
+        ],
+        "name": "boot-car-down-lu4",
+        "nvram_initialization": "The initialization run init-lu4/run.json (scenario gshow-nvram-init.json, record SHA-256 01561d13c6a5ab885dbd5d5cc6917d95cc59282cb0c422a160b0384a3cca24c1) booted gs_lu4 from an empty state directory and wrote nvram/gs_lu4.nv; this run started from a new state directory holding a copy of that file.",
+        "scenario_path": "tools/harness-scenarios/system-11/gshow-boot-car-down.json",
+        "scenario_sha256": "697d9b62de8ef8da88558c850ba37cae550e0344a74f5ed84aba5f0d4bc6f9fe",
+        "self_test_pulses": 0,
+        "sha256": "69eee870b82d9bace17d3e91b820ce538975a46c466d3bf4ef60614dfbc9de05",
+        "snapshot_count": 2,
+        "watch_switches": [
+          -6,
+          11,
+          12,
+          39
+        ]
+      }
+    ],
+    "rom_archive_sha256": "0e2c75e2c31691427bf160dbd78688e0bdde87d4efefc0b5d8e6f828a933ea25"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes and NVRAM remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is SHA-256 of manifest.json's exact bytes. manifest.json is compact canonical JSON with sorted keys, separators=(',', ':'), ensure_ascii=False, plus one LF, of {files: [{path, sha256, size}], format: 'pinmame-external-evidence-manifest', game, version: 1}; files lists every file under source.path recursively except manifest.json and manifest.sha256, sorted by POSIX relative path. tools/build_external_evidence_manifest.py writes and re-checks it.",
+    "path": "external:pinmame-review-artifacts/bally.the-bally-game-show.1990/harness",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "00a7073161219c4d3d0a5bb904c6dd4ac8d37838281730706fa68d434e33f098"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

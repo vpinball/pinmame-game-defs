@@ -189,7 +189,7 @@ def sentence(name: str, row: dict[str, Any], seed: dict[str, Any], labels: dict[
 	if "unsettled" in row:
 		return f"{what}, " + (f"recorded at the table's {row['object']}" if "object" in row else "estimated on photographs") + f" and not settled: {row['unsettled']}"
 	if "follows" in row:
-		parts.append(f"the same point as {labels[split(row['follows'])[0]]}, where the part meets the ball")
+		parts.append(f"the same point as {labels[split(row['follows'])[0]]}" + ("" if ".emitter" in name else ", where the part meets the ball"))
 	elif "measurement" in row:
 		item = row["measurement"]
 		seen = [check for check in item["checks"] if "page" in check]
@@ -228,21 +228,23 @@ def strings(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
 	return {item["device"]: item for item in items}
 
 
-def sockets(names: list[str], rows: dict[str, dict[str, Any]], string: dict[str, Any]) -> str:
+def sockets(names: list[str], rows: dict[str, dict[str, Any]], string: dict[str, Any], seed: dict[str, Any], labels: dict[str, str]) -> str:
 	"""How the sockets of a G.I. string were settled."""
 	offsets, seen, unseen = [], [], []
 	unsettled = [name for name in names if "unsettled" in rows[name]]
+	others = [name for name in names if name not in unsettled and "measurement" not in rows[name]]
 	for name in names:
-		if name in unsettled:
+		if name in unsettled or name in others:
 			continue
 		checks = rows[name]["measurement"]["checks"]
 		offsets += [check["offset"] for check in checks if "page" in check]
 		(seen if any("underside" in check.get("page", "") for check in checks) else unseen).append(name.rsplit(".", 1)[1])
 	return (
 		f"{len(names)} {'of its ' if 'open' in string else ''}bulbs, each at its hole as {string['holes']} it, found within {max(offsets)} of each other. "
-		if not unsettled else
-		f"{len(names)} bulbs. {len(names) - len(unsettled)} are placed at their holes as {string['holes']} them, found within {max(offsets)} of each other; "
-		f"bulbs {', '.join(name.rsplit('.', 1)[1] for name in unsettled)} are not settled. "
+		if not unsettled and not others else
+		f"{len(names)} bulbs. {len(names) - len(unsettled) - len(others)} are placed at their holes as {string['holes']} them, found within {max(offsets)} of each other; "
+		+ "".join(f"bulb {name.rsplit('.', 1)[1]}: {sentence(name, rows[name], seed, labels)}; " for name in others)
+		+ (f"bulbs {', '.join(name.rsplit('.', 1)[1] for name in unsettled)} are not settled. " if unsettled else "the others are settled as well. ")
 	) + (
 		f"Sockets {', '.join(seen)} were also read on photographed undersides. " + string["note"] + (f" Not placed: {string['open']}" if "open" in string else "")
 	)
@@ -267,7 +269,7 @@ def apply(definition: dict[str, Any], seed: dict[str, Any], sources: dict[str, s
 		} for name in names]
 		device["spatial"] = {"status": "validated" if all(rows[name]["status"] == "validated" for name in names) else "observed", "placements": placements}
 		if identifier in lighting:
-			text = sockets(names, rows, lighting[identifier])
+			text = sockets(names, rows, lighting[identifier], seed, labels)
 			if "open" in lighting[identifier]:
 				device["spatial"]["status"] = "observed"
 			else:

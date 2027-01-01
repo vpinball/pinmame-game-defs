@@ -240,7 +240,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 289 | Gold Wings | `gottlieb.gold-wings.1986` | 13% |
 | 290 | Batman | `data-east.batman.1991` | 63% |
 | 291 | Gilligan's Island | `bally.gilligan-s-island.1991` | 13% |
-| 292 | The Bally Game Show | `bally.the-bally-game-show.1990` | 13% |
+| 292 | The Bally Game Show | `bally.the-bally-game-show.1990` | 94% |
 | 292 | Tee'd Off | `gottlieb.tee-d-off.1993` | 13% |
 | 294 | Back to the Future: The Pinball | `data-east.back-to-the-future.1990` | 19% |
 | 295 | Blackwater 100 | `bally.blackwater-100.1988` | 13% |
@@ -274,5 +274,5 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 324 | The Rolling Stones | `stern.the-rolling-stones-limited-edition.2011` | 100% |
 | 325 | Hardbody | `bally.hardbody.1987` | 13% |
 | 326 | Spy Hunter | `bally.spy-hunter.1984` | 100% |
-| 327 | Bugs Bunny's Birthday Ball | `bally.bugs-bunny-s-birthday-ball.1990` | 13% |
+| 327 | Bugs Bunny's Birthday Ball | `bally.bugs-bunny-s-birthday-ball.1990` | 94% |
 | 328 | Hercules | `atari.hercules.1979` | 13% |

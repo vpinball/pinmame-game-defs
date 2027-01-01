@@ -13,7 +13,8 @@ rose in its window and the display at its end.
 Display readings are decoded from the raw segment values. The ROM draws the numeral 1 as 0x0006 and an opening quotation mark as 0x0202, one glyph serves 0 and O and
 another 5 and S (written O and S), and bit 15 is the period. Rows are joined with " | ". Two optional keys of ``RUNTIME`` serve games with
 numeric displays: ``commas`` reads bit 7 as the comma of a score and three more letters, and ``low_byte_rows`` names the displays that use only the low byte of their
-words because a second display shares them through the high byte; ``joined_rows`` names displays that stand side by side and share one line of text. A game entry's optional ``names`` gives the names its ROM words differently from the data module's tables.
+words because a second display shares them through the high byte; ``joined_rows`` names displays that stand side by side and share one line of text. ``test_numbers`` gives the
+numbers that the ROM prints for its coil, lamp and switch tests when they are not 05, 04 and 06. A game entry's optional ``names`` gives the names its ROM words differently from the data module's tables.
 
     python tools/system11_service_evidence.py jokerz_data               # write
     python tools/system11_service_evidence.py jokerz_data --check       # re-derive and compare, write nothing
@@ -221,6 +222,11 @@ def describe(run: Run, skip: set[int]) -> str:
 # ---------------------------------------------------------------- service tests
 
 
+def test_number(data: ModuleType, test: str) -> str:
+	"""The number that the ROM prints before each step of its Coil Test, Single Lamps and Switch Levels tests."""
+	return {"coils": "05", "lamps": "04", "switches": "06", **data.RUNTIME.get("test_numbers", {})}[test]
+
+
 def coil_test(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[dict[str, Any]]:
 	"""Each pulse of the first cycle with the ROM's step number and name; the second cycle has to repeat it."""
 	begin = run.first_time("COIL TEST")
@@ -229,7 +235,7 @@ def coil_test(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[dict[
 		if number == 23:
 			continue
 		frame = run.frame_at(time)
-		match = re.search(r"\bO[S5] ([O\d][OS\d])\b", run.read(frame))
+		match = re.search(rf"\b{folded(test_number(data, 'coils'))} ([O\d][OS\d])\b", run.read(frame).replace("5", "S"))
 		if not match:
 			raise RuntimeError(f"{run.name}: the pulse of {number} at {time} s shows no step number")
 		step = int(match.group(1).replace("O", "0").replace("S", "5"))
@@ -270,7 +276,7 @@ def single_lamps(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[di
 		blinked = sorted({e["number"] for e in run.record["events"] if e["event"] == "lamp" and start <= e["time_s"] < end})
 		frame = run.longest(start, end)
 		shown = run.read(frame)
-		if blinked != [number] or folded(data.ROM_LAMP_NAMES[number]) not in folded(shown) or folded(f"04 {number:02d}") not in folded(shown):
+		if blinked != [number] or folded(data.ROM_LAMP_NAMES[number]) not in folded(shown) or folded(f"{test_number(data, 'lamps')} {number:02d}") not in folded(shown):
 			raise RuntimeError(f"{run.name}: designator {number} blinked {blinked} and shows {shown!r}")
 		cited[f"lamp designator {number:02d}"] = frame
 		result.append({"address": number, "shown": shown})
@@ -294,7 +300,7 @@ def switch_levels(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[d
 		if number is None:
 			if folded("SWITCH LEVELS") not in folded(shown):
 				raise RuntimeError(f"{run.name}: {address} shows {shown!r}")
-		elif folded(data.ROM_SWITCH_NAMES[number]) not in folded(shown) or folded(f"06 {number:02d}") not in folded(shown):
+		elif folded(data.ROM_SWITCH_NAMES[number]) not in folded(shown) or folded(f"{test_number(data, 'switches')} {number:02d}") not in folded(shown):
 			raise RuntimeError(f"{run.name}: {address} shows {shown!r}")
 		cited[f"{label} (held)"] = frame
 		result.append({"address": address, "shown": shown})
