@@ -304,10 +304,12 @@ def build_outputs(data: ModuleType) -> list[dict[str, Any]]:
 			if table["part"] and not table["part"].startswith("#"):
 				physical["part_number"] = table["part"]
 			if address in data.FLASHLAMPS:
-				insert, board = data.FLASHLAMPS[address]
-				physical["quantity"] = insert + board
+				insert, board, dome = (*data.FLASHLAMPS[address], 0)[:3]
+				physical["quantity"] = insert + board + dome
 				if insert:
 					notes += f" Of its {insert + board} bulbs, {insert} {'is' if insert == 1 else 'are'} on the insert board in the backbox (\"i\") and {board} on the playfield (\"p\")."
+				if dome:
+					notes += f" Its {dome} bulbs are in a dome on the backbox (\"d\")."
 			if address == 12:
 				notes += " Pinned PinMAME publishes its own state here and, while it is set, moves the low solenoid byte to 25-32."
 				device["spatial"] = na("internal_nonvisual", manual, CORE)

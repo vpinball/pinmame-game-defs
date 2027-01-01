@@ -11,7 +11,9 @@ every name and number they display with the data module, and for the probes it l
 rose in its window and the display at its end.
 
 Display readings are decoded from the raw segment values. The ROM draws the numeral 1 as 0x0006 and an opening quotation mark as 0x0202, one glyph serves 0 and O and
-another 5 and S (written O and S), and bit 15 is the period. Rows are joined with " | ".
+another 5 and S (written O and S), and bit 15 is the period. Rows are joined with " | ". Two optional keys of ``RUNTIME`` serve games with
+numeric displays: ``commas`` reads bit 7 as the comma of a score and three more letters, and ``low_byte_rows`` names the displays that use only the low byte of their
+words because a second display shares them through the high byte. A game entry's optional ``names`` gives the names its ROM words differently from the data module's tables.
 
     python tools/system11_service_evidence.py jokerz_data               # write
     python tools/system11_service_evidence.py jokerz_data --check       # re-derive and compare, write nothing
@@ -28,7 +30,7 @@ import os
 import re
 import sys
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 from typing import Any
 
 TOOLS = Path(__file__).resolve().parent
@@ -64,6 +66,8 @@ LIMITATION = (
 ROM_GLYPHS = {0x0006: "1", 0x0202: '"'}
 # A seven-segment display draws these digits and letters with codes that no sixteen-segment character uses.
 SEVEN_SEGMENT = {0x5B: "2", 0x4F: "3", 0x66: "4", 0x6D: "5", 0x7D: "6", 0x7F: "8", 0x6F: "9", 0x77: "A", 0x5E: "D", 0x10: "I", 0x20: "'"}
+# Letters that the lower display of a game with numeric displays shows beside its scores.
+NUMERIC_LETTERS = {0x7C: "B", 0x50: "R", 0x78: "T"}
 
 
 def working_root() -> Path:
@@ -77,13 +81,16 @@ def sha256(path: Path) -> str:
 	return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def decode(values: tuple[int, ...]) -> str:
+def decode(values: tuple[int, ...], commas: bool = False) -> str:
 	text = []
 	for value in values:
-		code = value & 0x7FFF
-		glyph = ROM_GLYPHS.get(code) or SEGMENT_16_CHARACTERS.get(code) or SEVEN_SEGMENT.get(code)
+		comma = commas and value & 0x80
+		code = value & (0x7F7F if comma else 0x7FFF)
+		glyph = ROM_GLYPHS.get(code) or SEGMENT_16_CHARACTERS.get(code) or SEVEN_SEGMENT.get(code) or (NUMERIC_LETTERS.get(code) if commas else None)
 		text.append((" " if not code else "?") if glyph is None else glyph)
-		if value & 0x8000:
+		if comma:
+			text.append(",")
+		elif value & 0x8000:
 			text.append(".")
 	return "".join(text)
 
@@ -97,12 +104,19 @@ def folded(text: str) -> str:
 	return "".join(text.split()).replace("0", "O").replace("5", "S")
 
 
-def reading(frame: Frame) -> str:
-	return " | ".join(normalized(decode(row)) for row in frame)
+def reading(frame: Frame, commas: bool = False) -> str:
+	return " | ".join(normalized(decode(row, commas)) for row in frame)
 
 
 def digest(frame: Frame) -> str:
 	return hashlib.sha256(json.dumps([list(row) for row in frame], separators=(",", ":")).encode("ascii")).hexdigest()
+
+
+def for_game(data: ModuleType, game: str) -> SimpleNamespace:
+	"""The data module as one ROM sees it: the tables of displayed names with the entries that this ROM words differently."""
+	changed = data.RUNTIME["games"][game].get("names", {})
+	tables = {"switch": "ROM_SWITCH_NAMES", "lamp": "ROM_LAMP_NAMES", "coil": "ROM_COIL_NAMES"}
+	return SimpleNamespace(**{**vars(data), **{table: {**getattr(data, table), **changed.get(kind, {})} for kind, table in tables.items()}})
 
 
 def slug(text: str) -> str:
@@ -123,14 +137,22 @@ class Run:
 			raise RuntimeError(f"{name}: not run on the pinned library with PinMAME's mechanics off")
 		if record["scenario"]["sha256"] != sha256(ROOT / self.scenario):
 			raise RuntimeError(f"{name}: the scenario drifted from {self.scenario}")
-		self.rows = config["display_rows"]
+		self.rows, self.commas = config["display_rows"], config.get("commas", False)
+		low = config.get("low_byte_rows", ())
+		self.masks = {index: 0xFF if index in low else 0xFFFF for index in range(self.rows)}
 		shown: dict[int, tuple[int, ...]] = {index: () for index in range(self.rows)}
 		self.timeline: list[tuple[float, Frame]] = []
 		for event in record["events"]:
 			if event["event"] == "display" and event.get("index") in shown and isinstance(event.get("segments"), list):
-				shown[event["index"]] = tuple(event["segments"])
+				shown[event["index"]] = self.row(event)
 				self.timeline.append((event["time_s"], tuple(shown[index] for index in range(self.rows))))
 		self.end = round(max(event["time_s"] for event in record["events"]), 2)
+
+	def row(self, display: dict[str, Any]) -> tuple[int, ...]:
+		return tuple(value & self.masks[display["index"]] for value in display["segments"])
+
+	def read(self, frame: Frame) -> str:
+		return reading(frame, self.commas)
 
 	def frame_at(self, time: float) -> Frame:
 		current: Frame = tuple(() for _ in range(self.rows))
@@ -155,7 +177,7 @@ class Run:
 		return next(item for item in self.record["snapshots"] if item.get("label") == label)
 
 	def snapshot_frame(self, label: str) -> Frame:
-		shown = {display["index"]: tuple(display["segments"]) for display in self.snapshot(label)["displays"] if isinstance(display.get("segments"), list)}
+		shown = {display["index"]: self.row(display) for display in self.snapshot(label)["displays"] if isinstance(display.get("segments"), list)}
 		return tuple(shown[index] for index in range(self.rows))
 
 	def rises(self, start: float = 0.0, end: float | None = None) -> list[tuple[float, int]]:
@@ -176,7 +198,7 @@ class Run:
 		return spans
 
 	def first_time(self, title: str) -> float:
-		return next(at for at, frame in self.timeline if folded(title) in folded(reading(frame)))
+		return next(at for at, frame in self.timeline if folded(title) in folded(self.read(frame)))
 
 
 def describe(run: Run, skip: set[int]) -> str:
@@ -203,7 +225,7 @@ def coil_test(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[dict[
 		if number == 23:
 			continue
 		frame = run.frame_at(time)
-		match = re.search(r"\bO[S5] ([O\d][OS\d])\b", reading(frame))
+		match = re.search(r"\bO[S5] ([O\d][OS\d])\b", run.read(frame))
 		if not match:
 			raise RuntimeError(f"{run.name}: the pulse of {number} at {time} s shows no step number")
 		step = int(match.group(1).replace("O", "0").replace("S", "5"))
@@ -220,7 +242,7 @@ def coil_test(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[dict[
 	result = []
 	for step, number, frame in first:
 		name = data.ROM_COIL_NAMES[step][1 if number > 24 else 0]
-		shown = reading(frame)
+		shown = run.read(frame)
 		if not any(folded(row).startswith(folded(name)) for row in shown.split(" | ")):
 			raise RuntimeError(f"{run.name}: step {step} shows {shown!r}, not {name!r}")
 		time = next(t for t, n in run.rises(begin) if n == number)
@@ -235,7 +257,7 @@ def coil_test(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[dict[
 def single_lamps(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[dict[str, Any]]:
 	presses = [e["time_s"] for e in run.record["events"] if e["event"] == "switch" and e.get("number") == 3 and e.get("state") == 1]
 	title = run.first_time("SINGLE LAMPS")
-	begin = next(at for at, frame in run.timeline if at > title and folded("SINGLE LAMPS") not in folded(reading(frame)))
+	begin = next(at for at, frame in run.timeline if at > title and folded("SINGLE LAMPS") not in folded(run.read(frame)))
 	presses = [time for time in presses if time > begin]
 	bounds = [begin, *presses, run.end]
 	result = []
@@ -243,7 +265,7 @@ def single_lamps(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[di
 		start, end = bounds[number - 1] + 0.3, bounds[number]
 		blinked = sorted({e["number"] for e in run.record["events"] if e["event"] == "lamp" and start <= e["time_s"] < end})
 		frame = run.longest(start, end)
-		shown = reading(frame)
+		shown = run.read(frame)
 		if blinked != [number] or folded(data.ROM_LAMP_NAMES[number]) not in folded(shown) or folded(f"04 {number:02d}") not in folded(shown):
 			raise RuntimeError(f"{run.name}: designator {number} blinked {blinked} and shows {shown!r}")
 		cited[f"lamp designator {number:02d}"] = frame
@@ -261,7 +283,7 @@ def switch_levels(run: Run, data: ModuleType, cited: dict[str, Frame]) -> list[d
 		address = int(label.rsplit(" ", 1)[1])
 		held = {item["number"]: item["state"] for item in run.snapshot(f"{label} (held)")["watched_switches"]}
 		frame = run.snapshot_frame(f"{label} (held)")
-		shown = reading(frame)
+		shown = run.read(frame)
 		number = address if address <= 64 else data.FLIPPER_COLUMN.get(address)
 		if held.get(address) != 1:
 			raise RuntimeError(f"{run.name}: {address} is not held at 1")
@@ -291,7 +313,7 @@ def actions(run: Run, cited: dict[str, Frame]) -> list[dict[str, Any]]:
 		frame = run.frame_at(end)
 		if any(frame):
 			cited[f"step {len(result) + 1}"] = frame
-		item = {"label": label, "start": round(start, 2), "end": round(end, 2), "risen": [], "shown": reading(frame)}
+		item = {"label": label, "start": round(start, 2), "end": round(end, 2), "risen": [], "shown": run.read(frame)}
 		for time, number in run.rises(start, end):
 			item["risen"].append(f"{number} at {time:.2f}")
 		item["numbers"] = sorted({number for _, number in run.rises(start, end)})
@@ -394,13 +416,14 @@ def build(data: ModuleType, review_root: Path) -> tuple[dict[str, dict[str, Any]
 	for game, item in config["games"].items():
 		initialization = Run(harness, item["init"], game, config)
 		raw_runs, observations, named, seen = [], {}, {}, set()
+		worded = for_game(data, game)
 		for name in item["runs"]:
 			run = Run(harness, name, game, config)
 			raw_runs.append(raw_entry(run, initialization))
 			cited: dict[str, Frame] = {}
-			observations[name] = observation(run, data, cited, named)
+			observations[name] = observation(run, worded, cited, named)
 			seen.update(run.spans())
-			pins[name] = {label: [digest(frame), reading(frame)] for label, frame in sorted(cited.items())}
+			pins[name] = {label: [digest(frame), run.read(frame)] for label, frame in sorted(cited.items())}
 		records[item["evidence"]] = {
 			"format": "pinmame-machine-evidence", "version": 1,
 			"extractor": {"id": "system11-service-evidence", "version": 1},

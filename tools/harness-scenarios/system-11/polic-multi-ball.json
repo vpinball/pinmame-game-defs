@@ -1,0 +1,413 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Police Force Multi-Ball from the same rest state as the gameplay run: both balls are locked in the car through the right ramp (34, then 37), the host follows the diverter (36) and the car (31, 32) as the ROM drives them, one ball takes the ramp to the wire (38) and one drains. The host answers drives only with fixed, scripted switch changes; PinMAME's mechanics are off.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 32,
+      "state": 1
+    },
+    {
+      "switch": 31,
+      "state": 0
+    },
+    {
+      "switch": 36,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    10,
+    11,
+    12,
+    14,
+    31,
+    32,
+    34,
+    36,
+    37,
+    38
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "attract mode"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 3,
+      "channel": "solenoid",
+      "addresses": [
+        23
+      ],
+      "max_pulses": 1,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "Credit button raises game-on (23)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 12 opens, the first ball is served (22)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "car leaves the down position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "car reaches the up position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane (14)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "lane G (54)"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left jet bumper (60)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "ball 1 enters the right ramp (34)"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "ball 1 passes the ramp-to-car switch (37)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        22
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "ball release (22) serves the second ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 11 opens, the second ball is served"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "ball in the shooter lane (14)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 14,
+      "state": 0,
+      "settle_s": 1.0,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "lane G (54)"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "left jet bumper (60)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "ball 2 enters the right ramp (34)"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "ball 2 passes the ramp-to-car switch (37)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "diverter coil (3) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.0,
+      "label": "diverter reaches the out position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "car motor (15) starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.3,
+      "label": "car under way"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "car leaves the up position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "car reaches the down position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "car motor (15) starts again"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.3,
+      "label": "car under way"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "car leaves the down position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1.0,
+      "label": "car reaches the up position"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "both balls in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "lane G (54)"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right jet bumper (61)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "a ball enters the right ramp (34)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 150,
+      "settle_s": 4.0,
+      "label": "the ball passes the ramp-to-wire switch (38)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "first ball drains into the outhole (10)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "outhole kicker (1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 10.0,
+      "label": "one ball in the trough (11)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "lane G (54)"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "right jet bumper (61)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "enter right ramp (34)"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 150,
+      "settle_s": 8.0,
+      "label": "ramp to wire (38)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "last ball drains into the outhole (10)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "outhole kicker (1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "two balls in the trough"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        22
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "ball release (22) serves the next ball"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "observe the diverter and the car"
+    }
+  ]
+}

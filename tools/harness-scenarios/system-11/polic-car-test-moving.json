@@ -1,0 +1,152 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Police Force Car Test with the car down at the start (32 = 1). Whenever the ROM starts the motor (15) the host steps the two car switches through the travel: the run records the level of the up/down relay (16) for each direction and at which change the ROM stops the motor. The schedule is a scripted stand-in for the mechanism, not a measurement of its travel time.",
+  "initial_switches": [
+    {
+      "switch": 31,
+      "state": 0
+    },
+    {
+      "switch": 32,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    31,
+    32
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "manual down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "enter diagnostic tests"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "CAR TEST"
+      ],
+      "max_pulses": 14,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "locate CAR TEST"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "car motor (15) starts"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "car under way"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "car leaves the down position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1,
+      "label": "car reaches the up position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "car motor (15) starts again"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "car under way"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "car leaves the up position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 1,
+      "label": "car reaches the down position"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "car motor (15) starts a third time"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.5,
+      "label": "car under way"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "car leaves the down position"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 1,
+      "label": "car reaches the up position"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "observe"
+    }
+  ]
+}

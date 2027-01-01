@@ -1,0 +1,65 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Police Force Car Test with the Car Down switch (32) held at 1 and Car Up (31) at 0 throughout: records how the ROM drives the car motor (15) and the up/down relay (16) and what it displays when the car never moves.",
+  "initial_switches": [
+    {
+      "switch": 31,
+      "state": 0
+    },
+    {
+      "switch": 32,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    31,
+    32
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "manual down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "enter diagnostic tests"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "CAR TEST"
+      ],
+      "max_pulses": 14,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "locate CAR TEST"
+    },
+    {
+      "type": "wait",
+      "seconds": 45,
+      "label": "observe the automatic car test"
+    }
+  ]
+}

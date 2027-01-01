@@ -31,7 +31,8 @@ of a photograph are places that a reader looked at and found to be something els
 
 A part with two ``ends``, such as the wire of a gate, is read at both; each end is located by itself and the part lies halfway
 between them. A part on the back ``panel`` stands at the rear edge, where no control can surround it: its reads must put it
-within ``PANEL_DEPTH`` of that edge by themselves, which checks them, and its ``y`` is then the edge.
+within ``PANEL_DEPTH`` of that edge by themselves, which checks them, and its ``y`` is then the edge. Where the panel stands
+in front of the table's rear edge, ``panel`` gives the ``y`` of its face, measured on its own, instead of true.
 
 A part that is ``level_with`` another shows on one photograph only and is located at the height of the other part, which has to
 be read on that photograph too. Nothing checks that height, so whoever uses the place has to state what it is worth.
@@ -327,9 +328,10 @@ def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> d
 	for name, part in seed["parts"].items():
 		if part.get("panel"):
 			across = [point[0] for point in ground]
-			if abs(places[name][1]) > PANEL_DEPTH or not min(across) < places[name][0] < max(across):
+			face = 0.0 if part["panel"] is True else part["panel"]
+			if abs(places[name][1] - face) > PANEL_DEPTH or not min(across) < places[name][0] < max(across):
 				raise ValueError(f"{name}: it does not lie on the back panel, but at {places[name][:2]}")
-			result["parts"][name].update(y=0.0, located_y=round(places[name][1], 3))
+			result["parts"][name].update(y=face, located_y=round(places[name][1], 3))
 		elif "object" not in part and "agrees_with" not in part and not inside((places[name][0], places[name][1]), corners):
 			raise ValueError(f"{name}: it lies outside the controls and the checked parts")
 	return result

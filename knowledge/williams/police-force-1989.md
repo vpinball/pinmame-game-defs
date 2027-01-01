@@ -1,182 +1,107 @@
-# Police Force
+# Police Force (Williams, 1989)
 
-Coverage: **partial - source-derived recreation knowledge requiring validation**
+Recreation notes for `williams.police-force.1989`, IPDB 1841, Williams model 573, a System 11B game released in August 1989. Sources: the
+factory manual with its schematics, its amendment and Service Bulletin SS61, runs of five game ROMs, the retained VPW table and its script, the
+instruction card, the sales flyer and photographs. `tools/curate_police_force.py` generates the definition from `tools/police_force_data.py`, and
+`reports/spatial/williams/police-force-1989.md` lists every measurement. Every address and position is in the definition; this note explains how the parts work together.
 
-## Overview
+Coverage: **author-ready - every controller address is named, every playfield device placed, and the mechanisms and the six ROM revisions described.**
 
-Legacy evidence identifies this candidate as Williams (1989). The information below is preserved for recreation work but is not automatically treated as validated physical-machine fact.
+## ROMs
 
-## Playfield devices
+The root driver is `polic_l4`, which the retained script runs. `polic_l2` and `polic_l3` are the earlier game ROMs; their coil, lamp and switch tests name every
+address like L-4. `polic_g4` is the German game ROM. `polic_lx5` and `polic_lx5pi` are modifications from 2025 and 2026 with changed rules and texts for the same
+boards: their tests call lamps 2, 41 and 53, coil 5, switch 23 and the vacant switch positions 28 and 29 by other names, while every step of a scripted game fires the same coils, motor and relays as on L-4.
 
-Switch, lamp/GI, and controlled-device candidates are in the adjacent machine definition. Source-specific implementation notes are retained below.
+## Layout
 
-## Custom mechanisms
+- **Left side.** A police car stands on a straight road along the left edge. Beside it are, from the rear, the top left eject hole, the Top Cop bullseye and three standup targets.
+- **Top.** The City Jail sign with four windows hangs at the rear. Under it are the three G-U-N rollover lanes, which feed three jet bumpers.
+- **Centre.** The entrance of the clear middle ramp, left of the centre line, and the middle bank of three drop targets.
+- **Right side.** The right ramp, the top right eject hole under it, the right bank of three drop targets, the lower right eject hole, and the shooter lane with the Firing Range spinner.
+- **Backbox.** An eight-digit jackpot display, sixteen alphanumeric characters, sixteen digits, the Hot Sheet lamps, and on top a light bar with two blue domes, POLICE and FORCE.
 
-No custom mechanism conclusion has been validated. Manuals, schematics, PinMAME source, and gameplay evidence still need to be checked.
+## Balls and trough
 
-## Ball-state transitions
+The game holds two balls and also plays with one. The outhole kicker (1) throws a drained ball into the trough, where the balls lie on 11 (right, next to be
+served) and 12 (left). The feeder (22) puts the ball on 11 into the shooter lane. At power-up with an empty trough the ROM fires the eject holes, the
+drop-target resets and the outhole kicker once each to look for balls. A recreation must start with 11 and 12 closed. The retained table closes both, but
+its kicker named sw12 stands at the place of 11 and the other way round.
 
-Ball paths, trough ordering, locks, kickouts, and causal transitions have not yet been normalized. Relevant source notes follow under Evidence notes.
+## Police car
 
-## Controller interactions
+- The car runs on a belt between Car Up (31) at the rear, below the jail, and Car Down (32) at the front. Output 15 turns the motor on, output 16 selects the direction: on is up, off is down.
+- **Its rest position is down.** Start a recreation with the car at the front and 32 closed. With the car up at power-up and no answer to the motor, the ROM marks the car as faulty and no longer locks balls.
+  The retained table starts with 31 closed and turns its car round at each end, without reading output 16.
+- When a game starts the ROM drives the car up. It waits there for balls from the right ramp.
+- The ROM stops the motor within 0.05 s after the end switch closes. It gives up after about 5.4 s, so the trip has to be shorter; the retained table takes 3 s.
+- The old end switch has to open soon after the start: after about 0.5 s without a change the ROM reverses the relay for about 0.65 s and tries again.
+- Four LEDs travel with the car, in two circuits (lamps 47 and 48): one yellow headlight and one red roof light each. Their recorded positions are those of the car at the front.
 
-Controller callbacks and bindings are candidate evidence only until reconciled against PinMAME and physical documentation.
+## Right ramp, diverter and locks
 
-## Service and setup information
+A ball up the right ramp passes the gate 34 and comes to a flap at the rear right corner.
 
-Unknown; locate operator/service documentation.
+- **In** (36 closed): the ball rolls behind the jail sign over 37 into the car. **Out** (36 open): it drops onto the wire ramp, passes 38 and comes back to the left return lane.
+- Each pulse of the coil (3) moves a two-position cam one step, so the flap stays where it is between pulses. A recreation toggles the flap and switch 36 on every pulse.
+- At power-up and for a new game the ROM pulses the coil until 36 is closed. After five pulses without success it reports "DIVERTER IN ERR.".
 
-## Timing and tuning observations
+## Locks and Multi-Ball
 
-Source timing values may describe a particular VPX implementation rather than physical hardware and require review.
+1. The first ball over 37 is Lock 1, and the ROM serves the second ball.
+2. The second ball over 37 is Lock 2. The ROM sends the diverter Out 0.19 s later and plays a light show of about 6 s.
+3. It drives the car down. At the front the car releases both balls. About 2.4 s after the car has arrived the ROM drives it up again.
+4. During Multi-Ball the lamp at the right ramp (6) is lit, and each ball over 38 spells a letter of P-O-L-I-C-E.
 
-## Recreation guidance
+Adjustment 36 decides whether locked balls are released at the end of the game.
 
-Do not treat this partial definition as a complete authoring specification. Resolve every coverage requirement and conflict before promotion.
+## The four criminals and the Jackpot
 
-## Evidence notes
+| Criminal | Arrested by | At large | In jail |
+| --- | --- | --- | --- |
+| Loan Shark | standup targets 17 to 19 | lamp 33 | lamp 37 |
+| Machine Gun Croc | top left eject hole 24 | lamp 34 | lamp 38 |
+| Drug Rat | middle drop targets 25 to 27 | lamp 35 | lamp 39 |
+| Diamond Weasel | right drop targets 20 to 22 | lamp 36 | lamp 40 |
 
-- `games/polic.json#/switches/0._note`: Outhole position — SolTrough (sol 1) kicks from here into sw11
-- `games/polic.json#/switches/1._note`: Middle trough — ball stacks here. SolRelease (sol 22) kicks to shooter lane
-- `games/polic.json#/switches/2._note`: Top trough — overflow kicks into sw11 via UpdateTroughTimer
-- `games/polic.json#/switches/3._note`: Ball in plunger lane. Cleared by SolRelease
-- `games/polic.json#/switches/4._inferred_type`: kicker
-- `games/polic.json#/switches/4._note`: VUK — captured ball kicked by SaucerTR (sol 8)
-- `games/polic.json#/switches/5._inferred_type`: standup_target
-- `games/polic.json#/switches/5._note`: STHit(17) — pulsed via STAnimate
-- `games/polic.json#/switches/6._inferred_type`: standup_target
-- `games/polic.json#/switches/6._note`: STHit(18) — pulsed via STAnimate
-- `games/polic.json#/switches/7._inferred_type`: standup_target
-- `games/polic.json#/switches/7._note`: STHit(19) — pulsed via STAnimate
-- `games/polic.json#/switches/8._inferred_type`: drop_target
-- `games/polic.json#/switches/8._note`: DTHit(20) — right bank, reset by sol 4 (dtRightBank)
-- `games/polic.json#/switches/9._inferred_type`: drop_target
-- `games/polic.json#/switches/9._note`: DTHit(21) — right bank, reset by sol 4 (dtRightBank)
-- `games/polic.json#/switches/10._inferred_type`: drop_target
-- `games/polic.json#/switches/10._note`: DTHit(22) — right bank, reset by sol 4 (dtRightBank)
-- `games/polic.json#/switches/11._inferred_type`: kicker
-- `games/polic.json#/switches/11._note`: VUK — captured ball kicked by SaucerRight (sol 5)
-- `games/polic.json#/switches/12._inferred_type`: kicker
-- `games/polic.json#/switches/12._note`: VUK — captured ball kicked by SaucerTL (sol 2)
-- `games/polic.json#/switches/13._inferred_type`: drop_target
-- `games/polic.json#/switches/13._note`: DTHit(25) — left bank, reset by sol 6 (dtLeftBank)
-- `games/polic.json#/switches/14._inferred_type`: drop_target
-- `games/polic.json#/switches/14._note`: DTHit(26) — left bank, reset by sol 6 (dtLeftBank)
-- `games/polic.json#/switches/15._inferred_type`: drop_target
-- `games/polic.json#/switches/15._note`: DTHit(27) — left bank, reset by sol 6 (dtLeftBank)
-- `games/polic.json#/switches/16._inferred_type`: opto
-- `games/polic.json#/switches/16._note`: Car mechanism — set when car is at back of ramp (CarLocation <= 10). Driven by SolCar motor (sol 15)
-- `games/polic.json#/switches/17._inferred_type`: opto
-- `games/polic.json#/switches/17._note`: Car mechanism — set when car is at front of ramp (CarLocation >= CarDistance - 10). Driven by SolCar motor (sol 15)
-- `games/polic.json#/switches/18._note`: Pulsed via vpmTimer.PulseSw 34
-- `games/polic.json#/switches/19._inferred_type`: standup_target
-- `games/polic.json#/switches/19._note`: STHit(35) — pulsed via STAnimate
-- `games/polic.json#/switches/20._inferred_type`: opto
-- `games/polic.json#/switches/20._note`: Toggled by SolBallDiverter (sol 3). Switch tracks diverter arm position
-- `games/polic.json#/switches/21._note`: Pulsed via vpmTimer.PulseSw 37
-- `games/polic.json#/switches/22._note`: Pulsed via vpmTimer.PulseSw 38
-- `games/polic.json#/switches/23._inferred_type`: spinner
-- `games/polic.json#/switches/23._note`: sw41_Spin() — pulsed via vpmTimer.PulseSw 41
-- `games/polic.json#/switches/24._note`: Pulsed via vpmTimer.PulseSw 45
-- `games/polic.json#/switches/25._note`: Pulsed via vpmTimer.PulseSw 46
-- `games/polic.json#/switches/26._note`: Controller.Switch set/cleared on Hit/UnHit
-- `games/polic.json#/switches/27._note`: Controller.Switch set/cleared on Hit/UnHit
-- `games/polic.json#/switches/28._note`: Controller.Switch set/cleared on Hit/UnHit
-- `games/polic.json#/switches/29._note`: Controller.Switch set/cleared on Hit/UnHit
-- `games/polic.json#/switches/30._note`: Controller.Switch set/cleared on Hit/UnHit
-- `games/polic.json#/switches/31._note`: Controller.Switch set/cleared on Hit/UnHit
-- `games/polic.json#/switches/32._note`: Controller.Switch set/cleared on Hit/UnHit
-- `games/polic.json#/switches/33._vbscript_name`: swTilt
-- `games/polic.json#/switches/33._note`: vpmNudge.TiltSwitch = swTilt (S11.VBS framework constant = 57)
-- `games/polic.json#/switches/34._inferred_type`: bumper
-- `games/polic.json#/switches/34._note`: Bumper1_Hit — pulsed via vpmTimer.PulseSw 60
-- `games/polic.json#/switches/35._inferred_type`: bumper
-- `games/polic.json#/switches/35._note`: Bumper2_Hit — pulsed via vpmTimer.PulseSw 61
-- `games/polic.json#/switches/36._inferred_type`: bumper
-- `games/polic.json#/switches/36._note`: Bumper3_Hit — pulsed via vpmTimer.PulseSw 62
-- `games/polic.json#/switches/37._inferred_type`: slingshot
-- `games/polic.json#/switches/37._note`: RightSlingShot_Slingshot — pulsed via vpmTimer.PulseSw 63
-- `games/polic.json#/switches/38._inferred_type`: slingshot
-- `games/polic.json#/switches/38._note`: LeftSlingShot_Slingshot — pulsed via vpmTimer.PulseSw 64
-- `games/polic.json#/coils/0._vbscript_callback`: SolTrough
-- `games/polic.json#/coils/0._inferred_type`: ball_management
-- `games/polic.json#/coils/0._note`: Kicks ball from sw10 (outhole) into trough stack (sw11)
-- `games/polic.json#/coils/1._vbscript_callback`: SaucerTL
-- `games/polic.json#/coils/1._inferred_type`: kicker
-- `games/polic.json#/coils/1._note`: Kicks ball from sw24 (saucer top left)
-- `games/polic.json#/coils/2._vbscript_callback`: SolBallDiverter
-- `games/polic.json#/coils/2._inferred_type`: diverter
-- `games/polic.json#/coils/2._note`: Toggles diverter arm position and Controller.Switch(36)
-- `games/polic.json#/coils/3._vbscript_callback`: dtRightBank
-- `games/polic.json#/coils/3._inferred_type`: drop_target_reset
-- `games/polic.json#/coils/3._note`: Resets drop targets sw20, sw21, sw22
-- `games/polic.json#/coils/4._vbscript_callback`: SaucerRight
-- `games/polic.json#/coils/4._inferred_type`: kicker
-- `games/polic.json#/coils/4._note`: Kicks ball from sw23 (saucer right)
-- `games/polic.json#/coils/5._vbscript_callback`: dtLeftBank
-- `games/polic.json#/coils/5._inferred_type`: drop_target_reset
-- `games/polic.json#/coils/5._note`: Resets drop targets sw25, sw26, sw27
-- `games/polic.json#/coils/6._vbscript_callback`: SolKnocker
-- `games/polic.json#/coils/6._inferred_type`: knocker
-- `games/polic.json#/coils/7._vbscript_callback`: SaucerTR
-- `games/polic.json#/coils/7._inferred_type`: kicker
-- `games/polic.json#/coils/7._note`: Kicks ball from sw15 (saucer top right)
-- `games/polic.json#/coils/8._vbscript_callback`: Flash109 / FlashMod109
-- `games/polic.json#/coils/8._inferred_type`: flasher
-- `games/polic.json#/coils/8._note`: f109. Has both ModSol (PWM) and non-ModSol callback paths
-- `games/polic.json#/coils/9._vbscript_callback`: SolGIBlink / SolModGIBlink
-- `games/polic.json#/coils/9._inferred_type`: gi_relay
-- `games/polic.json#/coils/9._note`: Playfield GI dimming control. Commented-out non-mod SolCallback in base block, active in both if/else branches
-- `games/polic.json#/coils/10._vbscript_callback`: SolBGGIBlink
-- `games/polic.json#/coils/10._inferred_type`: gi_relay
-- `games/polic.json#/coils/10._note`: BG GI dimming — always active (not in ModSol conditional)
-- `games/polic.json#/coils/11._vbscript_callback`: Flash113 / FlashMod113
-- `games/polic.json#/coils/11._inferred_type`: flasher
-- `games/polic.json#/coils/11._note`: f113. Skill shot insert flasher
-- `games/polic.json#/coils/12._vbscript_callback`: Flash114 / FlashMod114
-- `games/polic.json#/coils/12._inferred_type`: flasher
-- `games/polic.json#/coils/12._note`: f114 / f114a. Two inserts driven by one coil
-- `games/polic.json#/coils/13._vbscript_callback`: SolCar
-- `games/polic.json#/coils/13._inferred_type`: motor
-- `games/polic.json#/coils/13._note`: Drives car mechanism up/down ramp. Controls switches 31 (back) and 32 (front). Plays 'Motor' sound loop
-- `games/polic.json#/coils/14._vbscript_callback`: SolRelease
-- `games/polic.json#/coils/14._inferred_type`: ball_management
-- `games/polic.json#/coils/14._note`: Kicks ball from sw11 to shooter lane. Also clears Controller.Switch(14)
-- `games/polic.json#/coils/15._vbscript_callback`: SolGI
-- `games/polic.json#/coils/15._inferred_type`: gi_relay
-- `games/polic.json#/coils/15._note`: Main playfield GI on/off relay
-- `games/polic.json#/coils/16._vbscript_callback`: Flash125 / FlashMod125
-- `games/polic.json#/coils/16._inferred_type`: flasher
-- `games/polic.json#/coils/16._note`: f125. 1c — bottom left shark dome
-- `games/polic.json#/coils/17._vbscript_callback`: Flash126 / FlashMod126
-- `games/polic.json#/coils/17._inferred_type`: flasher
-- `games/polic.json#/coils/17._note`: f126. 2c — top left croc dome
-- `games/polic.json#/coils/18._vbscript_callback`: Flash127 / FlashMod127
-- `games/polic.json#/coils/18._inferred_type`: flasher
-- `games/polic.json#/coils/18._note`: f127. 3c — center rat dome
-- `games/polic.json#/coils/19._vbscript_callback`: Flash128 / FlashMod128
-- `games/polic.json#/coils/19._inferred_type`: flasher
-- `games/polic.json#/coils/19._note`: f128. 4c — bottom right weasel PF lamp
-- `games/polic.json#/coils/20._vbscript_callback`: Flash129 / FlashMod129
-- `games/polic.json#/coils/20._inferred_type`: flasher
-- `games/polic.json#/coils/20._note`: f129 / f129a. 5c — jackpot insert and scope billboard
-- `games/polic.json#/coils/21._vbscript_callback`: Flash130 / FlashMod130
-- `games/polic.json#/coils/21._inferred_type`: flasher
-- `games/polic.json#/coils/21._note`: f130. 6c — million flasher insert
-- `games/polic.json#/coils/22._vbscript_callback`: Flash131 / FlashMod131
-- `games/polic.json#/coils/22._inferred_type`: flasher
-- `games/polic.json#/coils/22._note`: f131. Left dome — possibly backbox topper
-- `games/polic.json#/coils/23._vbscript_callback`: Flash132 / FlashMod132
-- `games/polic.json#/coils/23._inferred_type`: flasher
-- `games/polic.json#/coils/23._note`: f132. Right dome — possibly backbox topper
-- `games/polic.json#/_source/confidence_notes`: High confidence on coils from SolCallback/SolModCallback assignments. High confidence on switches from sw*_Hit/UnHit handlers, PulseSw calls, DTHit/STHit target arrays, and Controller.Switch assignments. Flasher coils (9, 13, 14, 25-32) have both ModSol and non-ModSol paths. Lamps use vpmMapLights with InsertLamps collection (ROM-driven, no explicit lamp IDs in script). Car mechanism (sol 15) drives switches 31/32 via position logic. Trough is manual 3-ball (sw10/11/12) with custom kick logic, not cvpmTrough. Framework constants from S11.VBS: sLRFlipper=46, sLLFlipper=48, swTilt=57.
+With all four in jail the JACKPOT lamp (41) is lit for 15 seconds (adjustment 34), and a shot up the right ramp in that time collects it. The jackpot display
+shows the value. Completing G-U-N starts a countdown of 9 seconds in the run (adjustment 35), in which every target adds to it.
 
-## Unresolved questions
+## Other shots
 
-- Is the I/O enumeration complete for every supported physical/controller variant?
-- Which inferred VPX behaviors reflect real hardware, and which are table-script conveniences?
-- Are all mechanism home states, sensors, motion constraints, and ball interactions documented?
+- **Firing Range.** The plunged ball turns a hanging spinning target with an opto (41). The lit figure beside the lane (lamps 42 to 46) is the value. The first pulse counts; later ones of the same ball changed nothing in the run.
+- **Unlimited Million.** Consecutive shots up the middle ramp (45, then 46) raise its value from 10,000 to 150,000 (lamps 25 to 30); after that the ramp scores the Unlimited
+  Million (lamp 31, flasher 30). The amendment sets the number of shots to five (adjustment 39).
+- **Hot Sheet.** The right return lane (52) lights the top left eject hole (lamp 15) for one of the five awards that the lamps 1 to 5 show on the backglass.
+- **Top Cop.** P-O-L-I-C-E (lamps 17 to 22) lights the bullseye 35 for 3,000,000 points.
+- **Handcuff Bonus.** The lower right eject hole (23) scores and advances it.
+- **Take Highest Score.** On the last ball, two consecutive shots up the right ramp add the highest score of the game to the player's own (lamp 53, flashers 9).
 
-## Sources
+## Drop targets
 
-- `legacy.game.polic`: `games/polic.json` at the pinned migration revision.
+Two banks of three with opto boards. Each target closes its switch when it falls. The ROM raises a completed bank about 0.6 s after the third target and pulses the coil once
+more about 0.8 s later. With a bank held down from power-up the ROM did not fire its reset coil, so a recreation should start with the banks raised.
+
+## Displays
+
+The jackpot display and the sixteen digits share the same segment words: the high byte holds the jackpot segments and the low byte the digits, and the raw words of display 2 carry both. A
+consumer that reads the raw words of display 2 has to mask them to the low byte, and take the jackpot from display 0.
+
+## Illumination and flashers
+
+- Output 10 turns the general illumination of the playfield **off** while it is on, output 11 that of the backbox. PinMAME types both as reversed bulb
+  outputs, so the modulated level is already the brightness. The coin door lamps are always on.
+- Twenty-two bulbs of the general illumination are on the playfield, three of them in the jet bumper caps.
+- Outputs 25 to 28 each flash a lamp at one criminal on the playfield and another on the backglass. Output 29 flashes the JACKPOT insert, the rifle scope at the rear and two
+  backglass bulbs; the Solenoid Table counts one playfield bulb there, but the wiring and the ROM's own test show two.
+- Outputs 31 and 32 flash the two domes on top of the backbox, where lamps 63 and 64 are too.
+
+## Coin switches
+
+The cabinet has the right chute at 4 and the left one at 6, in the matrix, the switch list and the ROM's own names alike. A domestic game has no centre chute (5).
+
+## Flippers and slingshots
+
+The two flippers are fired by the cabinet buttons through the flipper circuit, not by the ROM. A consumer writes the buttons at public 82 (right) and 84 (left); PinMAME copies them to
+the lane-change switches 57 and 58 and publishes its own flipper outputs 45 to 48 while the game-on enable (23) is set. The left slingshot is switch 63 and the right one 64; the
+retained script pulses them the other way round.

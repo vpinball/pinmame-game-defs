@@ -137,8 +137,8 @@ class System11RecordChecks:
 			self.assertEqual(COIL_TEST, [number for name, number in named.items() if name.startswith("coil-")], game)
 			self.assertEqual(list(range(1, 65)), [number for name, number in named.items() if name.startswith("lamp-")], game)
 			levels = next(value["note"] for name, value in observations["runs"].items() if name.startswith("switch-levels"))
-			shown = dict(re.findall(r"(\d+) = (.*?) \| [O0]6", levels))
-			for address, name in self.data.ROM_SWITCH_NAMES.items():
+			shown = dict(re.findall(r"(\d+) = (?: \| )?(.*?) \| [O0]6", levels))
+			for address, name in service.for_game(self.data, game).ROM_SWITCH_NAMES.items():
 				self.assertEqual(service.folded(name), service.folded(shown[str(address)]), (game, address))
 		for address, device in self.lamps.items():
 			self.assertIn(f'"{self.data.ROM_LAMP_NAMES[address]}"', device["physical"]["notes"])

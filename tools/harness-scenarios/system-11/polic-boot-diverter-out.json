@@ -1,0 +1,59 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Police Force power-up from the retained initialized NVRAM with two balls in the trough (11 and 12), the car down (32) and the diverter out (36 = 0), Auto-Up (-6 = 1). From two seconds after power-up the host answers the next pulse of the diverter coil (3) by closing 36, as the toggling mechanism does.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 32,
+      "state": 1
+    },
+    {
+      "switch": 36,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    -7,
+    -6,
+    11,
+    12,
+    32,
+    36
+  ],
+  "actions": [
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "diverter coil (3) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 0.0,
+      "label": "diverter reaches the in position"
+    },
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "observe whether the coil fires again"
+    }
+  ]
+}

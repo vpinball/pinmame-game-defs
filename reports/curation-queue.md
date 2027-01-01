@@ -281,7 +281,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 275 | 1989 | Black Knight 2000 | Williams | author_ready | 100% |
 | 276 | 1989 | Earthshaker | Williams | author_ready | 100% |
 | 277 | 1989 | Earthshaker (Sinking Building) | Williams | partial | 75% |
-| 278 | 1989 | Police Force | Williams | partial | 19% |
+| 278 | 1989 | Police Force | Williams | author_ready | 100% |
 | 279 | 1988 | Blackwater 100 | Bally | partial | 13% |
 | 280 | 1988 | Escape from the Lost World | Bally | partial | 13% |
 | 281 | 1988 | Truck Stop | Bally | partial | 13% |

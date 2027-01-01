@@ -329,6 +329,15 @@ class StabilityTests(unittest.TestCase):
 		self.assertEqual(1, alone["read_error_pixels"])
 		self.assertLess(alone["worst"], twice["parts"]["post"]["worst"])
 
+	def test_a_panel_may_stand_in_front_of_the_rear_edge(self) -> None:
+		seed, objects = self.seed({"dome": {"reads": self.on("abc", "low"), "panel": 0.24}})
+		dome = photo_cameras.evaluate(seed, objects)["parts"]["dome"]
+		self.assertEqual(0.24, dome["y"])
+		self.assertAlmostEqual(0.25, dome["located_y"], delta=0.005)
+		seed["parts"]["dome"]["panel"] = 0.2
+		with self.assertRaisesRegex(ValueError, "does not lie on the back panel"):
+			photo_cameras.evaluate(seed, objects)
+
 	def test_a_part_that_photo_cameras_refuses_can_still_be_measured(self) -> None:
 		seed, objects = self.seed({"dome": {"reads": self.on("abc", "low"), "panel": True}})
 		with self.assertRaisesRegex(ValueError, "does not lie on the back panel"):
