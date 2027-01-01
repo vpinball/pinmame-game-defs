@@ -82,9 +82,10 @@ CORPUS_REPOSITORIES = (
 # Silverball Mania's curation replaces its 29 imported candidate devices from one corpus script.
 # Future Spa's curation replaces its 67 imported candidate devices from two corpus scripts.
 # Flash's curation replaces its 38 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 210
-EXPECTED_ATTACHED_DEVICES = 9152
-EXPECTED_ATTACHED_SCRIPTS = 245
+# Dolly Parton's curation replaces its 52 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 209
+EXPECTED_ATTACHED_DEVICES = 9100
+EXPECTED_ATTACHED_SCRIPTS = 244
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

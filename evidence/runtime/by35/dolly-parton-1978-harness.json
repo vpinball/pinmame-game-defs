@@ -1,0 +1,2280 @@
+{
+  "driver_ids": [
+    "dollyptb",
+    "dollyptn"
+  ],
+  "extractor": {
+    "id": "tools/by35_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.dolly-parton.1978"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/by35/<scenario>.json --output <external-run.json>. ROM archives of the other drivers, SHA-256: dollyptb 7819be8675f7575703dbb69b6daded8f0c05bc9aab22a9a4c985d0711e1e15fc. Every closure is a host stimulus. The claims each run is checked against are in tools/seeds/bally/dolly-parton-1978-runtime.json (SHA-256 f07372c2fb4b608c1e5404f0f47f3428dd91f53dc7e2f4ed4b3bcaca2cc52eab).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "dollyptn",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "lamp_decoder_holes_not_seen": [
+        16,
+        32,
+        48,
+        64
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 37 left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 36 right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 40 left thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 39 bottom thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 38 top thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 34 30-point rebound",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 17 spinner",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 19 white 500-point target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 5 superstar target with the bank up",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 35 5,000 side rollover",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 24 Parton saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 20 right outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 21 right flipper feed lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 22 left flipper feed lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 23 left outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 4 first drop target down, gameplay",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 3 2X drop target down, gameplay",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 2 3X drop target down, gameplay",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 1 5X drop target down, gameplay",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 17 spinner with the bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 5 superstar target with the bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 4 first drop target up, gameplay",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 3 2X drop target up, gameplay",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 2 3X drop target up, gameplay",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 1 5X drop target up, gameplay",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 84 left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 84 left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 82 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 83 upper left flipper position held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 83 upper left flipper position released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 81 upper right flipper position held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 81 upper right flipper position released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 7 tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 82 right flipper button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 19 white 500-point target after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 8 tilted ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "dollyptn-gameplay: public 16 slam",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 24 saucer, letter 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 24 saucer, letter 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 24 saucer, letter 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 24 saucer, letter 4",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 24 saucer, letter 5",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 24 saucer, letter 6",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 24 saucer with PARTON complete",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 20 right outlane with PARTON complete",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 4 first drop target down, first bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 3 2X drop target down, first bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 2 3X drop target down, first bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 1 5X drop target down, first bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 17 spinner, first bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 5 superstar target, first bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 5 superstar target again, first bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 4 first drop target up, first bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 3 2X drop target up, first bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 2 3X drop target up, first bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 1 5X drop target up, first bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 4 first drop target down, second bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 3 2X drop target down, second bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 2 3X drop target down, second bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 1 5X drop target down, second bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 17 spinner, second bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 5 superstar target, second bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 5 superstar target again, second bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 4 first drop target up, second bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 3 2X drop target up, second bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 2 3X drop target up, second bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 1 5X drop target up, second bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 4 first drop target down, third bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 3 2X drop target down, third bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 2 3X drop target down, third bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 1 5X drop target down, third bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 17 spinner, third bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 5 superstar target, third bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 5 superstar target again, third bank down",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 4 first drop target up, third bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 3 2X drop target up, third bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 2 3X drop target up, third bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 1 5X drop target up, third bank",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 17 spinner on ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 4 first drop target down, ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 3 2X drop target down, ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 2 3X drop target down, ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 1 5X drop target down, ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 5 superstar target on ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 4 first drop target up, ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 3 2X drop target up, ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 2 3X drop target up, ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 1 5X drop target up, ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 8 ball 2 drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 8 ball 3 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "dollyptn-features: public 8 ball 3 drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18
+          ]
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 7,
+        "10": 18,
+        "11": 19,
+        "2": 6,
+        "3": 9,
+        "4": 8,
+        "5": 10,
+        "6": 13,
+        "7": 12,
+        "8": 11,
+        "9": 15
+      },
+      "runs": {
+        "dollyptb-features": {
+          "note": "Six saucer visits complete PARTON and light 20; the seventh scores 5,000. With the bank down the target behind it scores 27,000 and exchanges 42 for 58, on the next hit scores 2,000 and exchanges 58 for the 20,000 lamp 5, and from then on scores 20,000. Drop targets that fall a second time in the same ball score nothing and light nothing: the ROM raises the bank only when the ball drains. At the drain the letters go out one by one while the bonus is counted, six letters of 2,000 times five, and light again for the next ball; 5, 44 and 52 stay out. On ball 2 the bank counts from the start again."
+        },
+        "dollyptb-gameplay": {
+          "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 11 and 12 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 8 and 10 for 100 each, the rebound contacts score 30 and fire nothing, the spinner scores 100, the white target 500. The target behind the raised bank scores 20,000, the side rollover 5,000. The saucer scores 500, fires 13 and moves the lit letter from P to A. The outlanes score 1,000, the feed lanes 600. The drop targets score 200, 400, 600 and 800 and light the spinner (52), 2X (12), 3X (28), and 5X with the extra ball lamp (44, 42). The target behind the bank then scores 27,000, puts 42 out and lights the special 58; no option switch for the award was on. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain pulses 15 and 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20. In this run the first slingshot closure fell into the blank half of the blinking score. It fired its coil and its sound but added no points, so every score of the run is 10 lower than in the six-digit ROM's. In the letter-steps run of the same ROM the same first closure scored its 10."
+        },
+        "dollyptb-letter-steps": {
+          "note": "The slingshots, the thumper bumpers, the rebound contacts, the spinner, the white target and the side rollover closed between three saucer visits: none of them moves the lit saucer letter or lights a lamp. Only the saucer does."
+        },
+        "dollyptb-letters": {
+          "note": "DOLLY PARTON completed three times: the five targets, then six visits to the saucer. Each target puts out its own lamp, lights its letter in the center and scores 400; all five light 36, and from then on they score 1,000. Each saucer visit moves the lit letter on and lights the one just made in the center. The first completion lights the 22K bonus 21, the saucer's 5,000 lamp 20 and the left feed lane's 38, and relights the letters. The second exchanges 21 for the 44K bonus 37 and lights the specials 53 and 6. The third changes none of these. The left feed lane scores 5,000, the right one stays at 600. The right outlane with 6 lit puts 6 out and scores nothing: S6 and S7 were off. Lamp output 51, which has no lamp, follows the saucer letters. At the drain the 44K lamp blinks while the score rises by 44,000; on the next ball 20, 36, 37, 38 and 53 are lit as before."
+        },
+        "dollyptb-solenoid-test": {
+          "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 left (9), 4 bottom (8) and 5 top thumper bumper (10), 6 saucer (13), 7 right (12) and 8 left slingshot (11), 9 drop target reset (15), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the drop target reset (15) and the saucer (13) and raises 18."
+        },
+        "dollyptb-switch-test": {
+          "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. It fires the slingshot and thumper bumper coils for their switches: 36 to 12, 37 to 11, 38 to 10, 39 to 8 and 40 to 9."
+        },
+        "dollyptn-features": {
+          "note": "Six saucer visits complete PARTON and light 20; the seventh scores 5,000. With the bank down the target behind it scores 27,000 and exchanges 42 for 58, on the next hit scores 2,000 and exchanges 58 for the 20,000 lamp 5, and from then on scores 20,000. Drop targets that fall a second time in the same ball score nothing and light nothing: the ROM raises the bank only when the ball drains. At the drain the letters go out one by one while the bonus is counted, six letters of 2,000 times five, and light again for the next ball; 5, 44 and 52 stay out. On ball 2 the bank counts from the start again."
+        },
+        "dollyptn-gameplay": {
+          "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 11 and 12 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 8 and 10 for 100 each, the rebound contacts score 30 and fire nothing, the spinner scores 100, the white target 500. The target behind the raised bank scores 20,000, the side rollover 5,000. The saucer scores 500, fires 13 and moves the lit letter from P to A. The outlanes score 1,000, the feed lanes 600. The drop targets score 200, 400, 600 and 800 and light the spinner (52), 2X (12), 3X (28), and 5X with the extra ball lamp (44, 42). The target behind the bank then scores 27,000, puts 42 out and lights the special 58; no option switch for the award was on. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain pulses 15 and 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20."
+        },
+        "dollyptn-letter-steps": {
+          "note": "The slingshots, the thumper bumpers, the rebound contacts, the spinner, the white target and the side rollover closed between three saucer visits: none of them moves the lit saucer letter or lights a lamp. Only the saucer does."
+        },
+        "dollyptn-letters": {
+          "note": "DOLLY PARTON completed three times: the five targets, then six visits to the saucer. Each target puts out its own lamp, lights its letter in the center and scores 400; all five light 36, and from then on they score 1,000. Each saucer visit moves the lit letter on and lights the one just made in the center. The first completion lights the 22K bonus 21, the saucer's 5,000 lamp 20 and the left feed lane's 38, and relights the letters. The second exchanges 21 for the 44K bonus 37 and lights the specials 53 and 6. The third changes none of these. The left feed lane scores 5,000, the right one stays at 600. The right outlane with 6 lit puts 6 out and scores nothing: S6 and S7 were off. Lamp output 51, which has no lamp, follows the saucer letters. At the drain the 44K lamp blinks while the score rises by 44,000; on the next ball 20, 36, 37, 38 and 53 are lit as before."
+        },
+        "dollyptn-solenoid-test": {
+          "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 left (9), 4 bottom (8) and 5 top thumper bumper (10), 6 saucer (13), 7 right (12) and 8 left slingshot (11), 9 drop target reset (15), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the drop target reset (15) and the saucer (13) and raises 18."
+        },
+        "dollyptn-switch-test": {
+          "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. It fires the slingshot and thumper bumper coils for their switches: 36 to 12, 37 to 11, 38 to 10, 39 to 8 and 40 to 9."
+        }
+      },
+      "solenoid_addresses_seen": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 61,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "dollyptb-features",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptb-features.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-features.json",
+        "scenario_sha256": "201702592649ea0ed1591169abfa344252d29dba198845e8c032a38c99f24c01",
+        "self_test_pulses": 0,
+        "sha256": "bc3ffd8e6b7ebe3672d39d22ea64652ce6f82c8d520a044e0e13cf35a24fd7fd",
+        "snapshot_count": 62,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          17,
+          20,
+          24
+        ]
+      },
+      {
+        "action_count": 46,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "dollyptb-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptb-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-gameplay.json",
+        "scenario_sha256": "3996f2a8456e75e6f19baece1992f3698512331546c942e07ed8561994e405bc",
+        "self_test_pulses": 0,
+        "sha256": "e35f819e9586ad62991ac66430329b98e8ad56f8d553658fc23c58b58fa32078",
+        "snapshot_count": 47,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 35,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "dollyptb-letter-steps",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptb-letter-steps.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-letter-steps.json",
+        "scenario_sha256": "44027682c26e1875f0f02f3e29433bab43bed5a83d711537a77dcc37c1b56cf1",
+        "self_test_pulses": 0,
+        "sha256": "77dbbaaf48823ea1b0ba71c9eee62e88eab07acba0100f7a153eac3470e0fb76",
+        "snapshot_count": 36,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          19,
+          24,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "action_count": 50,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "dollyptb-letters",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptb-letters.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-letters.json",
+        "scenario_sha256": "07f144bb4fe446942b2a0f4acff66eac7898828e33a35caff849de8652d0cad9",
+        "self_test_pulses": 0,
+        "sha256": "e58fd2e1bef0b553e526c12666cfa9a20d1230e4edb6d3761b1f4d7a8949bf6e",
+        "snapshot_count": 51,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          20,
+          21,
+          22,
+          23,
+          24,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "dollyptb-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptb-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-solenoid-test.json",
+        "scenario_sha256": "cf6b3cfad40ec4ed0ab3a07ae0f27174507fc4cf067b6c3544961ee814e29d59",
+        "self_test_pulses": 3,
+        "sha256": "c056cfd6b74c6a040bcb0af2a3bf7c09f42f3fca2d43948c0689b95ecdaaae46",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "dollyptb-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptb-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-switch-test.json",
+        "scenario_sha256": "265b651b5bb6586565bc4e5f4cbf22d0c8fa34aa1a6232259ff3c7e19088eedb",
+        "self_test_pulses": 5,
+        "sha256": "912ac3b8e2607f1b4c1c7d7b3888e6fb71594c1fb54348be0f88173c734077a1",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 61,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "dollyptn-features",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptn-features.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-features.json",
+        "scenario_sha256": "201702592649ea0ed1591169abfa344252d29dba198845e8c032a38c99f24c01",
+        "self_test_pulses": 0,
+        "sha256": "d896a532dc873e7bd921c891fd88948f4fdf84bfd0a3fcaa855d183b23442141",
+        "snapshot_count": 62,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          17,
+          20,
+          24
+        ]
+      },
+      {
+        "action_count": 46,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "dollyptn-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptn-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-gameplay.json",
+        "scenario_sha256": "3996f2a8456e75e6f19baece1992f3698512331546c942e07ed8561994e405bc",
+        "self_test_pulses": 0,
+        "sha256": "65131bcd4a431c03287973361a4be6093959767345441142869b982418adee09",
+        "snapshot_count": 47,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 35,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "dollyptn-letter-steps",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptn-letter-steps.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-letter-steps.json",
+        "scenario_sha256": "44027682c26e1875f0f02f3e29433bab43bed5a83d711537a77dcc37c1b56cf1",
+        "self_test_pulses": 0,
+        "sha256": "7b1c7a6fa43964554b7eb684ce7f62049be6f8a2b6d2cb2d27023c3021a7f487",
+        "snapshot_count": 36,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          19,
+          24,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "action_count": 50,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "dollyptn-letters",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptn-letters.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-letters.json",
+        "scenario_sha256": "07f144bb4fe446942b2a0f4acff66eac7898828e33a35caff849de8652d0cad9",
+        "self_test_pulses": 0,
+        "sha256": "1eacadcec72fac6a6dc0323171dcba8948556f3d538ce593eea3df6d6b820969",
+        "snapshot_count": 51,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          20,
+          21,
+          22,
+          23,
+          24,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "dollyptn-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptn-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-solenoid-test.json",
+        "scenario_sha256": "cf6b3cfad40ec4ed0ab3a07ae0f27174507fc4cf067b6c3544961ee814e29d59",
+        "self_test_pulses": 3,
+        "sha256": "4dd696e9444ddbda390d4ddcb7f81f2687da81a817023b3108d376086de5aa14",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "dollyptn-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/dolly-parton-1978/harness/dollyptn-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/dollyptn-switch-test.json",
+        "scenario_sha256": "265b651b5bb6586565bc4e5f4cbf22d0c8fa34aa1a6232259ff3c7e19088eedb",
+        "self_test_pulses": 5,
+        "sha256": "33f6a639764353b37244f40bcec0a2216469258659d3fee6a25eb6a61d21f932",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    ],
+    "rom_archive_sha256": "5b393cb92c9b8e4a5ea1c93d2eda327ff86c5db78fe15c13ba2b5a1dd3034f43"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/dolly-parton-1978/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "f9afc3ba83e64b0cfe1dfbef6ec47014e37e8217e643dd501a9122df80fccd4f"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

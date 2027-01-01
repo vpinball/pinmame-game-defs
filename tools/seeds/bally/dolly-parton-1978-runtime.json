@@ -1,0 +1,2816 @@
+{
+  "drivers": {
+    "dollyptb": {
+      "rom_archive_sha256": "7819be8675f7575703dbb69b6daded8f0c05bc9aab22a9a4c985d0711e1e15fc",
+      "score_digits": 7
+    },
+    "dollyptn": {
+      "rom_archive_sha256": "5b393cb92c9b8e4a5ea1c93d2eda327ff86c5db78fe15c13ba2b5a1dd3034f43",
+      "score_digits": 6
+    }
+  },
+  "format": "by35-runtime-claims",
+  "game": "dollyptn",
+  "idle_after_power_on": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    14,
+    17,
+    20
+  ],
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "bally.dolly-parton.1978",
+  "observed_runs": [
+    "dollyptn-gameplay",
+    "dollyptn-features"
+  ],
+  "output": "evidence/runtime/by35/dolly-parton-1978-harness.json",
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "until_s": 7.0
+  },
+  "reset_runs": [
+    "dollyptn-gameplay",
+    "dollyptb-gameplay"
+  ],
+  "retained_root": "external:pinmame-review-artifacts/dolly-parton-1978/harness",
+  "runs": {
+    "dollyptb-features": {
+      "driver": "dollyptb",
+      "file": "dollyptb-features.json",
+      "note": "Six saucer visits complete PARTON and light 20; the seventh scores 5,000. With the bank down the target behind it scores 27,000 and exchanges 42 for 58, on the next hit scores 2,000 and exchanges 58 for the 20,000 lamp 5, and from then on scores 20,000. Drop targets that fall a second time in the same ball score nothing and light nothing: the ROM raises the bank only when the ball drains. At the drain the letters go out one by one while the bonus is counted, six letters of 2,000 times five, and light again for the next ball; 5, 44 and 52 stay out. On ball 2 the bank counts from the start again.",
+      "scenario": "dollyptn-features.json",
+      "sha256": "bc3ffd8e6b7ebe3672d39d22ea64652ce6f82c8d520a044e0e13cf35a24fd7fd"
+    },
+    "dollyptb-gameplay": {
+      "driver": "dollyptb",
+      "file": "dollyptb-gameplay.json",
+      "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 11 and 12 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 8 and 10 for 100 each, the rebound contacts score 30 and fire nothing, the spinner scores 100, the white target 500. The target behind the raised bank scores 20,000, the side rollover 5,000. The saucer scores 500, fires 13 and moves the lit letter from P to A. The outlanes score 1,000, the feed lanes 600. The drop targets score 200, 400, 600 and 800 and light the spinner (52), 2X (12), 3X (28), and 5X with the extra ball lamp (44, 42). The target behind the bank then scores 27,000, puts 42 out and lights the special 58; no option switch for the award was on. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain pulses 15 and 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20. In this run the first slingshot closure fell into the blank half of the blinking score. It fired its coil and its sound but added no points, so every score of the run is 10 lower than in the six-digit ROM's. In the letter-steps run of the same ROM the same first closure scored its 10.",
+      "scenario": "dollyptn-gameplay.json",
+      "sha256": "e35f819e9586ad62991ac66430329b98e8ad56f8d553658fc23c58b58fa32078"
+    },
+    "dollyptb-letter-steps": {
+      "driver": "dollyptb",
+      "file": "dollyptb-letter-steps.json",
+      "note": "The slingshots, the thumper bumpers, the rebound contacts, the spinner, the white target and the side rollover closed between three saucer visits: none of them moves the lit saucer letter or lights a lamp. Only the saucer does.",
+      "scenario": "dollyptn-letter-steps.json",
+      "sha256": "77dbbaaf48823ea1b0ba71c9eee62e88eab07acba0100f7a153eac3470e0fb76"
+    },
+    "dollyptb-letters": {
+      "driver": "dollyptb",
+      "file": "dollyptb-letters.json",
+      "note": "DOLLY PARTON completed three times: the five targets, then six visits to the saucer. Each target puts out its own lamp, lights its letter in the center and scores 400; all five light 36, and from then on they score 1,000. Each saucer visit moves the lit letter on and lights the one just made in the center. The first completion lights the 22K bonus 21, the saucer's 5,000 lamp 20 and the left feed lane's 38, and relights the letters. The second exchanges 21 for the 44K bonus 37 and lights the specials 53 and 6. The third changes none of these. The left feed lane scores 5,000, the right one stays at 600. The right outlane with 6 lit puts 6 out and scores nothing: S6 and S7 were off. Lamp output 51, which has no lamp, follows the saucer letters. At the drain the 44K lamp blinks while the score rises by 44,000; on the next ball 20, 36, 37, 38 and 53 are lit as before.",
+      "scenario": "dollyptn-letters.json",
+      "sha256": "e58fd2e1bef0b553e526c12666cfa9a20d1230e4edb6d3761b1f4d7a8949bf6e"
+    },
+    "dollyptb-solenoid-test": {
+      "driver": "dollyptb",
+      "file": "dollyptb-solenoid-test.json",
+      "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 left (9), 4 bottom (8) and 5 top thumper bumper (10), 6 saucer (13), 7 right (12) and 8 left slingshot (11), 9 drop target reset (15), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the drop target reset (15) and the saucer (13) and raises 18.",
+      "scenario": "dollyptn-solenoid-test.json",
+      "sha256": "c056cfd6b74c6a040bcb0af2a3bf7c09f42f3fca2d43948c0689b95ecdaaae46"
+    },
+    "dollyptb-switch-test": {
+      "driver": "dollyptb",
+      "file": "dollyptb-switch-test.json",
+      "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. It fires the slingshot and thumper bumper coils for their switches: 36 to 12, 37 to 11, 38 to 10, 39 to 8 and 40 to 9.",
+      "scenario": "dollyptn-switch-test.json",
+      "sha256": "912ac3b8e2607f1b4c1c7d7b3888e6fb71594c1fb54348be0f88173c734077a1"
+    },
+    "dollyptn-features": {
+      "driver": "dollyptn",
+      "file": "dollyptn-features.json",
+      "note": "Six saucer visits complete PARTON and light 20; the seventh scores 5,000. With the bank down the target behind it scores 27,000 and exchanges 42 for 58, on the next hit scores 2,000 and exchanges 58 for the 20,000 lamp 5, and from then on scores 20,000. Drop targets that fall a second time in the same ball score nothing and light nothing: the ROM raises the bank only when the ball drains. At the drain the letters go out one by one while the bonus is counted, six letters of 2,000 times five, and light again for the next ball; 5, 44 and 52 stay out. On ball 2 the bank counts from the start again.",
+      "scenario": "dollyptn-features.json",
+      "sha256": "d896a532dc873e7bd921c891fd88948f4fdf84bfd0a3fcaa855d183b23442141"
+    },
+    "dollyptn-gameplay": {
+      "driver": "dollyptn",
+      "file": "dollyptn-gameplay.json",
+      "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 11 and 12 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 8 and 10 for 100 each, the rebound contacts score 30 and fire nothing, the spinner scores 100, the white target 500. The target behind the raised bank scores 20,000, the side rollover 5,000. The saucer scores 500, fires 13 and moves the lit letter from P to A. The outlanes score 1,000, the feed lanes 600. The drop targets score 200, 400, 600 and 800 and light the spinner (52), 2X (12), 3X (28), and 5X with the extra ball lamp (44, 42). The target behind the bank then scores 27,000, puts 42 out and lights the special 58; no option switch for the award was on. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain pulses 15 and 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20.",
+      "scenario": "dollyptn-gameplay.json",
+      "sha256": "65131bcd4a431c03287973361a4be6093959767345441142869b982418adee09"
+    },
+    "dollyptn-letter-steps": {
+      "driver": "dollyptn",
+      "file": "dollyptn-letter-steps.json",
+      "note": "The slingshots, the thumper bumpers, the rebound contacts, the spinner, the white target and the side rollover closed between three saucer visits: none of them moves the lit saucer letter or lights a lamp. Only the saucer does.",
+      "scenario": "dollyptn-letter-steps.json",
+      "sha256": "7b1c7a6fa43964554b7eb684ce7f62049be6f8a2b6d2cb2d27023c3021a7f487"
+    },
+    "dollyptn-letters": {
+      "driver": "dollyptn",
+      "file": "dollyptn-letters.json",
+      "note": "DOLLY PARTON completed three times: the five targets, then six visits to the saucer. Each target puts out its own lamp, lights its letter in the center and scores 400; all five light 36, and from then on they score 1,000. Each saucer visit moves the lit letter on and lights the one just made in the center. The first completion lights the 22K bonus 21, the saucer's 5,000 lamp 20 and the left feed lane's 38, and relights the letters. The second exchanges 21 for the 44K bonus 37 and lights the specials 53 and 6. The third changes none of these. The left feed lane scores 5,000, the right one stays at 600. The right outlane with 6 lit puts 6 out and scores nothing: S6 and S7 were off. Lamp output 51, which has no lamp, follows the saucer letters. At the drain the 44K lamp blinks while the score rises by 44,000; on the next ball 20, 36, 37, 38 and 53 are lit as before.",
+      "scenario": "dollyptn-letters.json",
+      "sha256": "1eacadcec72fac6a6dc0323171dcba8948556f3d538ce593eea3df6d6b820969"
+    },
+    "dollyptn-solenoid-test": {
+      "driver": "dollyptn",
+      "file": "dollyptn-solenoid-test.json",
+      "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 left (9), 4 bottom (8) and 5 top thumper bumper (10), 6 saucer (13), 7 right (12) and 8 left slingshot (11), 9 drop target reset (15), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the drop target reset (15) and the saucer (13) and raises 18.",
+      "scenario": "dollyptn-solenoid-test.json",
+      "sha256": "4dd696e9444ddbda390d4ddcb7f81f2687da81a817023b3108d376086de5aa14"
+    },
+    "dollyptn-switch-test": {
+      "driver": "dollyptn",
+      "file": "dollyptn-switch-test.json",
+      "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. It fires the slingshot and thumper bumper coils for their switches: 36 to 12, 37 to 11, 38 to 10, 39 to 8 and 40 to 9.",
+      "scenario": "dollyptn-switch-test.json",
+      "sha256": "33f6a639764353b37244f40bcec0a2216469258659d3fee6a25eb6a61d21f932"
+    }
+  },
+  "solenoid_test": {
+    "pairs": {
+      "1": 7,
+      "10": 18,
+      "11": 19,
+      "2": 6,
+      "3": 9,
+      "4": 8,
+      "5": 10,
+      "6": 13,
+      "7": 12,
+      "8": 11,
+      "9": 15
+    },
+    "runs": [
+      "dollyptn-solenoid-test",
+      "dollyptb-solenoid-test"
+    ]
+  },
+  "steps": [
+    {
+      "coils": [
+        15,
+        19,
+        7,
+        18
+      ],
+      "on": [
+        1,
+        2,
+        17,
+        18,
+        33,
+        49
+      ],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 10,
+      "step": "public 37 left slingshot"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "step": "public 37 left slingshot"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 20,
+      "step": "public 36 right slingshot"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 10,
+      "step": "public 36 right slingshot"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 120,
+      "step": "public 40 left thumper bumper"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 110,
+      "step": "public 40 left thumper bumper"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 220,
+      "step": "public 39 bottom thumper bumper"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 210,
+      "step": "public 39 bottom thumper bumper"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 320,
+      "step": "public 38 top thumper bumper"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 310,
+      "step": "public 38 top thumper bumper"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 350,
+      "step": "public 34 30-point rebound"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 340,
+      "step": "public 34 30-point rebound"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 450,
+      "step": "public 17 spinner"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 440,
+      "step": "public 17 spinner"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 950,
+      "step": "public 19 white 500-point target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 940,
+      "step": "public 19 white 500-point target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 20950,
+      "step": "public 5 superstar target with the bank up"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 20940,
+      "step": "public 5 superstar target with the bank up"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 25950,
+      "step": "public 35 5,000 side rollover"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 25940,
+      "step": "public 35 5,000 side rollover"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 26450,
+      "step": "public 24 Parton saucer"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 26440,
+      "step": "public 24 Parton saucer"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 27450,
+      "step": "public 20 right outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 27440,
+      "step": "public 20 right outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 28050,
+      "step": "public 21 right flipper feed lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 28040,
+      "step": "public 21 right flipper feed lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 28650,
+      "step": "public 22 left flipper feed lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 28640,
+      "step": "public 22 left flipper feed lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 29650,
+      "step": "public 23 left outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 29640,
+      "step": "public 23 left outlane"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 29850,
+      "step": "public 4 first drop target down, gameplay"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 29840,
+      "step": "public 4 first drop target down, gameplay"
+    },
+    {
+      "coils": [],
+      "on": [
+        12
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 30250,
+      "step": "public 3 2X drop target down, gameplay"
+    },
+    {
+      "coils": [],
+      "on": [
+        12
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 30240,
+      "step": "public 3 2X drop target down, gameplay"
+    },
+    {
+      "coils": [],
+      "off": [
+        12
+      ],
+      "on": [
+        28
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 30850,
+      "step": "public 2 3X drop target down, gameplay"
+    },
+    {
+      "coils": [],
+      "off": [
+        12
+      ],
+      "on": [
+        28
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 30840,
+      "step": "public 2 3X drop target down, gameplay"
+    },
+    {
+      "coils": [],
+      "off": [
+        28
+      ],
+      "on": [
+        42,
+        44
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 31650,
+      "step": "public 1 5X drop target down, gameplay"
+    },
+    {
+      "coils": [],
+      "off": [
+        28
+      ],
+      "on": [
+        42,
+        44
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 31640,
+      "step": "public 1 5X drop target down, gameplay"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 32650,
+      "step": "public 17 spinner with the bank down"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 32640,
+      "step": "public 17 spinner with the bank down"
+    },
+    {
+      "coils": [],
+      "off": [
+        42
+      ],
+      "on": [
+        58
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 59650,
+      "step": "public 5 superstar target with the bank down"
+    },
+    {
+      "coils": [],
+      "off": [
+        42
+      ],
+      "on": [
+        58
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 59640,
+      "step": "public 5 superstar target with the bank down"
+    },
+    {
+      "coils": [
+        47,
+        48
+      ],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 84 left flipper button held"
+    },
+    {
+      "coils": [
+        45,
+        46
+      ],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 82 right flipper button held"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 83 upper left flipper position held"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 81 upper right flipper position held"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        7,
+        18
+      ],
+      "off": [
+        44,
+        52,
+        58
+      ],
+      "runs": [
+        "dollyptn-gameplay"
+      ],
+      "score": 69650,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        7,
+        18
+      ],
+      "off": [
+        44,
+        52,
+        58
+      ],
+      "runs": [
+        "dollyptb-gameplay"
+      ],
+      "score": 69640,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "dropped": [
+        19
+      ],
+      "on": [
+        61
+      ],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 7 tilt"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 82 right flipper button held after the tilt"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 19 white 500-point target after the tilt"
+    },
+    {
+      "coils": [
+        15,
+        19,
+        7,
+        18
+      ],
+      "off": [
+        61
+      ],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "coils": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "dropped": [
+        19
+      ],
+      "runs": [
+        "dollyptn-gameplay",
+        "dollyptb-gameplay"
+      ],
+      "step": "public 16 slam"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        7
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 400,
+      "step": "public 32 D target, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        23
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 800,
+      "step": "public 31 O target, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        39
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 1200,
+      "step": "public 30 first L target, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        55
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 1600,
+      "step": "public 29 second L target, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        8,
+        36
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 2000,
+      "step": "public 28 Y target, first round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 2500,
+      "step": "public 24 saucer visit 1, first round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        34
+      ],
+      "on": [
+        40,
+        50
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 3000,
+      "step": "public 24 saucer visit 2, first round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        50
+      ],
+      "on": [
+        56,
+        3
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 3500,
+      "step": "public 24 saucer visit 3, first round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        3
+      ],
+      "on": [
+        9,
+        19
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 4000,
+      "step": "public 24 saucer visit 4, first round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        19
+      ],
+      "on": [
+        25,
+        35
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 4500,
+      "step": "public 24 saucer visit 5, first round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        7,
+        8,
+        9,
+        23,
+        24,
+        25,
+        35,
+        39,
+        40,
+        55,
+        56
+      ],
+      "on": [
+        1,
+        2,
+        17,
+        18,
+        20,
+        21,
+        33,
+        38,
+        49,
+        51
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 5000,
+      "step": "public 24 saucer visit 6, first round"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 10000,
+      "step": "public 22 left flipper feed lane, first round"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 10600,
+      "step": "public 21 right flipper feed lane, first round"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        7
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 11600,
+      "step": "public 32 D target, second round"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        23
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 12600,
+      "step": "public 31 O target, second round"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        39
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 13600,
+      "step": "public 30 first L target, second round"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        55
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 14600,
+      "step": "public 29 second L target, second round"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        8
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 15600,
+      "step": "public 28 Y target, second round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 20600,
+      "step": "public 24 saucer visit 1, second round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        34
+      ],
+      "on": [
+        40,
+        50
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 25600,
+      "step": "public 24 saucer visit 2, second round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        50,
+        51
+      ],
+      "on": [
+        56,
+        3
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 30600,
+      "step": "public 24 saucer visit 3, second round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        3
+      ],
+      "on": [
+        9,
+        19
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 35600,
+      "step": "public 24 saucer visit 4, second round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        19
+      ],
+      "on": [
+        25,
+        35
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 40600,
+      "step": "public 24 saucer visit 5, second round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        7,
+        8,
+        9,
+        23,
+        24,
+        25,
+        35,
+        39,
+        40,
+        55,
+        56,
+        21
+      ],
+      "on": [
+        1,
+        2,
+        6,
+        17,
+        18,
+        33,
+        37,
+        49,
+        51,
+        53
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 45600,
+      "step": "public 24 saucer visit 6, second round",
+      "unchanged": [
+        20,
+        36,
+        38,
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 50600,
+      "step": "public 22 left flipper feed lane, second round"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 51200,
+      "step": "public 21 right flipper feed lane, second round"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        7
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 52200,
+      "step": "public 32 D target, third round"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        23
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 53200,
+      "step": "public 31 O target, third round"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        39
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 54200,
+      "step": "public 30 first L target, third round"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        55
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 55200,
+      "step": "public 29 second L target, third round"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        8
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 56200,
+      "step": "public 28 Y target, third round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 61200,
+      "step": "public 24 saucer visit 1, third round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        34
+      ],
+      "on": [
+        40,
+        50
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 66200,
+      "step": "public 24 saucer visit 2, third round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        50,
+        51
+      ],
+      "on": [
+        56,
+        3
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 71200,
+      "step": "public 24 saucer visit 3, third round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        3
+      ],
+      "on": [
+        9,
+        19
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 76200,
+      "step": "public 24 saucer visit 4, third round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        19
+      ],
+      "on": [
+        25,
+        35
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 81200,
+      "step": "public 24 saucer visit 5, third round"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        7,
+        8,
+        9,
+        23,
+        24,
+        25,
+        35,
+        39,
+        40,
+        55,
+        56
+      ],
+      "on": [
+        1,
+        2,
+        17,
+        18,
+        33,
+        49,
+        51
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 86200,
+      "step": "public 24 saucer visit 6, third round",
+      "unchanged": [
+        6,
+        20,
+        21,
+        36,
+        37,
+        38,
+        53,
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 91200,
+      "step": "public 22 left flipper feed lane, third round"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 91800,
+      "step": "public 21 right flipper feed lane, third round"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 92800,
+      "step": "public 23 left outlane, last round"
+    },
+    {
+      "coils": [],
+      "off": [
+        6
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score_before": 92800,
+      "step": "public 20 right outlane, last round"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        7,
+        18
+      ],
+      "flashing": [
+        37
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 136800,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 141800,
+      "step": "public 24 saucer on ball 2",
+      "unchanged": [
+        20,
+        36,
+        37,
+        38,
+        53
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        7
+      ],
+      "runs": [
+        "dollyptn-letters",
+        "dollyptb-letters"
+      ],
+      "score": 142800,
+      "step": "public 32 D target on ball 2"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 10,
+      "step": "public 37 left slingshot 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 20,
+      "step": "public 36 right slingshot 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 120,
+      "step": "public 40 left thumper bumper 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        8
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 220,
+      "step": "public 39 bottom thumper bumper 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 320,
+      "step": "public 38 top thumper bumper 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 350,
+      "step": "public 34 30-point rebound 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 450,
+      "step": "public 17 spinner 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 950,
+      "step": "public 19 white 500-point target 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 5950,
+      "step": "public 35 5,000 side rollover 1",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 6450,
+      "step": "public 24 saucer 1"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 6460,
+      "step": "public 37 left slingshot 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 6470,
+      "step": "public 36 right slingshot 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 6570,
+      "step": "public 40 left thumper bumper 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        8
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 6670,
+      "step": "public 39 bottom thumper bumper 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 6770,
+      "step": "public 38 top thumper bumper 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 6800,
+      "step": "public 34 30-point rebound 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 6900,
+      "step": "public 17 spinner 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 7400,
+      "step": "public 19 white 500-point target 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 12400,
+      "step": "public 35 5,000 side rollover 2",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        34
+      ],
+      "on": [
+        40,
+        50
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 12900,
+      "step": "public 24 saucer 2"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 12910,
+      "step": "public 37 left slingshot 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 12920,
+      "step": "public 36 right slingshot 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 13020,
+      "step": "public 40 left thumper bumper 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        8
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 13120,
+      "step": "public 39 bottom thumper bumper 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 13220,
+      "step": "public 38 top thumper bumper 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 13250,
+      "step": "public 34 30-point rebound 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 13350,
+      "step": "public 17 spinner 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 13850,
+      "step": "public 19 white 500-point target 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 18850,
+      "step": "public 35 5,000 side rollover 3",
+      "unchanged": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        18,
+        19,
+        20,
+        24,
+        33,
+        34,
+        35,
+        40,
+        49,
+        50,
+        56
+      ]
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        50
+      ],
+      "on": [
+        56,
+        3
+      ],
+      "runs": [
+        "dollyptn-letter-steps",
+        "dollyptb-letter-steps"
+      ],
+      "score": 19350,
+      "step": "public 24 saucer 3"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 500,
+      "step": "public 24 saucer, letter 1"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        34
+      ],
+      "on": [
+        40,
+        50
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 1000,
+      "step": "public 24 saucer, letter 2"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        50
+      ],
+      "on": [
+        56,
+        3
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 1500,
+      "step": "public 24 saucer, letter 3"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        3
+      ],
+      "on": [
+        9,
+        19
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 2000,
+      "step": "public 24 saucer, letter 4"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        19
+      ],
+      "on": [
+        25,
+        35
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 2500,
+      "step": "public 24 saucer, letter 5"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "off": [
+        35
+      ],
+      "on": [
+        20,
+        41,
+        51
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 3000,
+      "step": "public 24 saucer, letter 6"
+    },
+    {
+      "coils": [
+        18,
+        13
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 8000,
+      "step": "public 24 saucer with PARTON complete",
+      "unchanged": [
+        20,
+        41
+      ]
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 9200,
+      "step": "public 4 first drop target down, first bank"
+    },
+    {
+      "coils": [],
+      "off": [
+        28
+      ],
+      "on": [
+        42,
+        44
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 11000,
+      "step": "public 1 5X drop target down, first bank"
+    },
+    {
+      "coils": [],
+      "off": [
+        42
+      ],
+      "on": [
+        58
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 39000,
+      "step": "public 5 superstar target, first bank down"
+    },
+    {
+      "coils": [],
+      "off": [
+        58
+      ],
+      "on": [
+        5
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 41000,
+      "step": "public 5 superstar target again, first bank down"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "step": "public 4 first drop target down, second bank",
+      "unchanged": [
+        5,
+        12,
+        28,
+        42,
+        44,
+        52,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "step": "public 4 first drop target down, third bank",
+      "unchanged": [
+        5,
+        12,
+        28,
+        42,
+        44,
+        52,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "step": "public 3 2X drop target down, second bank",
+      "unchanged": [
+        5,
+        12,
+        28,
+        42,
+        44,
+        52,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "step": "public 3 2X drop target down, third bank",
+      "unchanged": [
+        5,
+        12,
+        28,
+        42,
+        44,
+        52,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "step": "public 2 3X drop target down, second bank",
+      "unchanged": [
+        5,
+        12,
+        28,
+        42,
+        44,
+        52,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "step": "public 2 3X drop target down, third bank",
+      "unchanged": [
+        5,
+        12,
+        28,
+        42,
+        44,
+        52,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "step": "public 1 5X drop target down, second bank",
+      "unchanged": [
+        5,
+        12,
+        28,
+        42,
+        44,
+        52,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "step": "public 1 5X drop target down, third bank",
+      "unchanged": [
+        5,
+        12,
+        28,
+        42,
+        44,
+        52,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 62000,
+      "step": "public 5 superstar target, second bank down",
+      "unchanged": [
+        5,
+        42,
+        58
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 82000,
+      "step": "public 5 superstar target again, second bank down"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 123000,
+      "step": "public 5 superstar target again, third bank down"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        7,
+        18
+      ],
+      "off": [
+        5,
+        44,
+        52
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 183000,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 183300,
+      "step": "public 4 first drop target down, ball 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        28
+      ],
+      "on": [
+        42,
+        44
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 185100,
+      "step": "public 1 5X drop target down, ball 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        42
+      ],
+      "on": [
+        58
+      ],
+      "runs": [
+        "dollyptn-features",
+        "dollyptb-features"
+      ],
+      "score": 212100,
+      "step": "public 5 superstar target on ball 2"
+    }
+  ],
+  "switch_test": {
+    "coils": {
+      "36": [
+        12
+      ],
+      "37": [
+        11
+      ],
+      "38": [
+        10
+      ],
+      "39": [
+        8
+      ],
+      "40": [
+        9
+      ]
+    },
+    "runs": [
+      "dollyptn-switch-test",
+      "dollyptb-switch-test"
+    ],
+    "shown": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "silent": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ]
+  }
+}

@@ -648,66 +648,66 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 642 | 1979 | Hercules | Atari | partial | 13% |
 | 643 | 1979 | Road Runner | Atari | partial | 13% |
 | 644 | 1979 | Superman | Atari | partial | 13% |
-| 645 | 1979 | Future Spa | Bally | author_ready | 100% |
-| 646 | 1979 | Harlem Globetrotters on Tour | Bally | author_ready | 100% |
-| 647 | 1979 | Hotdoggin' | Bally | partial | 19% |
-| 648 | 1979 | Kiss | Bally | author_ready | 100% |
-| 649 | 1979 | KISS | Bally | partial | 6% |
-| 650 | 1979 | Paragon | Bally | author_ready | 100% |
-| 651 | 1979 | Rolling Stones | Bally | partial | 19% |
-| 652 | 1979 | Star Trek | Bally | partial | 19% |
-| 653 | 1979 | Supersonic | Bally | partial | 19% |
-| 654 | 1979 | Circa 1933 | Fascination Int. | partial | 13% |
-| 655 | 1979 | Eros One | Fascination Int. | partial | 13% |
-| 656 | 1979 | Family Fun! | Game Plan | partial | 13% |
-| 657 | 1979 | Old Coney Island! | Game Plan | partial | 13% |
-| 658 | 1979 | Sharpshooter | Game Plan | partial | 13% |
-| 659 | 1979 | Star Trip | Game Plan | partial | 13% |
-| 660 | 1979 | Vegas | Game Plan | partial | 13% |
-| 661 | 1979 | Count-Down | Gottlieb | author_ready | 100% |
-| 662 | 1979 | Genie | Gottlieb | partial | 13% |
-| 663 | 1979 | Pinball Pool | Gottlieb | partial | 13% |
-| 664 | 1979 | Solar Ride | Gottlieb | partial | 13% |
-| 665 | 1979 | The Incredible Hulk | Gottlieb | partial | 13% |
-| 666 | 1979 | Totem | Gottlieb | partial | 13% |
-| 667 | 1979 | Centaur (Inder) | Inder (Spain) | partial | 6% |
-| 668 | 1979 | Topaz (Inder) | Inder (Spain) | partial | 6% |
-| 669 | 1979 | Antar | Playmatic | partial | 6% |
-| 670 | 1979 | Party | Playmatic | partial | 6% |
-| 671 | 1979 | STUB - Cavalier | Recel | stub | 0% |
-| 672 | 1979 | STUB - Don Quijote | Recel | stub | 0% |
-| 673 | 1979 | STUB - Mr. Doom | Recel | stub | 0% |
-| 674 | 1979 | STUB - SwashBuckler | Recel | stub | 0% |
-| 675 | 1979 | Night Fever | Sonic (Spain) | partial | 6% |
-| 676 | 1979 | Storm | Sonic (Spain) | partial | 6% |
-| 677 | 1979 | Cosmic Princess | Stern | partial | 19% |
-| 678 | 1979 | Dracula | Stern | partial | 13% |
-| 679 | 1979 | Hot Hand | Stern | partial | 19% |
-| 680 | 1979 | Magic | Stern | partial | 19% |
-| 681 | 1979 | Meteor | Stern | author_ready | 100% |
-| 682 | 1979 | Trident | Stern | partial | 19% |
-| 683 | 1979 | Football | Taito | partial | 6% |
-| 684 | 1979 | Shock | Taito | partial | 6% |
-| 685 | 1979 | Aristocrat (Shuffle) (L-1) | Williams | partial | 6% |
-| 686 | 1979 | Flash | Williams | author_ready | 100% |
-| 687 | 1979 | Gorgar | Williams | author_ready | 100% |
-| 688 | 1979 | King Tut (Shuffle) (L-1) | Williams | partial | 6% |
-| 689 | 1979 | Laser Ball | Williams | partial | 13% |
-| 690 | 1979 | Stellar Wars | Williams | partial | 13% |
-| 691 | 1979 | Taurus (Shuffle) (L-1) | Williams | partial | 6% |
-| 692 | 1979 | Time Warp | Williams | partial | 13% |
-| 693 | 1979 | Tri Zone | Williams | partial | 13% |
-| 694 | 1979 | Hot Wheels | Zaccaria | partial | 13% |
-| 695 | 1979 | Shooting the Rapids | Zaccaria | partial | 13% |
-| 696 | 1979 | Space City | Zaccaria | partial | 13% |
-| 697 | 1978 | Flame of Athens | Allied Leisure | partial | 13% |
-| 698 | 1978 | Hearts Spades | Allied Leisure | partial | 13% |
-| 699 | 1978 | Hoe Down | Allied Leisure | partial | 13% |
-| 700 | 1978 | Take Five | Allied Leisure | partial | 13% |
-| 701 | 1978 | Middle Earth | Atari | partial | 13% |
-| 702 | 1978 | Space Riders | Atari | partial | 13% |
-| 703 | 1978 | Bobby Orr's Power Play | Bally | author_ready | 100% |
-| 704 | 1978 | Dolly Parton | Bally | partial | 19% |
+| 645 | 1979 | Dolly Parton | Bally | author_ready | 100% |
+| 646 | 1979 | Future Spa | Bally | author_ready | 100% |
+| 647 | 1979 | Harlem Globetrotters on Tour | Bally | author_ready | 100% |
+| 648 | 1979 | Hotdoggin' | Bally | partial | 19% |
+| 649 | 1979 | Kiss | Bally | author_ready | 100% |
+| 650 | 1979 | KISS | Bally | partial | 6% |
+| 651 | 1979 | Paragon | Bally | author_ready | 100% |
+| 652 | 1979 | Rolling Stones | Bally | partial | 19% |
+| 653 | 1979 | Star Trek | Bally | partial | 19% |
+| 654 | 1979 | Supersonic | Bally | partial | 19% |
+| 655 | 1979 | Circa 1933 | Fascination Int. | partial | 13% |
+| 656 | 1979 | Eros One | Fascination Int. | partial | 13% |
+| 657 | 1979 | Family Fun! | Game Plan | partial | 13% |
+| 658 | 1979 | Old Coney Island! | Game Plan | partial | 13% |
+| 659 | 1979 | Sharpshooter | Game Plan | partial | 13% |
+| 660 | 1979 | Star Trip | Game Plan | partial | 13% |
+| 661 | 1979 | Vegas | Game Plan | partial | 13% |
+| 662 | 1979 | Count-Down | Gottlieb | author_ready | 100% |
+| 663 | 1979 | Genie | Gottlieb | partial | 13% |
+| 664 | 1979 | Pinball Pool | Gottlieb | partial | 13% |
+| 665 | 1979 | Solar Ride | Gottlieb | partial | 13% |
+| 666 | 1979 | The Incredible Hulk | Gottlieb | partial | 13% |
+| 667 | 1979 | Totem | Gottlieb | partial | 13% |
+| 668 | 1979 | Centaur (Inder) | Inder (Spain) | partial | 6% |
+| 669 | 1979 | Topaz (Inder) | Inder (Spain) | partial | 6% |
+| 670 | 1979 | Antar | Playmatic | partial | 6% |
+| 671 | 1979 | Party | Playmatic | partial | 6% |
+| 672 | 1979 | STUB - Cavalier | Recel | stub | 0% |
+| 673 | 1979 | STUB - Don Quijote | Recel | stub | 0% |
+| 674 | 1979 | STUB - Mr. Doom | Recel | stub | 0% |
+| 675 | 1979 | STUB - SwashBuckler | Recel | stub | 0% |
+| 676 | 1979 | Night Fever | Sonic (Spain) | partial | 6% |
+| 677 | 1979 | Storm | Sonic (Spain) | partial | 6% |
+| 678 | 1979 | Cosmic Princess | Stern | partial | 19% |
+| 679 | 1979 | Dracula | Stern | partial | 13% |
+| 680 | 1979 | Hot Hand | Stern | partial | 19% |
+| 681 | 1979 | Magic | Stern | partial | 19% |
+| 682 | 1979 | Meteor | Stern | author_ready | 100% |
+| 683 | 1979 | Trident | Stern | partial | 19% |
+| 684 | 1979 | Football | Taito | partial | 6% |
+| 685 | 1979 | Shock | Taito | partial | 6% |
+| 686 | 1979 | Aristocrat (Shuffle) (L-1) | Williams | partial | 6% |
+| 687 | 1979 | Flash | Williams | author_ready | 100% |
+| 688 | 1979 | Gorgar | Williams | author_ready | 100% |
+| 689 | 1979 | King Tut (Shuffle) (L-1) | Williams | partial | 6% |
+| 690 | 1979 | Laser Ball | Williams | partial | 13% |
+| 691 | 1979 | Stellar Wars | Williams | partial | 13% |
+| 692 | 1979 | Taurus (Shuffle) (L-1) | Williams | partial | 6% |
+| 693 | 1979 | Time Warp | Williams | partial | 13% |
+| 694 | 1979 | Tri Zone | Williams | partial | 13% |
+| 695 | 1979 | Hot Wheels | Zaccaria | partial | 13% |
+| 696 | 1979 | Shooting the Rapids | Zaccaria | partial | 13% |
+| 697 | 1979 | Space City | Zaccaria | partial | 13% |
+| 698 | 1978 | Flame of Athens | Allied Leisure | partial | 13% |
+| 699 | 1978 | Hearts Spades | Allied Leisure | partial | 13% |
+| 700 | 1978 | Hoe Down | Allied Leisure | partial | 13% |
+| 701 | 1978 | Take Five | Allied Leisure | partial | 13% |
+| 702 | 1978 | Middle Earth | Atari | partial | 13% |
+| 703 | 1978 | Space Riders | Atari | partial | 13% |
+| 704 | 1978 | Bobby Orr's Power Play | Bally | author_ready | 100% |
 | 705 | 1978 | Lost World | Bally | partial | 19% |
 | 706 | 1978 | Mata Hari | Bally | author_ready | 100% |
 | 707 | 1978 | Playboy | Bally | author_ready | 100% |

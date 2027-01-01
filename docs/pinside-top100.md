@@ -234,7 +234,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 283 | The Amazing Spider-Man | `gottlieb.the-amazing-spider-man.1980` | 13% |
 | 284 | Playboy | `stern.playboy.2002` | 13% |
 | 285 | Popeye Saves the Earth | `bally.popeye-saves-the-earth.1994` | 19% |
-| 286 | Dolly Parton | `bally.dolly-parton.1978` | 19% |
+| 286 | Dolly Parton | `bally.dolly-parton.1978` | 100% |
 | 287 | Big Buck Hunter Pro | `stern.big-buck-hunter-pro.2010` | 63% |
 | 288 | Bone Busters Inc. | `gottlieb.bone-busters-inc.1989` | 13% |
 | 289 | Gold Wings | `gottlieb.gold-wings.1986` | 13% |
