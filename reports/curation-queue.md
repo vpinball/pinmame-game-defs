@@ -184,7 +184,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 178 | 1993 | Tales from the Crypt | Data East | partial | 94% |
 | 179 | 1993 | Gladiators | Gottlieb | partial | 94% |
 | 180 | 1993 | Street Fighter II | Gottlieb | partial | 94% |
-| 181 | 1993 | Tee'd Off | Gottlieb | partial | 13% |
+| 181 | 1993 | Tee'd Off | Gottlieb | partial | 94% |
 | 182 | 1993 | Wipe Out | Gottlieb | partial | 94% |
 | 183 | 1993 | Bushido | Inder/Spinball (Spain) | partial | 13% |
 | 184 | 1993 | Addams Family Values (Coin Dropper) (L-4) | Williams | partial | 13% |

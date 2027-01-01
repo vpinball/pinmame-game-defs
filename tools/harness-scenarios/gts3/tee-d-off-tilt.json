@@ -1,0 +1,266 @@
+{
+	"format": "pinmame-harness-scenario",
+	"version": 1,
+	"notes": "One game tilted with pulses of switch -7 (the plumb bob and ball roll tilt): the pop bumper, the left and the top kicking rubber before the tilt, the pop bumper, the top kicking rubber and the left flipper button after it, and the drained ball.",
+	"switch_converter": "gts3",
+	"actions": [
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 1,
+			"settle_s": 1.0,
+			"label": "trough switch 14 closed: three balls in the trough"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 1,
+			"settle_s": 7,
+			"label": "outhole switch 24 closed: the fourth ball at rest"
+		},
+		{
+			"type": "pulse",
+			"switch": 0,
+			"hold_ms": 120,
+			"settle_s": 1.0,
+			"label": "coin chute 1"
+		},
+		{
+			"type": "pulse",
+			"switch": 0,
+			"hold_ms": 120,
+			"settle_s": 1.0,
+			"label": "coin chute 1 again"
+		},
+		{
+			"type": "pulse",
+			"switch": 4,
+			"hold_ms": 200,
+			"settle_s": 0.1,
+			"label": "start"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				28
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM releases a ball (28)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 0,
+			"settle_s": 0.1,
+			"label": "the trough rolls down off switch 14"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				29
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM kicks the outhole ball into the trough (29)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 0,
+			"settle_s": 0.3,
+			"label": "outhole empty"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 1,
+			"settle_s": 0.3,
+			"label": "trough switch 14 closed again"
+		},
+		{
+			"type": "set_switch",
+			"switch": 34,
+			"state": 1,
+			"settle_s": 3,
+			"label": "ball on the shooter lane rollover 34"
+		},
+		{
+			"type": "set_switch",
+			"switch": 34,
+			"state": 0,
+			"settle_s": 1,
+			"label": "ball plunged"
+		},
+		{
+			"type": "pulse_until_output",
+			"switch": 10,
+			"hold_ms": 100,
+			"settle_s": 0.7,
+			"max_pulses": 12,
+			"channel": "solenoid",
+			"addresses": [
+				1
+			],
+			"label": "pop bumper 10 before the tilt until coil 1"
+		},
+		{
+			"type": "pulse_until_output",
+			"switch": 11,
+			"hold_ms": 100,
+			"settle_s": 0.7,
+			"max_pulses": 12,
+			"channel": "solenoid",
+			"addresses": [
+				2
+			],
+			"label": "left kicking rubber 11 before the tilt until coil 2"
+		},
+		{
+			"type": "pulse_until_output",
+			"switch": 13,
+			"hold_ms": 100,
+			"settle_s": 0.7,
+			"max_pulses": 12,
+			"channel": "solenoid",
+			"addresses": [
+				4
+			],
+			"label": "top kicking rubber 13 before the tilt until coil 4"
+		},
+		{
+			"type": "pulse",
+			"switch": -7,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "tilt switch -7 pulse 1"
+		},
+		{
+			"type": "pulse",
+			"switch": -7,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "tilt switch -7 pulse 2"
+		},
+		{
+			"type": "pulse",
+			"switch": -7,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "tilt switch -7 pulse 3"
+		},
+		{
+			"type": "pulse",
+			"switch": -7,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "tilt switch -7 pulse 4"
+		},
+		{
+			"type": "pulse",
+			"switch": 10,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "pop bumper 10 after the tilt, pulse 1"
+		},
+		{
+			"type": "pulse",
+			"switch": 10,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "pop bumper 10 after the tilt, pulse 2"
+		},
+		{
+			"type": "pulse",
+			"switch": 10,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "pop bumper 10 after the tilt, pulse 3"
+		},
+		{
+			"type": "pulse",
+			"switch": 10,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "pop bumper 10 after the tilt, pulse 4"
+		},
+		{
+			"type": "pulse",
+			"switch": 10,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "pop bumper 10 after the tilt, pulse 5"
+		},
+		{
+			"type": "pulse",
+			"switch": 10,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "pop bumper 10 after the tilt, pulse 6"
+		},
+		{
+			"type": "pulse",
+			"switch": 13,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "top kicking rubber 13 after the tilt, pulse 1"
+		},
+		{
+			"type": "pulse",
+			"switch": 13,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "top kicking rubber 13 after the tilt, pulse 2"
+		},
+		{
+			"type": "pulse",
+			"switch": 13,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "top kicking rubber 13 after the tilt, pulse 3"
+		},
+		{
+			"type": "pulse",
+			"switch": 13,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "top kicking rubber 13 after the tilt, pulse 4"
+		},
+		{
+			"type": "pulse",
+			"switch": 13,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "top kicking rubber 13 after the tilt, pulse 5"
+		},
+		{
+			"type": "pulse",
+			"switch": 13,
+			"hold_ms": 100,
+			"settle_s": 1.0,
+			"label": "top kicking rubber 13 after the tilt, pulse 6"
+		},
+		{
+			"type": "pulse",
+			"switch": 143,
+			"hold_ms": 500,
+			"settle_s": 1,
+			"label": "left flipper button 143 after the tilt",
+			"snapshot_while_held": true
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 1,
+			"settle_s": 0,
+			"label": "ball 1 on the outhole switch 24"
+		},
+		{
+			"type": "wait",
+			"seconds": 8,
+			"label": "end of the tilted ball"
+		}
+	]
+}

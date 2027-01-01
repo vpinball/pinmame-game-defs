@@ -241,7 +241,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 290 | Batman | `data-east.batman.1991` | 100% |
 | 291 | Gilligan's Island | `bally.gilligan-s-island.1991` | 100% |
 | 292 | The Bally Game Show | `bally.the-bally-game-show.1990` | 94% |
-| 292 | Tee'd Off | `gottlieb.tee-d-off.1993` | 13% |
+| 292 | Tee'd Off | `gottlieb.tee-d-off.1993` | 94% |
 | 294 | Back to the Future: The Pinball | `data-east.back-to-the-future.1990` | 94% |
 | 295 | Blackwater 100 | `bally.blackwater-100.1988` | 13% |
 | 296 | Hurricane | `williams.hurricane.1991` | 100% |

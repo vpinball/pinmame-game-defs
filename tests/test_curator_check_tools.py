@@ -206,7 +206,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Gilligan's Island now has a game-specific manual/table/photo/runtime seed.
 		# Strange Science now has a game-specific manual/table/photo/runtime seed.
 		# The Lost World: Jurassic Park now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(519, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Tee'd Off now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(518, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -294,7 +295,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Gilligan's Island now has a game-specific manual/table/photo/runtime seed.
 		# Strange Science now has a game-specific manual/table/photo/runtime seed.
 		# The Lost World: Jurassic Park likewise replaces its promotion identity-only marker.
-		self.assertEqual(519, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Tee'd Off now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(518, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:

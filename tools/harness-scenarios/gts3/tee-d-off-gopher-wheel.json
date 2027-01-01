@@ -1,0 +1,396 @@
+{
+	"format": "pinmame-harness-scenario",
+	"version": 1,
+	"notes": "The gopher wheel, from the initialized NVRAM, with the wheel ball resting in hole G (40). One drop target lights SPIN; a ball in the center upkicker (26) makes the ROM run the wheel motor (25), and the host opens the old hole while the wheel turns and closes a new one four seconds later: the ROM kicks the ball out. In the second spin no hole reports the ball and the ROM kicks the playfield ball out after its own time limit. Balls 1 to 3 then drain, and the run records what follows the last ball.",
+	"switch_converter": "gts3",
+	"actions": [
+		{
+			"type": "set_switch",
+			"switch": 40,
+			"state": 1,
+			"settle_s": 1.0,
+			"label": "wheel ball rests in hole G: switch 40 closed"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 1,
+			"settle_s": 1.0,
+			"label": "trough switch 14 closed: three balls in the trough"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 1,
+			"settle_s": 7,
+			"label": "outhole switch 24 closed: the fourth ball at rest"
+		},
+		{
+			"type": "pulse",
+			"switch": 0,
+			"hold_ms": 120,
+			"settle_s": 1.0,
+			"label": "coin chute 1"
+		},
+		{
+			"type": "pulse",
+			"switch": 0,
+			"hold_ms": 120,
+			"settle_s": 1.0,
+			"label": "coin chute 1 again"
+		},
+		{
+			"type": "pulse",
+			"switch": 4,
+			"hold_ms": 200,
+			"settle_s": 0.1,
+			"label": "start"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				28
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM releases a ball (28)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 0,
+			"settle_s": 0.1,
+			"label": "the trough rolls down off switch 14"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				29
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM kicks the outhole ball into the trough (29)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 0,
+			"settle_s": 0.3,
+			"label": "outhole empty"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 1,
+			"settle_s": 0.3,
+			"label": "trough switch 14 closed again"
+		},
+		{
+			"type": "set_switch",
+			"switch": 34,
+			"state": 1,
+			"settle_s": 3,
+			"label": "ball on the shooter lane rollover 34"
+		},
+		{
+			"type": "set_switch",
+			"switch": 34,
+			"state": 0,
+			"settle_s": 1,
+			"label": "ball plunged"
+		},
+		{
+			"type": "pulse",
+			"switch": 33,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "center rollover 33"
+		},
+		{
+			"type": "set_switch",
+			"switch": 7,
+			"state": 1,
+			"settle_s": 2,
+			"label": "drop target 7 falls: SPIN is lit"
+		},
+		{
+			"type": "set_switch",
+			"switch": 26,
+			"state": 1,
+			"settle_s": 0,
+			"label": "ball in the center upkicker for the first spin: switch 26 closed"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				25
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM runs the wheel motor (25)"
+		},
+		{
+			"type": "wait",
+			"seconds": 0.2,
+			"label": "the wheel starts to turn"
+		},
+		{
+			"type": "set_switch",
+			"switch": 40,
+			"state": 0,
+			"settle_s": 4,
+			"label": "the turning wheel throws its ball out of hole G: switch 40 open"
+		},
+		{
+			"type": "set_switch",
+			"switch": 43,
+			"state": 1,
+			"settle_s": 0,
+			"label": "the wheel ball settles in hole H: switch 43 closed"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				9
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM kicks the ball out of the center upkicker (9)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 26,
+			"state": 0,
+			"settle_s": 5,
+			"label": "center upkicker empty"
+		},
+		{
+			"type": "set_switch",
+			"switch": 17,
+			"state": 1,
+			"settle_s": 2,
+			"label": "drop target 17 falls"
+		},
+		{
+			"type": "set_switch",
+			"switch": 26,
+			"state": 1,
+			"settle_s": 0,
+			"label": "ball in the center upkicker for the second spin: switch 26 closed"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				25
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM runs the wheel motor again (25)"
+		},
+		{
+			"type": "wait",
+			"seconds": 0.2,
+			"label": "the wheel starts to turn"
+		},
+		{
+			"type": "set_switch",
+			"switch": 43,
+			"state": 0,
+			"settle_s": 0,
+			"label": "the turning wheel throws its ball out of hole H: switch 43 open; no hole reports a ball"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				9
+			],
+			"timeout_s": 30,
+			"active_only": true,
+			"label": "the ROM gives up waiting and kicks the ball out of the center upkicker (9)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 26,
+			"state": 0,
+			"settle_s": 4,
+			"label": "center upkicker empty again"
+		},
+		{
+			"type": "set_switch",
+			"switch": 51,
+			"state": 1,
+			"settle_s": 2,
+			"label": "wheel ball in the second hole O: switch 51 closed"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 1,
+			"settle_s": 0,
+			"label": "ball 1 drained to the outhole switch 24"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				28
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM releases a ball (28)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 0,
+			"settle_s": 0.1,
+			"label": "the trough rolls down off switch 14"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				29
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM kicks the outhole ball into the trough (29)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 0,
+			"settle_s": 0.3,
+			"label": "outhole empty"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 1,
+			"settle_s": 0.3,
+			"label": "trough switch 14 closed again"
+		},
+		{
+			"type": "set_switch",
+			"switch": 34,
+			"state": 1,
+			"settle_s": 3,
+			"label": "ball on the shooter lane rollover 34"
+		},
+		{
+			"type": "set_switch",
+			"switch": 34,
+			"state": 0,
+			"settle_s": 1,
+			"label": "ball plunged"
+		},
+		{
+			"type": "pulse",
+			"switch": 33,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "center rollover 33 on ball 2"
+		},
+		{
+			"type": "pulse",
+			"switch": 33,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "center rollover 33 on ball 2 again"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 1,
+			"settle_s": 0,
+			"label": "ball 2 drained to the outhole switch 24"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				28
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM releases a ball (28)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 0,
+			"settle_s": 0.1,
+			"label": "the trough rolls down off switch 14"
+		},
+		{
+			"type": "wait_until_output",
+			"channel": "solenoid",
+			"addresses": [
+				29
+			],
+			"timeout_s": 20,
+			"active_only": true,
+			"label": "the ROM kicks the outhole ball into the trough (29)"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 0,
+			"settle_s": 0.3,
+			"label": "outhole empty"
+		},
+		{
+			"type": "set_switch",
+			"switch": 14,
+			"state": 1,
+			"settle_s": 0.3,
+			"label": "trough switch 14 closed again"
+		},
+		{
+			"type": "set_switch",
+			"switch": 34,
+			"state": 1,
+			"settle_s": 3,
+			"label": "ball on the shooter lane rollover 34"
+		},
+		{
+			"type": "set_switch",
+			"switch": 34,
+			"state": 0,
+			"settle_s": 1,
+			"label": "ball plunged"
+		},
+		{
+			"type": "pulse",
+			"switch": 33,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "center rollover 33 on ball 3"
+		},
+		{
+			"type": "pulse",
+			"switch": 33,
+			"hold_ms": 100,
+			"settle_s": 1.5,
+			"label": "center rollover 33 on ball 3 again"
+		},
+		{
+			"type": "set_switch",
+			"switch": 24,
+			"state": 1,
+			"settle_s": 0,
+			"label": "ball 3 drained to the outhole switch 24"
+		},
+		{
+			"type": "wait",
+			"seconds": 40,
+			"label": "end of the game"
+		}
+	]
+}
