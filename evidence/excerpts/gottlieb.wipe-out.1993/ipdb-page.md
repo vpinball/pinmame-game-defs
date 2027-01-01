@@ -41,7 +41,7 @@ Documentation and ROMs, as listed:
 >
 > Documentation: — KB PDF English Manual (Availability limited by copyright) [Premier Technology]
 
-The page links none of these, so no service manual is retained for this machine.
+The page links none of these.
 
 Images, as listed: Flyer, Front 884x1150; Flyer, Back 884x1150; Backglass 480x640; Cabinet - Left 640x480; Cabinet - Right
 480x640; Cabinet - Front 640x480; Playfield 480x640; Playfield - Detail 640x480, 480x640, 480x640, 640x480; Translite

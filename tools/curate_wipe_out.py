@@ -7,14 +7,16 @@ roots. ``--check`` refuses drift, and ``--regenerate`` is the only path that wri
 Wipe Out is a Gottlieb System 3 DMD machine (``GEN_GTS3``, ``mGTS3DMDS``) with the drivers ``wipeout`` and ``wipeouta``, both
 declared ``INITGAME2(..., DMD, FLIP8182, 4, SNDBRD_GTS3, 4)``: the cabinet port flagged ``0x8000`` (coins, Start, Tournament and
 Front Door on public 0-6), cabinet-wired flippers copied into matrix switches 81 and 82 from PinMAME's flipper column (public
-143 and 141), and ``hw.lampCol = 4``, so no auxiliary driver board and no lamps 120-127. No service manual is retained: IPDB
-lists it without hosting it. The ROM's own service tests name every switch, lamp and solenoid, and a harness run of each pairs
-the name with the public address it drives or reads (``evidence/runtime/gts3/wipe-out-wipeout-service-tests.json``).
+143 and 141), and ``hw.lampCol = 4``, so no auxiliary driver board and no lamps 120-127. The ROM's own service tests
+name every switch, lamp and solenoid, and a harness run of each pairs the name with the public address it drives or reads
+(``evidence/runtime/gts3/wipe-out-wipeout-service-tests.json``). The instruction manual adds the wiring, coils, fuses and bulbs
+(``tools/seeds/gottlieb/wipe-out-1993-manual.json``).
 
 Playfield positions are those of the retained VPX table, whose embedded script binds every controller address as the pinned
 script does; ``verify_retained_table`` re-derives each literal from the retained extraction and OBJ export.
 ``tools/wipe_out_register.py`` compares them with a factory drawing and with photographs of real machines, and
-``apply_photographs`` validates the ones these confirm. The rest stay ``observed``.
+``apply_photographs`` validates the ones these confirm. ``drawing_check`` does the same with the plain playfield drawing of the
+manual. The rest stay ``observed``.
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, wri
 if str(Path(__file__).resolve().parent) not in sys.path:
 	sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gts3_manual
 import wipe_out_register
 from playfield_register import extrapolation_figures
 
@@ -96,6 +99,15 @@ VPXTOOL_VERSION = "vpxtool git:v0.33.3"
 PHOTOGRAPH_DIRECTORY = "gottlieb.wipe-out.1993/machine-photographs-2027-01-01"
 PHOTOGRAPH_MANIFEST_SHA256 = "70301c1d9b94474e91da1467a2eb75564041a7dffacbe03831458976ff8b7034"
 PHOTOGRAPH_SOURCE = "photographs.wipe-out.2027-01-01"
+
+# The instruction manual: page images of a public scan, and two readings of its plain playfield drawing.
+MANUAL_SOURCE = "manual.gottlieb.wipe-out.operation"
+MANUAL_URI = "https://www.scribd.com/document/649634248/Wipe-Out-Gottlieb-1993-Manual"
+MANUAL_DIRECTORY = "by-machine/gottlieb.wipe-out.1993/scribd-649634248"
+MANUAL_MANIFEST_SHA256 = "bf1616825b25a9a00bafb04ffaecb62756e421c8219e5bec04cd5aa62b31127b"
+DRAWING_SOURCE = "drawing-readings.wipe-out.2027-01-01"
+FACTS_PATH = ROOT / "tools/seeds/gottlieb/wipe-out-1993-manual.json"
+DRAWING_PATH = ROOT / "tools/seeds/gottlieb/wipe-out-1993-drawing.json"
 
 PLAYFIELD_WIDTH = 952.0
 PLAYFIELD_HEIGHT = 2162.0
@@ -623,7 +635,7 @@ def source_records() -> list[dict[str, Any]]:
 			"locator": (
 				"IPDB machine 2799 'Wipe Out' (Premier Technology, trade name Gottlieb, October 1993, model 738, Gottlieb System 3, 2,150 "
 				"units), saved as rendered in a browser (retained as manuals/by-machine/gottlieb.wipe-out.1993/ipdb/ipdb-2799.html, with "
-				"the page's pictures). It lists the English manual and the ROMs as 'Availability limited by copyright' without a link. The "
+				"the page's pictures). It lists the English manual and the ROMs as 'Availability limited by copyright' without a link; the manual cited here comes from elsewhere. The "
 				"title, manufacturer, model number 738 (which the ROM's power-up screen prints as Game #738/2) and the System 3 MPU match "
 				"the machine being curated."
 			),
@@ -695,6 +707,41 @@ def source_records() -> list[dict[str, Any]]:
 					"vpx-table-objects.md", "mixed", "curator, generated from the retained extraction and checked against an overlay on the playfield image",
 				),
 			],
+		},
+		{
+			"id": MANUAL_SOURCE, "kind": "manual", "uri": MANUAL_URI, "original_filename": "Wipe Out Gottlieb 1993 Manual",
+			"sha256": MANUAL_MANIFEST_SHA256, "acquired_at": "2027-01-01T22:43:00Z",
+			"locator": (
+				"Wipe Out, Game #738, instruction manual (Premier Technology, 1993): 84 page images of a scan, 904 x 1170 pixels each. "
+				f"The digest is that of the pages' manifest, retained as manuals/{MANUAL_DIRECTORY}/pages.manifest.json. Notes cite the printed page numbers; "
+				"the excerpts also give the image number."
+			),
+			"license": "NOASSERTION", "attribution": "Premier Technology (Gottlieb)", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt(f"excerpt.wipe-out.manual-{filename[:-3]}", locator, filename, "manual", "curator, read from the page images")
+				for filename, locator in (
+					("switch-assignments.md", "printed page 65, switch list"),
+					("lamp-and-solenoid-assignments.md", "printed page 66, lamp and solenoid lists"),
+					("switch-matrix.md", "printed pages 50-51, diagram 30098"),
+					("lamp-matrix.md", "printed pages 52-54, diagram 30099"),
+					("playboard-schematic.md", "printed pages 55-56, diagram 30100"),
+					("cabinet-and-lightbox.md", "printed pages 1, 59-62 and 74, diagrams 30102 and 28541"),
+					("fuses-and-coils.md", "printed pages 22 and 25 and the coil chart"),
+					("parts-list.md", "printed pages 67, 72 and 73"),
+					("rules.md", "printed pages 2-4"),
+				)
+			],
+		},
+		{
+			"id": DRAWING_SOURCE, "kind": "human_review",
+			"uri": f"external:pinmame-review-artifacts/{load_json(DRAWING_PATH)['retained_artifacts']['directory']}/manifest.json",
+			"sha256": load_json(DRAWING_PATH)["retained_artifacts"]["manifest_sha256"], "acquired_at": "2027-01-01T00:00:00Z",
+			"locator": (
+				"Two readers' pixel marks on the plain playfield drawing on the last page of the instruction manual, made one after the other without table data. "
+				"tools/seeds/gottlieb/wipe-out-1993-drawing.json holds the marks used, and tools/gts3_manual.py fits them. The importer's instruction sheet prints the same "
+				"drawing, so the two count as one source."
+			),
+			"license": "NOASSERTION", "attribution": "Readings of a Premier Technology (Gottlieb) drawing", "rights": "NOASSERTION",
 		},
 		{
 			"id": VPX_EXTRACTION_SOURCE, "kind": "vpx_table",
@@ -873,8 +920,7 @@ def input_devices() -> list[dict[str, Any]]:
 		if address in (0, 1, 2, 3):
 			notes += (
 				f" GTS3.VBS names it swCoin{address + 1} = {address:02d}, and GTS32_COMPORTS rewrites it from a coin key only with PinMAME "
-				"keyboard handling on. Whether a machine has this chute depends on the coin door it was built with, and no retained source "
-				"shows one, so the input is optional."
+				"keyboard handling on. Whether a machine has this chute depends on the coin door it was built with, so the input is optional."
 			)
 			refs += (VPM_LIBRARY_SOURCE,)
 		if address in FLIP_SWNO:
@@ -1051,15 +1097,15 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			notes += (
 				f" The slalom is a playfield of its own that the player tips with the flipper buttons: this coil answers the "
 				f"{'left' if address == 8 else 'right'} button and {9 if address == 8 else 8} the {other} one (run slalom). Each press gave one "
-				"pulse of about 0.14 s or less, however long the button was held, so the slalom keeps the side it was last tipped to. The ROM's "
-				f"name does not say whether the coil pulls or pushes the {'left' if address == 8 else 'right'} side down."
+				"pulse of about 0.14 s or less, however long the button was held, so the slalom keeps the side it was last tipped to. Neither the ROM's "
+				f"name nor the manual says whether the coil pulls or pushes the {'left' if address == 8 else 'right'} side down."
 			)
 		if address in (14, 15, 16):
-			notes += " The ROM names it #44, the small bulb in the bumper's cap; PinMAME's wipeout block (gts3.c lines 763-767) types outputs 14-24 alike as #89 'Playfield flashers'."
+			notes += " The ROM names it #44, as the manual does too, the small bulb in the bumper's cap; PinMAME's wipeout block (gts3.c lines 763-767) types outputs 14-24 alike as #89 'Playfield flashers'."
 		elif address in LIGHTBOX_FLASHERS:
-			notes += " The ROM's name says three #904 bulbs in the lightbox, so it lights the backglass; PinMAME's wipeout block (gts3.c lines 763-767) types it as a #89 bulb."
+			notes += " The ROM's name says three #904 bulbs in the lightbox, as the manual does too, so it lights the backglass; PinMAME's wipeout block (gts3.c lines 763-767) types it as a #89 bulb."
 		elif address in FLASHER_SOLENOIDS:
-			notes += " The ROM's name ends in #67, the flasher bulb; PinMAME's wipeout block (gts3.c lines 763-767) models it as a #89 bulb."
+			notes += " The ROM's name ends in #67, the flasher bulb, as the manual's does too; PinMAME's wipeout block (gts3.c lines 763-767) models it as a #89 bulb."
 		if address == 7:
 			notes += (
 				" The gate closes the lane to the ski lift. In the retained table the blade lies across the lane while the output is off and "
@@ -1082,15 +1128,13 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		if address == 27:
 			notes += " An optional cabinet accessory output: the known-working script assigns no callback to it and no game run fired it."
 		if address == 30:
-			notes += " No game run fired it. IPDB's feature list does not mention a knocker, so that the machine has one rests on the ROM's name and the script."
-			refs += (IDENTITY_SOURCE,)
+			notes += " No game run fired it."
 		if address == 31:
 			notes += (
 				" PinMAME's System 3 init types it as the 'T' relay, general illumination. The ROM calls it the tilt relay: it switches the "
 				f"playfield G.I. off when energized, which the known-working script reproduces. The placements are the {len(GI_BULBS)} lights with "
 				"a modelled bulb, GiL1-GiL22, of the collection the script switches with this relay. GiL23-GiL25 light the three bumper caps "
-				"without a bulb of their own and are left out, as the ROM gives those caps outputs 14-16. Without a manual no bulb count is "
-				"known, so the output has no quantity."
+				"without a bulb of their own and are left out, as the ROM gives those caps outputs 14-16."
 			)
 			refs += (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE)
 		if address == 32:
@@ -1211,8 +1255,8 @@ def displays() -> list[dict[str, Any]]:
 	return [{
 		"id": "display.dmd", "label": "128x32 dot-matrix display", "kind": "dmd", "controller_index": 0, "width": 128, "height": 32,
 		"physical_location": "cabinet_or_service",
-		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE),
-		"provenance": provenance(CORE_SOURCE, RUNTIME_SOURCE),
+		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE, MANUAL_SOURCE),
+		"provenance": provenance(CORE_SOURCE, RUNTIME_SOURCE, MANUAL_SOURCE),
 	}]
 
 
@@ -1227,12 +1271,12 @@ def mechanisms() -> list[dict[str, Any]]:
 	return [
 		mechanism(
 			"mechanism.trough", "Outhole, trough, ball release and shooter lane", "kicker", [29, 28], [24, 34, 25],
-			"The machine holds four balls (the power-up screen reads Install 4 Balls). A drained ball lands on the OUTHOLE switch (24); the "
+			"The machine holds four balls (the power-up screen reads Install 4 Balls, and the manual's parts list has four). A drained ball lands on the OUTHOLE switch (24); the "
 			"OUTHOLE coil (29) kicks it into the trough, whose TROUGH switch (34) reports a ball, and BALL RELEASE (28) feeds the lead ball into "
 			"the shooter lane, where the SHOOTER LANE RO (25) sees it. Every game here was started with 34 and 24 both at 1: the ROM turned on 32, "
 			"reset the four drop targets (11), fired 28 and then 29, and flashed the left top flasher (19) until the ball reached 25. While the "
 			"host left 24 at 1 after a drain, the ROM fired 28 and 29 again about every 2 s (run gameplay).",
-			*m,
+			*m, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.ski-lift", "Ski lift, its gate and its motor", "motorized", [7, 25], [104],
@@ -1242,8 +1286,10 @@ def mechanisms() -> list[dict[str, Any]]:
 			"the belt's motor, and served another ball at the same moment; the motor ran about 7.5 s. For the second ball, after two rounds of "
 			"the drop targets, it turned the gate off, did not run the motor, served a ball and began a light show (run ski-lift). The sheet: with "
 			"SHOOT HERE on the display, two balls shot into the lift gate one after the other and a ball in the Enter Round hole start "
-			"multiball. The script carries up to three balls on the belt at once, 424 units in 107 steps (lines 705-863).",
-			*m, SHEET_SOURCE, PHOTOGRAPH_SOURCE,
+			"multiball. The script carries up to three balls on the belt at once, 424 units in 107 steps (lines 705-863). In "
+			"the manual a motor for 50 V AC and 40 RPM turns the conveyor belt over two rollers, hitting the drop targets or the flashing U target opens the gate, and the "
+			"rollover (104) starts the slalom when its lamp flashes.",
+			*m, SHEET_SOURCE, PHOTOGRAPH_SOURCE, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.slalom", "Player-tipped slalom with starting gate", "other", [8, 9, 13], [100, 110, 20, 21, 22, 30, 31, 32],
@@ -1256,46 +1302,52 @@ def mechanisms() -> list[dict[str, Any]]:
 			"ball runs over three pairs of rollovers, left 20, 21, 22 and right 30, 31, 32 from rear to front, each beside a lamp: 42, 43, 44 and "
 			"72, 73, 74. The third rollover turned 32 on again, and the flippers were back (run slalom). Without 100 first, closing 110 for a "
 			"moment started no slalom (run ski-lift). In the table the slalom swings by one degree between its two sides and ends near the front "
-			"post at the upkicker.",
-			*m, IDENTITY_SOURCE, SHEET_SOURCE, PHOTOGRAPH_SOURCE,
+			"post at the upkicker. By the manual both coils pull on one link and plungers assembly under the slalom, and the pin stands on a "
+			"spring over its coil, which pulls it down. A ball in a lit outlane also releases the captive ball into the slalom lanes.",
+			*m, IDENTITY_SOURCE, SHEET_SOURCE, PHOTOGRAPH_SOURCE, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.upkicker", "Upkicker, the Enter Round hole", "kicker", [10], [35],
 			"A hole at the right under the slalom's front end, the sheet's Enter Round hole. A ball in it closes UPKICKER (35). In the scripted game "
 			"this began the round HOT DOGGIN': the ROM turned the playfield lights off with the tilt relay (31) for about 6 s, turned the lightbox "
 			"off with 26 for the whole round, fired 10 to lift the ball out as the round's count began, and shut the ski lift gate (7) until the "
-			"round ended with the drain (run gameplay). The script models it as a kicker that throws the ball up (lines 416-436).",
-			*m, SHEET_SOURCE,
+			"round ended with the drain (run gameplay). The script models it as a kicker that throws the ball up (lines 416-436). The manual: "
+			"the hole enters the current round when its lamp flashes, gives mystery when that flashes, and locks the ball and starts multiball when avalanche flashes.",
+			*m, SHEET_SOURCE, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.4-bank", "4-bank drop targets", "drop_target_bank", [11], [7, 17, 27, 37],
 			"Four drop targets, DROP TARGET #1-#4 (7, 17, 27, 37, from front to rear), reset together by 4 BANK RESET (11). The ROM fired the reset "
 			"at Start, as soon as the last of the four closed, and at the end of a ball (runs gameplay, ski-lift). In the ski-lift run "
-			"two completed banks came between the first lock and the second (run ski-lift).",
-			*m,
+			"two completed banks came between the first lock and the second (run ski-lift). By the manual a drop target scores 100,000 and "
+			"opens the ski lift gate (7).",
+			*m, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.panic-button", "Panic button target", "other", [], [23, 33],
 			"One large target at the front end of the slalom, above the upkicker, with an inner and an outer switch (23, 33). A hit on the outer one "
 			"flashed 21 (run gameplay); the inner one drew no output. The script pulses 33 when the ball hits the target's face and holds 23 while "
-			"the ball is in the trigger before it (lines 570-574).",
-			*m,
+			"the ball is in the trigger before it (lines 570-574). The manual's target assembly 29714 is one metal target with a round hole: its own arm closes one pair of leaf "
+			"contacts, and a second arm behind the hole the other. So the inner switch needs a hit in the middle, and a ball that gives it can close the outer one too. By its rules "
+			"the outer one scores 5,000 and the inner one 100,000.",
+			*m, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.cpu-fired-coils", "Pop bumpers and kicking rubbers", "other", [1, 2, 3, 4, 5, 6], [10, 11, 12, 13, 14, 15],
 			"Three pop bumpers (switches 10, 11 and 12, coils 1, 2 and 3, cap lamps 14, 15 and 16) and three kicking rubbers (switches 13, 14 and "
 			"15, coils 4, 5 and 6): the two slingshots over the flippers and one at the right under the slalom. System 3 has no special-solenoid "
 			"circuit: the CPU reads each switch and fires its coil (run gameplay), so a consumer drives only the switch. IPDB counts two "
-			"slingshots and does not list the third. The script assigns no callbacks to these coils and kicks with its own physics.",
-			*m, IDENTITY_SOURCE,
+			"slingshots and does not list the third. The script assigns no callbacks to these coils and kicks with its own physics. The manual gives each kicking "
+			"rubber two switches on one address. The bumpers' switches are smart switches that answer the hit at once.",
+			*m, IDENTITY_SOURCE, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.flippers", "Two flippers, cabinet-wired", "other", [32], [81, 82],
 			"Two flippers. The cabinet buttons fire them through the flipper circuit while the GAME OVER RELAY (Q, 32) is energized, so no CPU "
 			"driver appears for them in the solenoid test; PinMAME fabricates 45-48 from the buttons at 141 and 143 while 32 is on. The ROM reads "
 			"the buttons at matrix switches 81 and 82, which core_updateSw copies from 143 and 141. It turns 32 off for a slalom run, so that the "
-			"buttons tip the slalom and the flippers stay down.",
-			*m, VPM_LIBRARY_SOURCE, IDENTITY_SOURCE,
+			"buttons tip the slalom and the flippers stay down. Each coil has a winding for power and one for hold, and a contact at the end of the stroke between them.",
+			*m, VPM_LIBRARY_SOURCE, IDENTITY_SOURCE, MANUAL_SOURCE,
 		),
 		mechanism(
 			"mechanism.relays-and-cabinet", "Relays, knocker and coin meter", "other", [26, 31, 30, 27], [],
@@ -1303,7 +1355,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"while it is energized (PinMAME's System 3 init types them as the A and T relays; the script turns its backbox and playfield G.I. off "
 			"while each is on). Besides a tilt, the ROM uses both for effects at the start of and during a round (run gameplay). KNOCKER (30) is in "
 			"the cabinet, and TICKET/COIN METER (27) drives an optional ticket dispenser or coin meter.",
-			*m,
+			*m, MANUAL_SOURCE,
 		),
 	]
 
@@ -1411,7 +1463,16 @@ def apply_photographs(definition: dict[str, Any], seed: dict[str, Any], result: 
 			device["provenance"]["source_refs"].append(PHOTOGRAPH_SOURCE)
 
 
-def build() -> dict[str, Any]:
+def manual_facts() -> dict[str, Any]:
+	return load_json(FACTS_PATH)
+
+
+def drawing_seed() -> dict[str, Any]:
+	return load_json(DRAWING_PATH)
+
+
+def _assemble() -> dict[str, Any]:
+	"""Everything but the manual's drawing, whose controls are the placements that stand without it."""
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1425,7 +1486,7 @@ def build() -> dict[str, Any]:
 			"missing": COVERAGE_MISSING,
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
-				"physical_wiring": "unknown", "mechanisms": "observed", "variant_coverage": "validated",
+				"physical_wiring": "validated", "mechanisms": "observed", "variant_coverage": "validated",
 				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed",
 			},
 		},
@@ -1446,29 +1507,40 @@ def build() -> dict[str, Any]:
 		repeated = sorted({value for value in values if values.count(value) > 1})
 		if repeated:
 			raise RuntimeError(f"Wipe Out device {field}s are not unique: {repeated}")
+	gts3_manual.apply_facts(definition, manual_facts(), MANUAL_SOURCE)
 	apply_photographs(definition, *measured())
+	return definition
+
+
+def drawing_check() -> dict[str, Any]:
+	return gts3_manual.check_drawing(_assemble(), drawing_seed())
+
+
+def build() -> dict[str, Any]:
+	definition = _assemble()
+	gts3_manual.apply_drawing(definition, drawing_seed(), DRAWING_SOURCE, MANUAL_SOURCE)
 	return definition
 
 
 SPATIAL_BLOCKERS = [
 	"Playfield G.I., emitters 2-22 of the tilt relay (31): the wiring hides their sockets on the two undersides found, or shows one on one "
-	"picture alone. Holes of the table's own playfield picture lie under most of them, but that is the table again. A stripped "
-	"board from below, or an underside with the harness tied back, would settle them.",
+	"picture alone. Holes of the table's own playfield picture lie under most of them, but that is the table again. The manual counts 21 lamps on the playboard and three on the "
+	"slalom; the table has 22 with a bulb, and three without one for the slalom. A stripped board from below, or an underside with the harness tied back, would settle them.",
 	"Parts at the rear: switches 85, 100 and 110, the ski lift gate (7), the starting gate's pin (13) and the back-panel lamp 11. The "
-	"instruction sheet's drawing stops short of them or covers them, no photographed underside reaches the rear squarely, and the cameras "
+	"factory's drawing stops short of them or covers them, no photographed underside reaches the rear squarely, and the cameras "
 	"place the pin and lamp 11 no closer than .023-.024 once the reads are mixed, over the .02 allowed. A photograph from above "
 	"with the slalom and the rear ramp off would settle them.",
-	"The center pop bumper (switch 11, coil 2, flasher 15): cameras put its cap .014 from the table's, but it moves by .026 when the reads are mixed.",
 	"Spot targets 16, 26, 36, 105 and 115, drop targets 7, 17, 27 and 37 with the reset coil 11, and the panic button's 23 and 33: no two "
-	"independent reads of the same point of a target's face were made. The manual's switch location drawing would settle "
-	"them, as it would the kicking rubbers' switches and coils (13-15, 4-6).",
-	"Rollovers 25, 102, 103, 112 and 113: the drawing's lane lines do not match the slots at 25, 112 and 113, and the slots of 102 and 103, which it draws "
-	"within .005 of the table's, lie beyond its controls. An underside shows a switch's board and not the slot; the boards at 103 were read .007 and "
+	"independent reads of the same point of a target's face were made. The drawing hides the drop targets and M-O-G under the ski lift and the plastics, has only the ball deflector in front "
+	"of 105, and shows the panic button as a step in a plastic's edge.",
+	"The kicking rubbers' switches 13-15, which have two contacts each and one wall in the table, and the top kicking rubber's coil (6), which the slalom covers on the drawing.",
+	"Rollovers 25, 103, 112 and 113: the drawing has the slots of 25 and 103 within .011 of the table's, but beyond its controls, since the board's front right corner does not fit. Its "
+	"lane lines do not match the slots at 112 and 113. An underside shows a switch's board and not the slot; the boards at 103 were read .007 and "
 	".033 away on two machines. The left scoop opto 80 and the ski lift rollover 104 have no check at all.",
 	"Outhole and trough (24, 34, 28, 29) and the ski lift motor relay (25): the table has virtual objects or none. One underside shows the two "
-	"switches and two coils; a second machine's would settle them. No picture shows the lift's motor or relay.",
-	"Lamps 24, 77, 97, 100 and 101. 24 and 77: no reader marked them on a page that could check them. 97: one reading of an underside "
-	"lies .0211 away, just over the .02 allowed, though the drawing agrees within .002. 100 and 101 lie outside the controls of every page that shows them.",
+	"switches and two coils; a second machine's would settle them. The motor is placed on a pulley of the belt, and the drawing shows only the belt.",
+	"Lamps 24 and 97. 24: no reader marked it on a page that could check it. 97: one reading of an underside lies .0211 away, just over the .02 allowed, though the "
+	"drawing agrees within .002.",
 ]
 
 
@@ -1512,6 +1584,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"extraction": {"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "source_ref": VPX_EXTRACTION_SOURCE},
 		"source_hashes": {"embedded_script_sha256": EMBEDDED_SCRIPT_SHA256, "table_sha256": TABLE_SHA256, "obj_export_sha256": OBJ_SHA256},
 		"photograph_check": {"source_refs": [SHEET_SOURCE, PHOTOGRAPH_SOURCE], **wipe_out_register.report(*measured())},
+		"drawing_check": {"source_refs": [MANUAL_SOURCE, DRAWING_SOURCE], **gts3_manual.report(drawing_seed(), drawing_check())},
 		"placement_count": sum(statuses.values()),
 		"placement_status_counts": dict(sorted(statuses.items())),
 		"resolved_input_addresses": sorted(located_inputs),
@@ -1554,7 +1627,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"- The six bulb covers on the slalom and the four flash domes are placed at the centre of their world-space mesh.",
 		"- Coils and the trough switch, which have no object of their own, are documented projections onto their mechanism's object.",
 		f"- {len(check['measured']) + len(check['raised']) + len(check['follow_a_measured_part'])} placements are validated by `tools/wipe_out_register.py`, which compares them "
-		"with sources other than the table. The factory's top view in the instruction sheet, a drawing of the assembled playfield, and two "
+		"with sources other than the table. The factory's top view as the instruction sheet prints it, a drawing of the assembled playfield, and two "
 		"photographed undersides are each fitted to inserts of the table's playfield picture. Two readers marked every page without table data, and "
 		f"every mark lies within {check['limit']} normalized of the table's object.",
 		"- An insert that only the drawing shows is validated by it, as it draws the part itself, its controls enclose it and no other page "
@@ -1566,6 +1639,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"printed artwork, found in the photograph and in the table's playfield picture by image matching, so they tie each camera to the "
 		"playfield's own print and not to a modelled part. A part counts only if it moves by no more than .02 with every lens the controls allow "
 		"and every mixture of the two readers' marks.",
+		f"- {len(report['drawing_check']['placements'])} more placements are validated on the manual's plain playfield drawing, as its section below says. The instruction sheet prints the "
+		"same drawing in another scan, so the two count as one source, and the inserts that only the sheet confirmed are not among the controls.",
 		"- The drawing and the photographs disagree about the slalom: the drawing puts its caps and slots .017 to .032 left of the table's, the "
 		"photographs of eight machines within .013. The photographs show real machines, so they decide, and the drawing is not used for the slalom.",
 		"",
@@ -1588,7 +1663,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for name, item in check["raised"].items():
 		lines.append(f"| `{name}` | {item['x']}, {item['y']} | {item['offset']} | {item['photos']} | {item['moves']} | {item['moves_at_worst']} |")
-	lines += ["", "These take the place of the confirmed part they act on: " + ", ".join(f"`{coil}` ({part})" for coil, part in check["follow_a_measured_part"].items()) + ".", "", "## Explicit projections", ""]
+	lines += ["", "These take the place of the confirmed part they act on: " + ", ".join(f"`{coil}` ({part})" for coil, part in check["follow_a_measured_part"].items()) + ".", ""]
+	lines += gts3_manual.report_lines(report["drawing_check"])
+	lines += ["## Explicit projections", ""]
 	for entry in report["projections"]:
 		lines.append(f"- {'Switch' if entry['group'] == 'pinmame.input.switch' else 'Solenoid'} {entry['address']}: {entry['reason']}")
 	lines += [
@@ -1613,7 +1690,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, "
 		"and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to "
-		f"`author_ready` is refused because {len(report['unresolved'])} placements still rest on one community table's geometry, so "
+		f"`author_ready` is refused because {len(report['unresolved'])} placements still rest on one community table's geometry alone, so "
 		"`coverage.missing` is `[\"spatial_placement\"]`.",
 		"",
 	]

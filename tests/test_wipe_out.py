@@ -37,6 +37,11 @@ COIL_OBJECTS = {
 	21: "Dome1", 22: "L122", 25: "PulegiaSL", 28: "Ballrelease", 29: "Drain",
 }
 SWITCH_OBJECTS = {10: "Bumper1", 11: "Bumper3", 12: "Bumper2", 13: "LeftSlingShot", 14: "RightSlingShot", 15: "RightTopSlingShot", 24: "Drain", 34: "Ballrelease"}
+# What the manual's playfield drawing settles.
+DRAWN = {
+	*(f"lamp.matrix-{a}.emitter" for a in (77, 100, 101)), "switch.matrix-11.sensor", "switch.matrix-102.sensor", "device.center-pop-bumper-coil.effect",
+	"device.center-pop-bumper-flasher.emitter", "device.left-kicking-rubber-coil.effect", "device.right-kicking-rubber-coil.effect",
+}
 
 
 def load(path: Path) -> dict:
@@ -232,7 +237,7 @@ class WipeOutDefinitionTests(unittest.TestCase):
 			rising = {address for value in steps(self.runs[name]).values() for address in value}
 			self.assertEqual(set(), rising & {12, 27, 30}, name)
 		self.assertIn("No game run fired it", self.solenoids[30]["physical"]["notes"])
-		self.assertIn("IPDB's feature list does not mention a knocker", self.solenoids[30]["physical"]["notes"])
+		self.assertEqual("5195", self.solenoids[30]["physical"]["part_number"])
 
 	def test_every_placement_is_at_its_bound_object(self) -> None:
 		points = curate_wipe_out.normalized_points()
@@ -252,17 +257,16 @@ class WipeOutDefinitionTests(unittest.TestCase):
 
 	def test_only_these_placements_stay_open(self) -> None:
 		for name, placement in self.placements.items():
-			self.assertEqual("validated" if name in self.confirmed else "observed", placement["provenance"]["status"], name)
+			self.assertEqual("validated" if name in self.confirmed or name in DRAWN else "observed", placement["provenance"]["status"], name)
 			outside = {curate_wipe_out.SHEET_SOURCE, curate_wipe_out.PHOTOGRAPH_SOURCE} & set(placement["provenance"]["source_refs"])
 			self.assertEqual(name in self.confirmed, bool(outside), name)
 		self.assertEqual({
-			*(f"switch.matrix-{a}.sensor" for a in (7, 11, 13, 14, 15, 16, 17, 23, 24, 25, 26, 27, 33, 34, 36, 37, 80, 85, 100, 102, 103, 104, 105, 110, 112, 113, 115)),
-			*(f"lamp.matrix-{a}.emitter" for a in (11, 24, 77, 97, 100, 101)), *(f"device.tilt-relay-t.emitter.{n}" for n in range(2, 23)),
-			"device.center-pop-bumper-coil.effect", "device.left-kicking-rubber-coil.effect", "device.right-kicking-rubber-coil.effect",
+			*(f"switch.matrix-{a}.sensor" for a in (7, 13, 14, 15, 16, 17, 23, 24, 25, 26, 27, 33, 34, 36, 37, 80, 85, 100, 103, 104, 105, 110, 112, 113, 115)),
+			*(f"lamp.matrix-{a}.emitter" for a in (11, 24, 97)), *(f"device.tilt-relay-t.emitter.{n}" for n in range(2, 23)),
 			"device.top-right-kicking-rubber-coil.effect", "device.ski-lift-gate.effect", "device.4-bank-drop-target-reset.effect",
-			"device.starting-gate-plunger.effect", "device.center-pop-bumper-flasher.emitter", "device.ski-lift-motor-relay.effect",
+			"device.starting-gate-plunger.effect", "device.ski-lift-motor-relay.effect",
 			"device.ball-release.effect", "device.outhole-kicker.effect",
-		}, set(self.placements) - set(self.confirmed))
+		}, set(self.placements) - set(self.confirmed) - DRAWN)
 
 	def test_parts_beyond_the_controls_rest_on_two_boards(self) -> None:
 		beyond = {name: item for name, item in self.result["positions"].items() if not item["enclosed"]}

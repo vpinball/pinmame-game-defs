@@ -9,10 +9,11 @@ The geometry source is the retained `Wipe Out (Premier 1993) 1.1.0.vpx`, SHA-256
 - Every published coordinate is that of the table object the script binds to the address. Nothing was moved.
 - The six bulb covers on the slalom and the four flash domes are placed at the centre of their world-space mesh.
 - Coils and the trough switch, which have no object of their own, are documented projections onto their mechanism's object.
-- 83 placements are validated by `tools/wipe_out_register.py`, which compares them with sources other than the table. The factory's top view in the instruction sheet, a drawing of the assembled playfield, and two photographed undersides are each fitted to inserts of the table's playfield picture. Two readers marked every page without table data, and every mark lies within 0.02 normalized of the table's object.
+- 83 placements are validated by `tools/wipe_out_register.py`, which compares them with sources other than the table. The factory's top view as the instruction sheet prints it, a drawing of the assembled playfield, and two photographed undersides are each fitted to inserts of the table's playfield picture. Two readers marked every page without table data, and every mark lies within 0.02 normalized of the table's object.
 - An insert that only the drawing shows is validated by it, as it draws the part itself, its controls enclose it and no other page disagrees. The drawing shows where an insert is, not which lamp lights it; that comes from the ROM's names and the script.
 - On an underside a rollover shows its switch board, which stands beside the slot or over a part of it: the two readers and the two machines put the boards of 102, 103, 112 and 113 up to .033 from the table's slots. So those marks neither check a rollover nor control a page.
 - Parts above the board are located by cameras fitted to ten photographs of eight complete machines. Their controls are patches of printed artwork, found in the photograph and in the table's playfield picture by image matching, so they tie each camera to the playfield's own print and not to a modelled part. A part counts only if it moves by no more than .02 with every lens the controls allow and every mixture of the two readers' marks.
+- 9 more placements are validated on the manual's plain playfield drawing, as its section below says. The instruction sheet prints the same drawing in another scan, so the two count as one source, and the inserts that only the sheet confirmed are not among the controls.
 - The drawing and the photographs disagree about the slalom: the drawing puts its caps and slots .017 to .032 left of the table's, the photographs of eight machines within .013. The photographs show real machines, so they decide, and the drawing is not used for the slalom.
 
 ## Measured on flat pages
@@ -109,6 +110,24 @@ x, y is where the cameras see the part; the placement keeps the table's coordina
 
 These take the place of the confirmed part they act on: `device.upkicker-coil.effect` (switch.matrix-35.sensor), `device.top-pop-bumper-coil.effect` (switch.matrix-10.sensor), `device.bottom-pop-bumper-coil.effect` (switch.matrix-12.sensor).
 
+## Checked on the manual's drawing
+
+The plain playfield drawing (last page, without a number) was read by two readers, one after the other, from gridded enlargements of the page and without any table data. Each reading is fitted by 40 controls: inserts that a photographed underside had confirmed before, two pop bumpers that cameras had located, and three corners of the drawn board. The importer's instruction sheet prints the same drawing, so the inserts that only the sheet confirms take no part, and the two prints count as one source. The front right corner is .021 off and takes no part either. Left out one at a time, the controls miss by at most 0.0139 and 0.014. A placement counts if the drawing shows the part itself, both readings put it within 0.02 normalized of the published point, and the controls enclose it.
+
+These positions rest on one drawing and the table. All drawings of the manual are one drawing, so its numbered pages are no second source.
+
+| Placement | x, y | Drawn part | Largest offset |
+| --- | --- | --- | --- |
+| `lamp.matrix-77.emitter` | 0.301996, 0.360546 | an insert half hidden under the left wire ramp | 0.0045 |
+| `lamp.matrix-100.emitter` | 0.472689, 0.282493 | an insert half hidden between the rails of the middle wire ramp | 0.0104 |
+| `lamp.matrix-101.emitter` | 0.5927, 0.109274 | the insert behind the two wire ramps at the rear | 0.0035 |
+| `switch.matrix-102.sensor` | 0.054097, 0.719241 | the slot of the left outlane | 0.0018 |
+| `device.left-kicking-rubber-coil.effect` | 0.231426, 0.696836 | the end of the kicking arm behind the left rubber | 0.0143 |
+| `device.right-kicking-rubber-coil.effect` | 0.676663, 0.696836 | the end of the kicking arm behind the right rubber | 0.0086 |
+| `switch.matrix-11.sensor` | 0.332983, 0.282377 | the visible arc of the center pop bumper's ring, whose centre was read, | 0.0141 |
+| `device.center-pop-bumper-coil.effect` | 0.332983, 0.282377 | the visible arc of the center pop bumper's ring, whose centre was read, | 0.0141 |
+| `device.center-pop-bumper-flasher.emitter` | 0.332983, 0.282377 | the visible arc of the center pop bumper's ring, whose centre was read, | 0.0141 |
+
 ## Explicit projections
 
 - Switch 34: The script keeps the trough as a virtual stack and has no object for this switch. It is projected onto the trough exit, Kicker Ballrelease.
@@ -126,7 +145,7 @@ These take the place of the confirmed part they act on: `device.upkicker-coil.ef
 
 ## Counts
 
-- Placements: 148 (observed 65, validated 83)
+- Placements: 148 (observed 56, validated 92)
 - Located input addresses: 40
 - Located output bindings: 87
 - Inputs with an omitted spatial key: 0
@@ -147,14 +166,14 @@ These take the place of the confirmed part they act on: `device.upkicker-coil.ef
 
 ## Blockers
 
-- Playfield G.I., emitters 2-22 of the tilt relay (31): the wiring hides their sockets on the two undersides found, or shows one on one picture alone. Holes of the table's own playfield picture lie under most of them, but that is the table again. A stripped board from below, or an underside with the harness tied back, would settle them.
-- Parts at the rear: switches 85, 100 and 110, the ski lift gate (7), the starting gate's pin (13) and the back-panel lamp 11. The instruction sheet's drawing stops short of them or covers them, no photographed underside reaches the rear squarely, and the cameras place the pin and lamp 11 no closer than .023-.024 once the reads are mixed, over the .02 allowed. A photograph from above with the slalom and the rear ramp off would settle them.
-- The center pop bumper (switch 11, coil 2, flasher 15): cameras put its cap .014 from the table's, but it moves by .026 when the reads are mixed.
-- Spot targets 16, 26, 36, 105 and 115, drop targets 7, 17, 27 and 37 with the reset coil 11, and the panic button's 23 and 33: no two independent reads of the same point of a target's face were made. The manual's switch location drawing would settle them, as it would the kicking rubbers' switches and coils (13-15, 4-6).
-- Rollovers 25, 102, 103, 112 and 113: the drawing's lane lines do not match the slots at 25, 112 and 113, and the slots of 102 and 103, which it draws within .005 of the table's, lie beyond its controls. An underside shows a switch's board and not the slot; the boards at 103 were read .007 and .033 away on two machines. The left scoop opto 80 and the ski lift rollover 104 have no check at all.
-- Outhole and trough (24, 34, 28, 29) and the ski lift motor relay (25): the table has virtual objects or none. One underside shows the two switches and two coils; a second machine's would settle them. No picture shows the lift's motor or relay.
-- Lamps 24, 77, 97, 100 and 101. 24 and 77: no reader marked them on a page that could check them. 97: one reading of an underside lies .0211 away, just over the .02 allowed, though the drawing agrees within .002. 100 and 101 lie outside the controls of every page that shows them.
+- Playfield G.I., emitters 2-22 of the tilt relay (31): the wiring hides their sockets on the two undersides found, or shows one on one picture alone. Holes of the table's own playfield picture lie under most of them, but that is the table again. The manual counts 21 lamps on the playboard and three on the slalom; the table has 22 with a bulb, and three without one for the slalom. A stripped board from below, or an underside with the harness tied back, would settle them.
+- Parts at the rear: switches 85, 100 and 110, the ski lift gate (7), the starting gate's pin (13) and the back-panel lamp 11. The factory's drawing stops short of them or covers them, no photographed underside reaches the rear squarely, and the cameras place the pin and lamp 11 no closer than .023-.024 once the reads are mixed, over the .02 allowed. A photograph from above with the slalom and the rear ramp off would settle them.
+- Spot targets 16, 26, 36, 105 and 115, drop targets 7, 17, 27 and 37 with the reset coil 11, and the panic button's 23 and 33: no two independent reads of the same point of a target's face were made. The drawing hides the drop targets and M-O-G under the ski lift and the plastics, has only the ball deflector in front of 105, and shows the panic button as a step in a plastic's edge.
+- The kicking rubbers' switches 13-15, which have two contacts each and one wall in the table, and the top kicking rubber's coil (6), which the slalom covers on the drawing.
+- Rollovers 25, 103, 112 and 113: the drawing has the slots of 25 and 103 within .011 of the table's, but beyond its controls, since the board's front right corner does not fit. Its lane lines do not match the slots at 112 and 113. An underside shows a switch's board and not the slot; the boards at 103 were read .007 and .033 away on two machines. The left scoop opto 80 and the ski lift rollover 104 have no check at all.
+- Outhole and trough (24, 34, 28, 29) and the ski lift motor relay (25): the table has virtual objects or none. One underside shows the two switches and two coils; a second machine's would settle them. The motor is placed on a pulley of the belt, and the drawing shows only the belt.
+- Lamps 24 and 97. 24: no reader marked it on a page that could check it. 97: one reading of an underside lies .0211 away, just over the .02 allowed, though the drawing agrees within .002.
 
 ## Promotion decision
 
-Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to `author_ready` is refused because 65 placements still rest on one community table's geometry, so `coverage.missing` is `["spatial_placement"]`.
+Every controller address is enumerated with a semantic disposition taken from the ROM's own service tests, the mechanisms are covered, and polarity is settled for every switch by the read path, the ROM's Switch Matrix Test and the known-working script. Promotion to `author_ready` is refused because 56 placements still rest on one community table's geometry alone, so `coverage.missing` is `["spatial_placement"]`.
