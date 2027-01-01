@@ -1,0 +1,11 @@
+# Bone Busters Inc. on pictures of the board
+
+The retained table's `extracted/images/BoneBustersPlayfield.png` (2048 x 4096) is a picture of a bare, unused board. A pixel divided by the size is a table coordinate. All lamp, rollover and hole objects of the table were drawn on it and looked at one by one.
+
+- On their insert or opening: the lights of the lamps 3, 5 to 11, 20 to 47 and 49 to 51, the star rollovers 2, 3, 32 and 33, the lane slots 12, 13, 15, 34 and 43, the holes 26, 36 and 46, the pop bumper, the flippers, the drop targets, the two kicking targets, the outhole, the ball release and the lights GI2, GI4, GI6, GI8, GI10, GI12, GI14 and GI16.
+- Without an opening below them: the switches 4, 5, 25 and 44, which are mounted above the board at ramps and a gate, and the lights GI20 and GI22. The board has holes at (0.395, 0.313) and (0.511, 0.313) instead.
+- Large round holes for flash lamps: (0.176, 0.042), (0.750, 0.071), (0.901, 0.048), (0.951, 0.100), (0.359, 0.133), (0.546, 0.133), (0.452, 0.251), (0.942, 0.470), (0.058, 0.589). The table's flashers stand near most of them, up to 0.02 away. Which two of the three holes at the right rear have the domes of solenoid 1 was not settled.
+
+Text on the inserts, read on that picture: 3 SHOOT AGAIN; 5 police car; 6 yellow car, LIGHT Special; 7 pink car, Lite JackPot; 8 blue car, LIZ's Surprise, and beside the cars "Complete to Award Lit Value"; 9, 10, 11 LOCK; 20 200 Thousand; 21 SPECIAL and 100 Thousand; 22 X-TRA BALL and 50 Thousand; 23 3 SPECIALS; 24 DOUBLE Playfield SCORING; 25 1 MILLION, the three under "Multi-Ball Award"; 26 to 28 yellow inserts without a text; 29 the eye of the skull; 30, 31 Add BONUS TIME W/Lit; 32 to 41 1,000 to 10,000; 42 20,000; 43 40,000; 44 80,000; 45 LIGHTS SPINNERS, Collect Jogging Path Bonus; 46, 50 NEXT CAR SERVED; 47, 51 ADV. Jogging Path; 49 20,000 W/Lt, twice.
+
+Owners' pictures of the wired underside (`pinside_forum_5683154_82184d86b7ce.jpg`, `pinside_forum_5683154_c0428313a731.jpg`, `pinside_forum_5683154_fde0cfdeb02d.jpg`), of the gear drive of the topper (`pinside_forum_8848667_c1470e2eef7a.jpg`) and of a board MA-1293 below the playfield (`pinside_forum_8848667_58fe8a197a92.jpg`) are retained with the others. The bulbs of the general illumination were not counted on them.

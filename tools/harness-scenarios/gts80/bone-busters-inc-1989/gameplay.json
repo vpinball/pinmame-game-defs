@@ -1,0 +1,338 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "bonebstr",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. The run starts with all four balls at home: the trough contact 55 and the outhole contact 56 are closed. Every closure is a host stimulus and no time in it is a physical measurement. One closure of each playfield contact in an ordinary ball, the end of the ball and a tilt.",
+  "initial_switches": [
+    {
+      "switch": 55,
+      "state": 1
+    },
+    {
+      "switch": 56,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    55,
+    56
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 2,
+      "label": "outhole empties into the trough"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left kicking target"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right kicking target"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pop bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "bank scoring rubber"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left spinner unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right spinner unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left spot target"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left spinner lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right spinner lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left kicking target again"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left spinner, left advance lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right spinner, left advance lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right ramp rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "right side rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left spinner after the ramp"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top right rollunder 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top right rollunder 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top right rollunder 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top right rollunder 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top right rollunder 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left return"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right return"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "bank scoring again"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left return, other side lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right return, other side lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left side button"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "initials button"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "advance button"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "flipper gate switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right flipper switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left flipper switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "left outside"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "right outside"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 1,
+      "settle_s": 0.75,
+      "label": "ball drains 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 56,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "outhole empties 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "bonus and next ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "shooter lane, ball 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pop bumper, ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 57,
+      "state": 1,
+      "settle_s": 4,
+      "label": "tilt"
+    }
+  ]
+}

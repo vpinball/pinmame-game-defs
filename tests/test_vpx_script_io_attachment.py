@@ -98,9 +98,10 @@ CORPUS_REPOSITORIES = (
 # Mr. & Mrs. Pac-Man's curation replaces its 32 imported candidate devices from two corpus scripts.
 # Independence Day's curation replaces its 115 imported candidate devices from one corpus script.
 # The Bally Game Show's curation replaces its 80 imported candidate devices from one corpus script.
-EXPECTED_ATTACHED_MACHINES = 194
-EXPECTED_ATTACHED_DEVICES = 8128
-EXPECTED_ATTACHED_SCRIPTS = 222
+# Bone Busters Inc.'s curation replaces its 82 imported candidate devices from 2 corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 193
+EXPECTED_ATTACHED_DEVICES = 8046
+EXPECTED_ATTACHED_SCRIPTS = 220
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

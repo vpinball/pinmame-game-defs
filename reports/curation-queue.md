@@ -269,7 +269,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 263 | 1989 | Playboy 35th Anniversary | Data East | partial | 69% |
 | 264 | 1989 | Robocop | Data East | partial | 94% |
 | 265 | 1989 | Big House | Gottlieb | partial | 13% |
-| 266 | 1989 | Bone Busters Inc. | Gottlieb | partial | 13% |
+| 266 | 1989 | Bone Busters Inc. | Gottlieb | partial | 88% |
 | 267 | 1989 | Hot Shots | Gottlieb | partial | 13% |
 | 268 | 1989 | Lights...Camera...Action! | Gottlieb | partial | 13% |
 | 269 | 1989 | Corsario | Inder (Spain) | partial | 6% |

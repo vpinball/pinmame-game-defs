@@ -1,0 +1,736 @@
+{
+  "format": "gts80b-runtime-claims",
+  "game": "bonebstr",
+  "lamp_test": {
+    "from_s": 11.9,
+    "numbers": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "opposites": {
+      "44": 48,
+      "45": 49,
+      "46": 50,
+      "47": 51
+    },
+    "run": "service-sweep",
+    "until_s": 37.8
+  },
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "gottlieb.bone-busters-inc.1989",
+  "observed_runs": [
+    "gameplay",
+    "multiball"
+  ],
+  "only_in_tests": [
+    7
+  ],
+  "output": "evidence/runtime/gts80/bone-busters-inc-1989-harness.json",
+  "output_test": {
+    "from_s": 38.1,
+    "lamps": [
+      0,
+      1,
+      2,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "run": "service-sweep",
+    "solenoids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "until_s": 69.8
+  },
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      4,
+      6,
+      8,
+      9
+    ],
+    "until_s": 2.0
+  },
+  "retained_root": "external:pinmame-review-artifacts/bone-busters-inc-1989/harness",
+  "rom_archive_sha256": "b681e50bbf772e31c9a1d13b9dc56a7db06e2527f27bec6315e2c1224a60bb53",
+  "runs": {
+    "attract": {
+      "file": "attract.json",
+      "note": "No game, nothing touched. For the first minute no solenoid moves but the tilt state 11, which repeats lamp 1. Once the relay T and the relay B (1 and 15) go on together and off together 4.9 s later. After that minute a light show starts: the relay S is on and S1, S2, S3, S5 and S6 run one after the other.",
+      "scenario": "attract.json",
+      "sha256": "b4f3f28c97ee771237aa6a9d7e06a51f75d2c9fe2b373b839e61d1602ead2c5b"
+    },
+    "bonus-round": {
+      "file": "bonus-round.json",
+      "note": "Three balls, each with both outside rollovers hit for 50,000. After the third ball the display reads ENTER BONUS and then TIME LEFT IN RND with a falling count: relay Q is on again, lamp output 2 serves ball after ball and the score goes on. When the time is up, the game ends.",
+      "scenario": "bonus-round.json",
+      "sha256": "950d36e7adc724b52506799327032af9a60b85dd9721f2d012e9e9d3d66737f9"
+    },
+    "drop-bank": {
+      "file": "drop-bank.json",
+      "note": "Each drop target scores 5,000. A complete bank fires S6 with the relay S off and awards the lit car. Car 7: lamp 29 and the relay A (14) go on, and the left spot target then takes 250,000 and puts both out. Car 8: 100,000. Car 5: the extra ball flashes at the rollunder. Car 6: the special flashes there and pays at the next closure. The right spot target scores 5,000 and moves the light from car to car.",
+      "scenario": "drop-bank.json",
+      "sha256": "d482c549c6336a92c977dc216c8a204fba5dce166c907f4e15148df906bd2075"
+    },
+    "gameplay": {
+      "file": "gameplay.json",
+      "note": "Two coins at switch 17 give ten credits. A game starts only with all four balls home, 55 and 56 closed: relay Q on, the drop target bank reset (S6), lamp output 2 releases a ball, S9 kicks the outhole. The kicking targets score 30 and choose the lit one of the lamps 47 and 51. The pop bumper scores 1,000, the bank scoring contact 30 and moves the lights 30/31 and 46/50. A spinner scores 1,000; on the side whose advance lamp is lit it moves the jogging path. The left spot target takes the light from 45 to 49, and a spinner then scores 20,000. The right ramp rollover opens the right ball gate (17) and brings 45 back. The top right rollunder pays 50,000, 100,000, 200,000, then an extra ball, which pays 500,000 and fires the knocker because option switch 28, novelty, is on in PinMAME's defaults; each time the relay S (13) is on and S1 and S2 flash. With the ball at 44 the right gate opens. The flipper switches 35, 45 and 53 and the buttons 6 and 16 do nothing in play.",
+      "scenario": "gameplay.json",
+      "sha256": "760f2dcb1f3a66acec339dff71f3fd563c5be47754a58a0e9668ecdc5c2c0371"
+    },
+    "multiball": {
+      "file": "multiball.json",
+      "note": "The top ramp contact 04 scores 50,000 and lights a lock, the third time the left shooter's, which also opens the left ball gate (16). A ball in the bottom hole (36), at the upkicker (46) and at the left shooter (42) is then captured, 50,000 each, and lamp output 2 releases another ball. With three captured, the rollovers 33 and 34 and the top hole start the multiball: under the relay S the flashers run, then S1 empties the bottom hole, S5 the upkicker, lamp output 12 with 16 the left shooter and S2 the top hole. The bonus multiplier of the multiball is shown as BONY BONUS.",
+      "scenario": "multiball.json",
+      "sha256": "4e9a93cb72fb6e35b74f5f61551189f4723ed68c71481e7acb180471d86ad653"
+    },
+    "service-sweep": {
+      "file": "service-sweep.json",
+      "note": "TEST MODE is entered with the self-test contact 07. LAMP TEST prints the numbers 3 to 11 and 20 to 47 and lights that output; 48 to 51 are the opposites of 44 to 47. RELAY+SOLENOID TEST prints LAMP 0, 1, 2 and 12 to 19, then SOLENOID 1 to 9, and pulses each: every printed number is the public one. LAMP 0 and 1 are the relays Q and T, which PinMAME repeats as solenoids 10 and 11. Solenoid 7 pulses here and in no other run.",
+      "scenario": "service-sweep.json",
+      "sha256": "889060915b42bf89d8fc1e5adf2814fa34cb9d30e96d5abdb587021ec4f04085"
+    },
+    "slam": {
+      "file": "slam.json",
+      "note": "The slam switch is normally closed, and the run starts with the public input at rest (0). Opening it (1) drops the relay Q and ends the game; the display shows all segments. Closing it again returns to the attract mode, with the title.",
+      "scenario": "slam.json",
+      "sha256": "8165d867e55b6ea7090a317da9832b5decc45670e2de14bf4543b25a9d8dd386"
+    },
+    "switch-test": {
+      "file": "switch-test.json",
+      "note": "SWITCH MATRIX TEST prints SWITCH nn CLOSED with the strobe as the first digit and the return as the second, which is the public number. Every address from 00 to 77 is named, except 07, the button that leaves the test, which was not tried.",
+      "scenario": "switch-test.json",
+      "sha256": "e44c00336e3021733540db49a4995c632d8da430a290ed8ccf356acd743fc12e"
+    }
+  },
+  "scenario_dir": "tools/harness-scenarios/gts80/bone-busters-inc-1989",
+  "steps": [
+    {
+      "on": [
+        0
+      ],
+      "run": "gameplay",
+      "step": "start"
+    },
+    {
+      "coils": [],
+      "off": [
+        51
+      ],
+      "on": [
+        47
+      ],
+      "run": "gameplay",
+      "score": 30,
+      "step": "left kicking target"
+    },
+    {
+      "coils": [],
+      "off": [
+        47
+      ],
+      "on": [
+        51
+      ],
+      "run": "gameplay",
+      "score": 60,
+      "step": "right kicking target"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 1060,
+      "step": "pop bumper"
+    },
+    {
+      "coils": [],
+      "off": [
+        31,
+        50
+      ],
+      "on": [
+        30,
+        46
+      ],
+      "run": "gameplay",
+      "score": 1090,
+      "step": "bank scoring rubber"
+    },
+    {
+      "run": "gameplay",
+      "score": 2090,
+      "step": "left spinner unlit"
+    },
+    {
+      "coils": [],
+      "off": [
+        32
+      ],
+      "on": [
+        33
+      ],
+      "run": "gameplay",
+      "score": 3090,
+      "step": "right spinner unlit"
+    },
+    {
+      "off": [
+        45
+      ],
+      "on": [
+        49
+      ],
+      "run": "gameplay",
+      "step": "left spot target"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 25090,
+      "step": "left spinner lit",
+      "unchanged": [
+        34
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        34
+      ],
+      "run": "gameplay",
+      "score": 45090,
+      "step": "right spinner lit"
+    },
+    {
+      "coils": [],
+      "off": [
+        51
+      ],
+      "on": [
+        47
+      ],
+      "run": "gameplay",
+      "score": 45120,
+      "step": "left kicking target again"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        35
+      ],
+      "run": "gameplay",
+      "score": 65120,
+      "step": "left spinner, left advance lit"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 85120,
+      "step": "right spinner, left advance lit",
+      "unchanged": [
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "on": [
+        17
+      ],
+      "run": "gameplay",
+      "step": "right ramp rollover"
+    },
+    {
+      "run": "gameplay",
+      "score": 105120,
+      "step": "left spinner after the ramp"
+    },
+    {
+      "off": [
+        22
+      ],
+      "on": [
+        17,
+        21
+      ],
+      "run": "gameplay",
+      "step": "top right rollunder 1"
+    },
+    {
+      "off": [
+        21
+      ],
+      "on": [
+        20
+      ],
+      "run": "gameplay",
+      "step": "top right rollunder 2"
+    },
+    {
+      "run": "gameplay",
+      "score": 955120,
+      "step": "top right rollunder 4"
+    },
+    {
+      "off": [
+        7
+      ],
+      "on": [
+        8
+      ],
+      "run": "gameplay",
+      "step": "right return, other side lit"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 1466150,
+      "step": "left side button"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "initials button",
+      "unchanged": [
+        0,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "advance button",
+      "unchanged": [
+        0,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "flipper gate switch",
+      "unchanged": [
+        0,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "left flipper switch",
+      "unchanged": [
+        0,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 1516150,
+      "step": "left outside"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 1566150,
+      "step": "right outside"
+    },
+    {
+      "run": "gameplay",
+      "score": 1571150,
+      "step": "shooter lane, ball 2"
+    },
+    {
+      "run": "gameplay",
+      "score": 1572150,
+      "step": "pop bumper, ball 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        0
+      ],
+      "on": [
+        1
+      ],
+      "run": "gameplay",
+      "shows": "TILT",
+      "step": "tilt"
+    },
+    {
+      "coils": [],
+      "run": "drop-bank",
+      "score": 5000,
+      "step": "drop target 1, jackpot lit"
+    },
+    {
+      "coils": [],
+      "run": "drop-bank",
+      "score": 10000,
+      "step": "drop target 2, jackpot lit"
+    },
+    {
+      "coils": [],
+      "run": "drop-bank",
+      "score": 15000,
+      "step": "drop target 3, jackpot lit"
+    },
+    {
+      "coils": [],
+      "run": "drop-bank",
+      "score": 20000,
+      "step": "drop target 4, jackpot lit"
+    },
+    {
+      "coils": [
+        6
+      ],
+      "on": [
+        14,
+        29
+      ],
+      "run": "drop-bank",
+      "score": 25000,
+      "step": "drop target 5, jackpot lit",
+      "unchanged": [
+        13
+      ]
+    },
+    {
+      "off": [
+        29
+      ],
+      "run": "drop-bank",
+      "score": 26000,
+      "shows": "OPERA JAKPOT",
+      "step": "left spot with jackpot"
+    },
+    {
+      "off": [
+        14
+      ],
+      "run": "drop-bank",
+      "score": 277000,
+      "step": "center rollover with jackpot"
+    },
+    {
+      "coils": [],
+      "off": [
+        7
+      ],
+      "on": [
+        8
+      ],
+      "run": "drop-bank",
+      "score": 282000,
+      "step": "right spot 1"
+    },
+    {
+      "coils": [
+        6
+      ],
+      "run": "drop-bank",
+      "score": 307000,
+      "step": "drop target 5, surprise lit"
+    },
+    {
+      "coils": [],
+      "run": "drop-bank",
+      "score": 407000,
+      "step": "bank complete, surprise lit"
+    },
+    {
+      "coils": [],
+      "off": [
+        8
+      ],
+      "on": [
+        5
+      ],
+      "run": "drop-bank",
+      "score": 412000,
+      "step": "right spot 2"
+    },
+    {
+      "off": [
+        5
+      ],
+      "on": [
+        6
+      ],
+      "run": "drop-bank",
+      "score": 437000,
+      "step": "drop target 5, police car lit"
+    },
+    {
+      "coils": [],
+      "off": [
+        6
+      ],
+      "on": [
+        7
+      ],
+      "run": "drop-bank",
+      "score": 442000,
+      "step": "right spot 3"
+    },
+    {
+      "on": [
+        14,
+        29
+      ],
+      "run": "drop-bank",
+      "score": 467000,
+      "step": "drop target 5, light special lit"
+    },
+    {
+      "flashing": [
+        10
+      ],
+      "run": "multiball",
+      "score": 50000,
+      "step": "top ramp 1"
+    },
+    {
+      "flashing": [
+        11
+      ],
+      "run": "multiball",
+      "score": 100000,
+      "step": "top ramp 2"
+    },
+    {
+      "flashing": [
+        9
+      ],
+      "on": [
+        16
+      ],
+      "run": "multiball",
+      "step": "top ramp 3"
+    },
+    {
+      "coils": [],
+      "run": "multiball",
+      "score": 205000,
+      "step": "left return with the gate open"
+    },
+    {
+      "off": [
+        13
+      ],
+      "run": "multiball",
+      "shows": "BONY BONUS",
+      "step": "top hole"
+    },
+    {
+      "on": [
+        12,
+        16
+      ],
+      "run": "multiball",
+      "step": "upkicker empties"
+    },
+    {
+      "coils": [
+        2
+      ],
+      "off": [
+        12,
+        16
+      ],
+      "run": "multiball",
+      "step": "left shooter empties"
+    },
+    {
+      "coils": [],
+      "run": "bonus-round",
+      "score": 50000,
+      "step": "left outside rollover 1"
+    },
+    {
+      "coils": [],
+      "run": "bonus-round",
+      "score": 100000,
+      "step": "right outside rollover 1"
+    },
+    {
+      "on": [
+        0
+      ],
+      "run": "bonus-round",
+      "shows": "TIME LEFT IN RND",
+      "step": "outhole empties 3"
+    },
+    {
+      "coils": [],
+      "run": "bonus-round",
+      "score": 308000,
+      "step": "left outside rollover in the bonus round"
+    },
+    {
+      "coils": [],
+      "off": [
+        0
+      ],
+      "run": "bonus-round",
+      "step": "the round runs out"
+    },
+    {
+      "coils": [],
+      "run": "attract",
+      "step": "backglass sweep"
+    },
+    {
+      "coils": [
+        6
+      ],
+      "off": [
+        0
+      ],
+      "run": "slam",
+      "shows": "********",
+      "step": "slam switch open"
+    },
+    {
+      "coils": [],
+      "run": "slam",
+      "shows": "BONE BUSTERS",
+      "step": "slam switch closed again"
+    }
+  ],
+  "switch_test": {
+    "numbers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "run": "switch-test"
+  }
+}
