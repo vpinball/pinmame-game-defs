@@ -1,102 +1,101 @@
-# Laser War switch matrix (community technical chart)
+# Laser War switch chart, part list, location drawing and playfield wiring
 
-Human transcription checked cell-by-cell against a retained 300 dpi render of the 2021 Inkochnito community technical chart. The chart, not the incomplete ManualsLib page-image archive, is the source for these cells.
+Sources: `A` is the English instruction manual (42 pages), `B` the second scan with complete wiring pages (51 pages). Read from renders; the text layer of `A` gave a second reading.
 
-## Printed column headers
+## Switch I.D. Chart (A, PDF page 19, printed page 17)
 
-| Column | Wire color | Connector pin | Drive transistor |
-| ---: | --- | --- | --- |
-| 1 | Green-Brown | CN8-1 | Q55 |
-| 2 | Green-Red | CN8-2 | Q54 |
-| 3 | Green-Orange | CN8-3 | Q53 |
-| 4 | Green-Yellow | CN8-4 | Q52 |
-| 5 | Green-Black | CN8-5 | Q51 |
-| 6 | Green-Blue | CN8-7 | Q50 |
-| 7 | Green-Violet | CN8-8 | Q49 |
-| 8 | Green-Grey | CN8-9 | Q48 |
+Columns are switch drives, rows are switch returns. Each cell prints the number below its name.
 
-## Printed row headers
+| Return | 1 GRN-BRN | 2 GRN-RED | 3 GRN-ORN | 4 GRN-YEL | 5 GRN-BLK | 6 GRN-BLU | 7 GRN-VIO | 8 GRN-GRY |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 WHT-BRN | 1 Plumb Tilt | 9 Playfield Tilt | 17 Laser Kick | 25 Red Eject | 33 Yellow Eject | 41 "A" | 49 Star Yellow (Upper Right) | 57 Not Used |
+| 2 WHT-RED | 2 Ball Roll Tilt | 10 Ball Trough 3 | 18 Left Flipper Return Lane | 26 Star Red | 34 Yellow Star | 42 "R" | 50 Star Blue (Upper Right) | 58 Not Used |
+| 3 WHT-ORN | 3 Start Button | 11 Ball Trough 2 | 19 Right Flipper Return Lane | 27 Red Spinner | 35 Blue Target (Left) | 43 Pop Bumper Red | 51 Yellow Spinner | 59 Not Used |
+| 4 WHT-YEL | 4 Right Coin | 12 Ball Trough 1 | 20 Right Outlane | 28 Not Used | 36 Blue Target (Center) | 44 Pop Bumper Yellow | 52 Shooter Lane | 60 Not Used |
+| 5 WHT-GRN | 5 Center Coin | 13 Outhole | 21 10 Point Rubber Right (2 Switches) | 29 Ramp | 37 Blue Target (Right) | 45 Pop Bumper Blue | 53 Not Used | 61 Not Used |
+| 6 WHT-BLU | 6 Left Coin | 14 Sling Shot Right | 22 Red Target (Left) | 30 Yellow Target (Left) | 38 Blue Eject | 46 Right E.O.S. | 54 Not Used | 62 Not Used |
+| 7 WHT-VIO | 7 Slam Tilt | 15 Sling Shot Left | 23 Red Target (Center) | 31 Yellow Target Spot (Center) | 39 Star Blue | 47 Left E.O.S. | 55 Not Used | 63 Not Used |
+| 8 WHT-GRY | 8 Not Used | 16 Not Used | 24 Red Target (Right) | 32 Yellow Target (Right) | 40 "W" | 48 Star Red (Upper Right) | 56 Not Used | 64 Not Used |
 
-| Row | Wire color | Connector pin | Return transistor |
-| ---: | --- | --- | --- |
-| 1 | White-Brown | CN10-9 | [not printed] |
-| 2 | White-Red | CN10-8 | [not printed] |
-| 3 | White-Orange | CN10-7 | [not printed] |
-| 4 | White-Yellow | CN10-6 | [not printed] |
-| 5 | White-Green | CN10-5 | [not printed] |
-| 6 | White-Blue | CN10-3 | [not printed] |
-| 7 | White-Violet | CN10-2 | [not printed] |
-| 8 | White-Grey | CN10-1 | [not printed] |
+The page's words: `Use Active Switch Test to check for stuck switches or switches normally closed by balls.`
 
-## Printed matrix cells
+## Part list (A, PDF page 20, printed page 18)
 
-Printed `Not Used` cells are preserved below; the structured transcription encodes those unused positions as explicit null labels.
+| Item | Description | Part No. |
+| --- | --- | --- |
+| 9 | PLAYFIELD TILT | 180-5021-00 |
+| 10 | BALL THROUGH 3 | 180-5009-00 |
+| 11 | BALL THROUGH 2 | 180-5009-00 |
+| 12 | BALL THROUGH 1 | 180-5010-00 |
+| 13 | OUTHOLE | 180-5011-00 |
+| 14 | SLING SHOT RIGHT | 180-5014-00 |
+| 15 | SLING SHOT LEFT | 180-5014-00 |
+| 16 | NOT USED | NOT USED |
+| 17 | LASER KICK | 180-5003-00 |
+| 18 | LEFT FLIPPER RETURN LANE | 180-5003-00 |
+| 19 | RIGHT FLIPPER RETURN LANE | 180-5003-00 |
+| 20 | RIGHT OUTLANE | 180-5003-00 |
+| 21 | 10 POINT RUBBER RIGHT (2 SWITCHES) | 500-5033-00 |
+| 22 | RED TARGET (LEFT) | 500-5035-02 |
+| 23 | RED TARGET (CENTER) | 500-5035-02 |
+| 24 | RED TARGET (RIGHT) | 500-5035-02 |
+| 25 | RED EJECT | 180-5006-00 |
+| 26 | STAR RED | 180-5003-00 |
+| 27 | RED SPINNER | 180-5004-00 |
+| 28 | NOT USED | NOT USED |
+| 29 | RAMP | 180-5002-00 |
+| 30 | YELLOW TARGET (LEFT) | 500-5035-06 |
+| 31 | YELLOW TARGET SPOT (CENTER) | 500-5035-06 |
+| 32 | YELLOW TARGET (RIGHT) | 500-5035-06 |
+| 33 | YELLOW EJECT | 180-5006-00 |
+| 34 | YELLOW STAR | 180-5003-00 |
+| 35 | BLUE TARGET (LEFT) | 500-5035-05 |
+| 36 | BLUE TARGET (CENTER) | 500-5035-05 |
+| 37 | BLUE TARGET (RIGHT) | 500-5035-05 |
+| 38 | BLUE EJECT | 180-5006-00 |
+| 39 | STAR BLUE | 180-5003-00 |
+| 40 | "W" | 180-5003-00 |
+| 41 | "A" | 180-5003-00 |
+| 42 | "R" | 180-5003-00 |
+| 43 | POP BUMPER RED | 180-5015-01 |
+| 44 | POP BUMPER YELLOW | 180-5015-01 |
+| 45 | POP BUMPER BLUE | 180-5015-01 |
+| 46 | RIGHT E.O.S. | 180-5018-00 |
+| 47 | LEFT E.O.S. | 180-5018-00 |
+| 48 | STAR RED (UPPER RIGHT) | 180-5003-00 |
+| 49 | STAR YELLOW (UPPER RIGHT) | 180-5003-00 |
+| 50 | STAR BLUE (UPPER RIGHT) | 180-5003-00 |
+| 51 | YELLOW SPINNER | 180-5004-00 |
+| 52 | SHOOTER LANE | 180-5019-00 |
+| 53-64 | NOT USED | NOT USED |
 
-| Address | Column | Row | Printed label |
-| ---: | ---: | ---: | --- |
-| 1 | 1 | 1 | Plump Bob Tilt |
-| 2 | 1 | 2 | Ball Roll Tilt |
-| 3 | 1 | 3 | Start Button |
-| 4 | 1 | 4 | Right Coin Switch |
-| 5 | 1 | 5 | Center Coin Switch |
-| 6 | 1 | 6 | Left Coin Switch |
-| 7 | 1 | 7 | Slam Tilt |
-| 8 | 1 | 8 | Not Used |
-| 9 | 2 | 1 | Playfield Tilt |
-| 10 | 2 | 2 | Ball Trough 3 |
-| 11 | 2 | 3 | Ball Trough 2 |
-| 12 | 2 | 4 | Ball Trough 1 |
-| 13 | 2 | 5 | Outhole |
-| 14 | 2 | 6 | Right Slingshot |
-| 15 | 2 | 7 | Left Slingshot |
-| 16 | 2 | 8 | Not Used |
-| 17 | 3 | 1 | Laser Kick |
-| 18 | 3 | 2 | Left Flipper Return Lane |
-| 19 | 3 | 3 | Right Flipper Return Lane |
-| 20 | 3 | 4 | Right Outlane |
-| 21 | 3 | 5 | 10 Point Rubber Right (2 Switches) |
-| 22 | 3 | 6 | Red Target (Left) |
-| 23 | 3 | 7 | Red Target (Center) |
-| 24 | 3 | 8 | Red Target (Right) |
-| 25 | 4 | 1 | Red Eject |
-| 26 | 4 | 2 | Red Star |
-| 27 | 4 | 3 | Red Spinner |
-| 28 | 4 | 4 | Not Used |
-| 29 | 4 | 5 | Ramp |
-| 30 | 4 | 6 | Yellow Target (Left) |
-| 31 | 4 | 7 | Yellow Target (Center) |
-| 32 | 4 | 8 | Yellow Target (Right) |
-| 33 | 5 | 1 | Yellow Eject |
-| 34 | 5 | 2 | Yellow Star |
-| 35 | 5 | 3 | Blue Target (Left) |
-| 36 | 5 | 4 | Blue Target (Center) |
-| 37 | 5 | 5 | Blue Target (Right) |
-| 38 | 5 | 6 | Blue Eject |
-| 39 | 5 | 7 | Blue Star |
-| 40 | 5 | 8 | "W" |
-| 41 | 6 | 1 | "A" |
-| 42 | 6 | 2 | "R" |
-| 43 | 6 | 3 | Pop Bumper Red |
-| 44 | 6 | 4 | Pop Bumper Yellow |
-| 45 | 6 | 5 | Pop Bumper Blue |
-| 46 | 6 | 6 | Right Flipper (EOS) |
-| 47 | 6 | 7 | Left Flipper (EOS) |
-| 48 | 6 | 8 | Red Star (Upper Right) |
-| 49 | 7 | 1 | Yellow Star (Upper Right) |
-| 50 | 7 | 2 | Blue Star (Upper Right) |
-| 51 | 7 | 3 | Yellow Spinner |
-| 52 | 7 | 4 | Shooter Lane |
-| 53 | 7 | 5 | Not Used |
-| 54 | 7 | 6 | Not Used |
-| 55 | 7 | 7 | Not Used |
-| 56 | 7 | 8 | Not Used |
-| 57 | 8 | 1 | Not Used |
-| 58 | 8 | 2 | Not Used |
-| 59 | 8 | 3 | Not Used |
-| 60 | 8 | 4 | Not Used |
-| 61 | 8 | 5 | Not Used |
-| 62 | 8 | 6 | Not Used |
-| 63 | 8 | 7 | Not Used |
-| 64 | 8 | 8 | Not Used |
+`BALL THROUGH` is printed so. The list does not show 1-8.
 
-Source document SHA-256: `30a1def10178a2cf7e753046ed44f07d01075a6333791669e4fe0c4e165ddfe7`
+## Playfield Switch Location Illustration (same page)
+
+- Each of 10-15, 17-27 and 29-52 has a callout; 21 has two, at the two rubbers on the right side, and 46 and 47 point at the flippers. 9 has none.
+- From the outhole (13) at the front centre the trough runs to the right: 10, 11 and, at its end beside the shooter lane, 12.
+
+## Playfield switch wiring (B, PDF pages 33-34, printed page 27)
+
+| Plug 2M/4F pin | Wire | CPU connector |
+| --- | --- | --- |
+| 2 | GRN-RED | CN8-2 |
+| 3 | GRN-ORG | CN8-3 |
+| 4 | GRN-YEL | CN8-4 |
+| 5 | GRN-BLK | CN8-5 |
+| 6 | GRN-BLU | CN8-7 |
+| 7 | GRN-VIO | CN8-8 |
+| 8 | GRN-GRY | CN8-9 |
+| 9 | WHT-BRN | CN10-9 |
+| 10 | WHT-RED | CN10-8 |
+| 11 | WHT-ORN | CN10-7 |
+| 12 | WHT-YEL | CN10-6 |
+| 13 | WHT-GRN | CN10-5 |
+| 14 | WHT-BLU | CN10-3 |
+| 15 | WHT-VIO | CN10-2 |
+| 16 | WHT-GRY | CN10-1 |
+
+Every switch is drawn as an open contact in series with a diode, and the page has no opto. It draws a contact at every position of the matrix, also at 16, 28 and 53-64, which its list calls `NOT USED`. It uses the names of the chart, except 17 `KICK BACK` and 31 `YELLOW TARGET (CENTER)`.
+
+The cabinet page and the back box page number the same eight returns on CN10 in the opposite order, WHT-BRN at pin 1 and WHT-GRY at pin 9 (excerpt cabinet-and-power). Wires, names and matrix numbers agree.

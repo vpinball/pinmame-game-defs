@@ -1,31 +1,87 @@
 # Data East Laser War (1987)
 
-## Identity and controller
+Machine definition: `machines/author-ready/data-east/laser-war-1987.json`
 
-Laser War is Data East's first pinball machine. Pinned PinMAME defines its three-driver clone tree with `lwar_a83` as root and assigns `GEN_DE` (`0x1000`), `de_dispAlpha1`, `FLIP4746`, `SNDBRD_DE1S`, no custom solenoids, and Left/Right mux solenoid 10. It runs through the shared `MACHINE_INIT(s11)` emulator path, but the physical controller is Data East CPU Rev 1, not Williams System 11. The definition therefore uses the reviewed `pinmame.dataeast` profile and no longer carries a controller-platform blocker. The machine-level `inversion_applied_by_emulator` flag is true because consumers receive normalized public states and must not invert them again. Independently, `INITGAMES11` leaves this game's per-game `wpc.invSw` mask all zeroes.
+## Identity
 
-The display board is Laser War's 520-5004-00 topology: two seven-character 16-segment alphanumeric player rows, two seven-character numeric player rows, and a shared four-digit numeric credit/ball module. PinMAME exposes that last physical module as four one-digit layout entries, so the definition enumerates all eight controller layout entries. Displays are backbox devices and therefore use controlled `not_applicable` spatial records.
+Laser War was Data East's first pinball machine: May 1987, 2,569 units (IPDB 1415). PinMAME has three programs for it, `lwar_a83` (the root), `lwar_a81` and the European `lwar_e90`, which prints German. They share the hardware block, the display layout and the sound ROMs, and their service tests name the same device at every address.
 
-## Address model
+`INITGAMES11(lwar, GEN_DE, de_dispAlpha1, FLIP4746, SNDBRD_DE1S, 0, 0)` sets generation `0x1000` and relay output 10. The display board has two rows of seven letters, two rows of seven digits and four single digits for credits and ball in play. PinMAME publishes them as eight displays.
 
-All 64 switch and 64 lamp matrix addresses are present in the definition, including every printed NOT USED switch position. With one-based chart rows and columns, the matrices are column-major: address `(column - 1) * 8 + row`. Solenoids are enumerated through public address 50 because `custSol=0`. Public 1-8 are the left side of eight shared transistor drives and public 25-32 are their relay-selected right side. The chart proves that special circuit 22 and right-bank branches 6R-8R have no fitted physical load, but PinMAME can publish their PIA or K1-multiplexed state at public addresses 22 and 30-32, so availability at those exact public addresses remains unknown until traced. Address 10 is the Left/Right power relay, address 23 is Game On, 33-44 are inert for this GameData, 45-48 are virtual lower-flipper power/hold states synthesized by PinMAME rather than extra physical drivers, 49 is the simulator shooter slot, and 50 is reserved.
+## What a recreation drives and reads
 
-The cabinet flipper buttons enter at PinMAME's flipper column, `CORE_FLIPPERSWCOL` (internal column 11), which `core_swSeq2m(n) = n + 7` publishes at switches 81-88. `FLIP4746` is `FLIP_SWNO(47,46)` with no `FLIP_SOL`, so `core_updateSw` copies the right button (82) into matrix switch 46 and the left button (84) into 47 on every update, and fabricates 45/46 from 82 and 47/48 from 84. A consumer drives 82/84, never 46/47. The other six column positions are the end-of-stroke and upper-button bits, which this driver does not use and the ROM cannot read, so they are recorded unused. The retained script's key handlers write `Controller.Switch(47)`/`(46)` directly; those writes are overwritten and have no effect, while the same keys reach `DE.VBS` `vpmKeyDown`/`vpmKeyUp`, which write `swLRFlip = 82` and `swLLFlip = 84`.
+- **Flippers:** drive 82 (right) and 84 (left), never 46 and 47. PinMAME copies the buttons into 46 and 47 on every update and makes 45/46 and 47/48 from them.
+- **Pop bumpers and slingshots:** fire them from their own switches. Public 17 to 22 always read 0 (see below).
+- **Relay 10** moves the eight shared drives from 1-8 to 25-32. PinMAME has already applied it. 30, 31 and 32 have no load but can come on for a moment when output 6, 7 or 8 overlaps the relay: ignore them.
+- **General illumination:** output 11 turns it **off** while it is on.
+- **Kickback:** output 15 fires it. The program decides, from switch 17 and lamp 47.
+- **Trough:** start with 10, 11 and 12 closed.
+- **Service:** the Forward/Reverse button (-6) stays up or down. Forward is a closed contact and reads 0; Reverse reads 1. The diagnostics need 1. Step (-7) is 1 while pressed.
 
-## Ball handling and causality
+## The switched coils
 
-The retained known-working script, not printed label proximity, supplies runtime causality. It initializes trough switches 10-12 active, moves the front ball from switch 12 through coil 9 to the shooter lane, sends the outhole at switch 13 through coil 16 into the trough, and binds the red/yellow/blue eject saucers to switch/coil pairs 25/12, 33/13 and 38/14. Public output 15 energizes one 24 VDC relay that arms a separately powered 23-900 kickback coil; switch 17 then triggers the local kick, so the relay is not listed as the mechanism's actuator. The retained community technical chart numbers Coil No. 17-22 as Blue Pop/Q8, Yellow Pop/Q9, Left Sling/Q10, Red Pop/Q11, Right Sling/Q12, and an unfitted Q13 circuit. It does not print SP1-SP6 identities. The definition uses that game-specific sequence as a conflicted working mapping: Blue Pop/17, Yellow Pop/18, Left Sling/19, Red Pop/20, Right Sling/21 and unfitted/22. Interpreting pinned Data East `setSSSol` together with the shared SS handler comments produces a different physical-device order. All six bindings remain conflicted behind one trace gate. The known-working VPX script independently settles the five device sensors—blue/red/yellow pop switches 45/43/44 and left/right sling switches 15/14—but has no special-solenoid callbacks that can settle the public output order.
+| Public | Coil | Transistor | Fires from switch | Number on the wiring page |
+| ---: | --- | --- | ---: | --- |
+| 17 | Blue pop bumper | Q8 | 45 | L19 |
+| 18 | Left slingshot | Q10 | 15 | L20 |
+| 19 | Red pop bumper | Q11 | 43 | L17 |
+| 20 | not fitted | Q13 | | |
+| 21 | Right slingshot | Q12 | 14 | L21 |
+| 22 | Yellow pop bumper | Q9 | 44 | L18 |
 
-## Spatial reconstruction
+Three numberings are in use. The wiring page counts L17 to L21, a community chart counts 17 to 22 by transistor, and PinMAME has its own order. The transistors tie them together.
 
-The retained table's asserted playfield bounds are left 0, top 0, right 964, bottom 2162. Coordinates use `x=raw_x/964`, `y=raw_y/2162`. Primary `lN` Light objects are bulb observations; `lNa` and related suffix objects are render helpers and are excluded. Lamp 41 has two primary bulbs and therefore two placements. The cannon tower groups are helper-only aggregates, so lamps 9-11 are not assigned their many visual helper coordinates. Insert-flasher helper-group centroids are marked candidate. The five resolved special-solenoid outputs are candidate projections to their exact bumper or slingshot assemblies, not hidden winding-center measurements. Synthetic flipper outputs 45-48 are virtual and deliberately have no physical quantity or coordinate. Cabinet relays, backbox flashers, service controls, displays, and internal nonvisual sensors receive controlled `not_applicable` dispositions.
+On the CPU board only the trigger contact and the enable line reach a coil's gate. PinMAME would publish the six PIA lines instead. All three programs set these lines high at start-up and never let one fall, so nothing ever appears at 17 to 22. An earlier version of this record followed the community chart's numbers and had four of the coils at the wrong address.
 
-## Evidence limits and conflicts
+## Playfield
 
-The retained manual is a 42-page image-only archive reconstructed in page order from the complete ManualsLib `_bg` page-image set. It preserves the switch, lamp, and coil location drawings plus the playfield harness and CPU schematics, but the typeset chart text is absent; no committed matrix, coil-table, or flipper-circuit cell is attributed to that archive. Those cells instead come from a retained, visually reviewed one-page 2021 Inkochnito community technical chart. That secondary chart tabulates the complete matrices, Coil No. 1L-22, and both flipper circuits, including Q8-Q13, wire colors, and connector pins. Its game-specific 17-22 mapping conflicts with the order inferred from pinned `setSSSol` and shared PIA comments, so a LibPinMAME trace remains required. The winding mapping of the synthetic flipper states 45-48 and the precise electronic interface between output 15's relay and the local kickback coil also remain unresolved.
+- **Lanes and saucers.** Left lane: red spinner (27), star 26, red eject (25, output 12). Lane right of the ramp: yellow spinner (51), star 34, then below the ramp the yellow eject (33, output 13). Right edge: star 39, then the blue eject (38, output 14).
+- **Ramp.** It rises from the middle of the board and turns around the cannon. Switch 29 is on its falling end. A wire ramp takes the ball across the board to the right edge and lets it go behind the right slingshot.
+- **Plunger.** A second wire ramp takes the ball up the right edge, through the back panel and out above the W lane.
+- **Targets.** Three banks of three fixed targets: red 22-24, yellow 30-32, blue 35-37. Each target has a lamp, and each bank a hot dog insert with a lamp and two flash bulbs.
+- **Left outlane.** Switch 17 and the kickback.
+- Nothing on the playfield is driven by a motor or a magnet, and there are no drop targets and no diverter.
 
-Eight disagreements are recorded as conflicts. Six remain unresolved: printed lamp 8 is `Return To Base` while the retained script has no lamp-8 callback and reuses its l8 tower helpers for solenoid 5; the chart literally repeats `Red Target (Right)` at lamp 26 while the retained table's amber placement and switch 32 support the reconciled `Yellow Target (Right)` semantic label; the community special-solenoid table conflicts with the shared-source permutation; synthesized flipper states 45-48 have no settled winding-level physical mapping; and pinned `s11.c`'s broad #89 output typing conflicts with the chart's additional left-bank flashers, right-bank knocker, and unfitted mux circuits. Two are recorded as ignored: switches 46/47 are printed as physical right/left flipper EOS switches while PinMAME copies the cabinet-button bits 82/84 into those addresses, and since an EOS contact only protects a coil winding a recreation does not have, no evidence about the name could change a table. One has a documented resolution without rewriting the printed evidence: Mars Yellow remains semantically a flasher even though the chart prints type `23-800`, because its red/blue partners are `#89` lamps and pinned `s11.c` calls all three Mars colours flashers. Lamp 49 (`Ion Cannon (Tip)`) is printed but has no retained runtime binding; that is an unresolved placement/runtime omission, not silently converted into a different device. Switch 17 is no longer among them: the chart prints `Laser Kick` and the runtime says `Kickback`, and the lwar_a83 ROM's own Switch Test shows `LEFT KICKBCK` while public 17 is held (runtime.laser-war.lwar-a83.switch-test-names), so all three name the one left kickback switch.
+The cannon is a fixed toy. Lamps 9, 10 and 11 and flash output 5 shine through its cover, and lamp 49 is the tip of the barrel. The round cover carries the barrel and turns with it by hand, so the barrel points a different way on every machine: on those photographed its tip lies up to 0.1 of the board apart.
 
-## What would complete the record
+Lamp 49, in the tip of the cannon's barrel: the round cover carries the barrel and turns with it by hand. It stands differently on 4 machines, up to 0.097 apart by the second reader and 0.091 by the first; the limit is 0.02. The bulb at (0.247, 0.193) is the middle of these machines, and they stand 0.009 (machine 140894), 0.049 (machine 195043), 0.042 (machine 254e2675a91c), 0.003 (machine c3e3ddf88116) from it. The placement is therefore not the bulb but the lamp's fixed mounting, a projection of the emitter: the rear of the two screws in the middle of the cannon's cover, at (0.21, 0.15), which doesn't move when the lamp is turned. Two readers put it up to 0.009 apart on 3 machines. Over every lens that the photographs' controls allow it lies up to 0.008 from the placement with the two readers' own points, which decides, and up to 0.011 with all reads moved the worst way at once. At any height from 170 to 200 VPX units the machines are at most 0.014 apart and 0.011 from the placement, which is taken at 186. The bulb lies 0.059 (machine 140894), 0.092 (machine 195043), 0.047 (machine 254e2675a91c), 0.055 (machine c3e3ddf88116) from the placement. The screw stands close to the middle about which the cover turns: on the machine of advertisement 195043 the barrel points far more to the right than on the others, and its screw is still where theirs are. Lamps 9, 10 and 11 and flash output 5 are placed by the same screw.
 
-A LibPinMAME special-solenoid trace, a traced flipper/EOS and kickback relay circuit or synchronized bench capture, and a socket-level survey of the cannon tower, downstream GI circuit, and lamps 8/49 would remove the named blockers. Until then this definition remains partial.
+The large insert in the middle carries lamp 8, RETURN TO BASE, and the four bulbs of the explosion flash.
+
+## Flash lamps
+
+| Output | Bulbs |
+| ---: | --- |
+| 1 | four below the large insert |
+| 2, 3, 4 | two below the red, yellow and blue hot dog |
+| 5 | two below the cannon's cover |
+| 6 | the two yellow domes |
+| 7 | the two red domes |
+| 8 | the blue dome, and the right lens on the back panel |
+| 25 | the Ramp Multiplier insert, and the middle lens |
+| 26 | the Green Shield insert, and the left lens |
+| 27, 28 | the back glass |
+
+## Where the sources differ
+
+- Lamps 1 and 2: the manual has them the wrong way round. 1 is Match, 2 is Ball in Play. The programs say so, and a retained game shows it.
+- Output 6, Mars Yellow: the manual's chart prints a coil type. It is two flash lamps.
+- Lamp 49: the program calls it CANNON BASE, the chart Ion Cannon (Tip). It is the tip.
+- Switch 8: the cabinet page draws a high score reset button, the chart prints Not Used and the program UNUSED.
+- Switches 46 and 47: the manual prints the flippers' end-of-stroke contacts. PinMAME delivers the cabinet buttons there.
+- CN10 and CN14: the wiring pages number some pins differently. Wires and functions agree.
+
+## Rules that a table author meets
+
+- The program serves a ball with output 9 and takes a drained one with 16 as soon as switch 13 closes.
+- It fires all three ejects together at the start of a game and at the end of each ball.
+- Adjustment 45 lights the kickback at the start of each ball; the factory setting is on.
+- Adjustment 20 lets an eject light one target of its colour (on). 21, 22, 23 and 38 keep the lit W-A-R lanes (on), the special (off), the targets (on) and the arrows (on) from ball to ball.
+
+## The retained table
+
+Its script has no callback for lamps 8 and 49; its `l8` lights belong to the cannon flash. It writes 46 and 47 itself, without effect, since PinMAME overwrites them. It fires the bumpers and slingshots from their switches and the kickback from output 15.
+
+## Placements
+
+All placements are `validated`. Those on the board come from photographs of four bare boards and two undersides; those above the board and on the back panel from photographs of assembled machines through cameras. The spatial report has the measure of each. Some lamps share a place because their bulbs stand below one insert or one cover, and their notes say so.

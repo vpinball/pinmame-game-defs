@@ -5,543 +5,290 @@ import json
 import os
 import re
 import sys
-import tempfile
 import unittest
 from pathlib import Path
-
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFINITION_PATH = ROOT / "machines" / "partial" / "data-east" / "laser-war-1987.json"
-SEED_PATH = ROOT / "tools" / "seeds" / "data-east" / "laser-war-1987.json"
-MANIFEST_PATH = ROOT / "tools" / "seeds" / "data-east" / "laser-war-1987-extraction-manifest.json"
-REPORT_PATH = ROOT / "reports" / "spatial" / "data-east" / "laser-war-1987.json"
-REPORT_MARKDOWN_PATH = ROOT / "reports" / "spatial" / "data-east" / "laser-war-1987.md"
-KNOWLEDGE_PATH = ROOT / "knowledge" / "data-east" / "laser-war-1987.md"
-EXCERPT_ROOT = ROOT / "evidence" / "excerpts" / "data-east.laser-war.1987"
-OWN_DRIVERS = {"lwar_a81", "lwar_a83", "lwar_e90"}
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "tools"))
 
+import aimed_lamps  # noqa: E402
+import build_laser_war_runtime_evidence as builder  # noqa: E402
+import curate_laser_war as curator  # noqa: E402
+import laser_war_spatial as spatial  # noqa: E402
+from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
-TECH_CHART_SWITCHES = [
-    "Plumb Bob Tilt", "Ball Roll Tilt", "Start Button", "Right Coin Switch", "Center Coin Switch", "Left Coin Switch", "Slam Tilt", None,
-    "Playfield Tilt", "Ball Trough 3", "Ball Trough 2", "Ball Trough 1", "Outhole", "Right Slingshot", "Left Slingshot", None,
-    "Laser Kick", "Left Flipper Return Lane", "Right Flipper Return Lane", "Right Outlane", "10 Point Rubber Right (2 Switches)",
-    "Red Target (Left)", "Red Target (Center)", "Red Target (Right)", "Red Eject", "Red Star", "Red Spinner", None, "Ramp",
-    "Yellow Target (Left)", "Yellow Target (Center)", "Yellow Target (Right)", "Yellow Eject", "Yellow Star",
-    "Blue Target (Left)", "Blue Target (Center)", "Blue Target (Right)", "Blue Eject", "Blue Star", "W", "A", "R",
-    "Pop Bumper Red", "Pop Bumper Yellow", "Pop Bumper Blue", "Right Flipper (EOS)", "Left Flipper (EOS)",
-    "Red Star (Upper Right)", "Yellow Star (Upper Right)", "Blue Star (Upper Right)", "Yellow Spinner", "Shooter Lane",
-    None, None, None, None, None, None, None, None, None, None, None, None,
-]
+MACHINE_ID = "data-east.laser-war.1987"
+DEFINITION_PATH = ROOT / "machines/author-ready/data-east/laser-war-1987.json"
+SEED_PATH = ROOT / "tools/seeds/data-east/laser-war-1987.json"
+MANIFEST_PATH = ROOT / "tools/seeds/data-east/laser-war-1987-extraction-manifest.json"
+READINGS_PATH = ROOT / "tools/seeds/data-east/laser-war-1987-service-readings.json"
+REPORT_PATH = ROOT / "reports/spatial/data-east/laser-war-1987.json"
+KNOWLEDGE_PATH = ROOT / "knowledge/data-east/laser-war-1987.md"
+RUNTIME_PATH = ROOT / "evidence/runtime/data-east/laser-war-service-walk.json"
+EXCERPTS = ROOT / "evidence/excerpts" / MACHINE_ID
+DRIVERS = {"lwar_a83", "lwar_a81", "lwar_e90"}
 
-TECH_CHART_LAMPS = [
-    "Ball in Play", "Match", "Blast Again", "W", "A", "R", "Ramp Multiplier", "Return to Base",
-    "Cannon Red", "Cannon Yellow", "Cannon Blue", "Ramp Green Shield", "Ramp Orange Arrow", "Ramp Amber Arrow", "Ramp Clear Arrow",
-    "Red Target (Left)", "Red Target (Center)", "Red Target (Right)", "Hot Dog Red", "Lock Red Eject",
-    "Red Eject Clear Arrow", "Red Eject Amber Arrow", "Red Eject Orange Arrow", "Yellow Target (Left)", "Yellow Target (Center)",
-    "Yellow Target (Right)", "Hot Dog Yellow", "Lock Yellow Eject", "Yellow Eject Clear Arrow", "Yellow Eject Amber Arrow",
-    "Yellow Eject Orange Arrow", "Blue Target (Left)", "Blue Target (Center)", "Blue Target (Right)", "Hot Dog Blue", "Lock Blue Eject",
-    "Blue Eject Clear Arrow", "Blue Eject Amber Arrow", "Blue Eject Orange Arrow", "Left Outlane",
-    "Flipper Return Lanes (Left & Right)", "Bonus Holds", "2 X", "3 X", "4 X", "5 X", "Laser Kick", "Right Outlane",
-    "Ion Cannon (Tip)", "Bonus 1K Red", "Bonus 2K Red", "Bonus 4K Red", "Bonus 8K Red", "Bonus 16K Red",
-    "Bonus 1K Yellow", "Bonus 2K Yellow", "Bonus 4K Yellow", "Bonus 8K Yellow", "Bonus 16K Yellow",
-    "Bonus 1K Blue", "Bonus 2K Blue", "Bonus 4K Blue", "Bonus 8K Blue", "Bonus 16K Blue",
-]
-
-TECH_CHART_COILS = {
-    1: "Explosion", 2: "Red Hot Dog", 3: "Yellow Hot Dog", 4: "Blue Hot Dog", 5: "Ion Cannon",
-    6: "Mars Yellow", 7: "Mars Red", 8: "Mars Blue", 9: "Ball Trough Eject", 10: "L/R Power Relay",
-    11: "General Illumination Relay", 12: "Red Eject", 13: "Yellow Eject", 14: "Blue Eject", 15: "Laser Kick (Relay)",
-    16: "Outhole", 25: "Ramp Multiplier", 26: "Green Shield", 27: "Warriors (Back Glass)",
-    28: "Laser Wire (Back Glass)", 29: "Knocker",
+# Independent fixtures, transcribed from the manual's charts and the wiring pages.
+UNUSED_SWITCHES = {8, 16, 28, *range(53, 65)}
+PROGRAM_SWITCHES = {17: "LEFT KICKBCK", 29: "RAMP", 46: "RIGHT EOS", 47: "LEFT EOS"}
+# public address -> (transistor, coil wire, pin, trigger pin, switch, label, number on the wiring page)
+SPECIAL = {
+	17: ("Q8", "BLU-ORN", "CN19-3", "CN18-2", 45, "Blue Pop Bumper", "L19"), 18: ("Q10", "BLU-YEL", "CN19-6", "CN18-4", 15, "Left Slingshot", "L20"), 19: ("Q11", "BLU-BRN", "CN19-7", "CN18-5", 43, "Red Pop Bumper", "L17"),
+	21: ("Q12", "BLU-GRN", "CN19-8", "CN18-8", 14, "Right Slingshot", "L21"), 22: ("Q9", "BLU-RED", "CN19-4", "CN18-3", 44, "Yellow Pop Bumper", "L18"),
 }
+FLASHES = {1: 4, **{number: 2 for number in (2, 3, 4, 5, 6, 7, 8, 25, 26)}}
+MORE_THAN_ONE = {"coil.driver-6": 2, "coil.driver-7": 2, "coil.driver-8": 2, "coil.driver-11": 29, "coil.driver-25": 2, "coil.driver-26": 2, "lamp.matrix-41": 2, "switch.matrix-14": 2, "switch.matrix-15": 2, "switch.matrix-21": 2}
 
 
 def load_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+	return json.loads(path.read_text(encoding="utf-8"))
 
 
 def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+	digest = hashlib.sha256()
+	with path.open("rb") as stream:
+		for block in iter(lambda: stream.read(1024 * 1024), b""):
+			digest.update(block)
+	return digest.hexdigest()
+
+
+def by_address(definition: dict, collection: str, group: str) -> dict[int, dict]:
+	return {item["binding"]["device"]: item for item in definition[collection] if item["binding"]["group"] == group}
 
 
 class LaserWarDefinitionTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.definition = load_json(DEFINITION_PATH)
-        cls.inputs = {item["id"]: item for item in cls.definition["inputs"]}
-        cls.outputs = {item["id"]: item for item in cls.definition["outputs"]}
-        cls.sources = {item["id"]: item for item in cls.definition["sources"]}
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.definition = load_json(DEFINITION_PATH)
+		cls.sources = {item["id"]: item for item in cls.definition["sources"]}
+		cls.switches = by_address(cls.definition, "inputs", "pinmame.input.switch")
+		cls.solenoids = by_address(cls.definition, "outputs", "pinmame.output.solenoid")
+		cls.lamps = by_address(cls.definition, "outputs", "pinmame.output.lamp")
+		cls.mechanisms = {item["id"].removeprefix("mechanism."): item for item in cls.definition["mechanisms"]}
 
-    def test_identity_generation_and_driver_tree(self) -> None:
-        self.assertEqual("data-east.laser-war.1987", self.definition["machine"]["id"])
-        self.assertEqual({"platform": "pinmame.dataeast", "hardware_generation": "0x1000", "inversion_applied_by_emulator": True},
-                         self.definition["controller"])
-        self.assertEqual(OWN_DRIVERS, {driver["id"] for driver in self.definition["drivers"]})
-        root = next(driver for driver in self.definition["drivers"] if driver["id"] == "lwar_a83")
-        self.assertNotIn("clone_of", root)
-        self.assertEqual({"lwar_a81", "lwar_e90"}, {driver["id"] for driver in self.definition["drivers"] if driver.get("clone_of") == "lwar_a83"})
-        self.assertTrue(all(driver["year"] == "1987" and driver["manufacturer"] == "Data East" for driver in self.definition["drivers"]))
-        self.assertEqual({"width": 964.0, "height": 2162.0, "units": "vpx", "provenance": {"status": "validated", "source_refs": ["vpx-table.laser-war-vr-2-0"]}},
-                         self.definition["machine"]["playfield"])
+	def point(self, devices: dict[int, dict], number: int, index: int = 0) -> tuple[float, float]:
+		place = devices[number]["spatial"]["placements"][index]
+		return place["x"], place["y"]
 
-    def test_data_east_controller_profile_exists_and_namespaces_are_exact(self) -> None:
-        self.assertEqual("pinmame.dataeast", load_json(ROOT / "controllers" / "pinmame" / "data-east.json")["id"])
-        blockers = [item for item in load_json(REPORT_PATH)["blockers"] if item["dimension"] == "controller_platform"]
-        self.assertEqual([], blockers)
-        self.assertEqual({-7, -6}, {item["binding"]["device"] for item in self.definition["inputs"] if item["binding"]["device"] < 0})
-        self.assertEqual(set(range(1, 51)), {item["binding"]["device"] for item in self.definition["outputs"] if item["binding"]["group"] == "pinmame.output.solenoid"})
-        self.assertEqual(set(range(1, 65)), {item["binding"]["device"] for item in self.definition["outputs"] if item["binding"]["group"] == "pinmame.output.lamp"})
-        aliases = [alias for collection in (self.definition["inputs"], self.definition["outputs"]) for item in collection for alias in item.get("aliases", [])]
-        self.assertFalse(any(alias["namespace"].startswith("manual.") for alias in aliases))
+	def test_identity_drivers_and_coverage(self) -> None:
+		self.assertEqual([], validate_machine(self.definition, ROOT))
+		machine = self.definition["machine"]
+		self.assertEqual((MACHINE_ID, "Laser War", 1987, 1415, "G5one-MQY5V"), tuple(machine[key] for key in ("id", "name", "year", "ipdb_id", "opdb_id")))
+		self.assertEqual({"platform": "pinmame.dataeast", "hardware_generation": "0x1000", "inversion_applied_by_emulator": True}, self.definition["controller"])
+		self.assertEqual(("author_ready", []), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
+		self.assertEqual([], self.definition["conflicts"])
+		drivers = {item["id"]: item for item in self.definition["drivers"]}
+		self.assertEqual(DRIVERS, set(drivers))
+		self.assertNotIn("clone_of", drivers["lwar_a83"])
+		self.assertEqual({"lwar_a83"}, {drivers[name]["clone_of"] for name in ("lwar_a81", "lwar_e90")})
+		rows = {item["id"]: item for item in load_json(ROOT / "catalog/pinmame.json")["drivers"]}
+		self.assertEqual({(MACHINE_ID, "machines/author-ready/data-east/laser-war-1987.json")}, {(rows[name]["machine_id"], rows[name]["definition"]) for name in DRIVERS})
+		self.assertFalse((ROOT / "machines/partial/data-east/laser-war-1987.json").exists())
 
-    def test_coverage_is_fail_closed_and_names_every_missing_dimension(self) -> None:
-        coverage = self.definition["coverage"]
-        self.assertEqual("partial", coverage["status"])
-        self.assertEqual(["output_semantics", "mechanism_behavior", "polarity", "spatial_placement", "unresolved_conflicts"], coverage["missing"])
-        self.assertEqual("conflicted", coverage["dimensions"]["physical_wiring"])
-        self.assertEqual("candidate", coverage["dimensions"]["spatial_placement"])
-        blockers = load_json(REPORT_PATH)["blockers"]
-        blocker_dimensions = {item["dimension"] for item in blockers}
-        self.assertTrue(set(coverage["missing"]) - {"unresolved_conflicts"} <= blocker_dimensions)
-        output_semantics = next(item for item in blockers if item["dimension"] == "output_semantics")
-        self.assertEqual(
-            {f"coil.driver-{address}" for address in (*range(17, 23), 30, 31, 32)},
-            set(output_semantics["devices"]),
-        )
-        self.assertIn("PIA or K1-multiplexed public state", output_semantics["reason"])
+	def test_full_address_enumeration(self) -> None:
+		self.assertEqual({-7, -6, *range(1, 65), *range(81, 89)}, set(self.switches))
+		self.assertEqual(set(range(1, 51)), set(self.solenoids))
+		self.assertEqual(set(range(1, 65)), set(self.lamps))
+		self.assertEqual([(0, 1, 7), (1, 9, 7), (2, 21, 7), (3, 29, 7), (4, 20, 1), (5, 28, 1), (6, 0, 1), (7, 8, 1)], [(item["controller_index"], item["segment_start"], item["width"]) for item in self.definition["displays"]])
+		self.assertEqual(UNUSED_SWITCHES | {81, 83, 85, 86, 87, 88}, {number for number, item in self.switches.items() if item["availability"] == "unused"})
+		self.assertEqual({"used"}, {item["availability"] for item in self.lamps.values()})
+		self.assertEqual({20, 24, *range(30, 45), 49, 50}, {number for number, item in self.solenoids.items() if item["availability"] == "unused"})
+		self.assertFalse(any(item["availability"] == "unknown" for item in [*self.switches.values(), *self.solenoids.values()]))
+		self.assertEqual({-6}, {number for number, item in self.switches.items() if item.get("normally_closed")})
+		self.assertEqual({10, 11, 12}, {number for number, item in self.switches.items() if item.get("initial_active")})
 
-    def test_switch_namespace_is_complete_and_matches_independent_fixture(self) -> None:
-        matrix = {item["binding"]["device"]: item for item in self.definition["inputs"] if item["binding"]["group"] == "pinmame.input.switch" and 0 < item["binding"]["device"] < 81}
-        self.assertEqual(set(range(1, 65)), set(matrix))
-        column = {item["binding"]["device"]: item for item in self.definition["inputs"] if item["binding"]["group"] == "pinmame.input.switch" and item["binding"]["device"] >= 81}
-        self.assertEqual(set(range(81, 89)), set(column))
-        self.assertEqual({82, 84}, {address for address, item in column.items() if item["availability"] == "used"})
-        for address, button in ((46, 82), (47, 84)):
-            notes = matrix[address]["physical"]["notes"]
-            self.assertIn(f"public {button}", notes, address)
-            self.assertIn("overwritten on the next update and have no effect", notes, address)
-        for address, printed in enumerate(TECH_CHART_SWITCHES, start=1):
-            item = matrix[address]
-            self.assertEqual("unused" if printed is None else "used", item["availability"], address)
-            if printed is None:
-                self.assertEqual(f"Unused Switch {address}", item["label"])
-            elif address == 17:
-                self.assertEqual("Laser Kick (Left Kickback)", item["label"])
-                self.assertEqual("validated", item["provenance"]["status"])
-                self.assertIn("runtime.laser-war.lwar-a83.switch-test-names", item["provenance"]["source_refs"])
-                self.assertIn("shows LEFT KICKBCK while public 17 is held", item["physical"]["notes"])
-            else:
-                self.assertEqual(printed, item["label"], address)
-        self.assertEqual({-7, -6}, {item["binding"]["device"] for item in self.definition["inputs"] if item["binding"]["group"] == "pinmame.input.switch" and item["binding"]["device"] < 0})
-        self.assertEqual(2, matrix[21]["physical"]["quantity"])
-        self.assertTrue(all(matrix[address].get("initial_active") is True for address in (10, 11, 12)))
+	def test_lamps_1_and_2_follow_the_program_and_the_game(self) -> None:
+		self.assertEqual(("Match", "Ball in Play"), (self.lamps[1]["label"], self.lamps[2]["label"]))
+		names = load_json(READINGS_PATH)["english"]["lamp_test"]
+		self.assertEqual(("MATCH", "BALL IN PLAY"), (names["1"], names["2"]))
+		self.assertIn("2 is Ball in Play", load_json(RUNTIME_PATH)["runtime"]["observations"]["runs"]["lwar-a83-gameplay"]["note"])
 
-    def test_lamp_namespace_is_complete_and_matches_independent_fixture(self) -> None:
-        lamps = {item["binding"]["device"]: item for item in self.definition["outputs"] if item["binding"]["group"] == "pinmame.output.lamp"}
-        self.assertEqual(set(range(1, 65)), set(lamps))
-        self.assertEqual(TECH_CHART_LAMPS, [lamps[address]["label"] for address in range(1, 65)])
-        self.assertTrue(all(item["availability"] == "used" for item in lamps.values()))
-        self.assertEqual(2, lamps[41]["physical"]["quantity"])
-        self.assertNotIn("spatial", lamps[8])
-        self.assertNotIn("spatial", lamps[49])
+	def test_program_names_stand_in_the_notes(self) -> None:
+		names = load_json(READINGS_PATH)["english"]
+		for section, devices in (("switch_test", self.switches), ("lamp_test", self.lamps), ("coil_test", self.solenoids)):
+			for number, name in names[section].items():
+				self.assertIn(f"`{name}`", devices[int(number)]["physical"]["notes"], (section, number))
+		for number, name in PROGRAM_SWITCHES.items():
+			self.assertIn(name, self.switches[number]["physical"]["notes"])
 
-    def test_solenoid_namespace_is_exactly_public_1_through_50(self) -> None:
-        solenoids = {item["binding"]["device"]: item for item in self.definition["outputs"] if item["binding"]["group"] == "pinmame.output.solenoid"}
-        self.assertEqual(set(range(1, 51)), set(solenoids))
-        for address, label in TECH_CHART_COILS.items():
-            self.assertEqual(label, solenoids[address]["label"], address)
-        self.assertEqual("relay", solenoids[11]["kind"])
-        self.assertEqual(1, solenoids[11]["physical"]["quantity"])
-        self.assertEqual({30, 31, 32}, {address for address in (25, 26, 27, 28, 29, 30, 31, 32) if solenoids[address]["availability"] == "unknown"})
-        self.assertEqual({30: "Unfitted Mux Branch 6R", 31: "Unfitted Mux Branch 7R", 32: "Unfitted Mux Branch 8R"}, {address: solenoids[address]["label"] for address in (30, 31, 32)})
-        self.assertEqual(
-            {17: "Blue Pop Bumper", 18: "Yellow Pop Bumper", 19: "Left Slingshot", 20: "Red Pop Bumper", 21: "Right Slingshot", 22: "Unfitted Special-Solenoid Driver"},
-            {address: solenoids[address]["label"] for address in range(17, 23)},
-        )
-        self.assertEqual({22}, {address for address in range(17, 23) if solenoids[address]["availability"] == "unknown"})
-        self.assertEqual("virtual", solenoids[22]["kind"])
-        self.assertEqual("virtual", solenoids[22]["spatial"]["reason"])
-        self.assertTrue(all(solenoids[address]["physical"].get("quantity") == 1 for address in range(17, 22)))
-        self.assertNotIn("quantity", solenoids[22]["physical"])
-        printed = {17: (17, "Q8"), 18: (18, "Q9"), 19: (19, "Q10"), 20: (20, "Q11"), 21: (21, "Q12"), 22: (22, "Q13")}
-        for address, (coil_number, transistor) in printed.items():
-            aliases = {(alias["namespace"], alias["value"]) for alias in solenoids[address]["aliases"]}
-            self.assertIn(("technical-chart.coil-number", str(coil_number)), aliases)
-            self.assertFalse(any(namespace.endswith("special-solenoid") for namespace, _value in aliases))
-            self.assertEqual(transistor, solenoids[address]["wiring"]["driver_transistor"])
-            self.assertEqual("conflicted", solenoids[address]["provenance"]["status"])
-        self.assertNotIn("power_wire", solenoids[22]["wiring"])
-        self.assertEqual("BRN-BLK", solenoids[9]["wiring"]["drive_wire"])
-        for address in (30, 31, 32):
-            self.assertNotIn("drive_wire", solenoids[address]["wiring"])
-            self.assertNotIn("power_wire", solenoids[address]["wiring"])
-            self.assertNotIn("device: .", solenoids[address]["physical"]["notes"])
-            self.assertIn("public-address availability remains unknown", solenoids[address]["physical"]["notes"])
-            self.assertEqual("virtual", solenoids[address]["spatial"]["reason"])
-        for address in range(45, 49):
-            self.assertEqual("virtual", solenoids[address]["kind"])
-            self.assertEqual("used", solenoids[address]["availability"])
-            self.assertNotIn("quantity", solenoids[address]["physical"])
-            self.assertEqual("virtual", solenoids[address]["spatial"]["reason"])
-        self.assertTrue(all(solenoids[address]["availability"] == "unused" for address in range(33, 45)))
-        self.assertEqual("flasher", solenoids[6]["kind"])
-        self.assertNotIn("part_number", solenoids[6]["physical"])
-        self.assertIn("type 23-800", solenoids[6]["physical"]["notes"])
-        self.assertIn(
-            ("technical-chart.coil-number", "1R"),
-            {(alias["namespace"], alias["value"]) for alias in solenoids[25]["aliases"]},
-        )
+	def test_switched_coils_by_transistor_and_switch(self) -> None:
+		for number, (transistor, wire, pin, trigger, switch, label, printed) in SPECIAL.items():
+			item = self.solenoids[number]
+			self.assertEqual((label, transistor, wire, pin, trigger), (item["label"], *(item["wiring"][key] for key in ("driver_transistor", "drive_wire", "drive_connection", "control_connection"))), number)
+			self.assertIn({"namespace": "manual.address", "value": printed}, item["aliases"])
+			self.assertIn("always reads 0", item["physical"]["notes"])
+			self.assertIn(f"fires it from switch {switch}.", item["physical"]["notes"])
+			self.assertIn(([f"coil.driver-{number}"], [f"switch.matrix-{switch}"]), [(m["actuators"], m["sensors"]) for m in self.mechanisms.values()])
+			# The coil stands at the contact that fires it.
+			contacts = [self.point(self.switches, switch, n) for n in range(len(self.switches[switch]["spatial"]["placements"]))]
+			x, y = self.point(self.solenoids, number)
+			self.assertLess(min(abs(x - a) + abs(y - b) for a, b in contacts), 0.12, number)
+		self.assertEqual(("virtual", "unused", "Q13"), (self.solenoids[20]["kind"], self.solenoids[20]["availability"], self.solenoids[20]["wiring"]["driver_transistor"]))
 
-    def test_display_topology_matches_de_disp_alpha_1(self) -> None:
-        layout = [(item["controller_index"], item["segment_start"], item["width"]) for item in self.definition["displays"]]
-        self.assertEqual([(0, 1, 7), (1, 9, 7), (2, 21, 7), (3, 29, 7), (4, 20, 1), (5, 28, 1), (6, 0, 1), (7, 8, 1)], layout)
-        self.assertTrue(all(item["kind"] == "segment" for item in self.definition["displays"]))
-        self.assertTrue(all(item["spatial"]["status"] == "not_applicable" and item["spatial"]["reason"] == "cabinet_or_service" for item in self.definition["displays"]))
+	def test_no_special_line_appears_in_the_runs(self) -> None:
+		for name, run in load_json(RUNTIME_PATH)["runtime"]["observations"]["runs"].items():
+			self.assertFalse(set(range(17, 23)) & set(run["solenoid_addresses_seen"]), name)
 
-    def test_mechanism_topology_comes_from_runtime_causality(self) -> None:
-        mechanisms = {item["id"]: item for item in self.definition["mechanisms"]}
-        trough = mechanisms["mechanism.ball-trough"]
-        self.assertEqual(["coil.driver-9"], trough["actuators"])
-        self.assertEqual(["switch.matrix-10", "switch.matrix-11", "switch.matrix-12"], trough["sensors"])
-        self.assertEqual(["coil.driver-16"], mechanisms["mechanism.outhole"]["actuators"])
-        self.assertEqual(["switch.matrix-13"], mechanisms["mechanism.outhole"]["sensors"])
-        self.assertEqual(["coil.driver-12"], mechanisms["mechanism.red-eject"]["actuators"])
-        self.assertEqual(["coil.driver-13"], mechanisms["mechanism.yellow-eject"]["actuators"])
-        self.assertEqual(["coil.driver-14"], mechanisms["mechanism.blue-eject"]["actuators"])
-        self.assertEqual([], mechanisms["mechanism.kickback"]["actuators"])
-        self.assertEqual("candidate", mechanisms["mechanism.kickback"]["provenance"]["status"])
-        self.assertEqual({
-            "mechanism.left-slingshot": ["coil.driver-19"],
-            "mechanism.right-slingshot": ["coil.driver-21"],
-            "mechanism.red-pop-bumper": ["coil.driver-20"],
-            "mechanism.yellow-pop-bumper": ["coil.driver-18"],
-            "mechanism.blue-pop-bumper": ["coil.driver-17"],
-        }, {identifier: mechanisms[identifier]["actuators"] for identifier in ("mechanism.left-slingshot", "mechanism.right-slingshot", "mechanism.red-pop-bumper", "mechanism.yellow-pop-bumper", "mechanism.blue-pop-bumper")})
-        self.assertTrue(all(mechanisms[identifier]["provenance"]["status"] == "conflicted" for identifier in ("mechanism.left-slingshot", "mechanism.right-slingshot", "mechanism.red-pop-bumper", "mechanism.yellow-pop-bumper", "mechanism.blue-pop-bumper")))
+	def test_flash_lamps_and_relays(self) -> None:
+		self.assertEqual({*FLASHES, 27, 28}, {number for number, item in self.solenoids.items() if item["kind"] == "flasher"})
+		for number, count in FLASHES.items():
+			self.assertEqual(count, self.solenoids[number]["physical"]["quantity"], number)
+		self.assertEqual(("relay", "gi", "relay", "coil"), tuple(self.solenoids[number]["kind"] for number in (10, 11, 15, 29)))
+		self.assertEqual({f"coil.driver-{number}" for number in range(25, 30)}, {item["destination"] for item in self.definition["relationships"] if item["source"] == "coil.driver-10"})
+		self.assertEqual(["CN12-2", "CN12-4"], [self.solenoids[number]["wiring"]["drive_connection"] for number in (10, 11)])
+		self.assertIn("all general illumination is dark", self.solenoids[11]["physical"]["notes"])
 
-    def test_relay_mux_relationships_cover_the_whole_right_bank(self) -> None:
-        relationships = self.definition["relationships"]
-        mux = [item for item in relationships if item["source"] == "coil.driver-10"]
-        self.assertEqual(8, len(mux))
-        self.assertEqual({f"coil.driver-{address}" for address in range(25, 33)}, {item["destination"] for item in mux})
-        self.assertTrue(all(item["kind"] == "relay_gated" for item in mux))
-        kickback = next(item for item in relationships if item["id"] == "relationship.kickback-relay-gate")
-        self.assertEqual(("coil.driver-15", "mechanism.kickback", "relay_gated"),
-                         (kickback["source"], kickback["destination"], kickback["kind"]))
+	def test_matrix_wires(self) -> None:
+		drives = {(number - 1) // 8: item["wiring"]["drive_connection"] for number, item in self.lamps.items()}
+		returns = {(number - 1) % 8: item["wiring"]["return_connection"] for number, item in self.lamps.items()}
+		self.assertEqual([f"CN7-{pin}" for pin in (1, 2, 3, 4, 6, 7, 8, 9)], [drives[n] for n in range(8)])
+		self.assertEqual([f"CN6-{pin}" for pin in (1, 2, 3, 5, 6, 7, 8, 9)], [returns[n] for n in range(8)])
+		for devices, excerpt in ((self.switches, "switch-matrix"), (self.lamps, "lamp-matrix")):
+			text = (EXCERPTS / f"{excerpt}.md").read_text(encoding="utf-8")
+			for number in range(1, 65):
+				self.assertIn(devices[number]["wiring"]["drive_wire"], text)
+				self.assertIn(devices[number]["wiring"]["return_wire"], text)
 
-    def test_rom_switch_test_source_cites_the_committed_evidence_bytes(self) -> None:
-        evidence = ROOT / "evidence" / "runtime" / "data-east" / "laser-war-lwar_a83-switch-test-names-2026-10-31.json"
-        (source,) = [item for item in self.definition["sources"] if item["id"] == "runtime.laser-war.lwar-a83.switch-test-names"]
-        self.assertEqual("runtime_scenario", source["kind"])
-        self.assertEqual("internal:evidence/runtime/data-east/laser-war-lwar_a83-switch-test-names-2026-10-31.json", source["uri"])
-        self.assertEqual("46e1a01a0f73dc5ce163d98db1ae435883ecc450", source["revision"])
-        self.assertEqual(hashlib.sha256(evidence.read_bytes()).hexdigest(), source["sha256"])
-        self.assertEqual(["lwar_a83"], json.loads(evidence.read_text(encoding="utf-8"))["driver_ids"])
+	def test_service_buttons_and_flipper_copies(self) -> None:
+		# The cabinet page prints FOR (CLOSED) and REV (OPENED).
+		self.assertEqual((False, True), (self.switches[-7]["normally_closed"], self.switches[-6]["normally_closed"]))
+		for copy, button, side in ((46, 82, "right"), (47, 84, "left")):
+			self.assertEqual("cabinet_or_service", self.switches[copy]["spatial"]["reason"])
+			self.assertIn(f"copy public {button} into this address", self.switches[copy]["physical"]["notes"])
+			self.assertEqual([f"flipper.lower.{side}.button"], self.switches[copy]["roles"])
 
-    def test_conflicts_are_preserved_not_silently_resolved(self) -> None:
-        self.assertEqual({
-            "conflict.right-flipper-eos-runtime",
-            "conflict.left-flipper-eos-runtime", "conflict.lamp-8-runtime-binding",
-            "conflict.lamp-26-printed-label-duplicate",
-            "conflict.mars-yellow-printed-device-type",
-            "conflict.mux-bank-output-typing",
-            "conflict.special-solenoid-public-mapping", "conflict.synthetic-flipper-public-state",
-        }, {item["id"] for item in self.definition["conflicts"]})
-        self.assertEqual("conflicted", self.inputs["switch.matrix-46"]["provenance"]["status"])
-        self.assertEqual("conflicted", self.inputs["switch.matrix-47"]["provenance"]["status"])
-        self.assertEqual("conflicted", self.outputs["lamp.matrix-8"]["provenance"]["status"])
-        self.assertEqual("conflicted", self.outputs["lamp.matrix-26"]["provenance"]["status"])
-        self.assertEqual("Yellow Target (Right)", self.outputs["lamp.matrix-26"]["label"])
-        self.assertIn("literally prints Red Target (Right)", self.outputs["lamp.matrix-26"]["physical"]["notes"])
-        self.assertTrue(all(self.outputs[f"coil.driver-{address}"]["provenance"]["status"] == "conflicted" for address in range(17, 23)))
-        self.assertTrue(all(self.outputs[f"coil.driver-{address}"]["provenance"]["status"] == "conflicted" for address in range(45, 49)))
-        self.assertTrue(all(self.outputs[f"coil.driver-{address}"]["provenance"]["status"] == "conflicted"
-                            for address in (4, 5, 6, 7, 8, 29, 30, 31, 32)))
+	def test_places_agree_with_the_ball_path(self) -> None:
+		ids = [place["id"] for kind in ("inputs", "outputs") for item in self.definition[kind] for place in item["spatial"].get("placements", [])]
+		self.assertEqual((160, 160), (len(ids), len(set(ids))))
+		devices = {item["id"]: item for kind in ("inputs", "outputs") for item in self.definition[kind]}
+		self.assertEqual(MORE_THAN_ONE, {name: len(item["spatial"]["placements"]) for name, item in devices.items() if len(item["spatial"].get("placements", [])) > 1})
+		self.assertEqual({"validated", "not_applicable"}, {item["spatial"]["status"] for item in devices.values()})
+		y = lambda number: self.point(self.switches, number)[1]  # noqa: E731
+		self.assertTrue(y(25) < y(26) < y(27), "red lane")
+		self.assertTrue(y(33) < y(34) < y(51), "yellow lane")
+		self.assertLess(y(38), y(39), "blue eject behind its star")
+		for bank in ((22, 23, 24), (30, 31, 32), (35, 36, 37)):
+			for switch, lamp in zip(bank, {22: (16, 17, 18), 30: (24, 25, 26), 35: (32, 33, 34)}[bank[0]]):
+				a, b = self.point(self.switches, switch), self.point(self.lamps, lamp)
+				self.assertLess(abs(a[0] - b[0]) + abs(a[1] - b[1]), 0.1, switch)
+		self.assertEqual([["switch.matrix-10"], ["switch.matrix-11"], ["switch.matrix-12"]], [item["sensors"] for item in self.mechanisms["ball-trough"]["positions"]])
+		xs = [self.point(self.switches, number)[0] for number in (10, 11, 12)]
+		self.assertEqual(sorted(xs), xs)
 
-    def test_spatial_records_use_normalized_bounds_and_exclude_helpers(self) -> None:
-        report = load_json(REPORT_PATH)
-        self.assertEqual("pinmame-spatial-blockers", report["format"])
-        self.assertIn("conflict.lamp-26-printed-label-duplicate", report["conflicts"])
-        self.assertEqual({"left": 0.0, "top": 0.0, "right": 964.0, "bottom": 2162.0}, report["coordinate_system"]["raw_bounds"])
-        placements = []
-        for collection in (self.definition["inputs"], self.definition["outputs"]):
-            for item in collection:
-                placements.extend(item.get("spatial", {}).get("placements", []))
-        self.assertTrue(placements)
-        self.assertTrue(all(0 <= item["x"] <= 1 and 0 <= item["y"] <= 1 for item in placements))
-        self.assertEqual(2, len(self.inputs["switch.matrix-21"]["spatial"]["placements"]))
-        self.assertTrue(all(self.inputs[f"switch.matrix-{address}"]["spatial"]["status"] == "candidate" for address in (14, 15, 21)))
-        self.assertEqual(2, len(self.outputs["lamp.matrix-41"]["spatial"]["placements"]))
-        self.assertEqual("not_applicable", self.outputs["coil.driver-11"]["spatial"]["status"])
-        self.assertEqual("internal_nonvisual", self.outputs["coil.driver-11"]["spatial"]["reason"])
-        self.assertNotIn("placements", self.outputs["coil.driver-11"]["spatial"])
-        report_text = REPORT_PATH.read_text(encoding="utf-8")
-        self.assertIn("suffix-a glow/lightmap", report_text)
-        self.assertNotIn('"id": "lamp.matrix-9.placement-', DEFINITION_PATH.read_text(encoding="utf-8"))
-        markdown = REPORT_MARKDOWN_PATH.read_text(encoding="utf-8")
-        self.assertIn("# Data East Laser War (1987) spatial audit", markdown)
-        self.assertIn("## Explicit projection classes", markdown)
-        self.assertIn("special-solenoid-to-mechanism", markdown)
-        self.assertIn("wall-drag-point-centroid", markdown)
-        self.assertIn("Keep partial", markdown)
+	def test_placement_build_refuses_changed_or_weak_evidence(self) -> None:
+		with mock.patch.object(spatial, "CAMERAS_SHA", ""), self.assertRaisesRegex(RuntimeError, "absent or changed"):
+			spatial.raised_rows(ROOT)
+		weak = spatial.camera_seed(ROOT)
+		weak["stability"]["parts"]["cannon-cover"]["mixed"] = weak["limit"] + 0.001
+		with mock.patch.object(spatial, "camera_seed", return_value=weak), self.assertRaisesRegex(RuntimeError, "cannon-cover: it moves farther"):
+			spatial.raised_rows(ROOT)
+		with mock.patch.object(spatial, "drawn", return_value={"dome-blue-right": (0.8, 0.383)}), self.assertRaisesRegex(RuntimeError, "dome-blue-right: the coil location drawing"):
+			spatial.raised_rows(ROOT)
 
-    def test_evidence_excerpts_exist_and_hashes_match_source_records(self) -> None:
-        manual = self.sources["manual.data-east.laser-war.1987"]
-        self.assertEqual(3, len(manual["excerpts"]))
-        self.assertIn("typeset chart text is absent", manual["locator"])
-        self.assertEqual("2026-08-09T18:37:51Z", manual["acquired_at"])
-        for excerpt in manual["excerpts"]:
-            path = ROOT / excerpt["path"]
-            self.assertTrue(path.is_file(), path)
-            self.assertEqual(excerpt["sha256"], sha256(path), excerpt["id"])
-            self.assertEqual("manual", excerpt["method"])
-            self.assertTrue(excerpt["reviewed"])
-            self.assertTrue(excerpt["image"].endswith(".webp"))
-            self.assertTrue((ROOT / excerpt["image"]).is_file(), excerpt["id"])
-            self.assertRegex(excerpt["locator"], r"PDF page (20|22|24)")
-        tech_chart = self.sources["tech-chart.pinballrebel.data-east-laser-war"]
-        self.assertEqual("service_diagnostic", tech_chart["kind"])
-        self.assertIn("secondary evidence", tech_chart["locator"])
-        self.assertIn("https://www.pinballrebel.com/", tech_chart["locator"])
-        self.assertEqual("Data_East_Laser_War_Tech_Chart.pdf", tech_chart["original_filename"])
-        self.assertTrue(tech_chart["uri"].startswith("external:pinmame-manuals/"))
-        self.assertEqual("2026-08-09T18:53:30Z", tech_chart["acquired_at"])
-        self.assertEqual(5, len(tech_chart["excerpts"]))
-        for excerpt in tech_chart["excerpts"]:
-            path = ROOT / excerpt["path"]
-            self.assertTrue(path.is_file(), path)
-            self.assertEqual(excerpt["sha256"], sha256(path), excerpt["id"])
-            self.assertEqual("manual", excerpt["method"])
-            self.assertTrue(excerpt["reviewed"])
-            self.assertIn("Human transcription", path.read_text(encoding="utf-8"))
-        switch_text = (EXCERPT_ROOT / "switch-matrix.md").read_text(encoding="utf-8")
-        lamp_text = (EXCERPT_ROOT / "lamp-matrix.md").read_text(encoding="utf-8")
-        coil_text = (EXCERPT_ROOT / "coil-chart.md").read_text(encoding="utf-8")
-        self.assertIn("community technical chart", switch_text)
-        self.assertIn("| 1 | Green-Brown | CN8-1 | Q55 |", switch_text)
-        self.assertIn("| 6 | Green-Blue | CN8-7 | Q50 |", switch_text)
-        self.assertIn("| 1 | White-Brown | CN10-9 | [not printed] |", switch_text)
-        self.assertIn("| 6 | White-Blue | CN10-3 | [not printed] |", switch_text)
-        self.assertIn("| 1 | 1 | 1 | Plump Bob Tilt |", switch_text)
-        self.assertNotIn("Playfield Switch Location Illustration list", switch_text)
-        self.assertIn("| 1 | Yellow-Brown | CN7-1 | Q71 |", lamp_text)
-        self.assertIn("| 5 | Yellow-Green | CN7-6 | Q67 |", lamp_text)
-        self.assertIn("| 1 | Red-Brown | CN6-1 | Q72 |", lamp_text)
-        self.assertIn("| 4 | Red-Yellow | CN6-5 | Q75 |", lamp_text)
-        self.assertIn('| 4 | 1 | 4 | "W" |', lamp_text)
-        self.assertIn("| 8 | 1 | 8 | Return To Base |", lamp_text)
-        self.assertIn("| 26 | 4 | 2 | Red Target (Right) |", lamp_text)
-        self.assertIn("literally repeats `Red Target (Right)`", lamp_text)
-        self.assertIn("Flipper Return Lanes (Left & Right)", lamp_text)
-        self.assertIn("| 43 | 6 | 3 | 2X |", lamp_text)
-        self.assertNotIn("`NOT USED` is preserved", lamp_text)
-        self.assertNotIn("Playfield Lamp Location Illustration list", lamp_text)
-        self.assertIn("| 8 | 1 | 8 | Not Used |", switch_text)
-        self.assertNotIn("| 8 | 1 | 8 | NOT USED |", switch_text)
-        self.assertIn("| 1R | Ramp Multiplier Flasher | Q46 | Gry-Brn | Blk-Brn | to diode board | Orn | 4M-9 | 32V R | #89 |", coil_text)
-        self.assertEqual(1, coil_text.count("| 2L |"))
-        self.assertIn("| 6L | Mars Yellow | Q41 | CPU to DB | Vio-Blu | CPU CN11-7 | Brn | 4M-8 | 32V L | 23-800 |", coil_text)
-        self.assertIn("| 6R | Not Used | Q41 | Gry-Blu | [blank] | to diode board | [blank] | [blank] | [blank] | [blank] |", coil_text)
-        self.assertIn("| 9 | Ball Trough Eject | Q30 | CPU | Brn-Blk | CN12-1 | Red | PS CN3-6 | 32V | 23-840 |", coil_text)
-        self.assertIn("Warriors (Back Glass) Flasher", coil_text)
-        self.assertIn("## Reconciliation to PinMAME public addresses and semantic kinds", coil_text)
-        self.assertIn("maps printed 1R-8R to public addresses 25-32", coil_text)
-        self.assertNotIn("INSTALL ADD-A-BALL", coil_text)
-        self.assertEqual("30a1def10178a2cf7e753046ed44f07d01075a6333791669e4fe0c4e165ddfe7", tech_chart["sha256"])
-        tech_excerpt = next(item for item in tech_chart["excerpts"] if item["id"] == "excerpt.laser-war.technical-chart-special-solenoids")
-        tech_excerpt_path = ROOT / tech_excerpt["path"]
-        self.assertTrue(tech_excerpt_path.is_file())
-        self.assertEqual(tech_excerpt["sha256"], sha256(tech_excerpt_path))
-        self.assertEqual("manual", tech_excerpt["method"])
-        self.assertTrue(tech_excerpt["reviewed"])
-        tech_excerpt_text = tech_excerpt_path.read_text(encoding="utf-8")
-        self.assertIn("| Coil No. | Coil or Flashlamp Description | Drive Transistor (D.T.) | On Which Board? | D.T. Control Line | D.T. Control Line Connect | Power Line | Power Line Connection | Power Description | Coil or Flash Type |", tech_excerpt_text)
-        self.assertIn("| 17 | Blue Pop Bumper | Q8 | CPU | Blu-Orn | CN19-3 | Red | PS CN3-6 | 32V | 23-800 |", tech_excerpt_text)
-        self.assertIn("| 22 | Not Used | Q13 | CPU | Blu-Blk | CN19-9 | [blank] | [blank] | [blank] | [blank] |", tech_excerpt_text)
-        flipper_excerpt = next(item for item in tech_chart["excerpts"] if item["id"] == "excerpt.laser-war.flipper-circuits")
-        flipper_text = (ROOT / flipper_excerpt["path"]).read_text(encoding="utf-8")
-        self.assertIn("| Left flipper | CN3-1,2 | Gry-Yel / 4M/F4-5 | [blank] |", flipper_text)
-        self.assertIn("23-620/30-2600 (090-5000-00)", flipper_text)
-        manifest_source = self.sources["vpx-extraction.laser-war-vr-2-0"]
-        self.assertEqual(manifest_source["sha256"], sha256(MANIFEST_PATH))
+	def test_lamp_in_the_barrel_stands_at_its_mounting(self) -> None:
+		(place,), (cover,) = self.lamps[49]["spatial"]["placements"], self.lamps[9]["spatial"]["placements"]
+		self.assertLess(abs(place["x"] - cover["x"]) + abs(place["y"] - cover["y"]), 0.005)
+		for text in ("a projection of the emitter", "0.092 (machine 195043)"):
+			self.assertIn(text, self.lamps[49]["physical"]["notes"])
+		measured = aimed_lamps.measure(spatial.CANNON)
+		self.assertGreater(measured["lamps"]["49"]["apart"], 0.08)
+		self.assertLessEqual(measured["mounts"]["cover screw"]["play"]["apart"], measured["limit"])
 
-    def test_manifest_canonical_digest_and_shape(self) -> None:
-        manifest = load_json(MANIFEST_PATH)
-        self.assertEqual(2927, manifest["file_count"])
-        self.assertEqual(163816471, manifest["total_bytes"])
-        self.assertEqual(manifest["file_count"], len(manifest["files"]))
-        self.assertEqual(len({entry["path"] for entry in manifest["files"]}), manifest["file_count"])
-        algorithm = "SHA-256 of the UTF-8 JSON object after removing manifest_sha256 and serializing with sorted keys, compact separators, and ensure_ascii=False."
-        self.assertEqual(algorithm, manifest["manifest_algorithm"])
-        body = {key: value for key, value in manifest.items() if key != "manifest_sha256"}
-        canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-        self.assertEqual("9642a642737c4513b1a26d311a5c298e0f7c511e83f7bdfad7d70f0e211c10c1", manifest["manifest_sha256"])
-        self.assertEqual(manifest["manifest_sha256"], hashlib.sha256(canonical).hexdigest())
-        manifest_source = self.sources["vpx-extraction.laser-war-vr-2-0"]
-        self.assertEqual("a4a2c13176cc604fc88bc20b277e2cffb65a2d5abb8c787e4449d01c8ccfc03d", manifest_source["sha256"])
-        self.assertIn(f"algorithm: {algorithm}", manifest_source["locator"])
+	def test_back_panel_lenses_agree_machine_by_machine(self) -> None:
+		found = spatial.panel(ROOT)
+		for key in ("ad-140894-3", "archive-254e2675a91c", "ad-195043-21", "ad-162015-3"):
+			for lens, item in found[key]["lenses"].items():
+				self.assertLessEqual(item["from_place"], 0.02, (key, lens))
+		for change in ("foot", "places", "agree"):
+			weak = spatial.camera_seed(ROOT)
+			if change == "foot":
+				for read in weak["panel"]["foot"]["ad-140894-3"]:
+					read["first"] += 60
+					read["second"] += 60
+			elif change == "places":
+				weak["panel"]["places"]["lens-right"]["apart"] = 0.021
+			else:
+				weak["panel"]["agree"] = ["ad-140894-3"]
+			with self.subTest(change), mock.patch.object(spatial, "camera_seed", return_value=weak), self.assertRaisesRegex(RuntimeError, "panel"):
+				spatial.raised_rows(ROOT)
 
-    def test_catalog_reassigns_all_three_drivers_and_stale_stub_is_absent(self) -> None:
-        catalog = load_json(ROOT / "catalog" / "pinmame.json")
-        records = {item["id"]: item for item in catalog["drivers"]}
-        for driver_id in OWN_DRIVERS:
-            self.assertEqual("data-east.laser-war.1987", records[driver_id]["machine_id"])
-            self.assertEqual("machines/partial/data-east/laser-war-1987.json", records[driver_id]["definition"])
-            self.assertEqual("partial", records[driver_id]["coverage_status"])
-        self.assertFalse((ROOT / "machines" / "stubs" / "lwar_a83.json").exists())
-        self.assertFalse((ROOT / "knowledge" / "stubs" / "lwar_a83.md").exists())
-        self.assertFalse((ROOT / "machines" / "stubs" / "lwar_a83.json.disabled").exists())
-        self.assertFalse((ROOT / "knowledge" / "stubs" / "lwar_a83.md.disabled").exists())
+	def test_excerpts_exist_and_hashes_match(self) -> None:
+		excerpts = [excerpt for source in self.definition["sources"] for excerpt in source.get("excerpts", [])]
+		self.assertEqual({path.name for path in EXCERPTS.iterdir()}, {Path(excerpt["path"]).name for excerpt in excerpts})
+		for excerpt in excerpts:
+			self.assertEqual(excerpt["sha256"], sha256(ROOT / excerpt["path"]), excerpt["id"])
+		self.assertEqual(sha256(RUNTIME_PATH), self.sources["runtime.laser-war.service-walk"]["sha256"])
 
-    def test_dynamic_contamination_guard_uses_the_catalog_not_a_hand_list(self) -> None:
-        catalog = load_json(ROOT / "catalog" / "pinmame.json")
-        texts = [DEFINITION_PATH.read_text(encoding="utf-8"), SEED_PATH.read_text(encoding="utf-8"), REPORT_PATH.read_text(encoding="utf-8"), REPORT_MARKDOWN_PATH.read_text(encoding="utf-8")]
-        artifact_text = "\n".join(texts).casefold()
-        semantic_text = artifact_text
-        for source in self.definition["sources"]:
-            for metadata_key in ("uri", "locator", "attribution", "license", "original_filename", "source_id"):
-                metadata_value = source.get(metadata_key)
-                if isinstance(metadata_value, str):
-                    semantic_text = semantic_text.replace(metadata_value.casefold(), "")
-        artifact_identifier_tokens = set(re.findall(r"[a-z0-9_]+", semantic_text))
-        artifact_machine_tokens = set(re.findall(r"[a-z0-9]+(?:[.-][a-z0-9]+)+", artifact_text))
-        evidence_tokens = set(re.findall(r"[a-z0-9_]+", "\n".join(path.read_text(encoding="utf-8").casefold() for path in EXCERPT_ROOT.glob("*.md"))))
+	def test_manifest_canonical_digest(self) -> None:
+		manifest = load_json(MANIFEST_PATH)
+		self.assertEqual((2927, 163816471), (manifest["file_count"], manifest["total_bytes"]))
+		canonical = json.dumps({key: value for key, value in manifest.items() if key != "manifest_sha256"}, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+		self.assertEqual(manifest["manifest_sha256"], hashlib.sha256(canonical).hexdigest())
+		self.assertEqual(sha256(MANIFEST_PATH), self.sources["vpx-extraction.laser-war-vr-2-0"]["sha256"])
 
-        other_driver_ids = {item["id"].casefold() for item in catalog["drivers"] if item["id"] not in OWN_DRIVERS}
-        unexplained_driver_hits = (artifact_identifier_tokens & other_driver_ids) - evidence_tokens
-        self.assertEqual(set(), unexplained_driver_hits, "another short name leaked without appearing in Laser War's own printed evidence")
-        other_machine_ids = {item["id"].casefold() for item in catalog["machines"] if item["id"] != "data-east.laser-war.1987"}
-        self.assertEqual(set(), artifact_machine_tokens & other_machine_ids)
+	def test_no_other_machine_identity_leaks(self) -> None:
+		catalog = load_json(ROOT / "catalog/pinmame.json")
+		text = "\n".join(path.read_text(encoding="utf-8") for path in (DEFINITION_PATH, REPORT_PATH, KNOWLEDGE_PATH)).casefold()
+		tokens = set(re.findall(r"[a-z0-9_]+", text))
+		self.assertEqual(set(), tokens & {item["id"].casefold() for item in catalog["drivers"] if item["id"] not in DRIVERS and re.search(r"[0-9_]", item["id"])})
+		self.assertEqual(set(), set(re.findall(r"[a-z0-9]+(?:[.-][a-z0-9]+)+", text)) & {item["id"].casefold() for item in catalog["machines"] if item["id"] != MACHINE_ID})
 
-        generation_constants = set(re.findall(r"\bGEN_[A-Z0-9_]+\b", "\n".join(texts)))
-        self.assertLessEqual(generation_constants, {"GEN_DE"})
-        # Only the generated flipper-column phrases "CORE_SW...BIT = 0x.." are core.h switch bits; strip
-        # those phrases, not the token values, so a leaked 0x10/0x20/0x80 generation is still caught.
-        hardware_tokens = set(re.findall(r"\b0x[0-9a-f]+\b", re.sub(r"\bcore_sw\w+bit = 0x[0-9a-f]{2}\b", "", artifact_text, flags=re.I)))
-        self.assertEqual({"0x1000"}, hardware_tokens)
-
-        other_table_fingerprints = set()
-        for machine in catalog["machines"]:
-            if machine["id"] == "data-east.laser-war.1987":
-                continue
-            definition_path = ROOT / machine["definition"]
-            if not definition_path.is_file():
-                continue
-            other_definition = load_json(definition_path)
-            for source in other_definition.get("sources", []):
-                if source.get("kind") != "vpx_table":
-                    continue
-                for key in ("id", "original_filename", "source_id", "sha256"):
-                    value = source.get(key)
-                    if isinstance(value, str) and len(value) >= 8:
-                        other_table_fingerprints.add(value.casefold())
-        self.assertEqual(set(), {value for value in other_table_fingerprints if value in artifact_text})
-        own_table = self.sources["vpx-table.laser-war-vr-2-0"]
-        self.assertEqual("Laser War (Data East 1987) w VR Room v2.0.vpx", own_table["original_filename"])
-        self.assertEqual("43b88ba675a1e8430d822930100c386f5cf63c2e18fa048b339cf54eb4fed586", own_table["sha256"])
-
-    def test_seed_is_byte_identical_and_knowledge_names_remaining_blockers(self) -> None:
-        self.assertEqual(DEFINITION_PATH.read_bytes(), SEED_PATH.read_bytes())
-        knowledge = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-        self.assertIn("42-page image-only archive", knowledge)
-        self.assertIn("Blue Pop/17, Yellow Pop/18, Left Sling/19, Red Pop/20, Right Sling/21 and unfitted/22", knowledge)
-        self.assertIn("addresses 22 and 30-32", knowledge)
-        self.assertIn("Eight disagreements are recorded as conflicts. Six remain unresolved", knowledge)
-        self.assertIn("Switch Test shows `LEFT KICKBCK` while public 17 is held", knowledge)
-        self.assertIn("lamp 26", knowledge)
-        self.assertIn("no longer carries a controller-platform blocker", knowledge)
-        self.assertIn("Synthetic flipper outputs 45-48 are virtual", knowledge)
-
-
-class LaserWarCuratorTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        sys.path.insert(0, str(ROOT / "tools"))
-        import curate_laser_war
-        cls.curator = curate_laser_war
-
-    def test_data_east_special_solenoid_conflict_preserves_both_orders(self) -> None:
-        derived = {
-            17 + self.curator.SPECIAL_DE_PERMUTATION[handler]: source_label
-            for handler, source_label in self.curator.SPECIAL_PIA_HANDLER_TO_SOURCE_LABEL.items()
-        }
-        self.assertEqual({17: "SS1", 18: "SST3", 19: "SS4", 20: "SS6", 21: "SS5", 22: "SST2"}, derived)
-        self.assertEqual(derived, self.curator.SPECIAL_SOURCE_INFERRED_PUBLIC_TO_LABEL)
-        self.assertEqual(set(range(17, 23)), set(self.curator.SPECIAL_CHART_DEVICES))
-
-    def test_check_is_clean_and_crlf_tolerant_but_not_reformat_tolerant(self) -> None:
-        self.curator._check(ROOT)
-        with tempfile.TemporaryDirectory() as scratch:
-            target_root = Path(scratch)
-            for path, _payload in self.curator._artifacts(ROOT):
-                relative = path.relative_to(ROOT)
-                target = target_root / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
-                target.write_bytes(data)
-            self.curator._check(target_root)
-            definition = target_root / DEFINITION_PATH.relative_to(ROOT)
-            definition.write_text(json.dumps(load_json(definition), indent=4, sort_keys=True) + "\n", encoding="utf-8", newline="")
-            with self.assertRaises(RuntimeError):
-                self.curator._check(target_root)
-
-    def test_regenerator_refuses_existing_author_ready_artifact(self) -> None:
-        with tempfile.TemporaryDirectory() as scratch:
-            root = Path(scratch)
-            author_ready = root / "machines" / "author-ready" / "data-east" / "laser-war-1987.json"
-            author_ready.parent.mkdir(parents=True)
-            author_ready.write_text("{}\n", encoding="utf-8")
-            with self.assertRaises(RuntimeError):
-                self.curator._write(root)
+	def test_seed_is_byte_identical_and_curator_check_is_clean(self) -> None:
+		self.assertEqual(DEFINITION_PATH.read_bytes(), SEED_PATH.read_bytes())
+		curator.check()
 
 
 class LaserWarExternalEvidenceTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.vpx_root = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]) if os.environ.get("PINMAME_VPX_SOURCES_ROOT") else None
-        cls.manual_anchor = Path(os.environ["PINMAME_MANUALS_ROOT"]) if os.environ.get("PINMAME_MANUALS_ROOT") else None
-        cls.sources = {source["id"]: source for source in load_json(DEFINITION_PATH)["sources"]}
+	def root(self, variable: str) -> Path:
+		if not os.environ.get(variable):
+			self.skipTest(f"{variable} is not configured")
+		return Path(os.environ[variable])
 
-    def retained_manual_path(self, source_id: str) -> Path:
-        assert self.manual_anchor is not None
-        prefix = "external:pinmame-manuals/"
-        uri = self.sources[source_id]["uri"]
-        self.assertTrue(uri.startswith(prefix), (source_id, uri))
-        return self.manual_anchor / uri.removeprefix(prefix)
+	def test_retained_table_photographs_and_rom_listing(self) -> None:
+		review = self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		spatial.verify_external(ROOT, lambda name: Path(value) if (value := os.environ.get(name)) else None)
+		self.assertEqual(curator.ROM_SCAN_SHA256, sha256(review / MACHINE_ID / "rom-scan-20270101/pia-control-registers.txt"))
 
-    def test_exact_retained_table_and_script_hashes(self) -> None:
-        if self.vpx_root is None:
-            self.skipTest("retained VPX sources are not available")
-        base = self.vpx_root / "data-east" / "laser-war-1987"
-        self.assertEqual("43b88ba675a1e8430d822930100c386f5cf63c2e18fa048b339cf54eb4fed586", sha256(base / "Laser War (Data East 1987) w VR Room v2.0.vpx"))
-        self.assertEqual("18c2679106173f13dc4a2b38f3d41e76c6be9d86f0637be04a6c6b8ec749d163", sha256(base / "vpxtool-extract" / "script.vbs"))
+	def test_camera_parts_stay_put_with_every_lens_and_reader(self) -> None:
+		self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		measured, recorded = spatial.stable(ROOT), spatial.camera_seed(ROOT)["stability"]["parts"]
+		self.assertEqual(set(recorded), set(measured))
+		for name, values in recorded.items():
+			for key in ("worst", "mixed"):
+				self.assertAlmostEqual(values[key], measured[name][key], delta=0.0011, msg=(name, key))
 
-    def test_extraction_manifest_recomputes_every_retained_file(self) -> None:
-        if self.vpx_root is None:
-            self.skipTest("retained VPX sources are not available")
-        extraction = self.vpx_root / "data-east" / "laser-war-1987" / "vpxtool-extract"
-        manifest = load_json(MANIFEST_PATH)
-        actual = sorted(path.relative_to(extraction).as_posix() for path in extraction.rglob("*") if path.is_file())
-        self.assertEqual(actual, [entry["path"] for entry in manifest["files"]])
-        for entry in manifest["files"]:
-            path = extraction / entry["path"]
-            self.assertEqual(entry["bytes"], path.stat().st_size, entry["path"])
-            self.assertEqual(entry["sha256"], sha256(path), entry["path"])
+	def test_back_panel_lenses_stay_put_with_every_lens_and_reader(self) -> None:
+		self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		measured, recorded = spatial.panel_stable(ROOT), spatial.camera_seed(ROOT)["panel"]["places"]
+		self.assertEqual(set(recorded), set(measured))
+		for lens, values in recorded.items():
+			for key, value in values.items():
+				self.assertAlmostEqual(value, measured[lens][key], delta=0.0011, msg=(lens, key))
 
-    def test_exact_manual_and_technical_chart_hashes_via_supplied_manual_root_anchor(self) -> None:
-        if self.manual_anchor is None:
-            self.skipTest("retained manuals are not available")
-        manual = self.retained_manual_path("manual.data-east.laser-war.1987")
-        tech_chart = self.retained_manual_path("tech-chart.pinballrebel.data-east-laser-war")
-        self.assertEqual(2_370_660, manual.stat().st_size)
-        self.assertEqual("e8e55768c990f2967594f4112bc2ec7403c55e5283c7b69fae2ff5c1d21fefbf", sha256(manual))
-        self.assertEqual(183_399, tech_chart.stat().st_size)
-        self.assertEqual("30a1def10178a2cf7e753046ed44f07d01075a6333791669e4fe0c4e165ddfe7", sha256(tech_chart))
+	def test_retained_manuals(self) -> None:
+		folder = self.root("PINMAME_MANUALS_ROOT") / "by-machine" / MACHINE_ID
+		for path, digest in ((folder / "ipdb" / curator.MANUAL_FILE, curator.MANUAL_SHA256), (folder / "ipdb" / curator.WIRING_FILE, curator.WIRING_SHA256), (folder / "pinballrebel/Data_East_Laser_War_Tech_Chart.pdf", curator.CHART_SHA256)):
+			self.assertEqual(digest, sha256(path), path.name)
+
+	def test_builder_rejects_a_reading_shifted_onto_its_neighbour(self) -> None:
+		run, _ = builder.load_run(self.root("PINMAME_REVIEW_ARTIFACTS_ROOT"), "lwar_a83")
+		readings, titles = load_json(READINGS_PATH)["english"], builder.TITLES["english"]
+		builder.walk(run, readings, titles)
+		for section in ("switch_test", "lamp_test", "coil_test"):
+			keys = list(readings[section])
+			for previous, current in zip(keys, keys[1:]):
+				if builder.folded(readings[section][previous]) == builder.folded(readings[section][current]):
+					continue
+				changed = json.loads(json.dumps(readings))
+				changed[section][current] = readings[section][previous]
+				with self.assertRaises(ValueError, msg=(section, current)):
+					builder.walk(run, changed, titles)
+
+	def test_runtime_evidence_rebuilds_from_the_retained_runs(self) -> None:
+		self.assertEqual(RUNTIME_PATH.read_bytes(), builder.canonical_bytes(builder.build(self.root("PINMAME_REVIEW_ARTIFACTS_ROOT"))))
 
 
 if __name__ == "__main__":
-    unittest.main()
+	unittest.main()

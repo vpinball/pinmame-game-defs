@@ -1,102 +1,48 @@
-# Laser War lamp matrix (community technical chart)
+# Laser War lamp chart, location drawing and playfield wiring
 
-Human transcription checked cell-by-cell against a retained 300 dpi render of the 2021 Inkochnito community technical chart. The chart, not the incomplete ManualsLib page-image archive, is the source for these cells.
+Sources: `A` is the English instruction manual (42 pages), `B` the second scan with complete wiring pages (51 pages). Read from renders; the text layer of `A` gave a second reading.
 
-## Printed column headers
+## Lamp I.D. Chart (A, PDF page 21, printed page 19)
 
-| Column | Wire color | Connector pin | Drive transistor |
-| ---: | --- | --- | --- |
-| 1 | Yellow-Brown | CN7-1 | Q71 |
-| 2 | Yellow-Red | CN7-2 | Q70 |
-| 3 | Yellow-Orange | CN7-3 | Q69 |
-| 4 | Yellow-Black | CN7-4 | Q68 |
-| 5 | Yellow-Green | CN7-6 | Q67 |
-| 6 | Yellow-Blue | CN7-7 | Q66 |
-| 7 | Yellow-Violet | CN7-8 | Q65 |
-| 8 | Yellow-Grey | CN7-9 | Q64 |
+Columns are lamp drives, rows are lamp returns. Each cell prints the number below its name.
 
-## Printed row headers
+| Return | 1 YEL-BRN | 2 YEL-RED | 3 YEL-ORN | 4 YEL-BLK | 5 YEL-GRN | 6 YEL-BLU | 7 YEL-VIO | 8 YEL-GRY |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 RED-BRN | 1 Ball in Play | 9 Cannon Red | 17 Red Target (Center) | 25 Yellow Target (Center) | 33 Blue Target (Center) | 41 Flipper Return Lanes (Left & Right) | 49 Ion Cannon (Tip) | 57 Bonus 4K Yellow |
+| 2 RED-BLK | 2 Match | 10 Cannon Yellow | 18 Red Target (Right) | 26 Yellow Target (Right) | 34 Blue Target (Right) | 42 Bonus Holds | 50 Bonus 1K Red | 58 Bonus 8K Yellow |
+| 3 RED-ORN | 3 Blast Again | 11 Cannon Blue | 19 Hot Dog Red | 27 Hot Dog Yellow | 35 Hot Dog Blue | 43 2X | 51 Bonus 2K Red | 59 Bonus 16K Yellow |
+| 4 RED-YEL | 4 "W" | 12 Ramp Green Shield | 20 Lock Eject Red | 28 Eject Lock Yellow | 36 Eject Blue | 44 3X | 52 Bonus 4K Red | 60 Bonus 1K Blue |
+| 5 RED-GRN | 5 "A" | 13 Ramp Orange Arrow | 21 Red Eject Arrow Clear | 29 Yellow Eject Arrow Clear | 37 Blue Eject Arrow Clear | 45 4X | 53 Bonus 8K Red | 61 Bonus 2K Blue |
+| 6 RED-BLU | 6 "R" | 14 Ramp Amber Arrow | 22 Red Eject Arrow Amber | 30 Yellow Eject Arrow Amber | 38 Blue Eject Arrow Amber | 46 5X | 54 Bonus 16K Red | 62 Bonus 4K Blue |
+| 7 RED-VIO | 7 Ramp Multiplier | 15 Ramp Clear Arrow | 23 Red Eject Arrow Orange | 31 Yellow Eject Arrow Orange | 39 Blue Eject Arrow Orange | 47 Laser Kick | 55 Bonus 1K Yellow | 63 Bonus 8K Blue |
+| 8 RED-GRY | 8 Return to Base | 16 Red Target (Left) | 24 Yellow Target (Left) | 32 Blue Target (Left) | 40 Left Outlane | 48 Right Outlane | 56 Bonus 2K Yellow | 64 Bonus 16K Blue |
 
-| Row | Wire color | Connector pin | Return transistor |
-| ---: | --- | --- | --- |
-| 1 | Red-Brown | CN6-1 | Q72 |
-| 2 | Red-Black | CN6-2 | Q73 |
-| 3 | Red-Orange | CN6-3 | Q74 |
-| 4 | Red-Yellow | CN6-5 | Q75 |
-| 5 | Red-Green | CN6-6 | Q76 |
-| 6 | Red-Blue | CN6-7 | Q77 |
-| 7 | Red-Violet | CN6-8 | Q78 |
-| 8 | Red-Grey | CN6-9 | Q79 |
+## Lamp location page (A, PDF page 22, printed page 20)
 
-## Printed matrix cells
+- The list repeats the chart's names. It prints `BALL IN PLAY (BACK BOX)` at 1, `MATCH (BACK BOX)` at 2, `RETRUN TO BASE` at 8, `YELLOW TRAGET (RIGHT)` at 26, `FLIPPER RETURN LANES (LEFT AND RIGHT)` at 41 and `ION CANNON (TIP)` at 49.
+- The drawing has callouts for 3-7, 9-48, 50-54 and 60-64; 41 has one in each return lane. 9, 10 and 11 point at the cannon. It has none for 8, 49 and 55-59. The fifteen bonus inserts form a ring around the large insert; 50-54 run up its left side and 60-64 its right side, and the five at the rear, without callouts, are 55-59.
 
-| Address | Column | Row | Printed label |
-| ---: | ---: | ---: | --- |
-| 1 | 1 | 1 | Ball in Play |
-| 2 | 1 | 2 | Match |
-| 3 | 1 | 3 | Blast Again |
-| 4 | 1 | 4 | "W" |
-| 5 | 1 | 5 | "A" |
-| 6 | 1 | 6 | "R" |
-| 7 | 1 | 7 | Ramp Multiplier |
-| 8 | 1 | 8 | Return To Base |
-| 9 | 2 | 1 | Cannon Red |
-| 10 | 2 | 2 | Cannon Yellow |
-| 11 | 2 | 3 | Cannon Blue |
-| 12 | 2 | 4 | Ramp Green Shield |
-| 13 | 2 | 5 | Ramp Orange Arrow |
-| 14 | 2 | 6 | Ramp Amber Arrow |
-| 15 | 2 | 7 | Ramp Clear Arrow |
-| 16 | 2 | 8 | Red Target (Left) |
-| 17 | 3 | 1 | Red Target (Center) |
-| 18 | 3 | 2 | Red Target (Right) |
-| 19 | 3 | 3 | Hot Dog Red |
-| 20 | 3 | 4 | Lock Red Eject |
-| 21 | 3 | 5 | Red Eject Clear Arrow |
-| 22 | 3 | 6 | Red Eject Amber Arrow |
-| 23 | 3 | 7 | Red Eject Orange Arrow |
-| 24 | 3 | 8 | Yellow Target (Left) |
-| 25 | 4 | 1 | Yellow Target (Center) |
-| 26 | 4 | 2 | Red Target (Right) |
-| 27 | 4 | 3 | Hot Dog Yellow |
-| 28 | 4 | 4 | Lock Yellow Eject |
-| 29 | 4 | 5 | Yellow Eject Clear Arrow |
-| 30 | 4 | 6 | Yellow Eject Amber Arrow |
-| 31 | 4 | 7 | Yellow Eject Orange Arrow |
-| 32 | 4 | 8 | Blue Target (Left) |
-| 33 | 5 | 1 | Blue Target (Center) |
-| 34 | 5 | 2 | Blue Target (Right) |
-| 35 | 5 | 3 | Hot Dog Blue |
-| 36 | 5 | 4 | Lock Blue Eject |
-| 37 | 5 | 5 | Blue Eject Clear Arrow |
-| 38 | 5 | 6 | Blue Eject Amber Arrow |
-| 39 | 5 | 7 | Blue Eject Orange Arrow |
-| 40 | 5 | 8 | Left Outlane |
-| 41 | 6 | 1 | Flipper Return Lanes (Left & Right) |
-| 42 | 6 | 2 | Bonus Holds |
-| 43 | 6 | 3 | 2X |
-| 44 | 6 | 4 | 3X |
-| 45 | 6 | 5 | 4X |
-| 46 | 6 | 6 | 5X |
-| 47 | 6 | 7 | Laser Kick |
-| 48 | 6 | 8 | Right Outlane |
-| 49 | 7 | 1 | Ion Cannon (Tip) |
-| 50 | 7 | 2 | Bonus 1K Red |
-| 51 | 7 | 3 | Bonus 2K Red |
-| 52 | 7 | 4 | Bonus 4K Red |
-| 53 | 7 | 5 | Bonus 8K Red |
-| 54 | 7 | 6 | Bonus 16K Red |
-| 55 | 7 | 7 | Bonus 1K Yellow |
-| 56 | 7 | 8 | Bonus 2K Yellow |
-| 57 | 8 | 1 | Bonus 4K Yellow |
-| 58 | 8 | 2 | Bonus 8K Yellow |
-| 59 | 8 | 3 | Bonus 16K Yellow |
-| 60 | 8 | 4 | Bonus 1K Blue |
-| 61 | 8 | 5 | Bonus 2K Blue |
-| 62 | 8 | 6 | Bonus 4K Blue |
-| 63 | 8 | 7 | Bonus 8K Blue |
-| 64 | 8 | 8 | Bonus 16K Blue |
+## Playfield lamp wiring (B, PDF pages 35-36, printed page 28)
 
-The chart literally repeats `Red Target (Right)` at addresses 18 and 26. The semantic reconciliation for address 26 is recorded as a conflict in the machine definition; this excerpt does not normalize the printed cell.
+| Plug 3M/F4 pin | Wire | CPU connector |
+| --- | --- | --- |
+| 1 | YEL-BRN | CN7-1 |
+| 2 | YEL-RED | CN7-2 |
+| 3 | YEL-ORN | CN7-3 |
+| 4 | YEL-BLK | CN7-4 |
+| 5 | YEL-GRN | CN7-6 |
+| 6 | YEL-BLU | CN7-7 |
+| 7 | YEL-VIO | CN7-8 |
+| 8 | YEL-GRY | CN7-9 |
+| 9 | RED-BRN | CN6-1 |
+| 10 | RED-BLK | CN6-2 |
+| 11 | RED-ORN | CN6-3 |
+| 12 | RED-YEL | CN6-5 |
+| 13 | RED-GRN | CN6-6 |
+| 14 | RED-BLU | CN6-7 |
+| 15 | RED-VIO | CN6-8 |
+| 16 | RED-GRY | CN6-9 |
 
-Source document SHA-256: `30a1def10178a2cf7e753046ed44f07d01075a6333791669e4fe0c4e165ddfe7`
+Every address is drawn as one bulb with a diode, 41 too, which has one in each of two lanes. The page names 7 `RAMP UP` and 47 `KICKBACK`; 26 is `YELLOW TARGET (RIGHT)`.
+
+The general illumination of the playfield is drawn as two strings on plug 4M/F6: YEL (1) with WHT-YEL (2), and VIO (3) with WHT-VIO (4), `TO G.I. FUSES`. Two bulbs stand for each string; the page gives no count.

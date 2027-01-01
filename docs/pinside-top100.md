@@ -160,7 +160,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 210 | Robo-War | `gottlieb.robo-war.1988` | 100% |
 | 211 | No Fear: Dangerous Sports | `williams.no-fear-dangerous-sports.1995` | 94% |
 | 212 | Gorgar | `williams.gorgar.1979` | 100% |
-| 213 | Laser War | `data-east.laser-war.1987` | 69% |
+| 213 | Laser War | `data-east.laser-war.1987` | 100% |
 | 214 | Mata Hari | `bally.mata-hari.1977` | 100% |
 | 215 | Star Trek | `data-east.star-trek.1991` | 94% |
 | 216 | Flight 2000 | `stern.flight-2000.1980` | 100% |

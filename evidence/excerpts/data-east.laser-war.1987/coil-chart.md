@@ -1,42 +1,90 @@
-# Laser War coil/transistor evidence (community technical chart)
+# Laser War coil chart, location drawing, wiring and the switched circuits
 
-Human transcription checked cell-by-cell against a retained 300 dpi render of the 2021 Inkochnito community technical chart. The chart, not the incomplete ManualsLib page-image archive, is the source for these cells.
+Sources: `A` is the English instruction manual (42 pages), `B` the second scan with complete wiring pages (51 pages). Read from renders; the text layer of `A` gave a second reading.
 
-## Switched, CPU controlled auxiliary and constant-power solenoids — printed rows 1L-16
+## Coil I.D. Chart (A, PDF page 23, printed page 21)
 
-The chart merges each Q46-Q39 transistor cell across its L/R pair; the applicable transistor is repeated below so every row is independently usable. Genuinely blank printed cells are `[blank]`.
+| Coil Number | Coil Description | Drive Wire | Power Wire | Drive Transistor | Device Type |
+| --- | --- | --- | --- | --- | --- |
+| 1L | EXPLOSION | VIO-BRN | BRN | Q46 | #89 BULBS |
+| 2L | RAMP MULTIPLIER | BLK-BRN | ORN | Q46 | #89 BULBS |
+| 2L | RED HOT DOG | VIO-RED | BRN | Q45 | #89 BULBS |
+| 2R | GREEN SHIELD | BLK-RED | ORN | Q45 | #89 BULBS |
+| 3L | YELLOW HOT DOG | VIO-ORN | BRN | Q44 | #89 BULBS |
+| 3R | WARRIORS (Back Glass) | BLK-ORN | ORN | Q44 | #89 BULBS |
+| 4L | BLUE HOT DOG | VIO-YEL | BRN | Q43 | #89 BULBS |
+| 4R | LASER WIRE (Back Glass) | BLK-YEL | ORN | Q43 | #89 BULBS |
+| 5L | ION CANNON | VIO-GRN | BRN | Q42 | #89 BULBS |
+| 5R | KNOCKER | BLK-GRN | ORN | Q42 | COIL: 23-800 |
+| 6L | MARS YELLOW | VIO-BLU | BRN | Q41 | COIL: 23-800 |
+| 6R | NOT USED | BLK-BLU | ORN | Q41 | (blank) |
+| 7L | MARS RED | VIO-BLK | BRN | Q40 | #89 BULBS |
+| 7R | NOT USED | BLK-VIO | ORN | Q40 | (blank) |
+| 8L | MARS BLUE | VIO-GRY | BRN | Q39 | #89 BULBS |
+| 8R | NOT USED | BLK-GRY | ORN | Q39 | (blank) |
+| 9 | BALL TROUGH EJECT | BLK-BRN | RED | Q30 | COIL: 23-840 |
+| 10 | L/R POWER RELAY | BRN-RED | RED | Q29 | RELAY: 24 VDC |
+| 11 | G.I. RELAY | BRN-ORN | RED | Q28 | RELAY: 24 VDC |
+| 12 | RED EJECT | BRN-YEL | RED | Q27 | COIL: 27-1500 |
+| 13 | YELLOW EJECT | BRN-GRN | RED | Q26 | COIL: 27-1500 |
+| 14 | BLUE EJECT | BRN-BLU | RED | Q25 | COIL: 27-1500 |
+| 15 | LASER KICK RELAY | BRN-VIO | RED | Q24 | RELAY: 24 VDC |
+| 16 | OUTHOLE | BRN-GRY | RED | Q23 | COIL: 23-840 |
 
-| Coil No. | Coil or Flashlamp Description | Drive Transistor (D.T.) | On Which Board? | D.T. Control Line | D.T. Control Line Connect | Power Line | Power Line Connection | Power Description | Coil or Flash Type |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1L | Explosion Flasher | Q46 | CPU to DB | Vio-Brn | CPU CN11-1 | Brn | 4M-8 | 32V L | #89 |
-| 1R | Ramp Multiplier Flasher | Q46 | Gry-Brn | Blk-Brn | to diode board | Orn | 4M-9 | 32V R | #89 |
-| 2L | Red Hot Dog Flasher | Q45 | CPU to DB | Vio-Red | CPU CN11-3 | Brn | 4M-8 | 32V L | #89 |
-| 2R | Green Shield Flasher | Q45 | Gry-Red | Blk-Red | to diode board | Orn | 4M-9 | 32V R | #89 |
-| 3L | Yellow Hot Dog Flasher | Q44 | CPU to DB | Vio-Orn | CPU CN11-4 | Brn | 4M-8 | 32V L | #89 |
-| 3R | Warriors (Back Glass) Flasher | Q44 | Gry-Orn | Blk-Orn | to diode board | Orn | 3F2-6 | 32V R | #89 |
-| 4L | Blue Hot Dog Flasher | Q43 | CPU to DB | Vio-Yel | CPU CN11-5 | Brn | 4M-8 | 32V L | #89 |
-| 4R | Laser Wire (Back Glass) Flasher | Q43 | Gry-Yel | Blk-Yel | to diode board | Orn | 3F2-6 | 32V R | #89 |
-| 5L | Ion Cannon Flasher | Q42 | CPU to DB | Vio-Grn | CPU CN11-6 | Brn | 4M-8 | 32V L | #89 |
-| 5R | Knocker | Q42 | Gry-Grn | Blk-Grn | to diode board | Orn | - | 32V R | 23-800 |
-| 6L | Mars Yellow | Q41 | CPU to DB | Vio-Blu | CPU CN11-7 | Brn | 4M-8 | 32V L | 23-800 |
-| 6R | Not Used | Q41 | Gry-Blu | [blank] | to diode board | [blank] | [blank] | [blank] | [blank] |
-| 7L | Mars Red Flasher | Q40 | CPU to DB | Vio-Blk | CPU CN11-8 | Brn | 4M-8 | 32V L | #89 |
-| 7R | Not Used | Q40 | Gry-Vio | [blank] | to diode board | [blank] | [blank] | [blank] | [blank] |
-| 8L | Mars Blue Flasher | Q39 | CPU to DB | Vio-Gry | CPU CN11-9 | Brn | 4M-8 | 32V L | #89 |
-| 8R | Not Used | Q39 | Gry-Blk | [blank] | to diode board | [blank] | [blank] | [blank] | [blank] |
-| 9 | Ball Trough Eject | Q30 | CPU | Brn-Blk | CN12-1 | Red | PS CN3-6 | 32V | 23-840 |
-| 10 | L/R Power Relay | Q29 | CPU | Brn-Red | CN12-2 | Red | PS CN3-6 | 32V | Relay: 24VDC |
-| 11 | General Illumination Relay | Q28 | CPU | Brn-Orn | CN12-4 | [blank] | PS CN3-6 | 32V | Relay: 24VDC |
-| 12 | Red Eject | Q27 | CPU | Brn-Yel | CN12-5 | Red | PS CN3-6 | 32V | 27-1500 |
-| 13 | Yellow Eject | Q26 | CPU | Brn-Grn | CN12-6 | Red | PS CN3-6 | 32V | 27-1500 |
-| 14 | Blue Eject | Q25 | CPU | Brn-Blu | CN12-7 | Red | PS CN3-6 | 32V | 27-1500 |
-| 15 | Laser Kick (Relay) | Q24 | CPU | Brn-Vio | CN12-8 | Red (Relay); Blu-Yel (Coil) | PS CN3-6; FPS CN3-6 | 32V (Relay); 50V (Coil) | Relay: 24VDC; Coil: 23-900 |
-| 16 | Outhole | Q23 | CPU | Brn-Gry | CN12-9 | Red | PS CN3-6 | 32V | 23-840 |
+The second row is printed `2L`; it stands between `1L` and `2L` with the drive wire and the transistor of `1R`, and the list on the next page prints `1R RAMP MULTIPLIER`.
 
-## Reconciliation to PinMAME public addresses and semantic kinds
+The page's words: `Data East Pinball uses 22 transistors that when energized will apply ground to an associated coil or flash lamp device. Circuits 1 through 8 are split through the left/right diode board allowing each circuit to control 2 devices which have isolated power sources that are switched by a relay.` And: `Pop bumpers and slingshots are controlled by switched coil circuits 1 through 6. These circuits may be tested by activating their associated switches.`
 
-- The chart prints RAMP MULTIPLIER as `1R`. PinMAME's relay-selected right bank maps printed 1R-8R to public addresses 25-32, and the retained script independently binds `SolCallback(25)` to the ramp-multiplier flasher.
-- The chart prints MARS YELLOW as coil type `23-800`, while its MARS RED and MARS BLUE partners are `#89` lamps. Pinned `s11.c` describes all three as Mars flashers, so the definition records `kind: flasher` while preserving the printed device-type conflict.
-- Rows 17-22 are transcribed separately with the chart's additional CPU-board connector fields.
+## Playfield Coil Location Illustration (A, PDF page 24, printed page 22)
 
-Source document SHA-256: `30a1def10178a2cf7e753046ed44f07d01075a6333791669e4fe0c4e165ddfe7`
+Its list repeats the chart without `4R`. In the drawing a number with `A` is the L circuit and with `B` the R circuit:
+
+| Callout | Points at |
+| --- | --- |
+| 1A | the large insert in the middle of the board |
+| 2A, 3A, 4A | the red, the yellow and the blue hot dog insert |
+| 5A | the cannon |
+| 6A, twice | the yellow dome at the rear; the yellow dome in front of it |
+| 7A, twice | the red dome in the left rear corner; the red dome at the left edge |
+| 8A, twice | the right lens on the back panel; the blue dome at the right edge |
+| 1B, twice | the middle lens on the back panel; the Ramp Multiplier insert |
+| 2B, twice | the left lens on the back panel; the Green Shield insert |
+| 9, 16 | the end of the trough at the shooter lane; the outhole |
+| 12, 13, 14 | the red, the yellow and the blue eject |
+| 15 | the foot of the left outlane |
+| 20, 21 | the left and the right slingshot |
+
+The back panel is drawn as a strip behind the board, with its three lenses spaced evenly.
+
+## Playfield coil wiring diagram (B, PDF pages 28-29, printed page 26)
+
+- Every flash circuit of the playfield is drawn with two bulbs in parallel behind one 5 ohm, 10 W resistor; Explosion has four, as two pairs. Behind the bulbs of Mars Yellow, Mars Red and Mars Blue a 660 ohm, 7 W resistor also leads to ground. **Mars Yellow is drawn as two flash lamps, not as a coil.** The page calls 5L `ION FLASH`.
+- No load is drawn for 6R, 7R and 8R: the splitter board has diodes for the eight L circuits and for 1R-5R only. 3R and 4R leave through plug 3F1 `TO BACKBOX DOOR FOR FLASH LAMP DRIVES`, 5R `TO KNOCKER COIL`.
+- The drive wires from the CPU board to the splitter board are GRY-BRN, GRY-RED, GRY-ORN, GRY-YEL, GRY-GRN, GRY-BLU, GRY-VIO and GRY-BLK for drives 1-8 at CN11 pins 1, 3, 4, 5, 6, 7, 8 and 9. Drives 9, 12, 13, 14, 15 and 16 leave CN12 at pins 1, 5, 6, 7, 8 and 9; drive 9 is BRN-BLK here. CPU sheet 3 (B, PDF page 42, printed page 31) also gives the two relays their pins: `CN12 2 SOL. DRV. 10` and `CN12 4 SOL. DRV. 11`.
+- The kickback: relay L15 is on a board of its own (`SMIG BOARD`), +32 V and BRN-VIO (CN12-8). Its contact grounds the kickback coil, whose other end goes through a 5 A slow-blow fuse to +50 V (BLU-YEL).
+- The switched circuits:
+
+| Circuit | Device | Coil wire | CPU output | Trigger wire | CPU input |
+| --- | --- | --- | --- | --- | --- |
+| L17 (SW. SOL. DRIVE 1) | RED POP BUMPER | BLU-BRN | CN19-7 | ORN-BRN | CN18-5 |
+| L18 | YELLOW POP BUMPER | BLU-RED | CN19-4 | ORN-RED | CN18-3 |
+| L19 | BLUE POP BUMPER | BLU-ORN | CN19-3 | ORN-BLK | CN18-2 |
+| L20 | LEFT SLING SHOT | BLU-YEL | CN19-6 | ORN-YEL | CN18-4 |
+| L21 | RIGHT SLING SHOT | BLU-GRN | CN19-8 | ORN-GRN | CN18-8 |
+
+Each trigger wire goes to ground through a contact of its own at the bumper or slingshot; a slingshot has two in parallel.
+
+- Each flipper is one tapped coil with an end-of-stroke contact across its hold winding. The cabinet button grounds it: BLU-VIO at the right (4M/F1 pin 21), BLU-GRY at the left (pin 23); the supply is +50 V. No transistor of the CPU board drives a flipper winding.
+
+## CPU board sheet 3 of 4 (B, PDF pages 41-42, printed page 31)
+
+| Input | Gate | Transistor | Output |
+| --- | --- | --- | --- |
+| CN18-2 SW. SOL. 1 | 7402 with EN BLNK | Q8 | CN19-3 |
+| CN18-3 SW. SOL. 2 | 7402 with EN BLNK | Q9 | CN19-4 |
+| CN18-4 SW. SOL. 3 | 7402 with EN BLNK | Q10 | CN19-6 |
+| CN18-5 SW. SOL. 4 | 7402 with EN BLNK | Q11 | CN19-7 |
+| CN18-8 SW. SOL. 5 | 7402 with EN BLNK | Q12 | CN19-8 |
+| CN18-9 SW. SOL. 6 | 7402 with EN BLNK | Q13 | CN19-9 |
+
+Only the trigger and the enable line reach a gate. No PIA output does.

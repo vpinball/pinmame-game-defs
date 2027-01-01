@@ -319,7 +319,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 313 | 1987 | Heavy Metal Meltdown | Bally | partial | 13% |
 | 314 | 1987 | Party Animal | Bally | partial | 13% |
 | 315 | 1987 | Galaxy Play 2 | CICPlay | partial | 6% |
-| 316 | 1987 | Laser War | Data East | partial | 69% |
+| 316 | 1987 | Laser War | Data East | author_ready | 100% |
 | 317 | 1987 | Amazon Hunt II | Gottlieb | partial | 13% |
 | 318 | 1987 | Arena | Gottlieb | partial | 13% |
 | 319 | 1987 | Monte Carlo | Gottlieb | partial | 13% |
