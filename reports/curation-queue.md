@@ -257,7 +257,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 251 | 1990 | World Cup '90 | Mr. Game (Italy) | partial | 13% |
 | 252 | 1990 | Diner | Williams | partial | 94% |
 | 253 | 1990 | FunHouse | Williams | author_ready | 100% |
-| 254 | 1990 | Riverboat Gambler | Williams | partial | 19% |
+| 254 | 1990 | Riverboat Gambler | Williams | author_ready | 100% |
 | 255 | 1990 | Rollergames | Williams | partial | 94% |
 | 256 | 1990 | Rollergames (Drop Target Edition) | Williams | partial | 19% |
 | 257 | 1990 | Star Trax (Domestic Prototype) | Williams | partial | 13% |

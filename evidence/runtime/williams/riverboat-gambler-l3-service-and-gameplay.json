@@ -1,0 +1,363 @@
+{
+  "driver_ids": [
+    "rvrbt_l3"
+  ],
+  "extractor": {
+    "id": "tools/riverboat_gambler_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.riverboat-gambler.1990"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game rvrbt_l3 --rom-path <read-only-roms> --work-dir <fresh-state> --handle-mechanics 0 --scenario <committed-scenario> --output <external-run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "rvrbt_l3",
+    "observations": {
+      "runs": {
+        "coil-test": {
+          "limitation": "A pulse and a name do not prove that a load is fitted, nor where it is.",
+          "note": "COIL TEST, every step of the cycle with the name on the display 0.15 s after the pulse, and whether the select relay 12 was energized with it: [{\"step\":1,\"address\":1,\"name\":\"OUTHOLE\",\"select_relay\":false},{\"step\":2,\"address\":25,\"name\":\"2 F.L. LEFT SLING\",\"select_relay\":true},{\"step\":3,\"address\":2,\"name\":\"TROUGH\",\"select_relay\":false},{\"step\":4,\"address\":26,\"name\":\"2 F.L. RIGHT SLING\",\"select_relay\":true},{\"step\":5,\"address\":3,\"name\":\"LEFT DROP BANK\",\"select_relay\":false},{\"step\":6,\"address\":27,\"name\":\"2 F.L. LEFT BANK\",\"select_relay\":true},{\"step\":7,\"address\":4,\"name\":\"RGT DROP BANK\",\"select_relay\":false},{\"step\":8,\"address\":28,\"name\":\"2 F.L. RIGHT BANK\",\"select_relay\":true},{\"step\":9,\"address\":5,\"name\":\"RAMP UP\",\"select_relay\":false},{\"step\":10,\"address\":29,\"name\":\"2 F.L. STAND UP\",\"select_relay\":true},{\"step\":11,\"address\":6,\"name\":\"BALL KICKER\",\"select_relay\":false},{\"step\":12,\"address\":30,\"name\":\"2 F.L. LEFT RAMP\",\"select_relay\":true},{\"step\":13,\"address\":7,\"name\":\"KNOCKER\",\"select_relay\":false},{\"step\":14,\"address\":31,\"name\":\"2 F.L. RIGHT RAMP\",\"select_relay\":true},{\"step\":15,\"address\":8,\"name\":\"RAMP DOWN\",\"select_relay\":false},{\"step\":16,\"address\":32,\"name\":\"LEFT BACK FLSH\",\"select_relay\":true},{\"step\":17,\"address\":9,\"name\":\"RIGHT BACK FLSH\",\"select_relay\":false},{\"step\":18,\"address\":10,\"name\":\"PLAYFIELD G.I.\",\"select_relay\":false},{\"step\":19,\"address\":11,\"name\":\"2 F.L. ROULETTE 1\",\"select_relay\":false},{\"step\":20,\"address\":12,\"name\":\"A/C SELECT\",\"select_relay\":false},{\"step\":21,\"address\":13,\"name\":\"DIVERTER\",\"select_relay\":false},{\"step\":22,\"address\":14,\"name\":\"ROULETTE WHL B\",\"select_relay\":false},{\"step\":23,\"address\":15,\"name\":\"ROULETTE WHL A\",\"select_relay\":false},{\"step\":24,\"address\":16,\"name\":\"2 F.L. ROULETTE 2\",\"select_relay\":false},{\"step\":25,\"address\":17,\"name\":\"TOP JET\",\"select_relay\":false},{\"step\":26,\"address\":18,\"name\":\"LEFT SLING\",\"select_relay\":false},{\"step\":27,\"address\":19,\"name\":\"BOTTOM JET\",\"select_relay\":false},{\"step\":28,\"address\":20,\"name\":\"RIGHT SLING\",\"select_relay\":false},{\"step\":29,\"address\":21,\"name\":\"RIGHT JET\",\"select_relay\":false},{\"step\":30,\"address\":22,\"name\":\"NOT USED\",\"select_relay\":false}]"
+        },
+        "diverter": {
+          "limitation": "Switch writes stand in for the ball. The ramp switch 45 stays open, so the ROM tries to lower the ramp in between.",
+          "note": "The diverter's pulse, by direct switch writes. 13 stays energized for 2.0 s, also when 48 opens at once and when the ball stays on 48. A closure of 24 ends the pulse within a tenth of a second, also with 48 still closed. After the pass button 61 it comes 0.4 s later, and without any button 8 s after 48 closed."
+        },
+        "gameplay": {
+          "limitation": "Switch writes stand in for the ball, the ramp and the targets. An output that stayed still is not proved unused. What made the ROM kick the locker, 14 or a timer, is not separated.",
+          "note": "Direct switch writes, three balls in the trough. With 45 closed at power-on the ROM pulses 5 about once a second until 45 opens. 3 starts a game and 2 feeds a ball. After 25, 26, 27 and 20 the wheel's phases 14 and 15 run, 10 is energized, 11 and 16 flash and the message is PICK A COLOR. 10 comes on as 39 closes. The button 60 chooses red and wins; 4 s after the bet the ROM energizes the diverter 13. A wrong bet later shows DARN and JACKPOT GROWS. 29, 30 and 31 pulse the jet bumpers 17, 19 and 21 with the flashers 30, 28 and 31, each time with 32. 28 pulses 18 and 25, 32 pulses 20 and 26, and 64 pulses nothing. 33 to 37 flash 29. Each of the targets 49 to 52 flashes 27 and the fourth one brings 3; 53 to 56 flash 28 and bring 4. 14 and 17 after a full bank show TEN HELD. 22 lowers the ramp: one pulse of 8, and while 45 stays open a second later 5 for 0.28 s with 8 for 0.26 s, the later one starting 0.14 s after the other, about every two seconds until 45 closes. 16 and a ball on 44 show BALL LOCKED, 5 raises the ramp and 2 feeds the next ball. 14 with that ball in play makes the ROM kick the locker with 6 and pulse the diverter; from then on it opens as 39 closes, not at 15, so before the ball arrives, and stays open for two seconds also when 24 closes. 84 holds 47 and 48. 10 brings 1, and with all balls back 2 feeds the next one."
+        },
+        "single-lamps": {
+          "limitation": "The display draws 5 and S, and 0 and O, alike. A name does not say where the bulb is.",
+          "note": "SINGLE LAMPS, the public lamp that blinks with each step and the name on the display: [{\"address\":1,\"name\":\"RED\"},{\"address\":2,\"name\":\"GREEN\"},{\"address\":3,\"name\":\"BLACK\"},{\"address\":4,\"name\":\"PLAY ROULETTE\"},{\"address\":5,\"name\":\"GOLD STAR 1\"},{\"address\":6,\"name\":\"GOLD STAR 2\"},{\"address\":7,\"name\":\"GOLD STAR 3\"},{\"address\":8,\"name\":\"SPOT CARD\"},{\"address\":9,\"name\":\"7 OF DIMONDS\"},{\"address\":10,\"name\":\"7 OF HEARTS\"},{\"address\":11,\"name\":\"7 OF CLUBS\"},{\"address\":12,\"name\":\"21 HIT LAMP\"},{\"address\":13,\"name\":\"LEFT OUT LANE\"},{\"address\":14,\"name\":\"LEFT RETURN LANE\"},{\"address\":15,\"name\":\"RGT RETURN LANE\"},{\"address\":16,\"name\":\"RIGHT OUT LANE\"},{\"address\":17,\"name\":\"C CASINO LAMP\"},{\"address\":18,\"name\":\"A CASINO LAMP\"},{\"address\":19,\"name\":\"S CASINO LAMP\"},{\"address\":20,\"name\":\"I CASINO LAMP\"},{\"address\":21,\"name\":\"N CASINO LAMP\"},{\"address\":22,\"name\":\"O CASINO LAMP\"},{\"address\":23,\"name\":\"HOLD CARD\"},{\"address\":24,\"name\":\"COLLECT ROYAL\"},{\"address\":25,\"name\":\"20 CHIPS\"},{\"address\":26,\"name\":\"10 CHIPS\"},{\"address\":27,\"name\":\"50 CHIPS\"},{\"address\":28,\"name\":\"SPOT STAR\"},{\"address\":29,\"name\":\"TOP JET AND 1\"},{\"address\":30,\"name\":\"BOTTOM JET AND 3\"},{\"address\":31,\"name\":\"RIGHT JET AND 2\"},{\"address\":32,\"name\":\"NOT USED\"},{\"address\":33,\"name\":\"C STAND UP\"},{\"address\":34,\"name\":\"H STAND UP\"},{\"address\":35,\"name\":\"I STAND UP\"},{\"address\":36,\"name\":\"P STAND UP\"},{\"address\":37,\"name\":\"S STAND UP\"},{\"address\":38,\"name\":\"NOT USED\"},{\"address\":39,\"name\":\"WINNING STREAK\"},{\"address\":40,\"name\":\"SLOT SHOT\"},{\"address\":41,\"name\":\"TEN\"},{\"address\":42,\"name\":\"JACK\"},{\"address\":43,\"name\":\"QUEEN\"},{\"address\":44,\"name\":\"KING\"},{\"address\":45,\"name\":\"ACE\"},{\"address\":46,\"name\":\"200 CHIPS\"},{\"address\":47,\"name\":\"100 CHIPS\"},{\"address\":48,\"name\":\"SHOOT AGAIN\"},{\"address\":49,\"name\":\"F LEFT BANK\"},{\"address\":50,\"name\":\"I LEFT BANK\"},{\"address\":51,\"name\":\"V LEFT BANK\"},{\"address\":52,\"name\":\"E LEFT BANK\"},{\"address\":53,\"name\":\"C RIGHT BANK\"},{\"address\":54,\"name\":\"A RIGHT BANK\"},{\"address\":55,\"name\":\"R RIGHT BANK\"},{\"address\":56,\"name\":\"D RIGHT BANK\"},{\"address\":57,\"name\":\"METER 1 LOW\"},{\"address\":58,\"name\":\"METER 2\"},{\"address\":59,\"name\":\"METER 3\"},{\"address\":60,\"name\":\"METER 4\"},{\"address\":61,\"name\":\"METER 5\"},{\"address\":62,\"name\":\"METER 6\"},{\"address\":63,\"name\":\"METER 7 HIGH\"},{\"address\":64,\"name\":\"BUST CARD\"}]"
+        },
+        "switch-levels": {
+          "limitation": "null means that no name appeared. PinMAME writes 2 from the select relay and 57 and 58 from the flipper column, so 57 was reached through 82; the ROM read 58 once before PinMAME cleared it again, and then through 84. A name does not prove that a switch is fitted.",
+          "note": "SWITCH LEVELS, the name that stands longest on the display while each public switch is held closed: [{\"address\":1,\"name\":\"PLUMB TILT\"},{\"address\":2,\"name\":null},{\"address\":3,\"name\":\"CREDIT BUTTON\"},{\"address\":4,\"name\":\"RIGHT COIN SW.\"},{\"address\":5,\"name\":\"CENTER COIN SW.\"},{\"address\":6,\"name\":\"LEFT COIN SW.\"},{\"address\":7,\"name\":\"SLAM TILT\"},{\"address\":8,\"name\":\"HI SCORE RESET\"},{\"address\":9,\"name\":\"SHOOTER\"},{\"address\":10,\"name\":\"OUTHOLE\"},{\"address\":11,\"name\":\"TROUGH LEFT\"},{\"address\":12,\"name\":\"TROUGH CENTER\"},{\"address\":13,\"name\":\"TROUGH RIGHT\"},{\"address\":14,\"name\":\"RGT RAMP ENTRY\"},{\"address\":15,\"name\":\"TOP RAMP ENTRY\"},{\"address\":16,\"name\":\"LFT RAMP ENTRY\"},{\"address\":17,\"name\":\"LFT RAMP RETURN\"},{\"address\":18,\"name\":\"LEFT OUT LANE\"},{\"address\":19,\"name\":\"LFT RETURN LANE\"},{\"address\":20,\"name\":\"SKILL SHOOT MADE\"},{\"address\":21,\"name\":\"NOT USED\"},{\"address\":22,\"name\":\"RGT RETURN LANE\"},{\"address\":23,\"name\":\"RIGHT OUT LANE\"},{\"address\":24,\"name\":\"RGT RAMP RETURN\"},{\"address\":25,\"name\":\"1/4 SKILL SHOT\"},{\"address\":26,\"name\":\"1/2 SKILL SHOT\"},{\"address\":27,\"name\":\"3/4 SKILL SHOT\"},{\"address\":28,\"name\":\"LEFT SLING\"},{\"address\":29,\"name\":\"TOP JET\"},{\"address\":30,\"name\":\"BOTTOM JET\"},{\"address\":31,\"name\":\"RIGHT JET\"},{\"address\":32,\"name\":\"RIGHT SLING\"},{\"address\":33,\"name\":\"C STAND UP\"},{\"address\":34,\"name\":\"H STAND UP\"},{\"address\":35,\"name\":\"I STAND UP\"},{\"address\":36,\"name\":\"P STAND UP\"},{\"address\":37,\"name\":\"S STAND UP\"},{\"address\":38,\"name\":\"NOT USED\"},{\"address\":39,\"name\":\"TOP RAMP EXIT\"},{\"address\":40,\"name\":\"BUST CARD\"},{\"address\":41,\"name\":\"NOT USED\"},{\"address\":42,\"name\":\"PAST SKILL SHOT\"},{\"address\":43,\"name\":\"21 STAND UP\"},{\"address\":44,\"name\":\"LOCKER\"},{\"address\":45,\"name\":\"RAMP DOWN NOW\"},{\"address\":46,\"name\":\"NOT USED\"},{\"address\":47,\"name\":\"NOT USED\"},{\"address\":48,\"name\":\"BALL AT DIVERTER\"},{\"address\":49,\"name\":\"LEFT DROP F\"},{\"address\":50,\"name\":\"LEFT DROP I\"},{\"address\":51,\"name\":\"LEFT DROP V\"},{\"address\":52,\"name\":\"LEFT DROP E\"},{\"address\":53,\"name\":\"RIGHT DROP C\"},{\"address\":54,\"name\":\"RIGHT DROP A\"},{\"address\":55,\"name\":\"RIGHT DROP R\"},{\"address\":56,\"name\":\"RIGHT DROP D\"},{\"address\":57,\"name\":null},{\"address\":58,\"name\":\"LEFT FLIPPER\"},{\"address\":59,\"name\":\"ROULETTE WHEEL\"},{\"address\":60,\"name\":\"RED BUTTON\"},{\"address\":61,\"name\":\"PASS BUTTON\"},{\"address\":62,\"name\":\"GREEN BUTTON\"},{\"address\":63,\"name\":\"BLACK BUTTON\"},{\"address\":64,\"name\":\"REBOUND SWITCH\"},{\"address\":82,\"name\":\"RIGHT FLIPPER\"},{\"address\":84,\"name\":\"LEFT FLIPPER\"}]"
+        },
+        "wheel-test": {
+          "limitation": "The scenario writes 59 at fixed times and does not simulate the wheel, so the positions and colors mean nothing for the real wheel.",
+          "note": "WHEEL TEST, display 08. The ROM drives the phases 14 and 15 and shows the color at the pointer and a position. While 59 stays open for 2.5 s the wheel keeps turning and the display shows BLACK and 256. At each of the twelve closures of 0.25 s it shows a position below 100."
+        }
+      },
+      "service_language": "English"
+    },
+    "raw_runs": [
+      {
+        "action_count": 1,
+        "initial_switches": [],
+        "name": "nvram-init",
+        "nvram_initialization": "Empty state.",
+        "retained_from": "external:pinmame-review-artifacts/riverboat-gambler-1990/harness/nvram-init-run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/riverboat-gambler-nvram-init.json",
+        "scenario_sha256": "fa46b59ef056ad07143fcbb8f71ef391b34d6d9f0a9939882bf8ea39c6603c32",
+        "self_test_pulses": 0,
+        "sha256": "126aedcbd99a5c0aa6a505ba50b1006bffdf5271cca743f89f05bbe1b28e153e",
+        "snapshot_count": 2,
+        "watch_switches": []
+      },
+      {
+        "action_count": 6,
+        "initial_switches": [],
+        "name": "coil-test",
+        "nvram_initialization": "A fresh state with only the NVRAM of the nvram-init run, whose retained file has SHA-256 0b48bc21ac834ece2fb401a07559ab9d6d4d7fe4dc6ff289fede60e91d40ad81.",
+        "retained_from": "external:pinmame-review-artifacts/riverboat-gambler-1990/harness/coil-test-run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/riverboat-gambler-coil-test.json",
+        "scenario_sha256": "97411b6c9ebe2e31ba4c93afd840871ea7af291b76d6badf6a831a5903b9a97c",
+        "self_test_pulses": 7,
+        "sha256": "c85248871dbe974552d76fb8c7886d3fe1b4fadd525cdd8250a3f6d0eaae1350",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          -6
+        ]
+      },
+      {
+        "action_count": 70,
+        "initial_switches": [],
+        "name": "single-lamps",
+        "nvram_initialization": "A fresh state with only the NVRAM of the nvram-init run, whose retained file has SHA-256 0b48bc21ac834ece2fb401a07559ab9d6d4d7fe4dc6ff289fede60e91d40ad81.",
+        "retained_from": "external:pinmame-review-artifacts/riverboat-gambler-1990/harness/single-lamps-run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/riverboat-gambler-single-lamps.json",
+        "scenario_sha256": "fb8f7bcebecf8ebd6cfc90629dcbe52d94e643504ac129373dd6544978f90d49",
+        "self_test_pulses": 6,
+        "sha256": "adf6c71ec732cb1ad31a69152e2ca7a14d2b15111d2ee309c552637fcccd2b9a",
+        "snapshot_count": 71,
+        "watch_switches": [
+          -7,
+          -6,
+          3
+        ]
+      },
+      {
+        "action_count": 137,
+        "initial_switches": [],
+        "name": "switch-levels",
+        "nvram_initialization": "A fresh state with only the NVRAM of the nvram-init run, whose retained file has SHA-256 0b48bc21ac834ece2fb401a07559ab9d6d4d7fe4dc6ff289fede60e91d40ad81.",
+        "retained_from": "external:pinmame-review-artifacts/riverboat-gambler-1990/harness/switch-levels-run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/riverboat-gambler-switch-levels.json",
+        "scenario_sha256": "736f882498b425470481207408778cc6b7d7f90b1e58d98fc0311de8d48b5f78",
+        "self_test_pulses": 8,
+        "sha256": "dd1bafee99d51d97ed362a3e98e5f420727be390342061e7ebec45ec000eed8c",
+        "snapshot_count": 138,
+        "watch_switches": [
+          -7,
+          -6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 30,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 59
+          }
+        ],
+        "name": "wheel-test",
+        "nvram_initialization": "A fresh state with only the NVRAM of the nvram-init run, whose retained file has SHA-256 0b48bc21ac834ece2fb401a07559ab9d6d4d7fe4dc6ff289fede60e91d40ad81.",
+        "retained_from": "external:pinmame-review-artifacts/riverboat-gambler-1990/harness/wheel-test-run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/riverboat-gambler-wheel-test.json",
+        "scenario_sha256": "a02136b0f409e242ba5c3d781e8ff5f1c9001235a304e7af470a14e257afcb65",
+        "self_test_pulses": 10,
+        "sha256": "dc02deb82de84fd0b1a7df8a6398526fdbc3d5db2290e97a2100c752bf3685d6",
+        "snapshot_count": 31,
+        "watch_switches": [
+          -7,
+          -6,
+          59
+        ]
+      },
+      {
+        "action_count": 114,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 45
+          }
+        ],
+        "name": "gameplay",
+        "nvram_initialization": "A fresh state with only the NVRAM of the nvram-init run, whose retained file has SHA-256 0b48bc21ac834ece2fb401a07559ab9d6d4d7fe4dc6ff289fede60e91d40ad81.",
+        "retained_from": "external:pinmame-review-artifacts/riverboat-gambler-1990/harness/gameplay-run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/riverboat-gambler-gameplay.json",
+        "scenario_sha256": "d4ba73b606298e52f4bfa07a6ece700908917492b232ac64ad78bf8703287eda",
+        "self_test_pulses": 0,
+        "sha256": "6e60603e83218f34ccfc8a3f21bbf05c72a624d47db1d712d7f9c3460909553a",
+        "snapshot_count": 115,
+        "watch_switches": [
+          -6,
+          2,
+          3,
+          4,
+          6,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          39,
+          40,
+          43,
+          44,
+          45,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          59,
+          60,
+          63,
+          64,
+          84
+        ]
+      },
+      {
+        "action_count": 51,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": -6
+          },
+          {
+            "state": 1,
+            "switch": 11
+          },
+          {
+            "state": 1,
+            "switch": 12
+          },
+          {
+            "state": 1,
+            "switch": 13
+          },
+          {
+            "state": 1,
+            "switch": 45
+          }
+        ],
+        "name": "diverter",
+        "nvram_initialization": "A fresh state with only the NVRAM of the nvram-init run, whose retained file has SHA-256 0b48bc21ac834ece2fb401a07559ab9d6d4d7fe4dc6ff289fede60e91d40ad81.",
+        "retained_from": "external:pinmame-review-artifacts/riverboat-gambler-1990/harness/diverter-run.json",
+        "scenario_path": "tools/harness-scenarios/system-11/riverboat-gambler-diverter.json",
+        "scenario_sha256": "98b822b126f52c41ca71622c10f54a8c32fe973b6c2802db2a239077009da0f3",
+        "self_test_pulses": 0,
+        "sha256": "a497d1d2dbe397cd023d331b55be468130b799420be65ed507cf11c8dd602ef1",
+        "snapshot_count": 52,
+        "watch_switches": [
+          -6,
+          3,
+          4,
+          6,
+          9,
+          11,
+          12,
+          13,
+          15,
+          20,
+          24,
+          25,
+          26,
+          27,
+          39,
+          45,
+          48,
+          60,
+          61,
+          63
+        ]
+      }
+    ],
+    "rom_archive_sha256": "319fc3fdc8efe90e7dcf2a0d85d4ffd3098de3953a95202ac9ab2075ab4065b9"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and a ROM set from the owner's library; ROM bytes and NVRAM remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "SHA-256 of canonical manifest.json bytes with one LF; tools/build_external_evidence_manifest.py lists every file recursively except root manifest.json and manifest.sha256, sorted by case-sensitive POSIX path.",
+    "path": "external:pinmame-review-artifacts/riverboat-gambler-1990/harness",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "8109404a480c65da2e80d546b1392f4fd173935142507d00787a04edd66358df"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

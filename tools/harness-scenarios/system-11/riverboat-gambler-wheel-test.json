@@ -1,0 +1,226 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Riverboat Gambler WHEEL TEST (lower display 08): the ROM steps the backbox roulette wheel through Wheel B (14) and Wheel A (15) and reads the home opto (59). The host holds the opto open for 6 s, then closes it for 0.25 s every 2.75 s without following the motor, so the run shows the drive and the ROM's reading of the opto, not the mechanism.",
+  "initial_switches": [
+    {
+      "switch": 59,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    59
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "stabilize initialized ROM"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "manual down"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "enter diagnostic tests"
+    },
+    {
+      "type": "set_switch",
+      "switch": -6,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "auto up"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": -7,
+      "texts": [
+        "WHEEL"
+      ],
+      "max_pulses": 14,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "locate WHEEL TEST"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "opto (59) open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 5"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 6"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 6"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 8"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 10"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 11"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 1,
+      "settle_s": 0.25,
+      "label": "opto (59) closed, 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 59,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "opto (59) open, 12"
+    }
+  ]
+}

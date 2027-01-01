@@ -156,7 +156,8 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
 				# Teenage Mutant Ninja Turtles moved from partial to author_ready.
-				"author_ready_count": 128,
+				# Riverboat Gambler moved from partial to author_ready.
+				"author_ready_count": 129,
 				"driver_count": 2981,
 				# The A-07 prototype, split from Teenage Mutant Ninja Turtles, adds one more.
 				"game_count": 824,
@@ -166,7 +167,8 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# World Poker Tour's likewise.
 				# Genesis moved from partial to author_ready.
 				# Banzai Run moved from partial to author_ready.
-				"partial_count": 693,
+				# Riverboat Gambler moved from partial to author_ready.
+				"partial_count": 692,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

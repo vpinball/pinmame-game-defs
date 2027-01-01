@@ -1,0 +1,405 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Riverboat Gambler L-3, the diverter alone, by direct switch writes, PinMAME mechanics off: a skill shot with a bet whose ball leaves switch 48 three seconds before 24 closes, a ball that stays on 48 for eight seconds after the diverter opened, a closure of 24 with 48 still closed, the pass button, and a ball without any button. The ramp switch stays open, so the ROM may try to lower the ramp in between. A transition proves only that the address changed.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    },
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 45,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    24,
+    39,
+    48
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "attract mode, ramp switch (45) closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 4,
+      "label": "ramp stands up, switch (45) open"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "right coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 150,
+      "settle_s": 0.3,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "active_only": true,
+      "timeout_s": 15,
+      "label": "shooter lane feeder (2) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "the ball leaves the right trough switch (13)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the next ball leaves the centre switch (12)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.1,
+      "label": "and closes the right one (13)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "the last ball leaves the left switch (11)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "and closes the centre one (12)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball in the shooter lane (9)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 0.15,
+      "label": "1/4 skill shot (25)"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 0.15,
+      "label": "1/2 skill shot (26)"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 0.3,
+      "label": "3/4 skill shot (27)"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "skill shot made (20)"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "top ramp exit (39)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball at the diverter (48)"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "red button (60)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 20,
+      "label": "diverter (13) opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball leaves the diverter"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "right ramp return (24)"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "top ramp entry (15), ball sticks"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "top ramp exit (39), ball sticks"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball at the diverter (48), ball sticks"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "red button (60), ball sticks"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "diverter (13) opens, ball sticks"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "the ball stays on 48"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball leaves the diverter, ball sticks"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "right ramp return (24), ball sticks"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "top ramp entry (15), 24 first"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "top ramp exit (39), 24 first"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball at the diverter (48), 24 first"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "black button (63), 24 first"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "diverter (13) opens, 24 first"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right ramp return (24) with 48 still closed, 24 first"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball leaves the diverter, 24 first"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "top ramp entry (15), pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "top ramp exit (39), pass"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball at the diverter (48), pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 150,
+      "settle_s": 0,
+      "label": "pass button (61), pass"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "diverter (13) opens, pass"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball leaves the diverter, pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "right ramp return (24), pass"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 80,
+      "settle_s": 0.5,
+      "label": "top ramp entry (15), no button"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 0.3,
+      "label": "top ramp exit (39), no button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 1,
+      "settle_s": 1,
+      "label": "ball at the diverter (48), no button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "active_only": true,
+      "timeout_s": 30,
+      "label": "diverter (13) opens, no button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 48,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball leaves the diverter, no button"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 3,
+      "label": "right ramp return (24), no button"
+    }
+  ]
+}
