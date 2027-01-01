@@ -607,7 +607,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 601 | 1980 | Panthera | Gottlieb | partial | 13% |
 | 602 | 1980 | Roller Disco | Gottlieb | partial | 13% |
 | 603 | 1980 | Star Race | Gottlieb | partial | 13% |
-| 604 | 1980 | The Amazing Spider-Man | Gottlieb | partial | 13% |
+| 604 | 1980 | The Amazing Spider-Man | Gottlieb | author_ready | 100% |
 | 605 | 1980 | Time Line | Gottlieb | partial | 13% |
 | 606 | 1980 | Torch | Gottlieb | partial | 13% |
 | 607 | 1980 | Howzat | Hankin | partial | 6% |

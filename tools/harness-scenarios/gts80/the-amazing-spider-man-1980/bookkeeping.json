@@ -1,0 +1,168 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spidermn",
+  "notes": "Steps 01 to 15 after one coin and one started game.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "003 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "004 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "005 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "007 tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "008 test: step 00"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "009 test: step 02"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "010 test: step 03"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "011 test: step 04"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "012 test: step 05"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "013 test: step 06"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "014 test: step 07"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "015 test: step 08"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "016 test: step 09"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "017 test: step 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "018 test: step 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "019 test: step 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "020 test: step 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "021 test: step 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 1.5,
+      "label": "022 test: step 15"
+    }
+  ]
+}

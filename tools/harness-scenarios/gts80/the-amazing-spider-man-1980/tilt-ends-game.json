@@ -1,0 +1,112 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spidermn",
+  "notes": "Tilt in play with the option that ends the game, and the start of another game.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "003 coin 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "004 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "005 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "006 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "007 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 A rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "009 tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "010 10 point contact after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 14,
+      "label": "011 ball in outhole after the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "012 replay button after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "013 ball leaves outhole again"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "014 10 point contact in the new game"
+    }
+  ]
+}

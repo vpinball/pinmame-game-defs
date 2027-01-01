@@ -1,0 +1,175 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spidermn",
+  "notes": "The pop bumpers move the lit spot of the right bank; a lit target raises the multiplier.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "003 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "004 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "005 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 pop bumper 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 pop bumper 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "009 pop bumper 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "010 pop bumper 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 pop bumper 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "012 pop bumper 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "013 pop bumper 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "014 right target 1 drops, spot elsewhere or here"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "015 pop bumper after target 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "016 right target 2 drops, spot elsewhere or here"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "017 pop bumper after target 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "018 right target 3 drops, spot elsewhere or here"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "019 pop bumper after target 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "020 right target 4 drops, spot elsewhere or here"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "021 pop bumper after target 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "022 right target 5 drops, spot elsewhere or here"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "023 pop bumper after target 5"
+    }
+  ]
+}

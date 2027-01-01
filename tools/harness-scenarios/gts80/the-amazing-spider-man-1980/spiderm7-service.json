@@ -1,0 +1,537 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spiderm7",
+  "notes": "Service steps: bookkeeping, lamp test (16), solenoid test (17), switch test (18) on the matrix cells, display test (19), memory test (20). The cells of the test, credit and tilt switch (07, 47, 57) and 77 are left out, because the ROM answers them by leaving the test.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "003 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "004 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "005 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "007 test: bookkeeping"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "008 credit: step 16"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "009 lamp test runs"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 12,
+      "label": "010 test: step 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "011 test: step 18"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "012 outhole opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "013 switch 00"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "014 switch 01"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "015 switch 02"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "016 switch 03"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "017 switch 04"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "018 switch 05"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "019 switch 06"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "020 switch 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "021 switch 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "022 switch 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "023 switch 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "024 switch 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 15,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "025 switch 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "026 switch 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "027 switch 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "028 switch 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "029 switch 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "030 switch 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "031 switch 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "032 switch 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "033 switch 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "034 switch 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "035 switch 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "036 switch 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "037 switch 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "038 switch 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "039 switch 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "040 switch 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "041 switch 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "042 switch 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "043 switch 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "044 switch 40"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "045 switch 41"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "046 switch 42"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "047 switch 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "048 switch 44"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "049 switch 45"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "050 switch 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "051 switch 50"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "052 switch 51"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "053 switch 52"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "054 switch 53"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "055 switch 54"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "056 switch 55"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "057 switch 56"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "058 switch 60"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "059 switch 61"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "060 switch 62"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "061 switch 63"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "062 switch 64"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "063 switch 65"
+    },
+    {
+      "type": "pulse",
+      "switch": 66,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "064 switch 66"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "065 switch 70"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "066 switch 71"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "067 switch 72"
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "068 switch 73"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "069 switch 74"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "070 switch 75"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 2200,
+      "settle_s": 2.4,
+      "label": "071 switch 76"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 3,
+      "label": "072 switch 67"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 16,
+      "label": "073 test: step 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 16,
+      "label": "074 test: step 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "075 test after step 20"
+    }
+  ]
+}

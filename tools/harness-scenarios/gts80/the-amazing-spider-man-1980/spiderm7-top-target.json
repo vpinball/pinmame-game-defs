@@ -1,0 +1,298 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spiderm7",
+  "notes": "The top target lights the multi-bonus, the left bank's multiplier and the side target's special.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "003 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "004 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "005 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 top target 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 A rollover with multi-bonus"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "009 spin target with multi-bonus"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "010 B rollover with multi-bonus"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 top target 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "012 left target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "013 left target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "014 left target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "015 left bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "016 left bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.8,
+      "label": "017 left bank raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "018 top target 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "019 top target 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "020 side target lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "021 side target lit again"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "022 top target 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "023 top target 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "024 top target 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "025 side target a third time"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "026 second left target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "027 second left target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "028 second left target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "029 second left bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "030 second left bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.8,
+      "label": "031 second left bank raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "032 ball 1 in outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20,
+      "label": "033 ball 1: outhole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "034 ball after ball 1 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "035 top target on ball 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "036 side target on ball 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "037 ball 2 in outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20,
+      "label": "038 ball 2: outhole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "039 ball after ball 2 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "040 10 point contact on the ball after that"
+    }
+  ]
+}

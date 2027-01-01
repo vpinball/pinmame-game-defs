@@ -1,0 +1,1979 @@
+{
+  "driver_ids": [
+    "spidermn",
+    "spiderm7"
+  ],
+  "extractor": {
+    "id": "the_amazing_spider_man_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "gottlieb.the-amazing-spider-man.1980"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "All ROMs of spidermn and spiderm7 came from the authorized library and have the CRCs of the pinned catalog."
+    },
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "The rules are written down in the class Game of tools/the_amazing_spider_man_runtime_evidence.py. Played along with every scoring run, they give the ROM's lamps 12 to 51 after 1004 steps, 970 readable scores, 1004 credit counts and 1004 ball numbers without a difference."
+    },
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "Lamps 8 and 9, which drive nothing in this machine, came on in no run except the lamp test."
+    },
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "Runs whose name starts with spiderm7- use the seven-digit conversion, ROM archive SHA-256 90f88b1f9ac0cd2076d3afa3114e4fe4a4a8751aa4a04605cdb73481777a26e6."
+    },
+    {
+      "line_end": 1,
+      "line_start": 1,
+      "status": "candidate",
+      "text": "Host-written switch states are stimulus. Only the lamps, solenoids and displays that changed afterwards are ROM output."
+    }
+  ],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <working-root>/builds/pinmame-46e1a01a/Release/pinmame64.dll --game <driver> --rom-path <working-root>/roms/gottlieb.the-amazing-spider-man.1980 --work-dir <new-state-directory> --scenario tools/harness-scenarios/gts80/the-amazing-spider-man-1980/<scenario>.json --output <working-root>/runtime-evidence/gottlieb.the-amazing-spider-man.1980/<run>/run.json",
+    "emulator": {
+      "binary": "builds/pinmame-46e1a01a/Release/pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "spidermn",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lamp_addresses_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "ordered_solenoid_on_sequence": [
+        1,
+        2,
+        5,
+        6,
+        8,
+        9
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 1,
+        "2": 2,
+        "5": 5,
+        "6": 6,
+        "8": 8,
+        "9": 9
+      },
+      "runs": {
+        "attract": {
+          "note": "Attract mode. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "attract-s23-s24-off": {
+          "note": "Attract mode. Option switches on: 9, 10, 15, 16, 17, 18, 25, 26, 27, 28, 29, 30."
+        },
+        "attract-s30-off": {
+          "note": "Attract mode. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29."
+        },
+        "banks": {
+          "note": "Completing the right bank raises both banks, lights the spinning target and, in turn, the left bank's extra ball. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 37 steps in every playfield lamp, and in 37 readable scores."
+        },
+        "banks-s17-off": {
+          "note": "Completing the right bank raises both banks, lights the spinning target and, in turn, the left bank's extra ball. Option switches on: 9, 10, 15, 16, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 37 steps in every playfield lamp, and in 36 readable scores."
+        },
+        "banks-s21-on": {
+          "note": "Completing the right bank raises both banks, lights the spinning target and, in turn, the left bank's extra ball. Option switches on: 9, 10, 15, 16, 17, 18, 21, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 37 steps in every playfield lamp, and in 37 readable scores."
+        },
+        "banks-s22-on": {
+          "note": "Completing the right bank raises both banks, lights the spinning target and, in turn, the left bank's extra ball. Option switches on: 9, 10, 15, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 37 steps in every playfield lamp, and in 36 readable scores."
+        },
+        "bonus": {
+          "note": "The bonus from 1,000 to its maximum, one side target hit at a time, and its collection in hole 2. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 48 steps in every playfield lamp, and in 47 readable scores."
+        },
+        "bonus-s17-off": {
+          "note": "The bonus from 1,000 to its maximum, one side target hit at a time, and its collection in hole 2. Option switches on: 9, 10, 15, 16, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 48 steps in every playfield lamp, and in 47 readable scores."
+        },
+        "bookkeeping": {
+          "note": "Steps 01 to 15 after one coin and one started game. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "coins": {
+          "note": "Coins on the three chutes. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "coins-pricing": {
+          "note": "Coins on the three chutes. Option switches on: 3, 4, 6, 9, 10, 13, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "coins-s14-on": {
+          "note": "Coins on the three chutes. Option switches on: 3, 9, 10, 14, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "coins-s28-off": {
+          "note": "Coins on the three chutes. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 29, 30."
+        },
+        "flippers": {
+          "note": "The flipper buttons before the game, in play, after a tilt. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "gameplay": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 28 steps in every playfield lamp, and in 27 readable scores."
+        },
+        "gameplay-s17-off": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 28 steps in every playfield lamp, and in 26 readable scores."
+        },
+        "gameplay-s20-on": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 17, 18, 20, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 28 steps in every playfield lamp, and in 25 readable scores."
+        },
+        "gameplay-s21-on": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 17, 18, 21, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 28 steps in every playfield lamp, and in 28 readable scores."
+        },
+        "gameplay-s22-on": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 28 steps in every playfield lamp, and in 27 readable scores."
+        },
+        "gameplay-s25-off": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 26, 27, 28, 29, 30. The ROM and the rules agree after 28 steps in every playfield lamp, and in 28 readable scores."
+        },
+        "gameplay-s26-s27-off": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 28, 29, 30. The ROM and the rules agree after 28 steps in every playfield lamp, and in 28 readable scores."
+        },
+        "holes-123": {
+          "note": "The three holes in the order 123, twice, and the collected bonus. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 24 steps in every playfield lamp, and in 24 readable scores."
+        },
+        "holes-123-s17-off": {
+          "note": "The three holes in the order 123, twice, and the collected bonus. Option switches on: 9, 10, 15, 16, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 24 steps in every playfield lamp, and in 23 readable scores."
+        },
+        "holes-132": {
+          "note": "The three holes in the order 132, twice, and the collected bonus. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 24 steps in every playfield lamp, and in 23 readable scores."
+        },
+        "holes-312": {
+          "note": "The three holes in the order 312, twice, and the collected bonus. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 24 steps in every playfield lamp, and in 24 readable scores."
+        },
+        "lanes-ab": {
+          "note": "A and B light the middle right target's extra ball while its spot is lit. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 23 steps in every playfield lamp, and in 21 readable scores."
+        },
+        "lanes-ab-s17-off": {
+          "note": "A and B light the middle right target's extra ball while its spot is lit. Option switches on: 9, 10, 15, 16, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 23 steps in every playfield lamp, and in 23 readable scores."
+        },
+        "lanes-ab-s21-on": {
+          "note": "A and B light the middle right target's extra ball while its spot is lit. Option switches on: 9, 10, 15, 16, 17, 18, 21, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 23 steps in every playfield lamp, and in 22 readable scores."
+        },
+        "lanes-ab-s22-on": {
+          "note": "A and B light the middle right target's extra ball while its spot is lit. Option switches on: 9, 10, 15, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 23 steps in every playfield lamp, and in 20 readable scores."
+        },
+        "lanes-ba": {
+          "note": "A and B light the middle right target's extra ball while its spot is lit. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 23 steps in every playfield lamp, and in 23 readable scores."
+        },
+        "no-score": {
+          "note": "A ball that reaches the outhole without having scored. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "players": {
+          "note": "Four players, one ball each, then the match. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "players-s18-off": {
+          "note": "Four players, one ball each, then the match. Option switches on: 9, 10, 15, 16, 17, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "service": {
+          "note": "Service steps: bookkeeping, lamp test (16), solenoid test (17), switch test (18) on the matrix cells, display test (19), memory test (20). The cells of the test, credit and tilt switch (07, 47, 57) and 77 are left out, because the ROM answers them by leaving the test. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "slam": {
+          "note": "The slam contact opens in play. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "spiderm7-banks": {
+          "note": "Completing the right bank raises both banks, lights the spinning target and, in turn, the left bank's extra ball. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 37 steps in every playfield lamp, and in 36 readable scores."
+        },
+        "spiderm7-bonus": {
+          "note": "The bonus from 1,000 to its maximum, one side target hit at a time, and its collection in hole 2. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 48 steps in every playfield lamp, and in 47 readable scores."
+        },
+        "spiderm7-coins": {
+          "note": "Coins on the three chutes. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "spiderm7-flippers": {
+          "note": "The flipper buttons before the game, in play, after a tilt. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "spiderm7-gameplay": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 28 steps in every playfield lamp, and in 27 readable scores."
+        },
+        "spiderm7-holes-123": {
+          "note": "The three holes in the order 123, twice, and the collected bonus. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 24 steps in every playfield lamp, and in 23 readable scores."
+        },
+        "spiderm7-lanes-ab": {
+          "note": "A and B light the middle right target's extra ball while its spot is lit. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 23 steps in every playfield lamp, and in 22 readable scores."
+        },
+        "spiderm7-players": {
+          "note": "Four players, one ball each, then the match. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "spiderm7-service": {
+          "note": "Service steps: bookkeeping, lamp test (16), solenoid test (17), switch test (18) on the matrix cells, display test (19), memory test (20). The cells of the test, credit and tilt switch (07, 47, 57) and 77 are left out, because the ROM answers them by leaving the test. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30."
+        },
+        "spiderm7-tilt": {
+          "note": "Tilt in play, shots after it, and the next ball. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 2 steps in every playfield lamp, and in 1 readable scores."
+        },
+        "spiderm7-top-target": {
+          "note": "The top target lights the multi-bonus, the left bank's multiplier and the side target's special. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 25 steps in every playfield lamp, and in 24 readable scores."
+        },
+        "spots": {
+          "note": "The pop bumpers move the lit spot of the right bank; a lit target raises the multiplier. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 18 steps in every playfield lamp, and in 18 readable scores."
+        },
+        "spots-s17-off": {
+          "note": "The pop bumpers move the lit spot of the right bank; a lit target raises the multiplier. Option switches on: 9, 10, 15, 16, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 18 steps in every playfield lamp, and in 17 readable scores."
+        },
+        "tilt": {
+          "note": "Tilt in play, shots after it, and the next ball. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 2 steps in every playfield lamp, and in 1 readable scores."
+        },
+        "tilt-ends-game-s29-off": {
+          "note": "Tilt in play with the option that ends the game, and the start of another game. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 30."
+        },
+        "tones": {
+          "note": "One shot after the other: what each scores and which lamps it changes. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30, 41. The ROM and the rules agree after 28 steps in every playfield lamp, and in 27 readable scores."
+        },
+        "top-target": {
+          "note": "The top target lights the multi-bonus, the left bank's multiplier and the side target's special. Option switches on: 9, 10, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 25 steps in every playfield lamp, and in 24 readable scores."
+        },
+        "top-target-s17-off": {
+          "note": "The top target lights the multi-bonus, the left bank's multiplier and the side target's special. Option switches on: 9, 10, 15, 16, 18, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 25 steps in every playfield lamp, and in 24 readable scores."
+        },
+        "top-target-s21-on": {
+          "note": "The top target lights the multi-bonus, the left bank's multiplier and the side target's special. Option switches on: 9, 10, 15, 16, 17, 18, 21, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 25 steps in every playfield lamp, and in 23 readable scores."
+        },
+        "top-target-s22-on": {
+          "note": "The top target lights the multi-bonus, the left bank's multiplier and the side target's special. Option switches on: 9, 10, 15, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 30. The ROM and the rules agree after 25 steps in every playfield lamp, and in 24 readable scores."
+        }
+      }
+    },
+    "raw_runs": [
+      {
+        "action_count": 2,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "attract",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/attract.json",
+        "scenario_sha256": "cbde0deef3acd68add204136339a2552dc26b0a08d890962a26884b6561af9f3",
+        "self_test_pulses": 0,
+        "sha256": "ffa19d50b4c5594fea345e72e5b7be6cec5d0aa6796d0dd4ef6e0af12b9be667",
+        "snapshot_count": 3,
+        "watch_switches": [
+          67
+        ]
+      },
+      {
+        "action_count": 2,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "attract-s23-s24-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 3, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d4d2f1532c413f619a175ada8c621e9d061aa33fe92f0b579f2add303d33e554.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/attract.json",
+        "scenario_sha256": "cbde0deef3acd68add204136339a2552dc26b0a08d890962a26884b6561af9f3",
+        "self_test_pulses": 0,
+        "sha256": "7bde51ab7182150313ee8fd91985dbaea9559b9c9445b84f84efbe73acded3ec",
+        "snapshot_count": 3,
+        "watch_switches": [
+          67
+        ]
+      },
+      {
+        "action_count": 2,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "attract-s30-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 31, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: f683cfb50cd768bbd692b31367052ac2785fc64ae66cda5551487b48f9f9171f.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/attract.json",
+        "scenario_sha256": "cbde0deef3acd68add204136339a2552dc26b0a08d890962a26884b6561af9f3",
+        "self_test_pulses": 0,
+        "sha256": "d1c1960433c832cb272d23d6de4d66e93b71fd9570b9959b4814424752c5a698",
+        "snapshot_count": 3,
+        "watch_switches": [
+          67
+        ]
+      },
+      {
+        "action_count": 68,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "banks",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/banks.json",
+        "scenario_sha256": "9a8c6fdf5b1529fe467eaeca71e4f5e918795a3e52d08d3cc0064c28eb5c3ac9",
+        "self_test_pulses": 0,
+        "sha256": "ca5be911515827cdfec3b3a5f4ed072b66a4d73d2b97fd77bca7a2c44a41aab1",
+        "snapshot_count": 69,
+        "watch_switches": [
+          0,
+          1,
+          10,
+          11,
+          17,
+          20,
+          21,
+          30,
+          32,
+          40,
+          47,
+          60,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 68,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "banks-s17-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 194, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 50f35677917a8c43fe42dd3e60e1cb6cc455da900e9e036a40a3960a63aad954.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/banks.json",
+        "scenario_sha256": "9a8c6fdf5b1529fe467eaeca71e4f5e918795a3e52d08d3cc0064c28eb5c3ac9",
+        "self_test_pulses": 0,
+        "sha256": "80692e8d470961a6f85e25c2debb44883740be8a311169b66fa3b44fdf19aa8d",
+        "snapshot_count": 69,
+        "watch_switches": [
+          0,
+          1,
+          10,
+          11,
+          17,
+          20,
+          21,
+          30,
+          32,
+          40,
+          47,
+          60,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 68,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "banks-s21-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 211, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: dc49bfe79dc4de9567b7430b6868688df00ac59032e2d781103bb693b4897b53.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/banks.json",
+        "scenario_sha256": "9a8c6fdf5b1529fe467eaeca71e4f5e918795a3e52d08d3cc0064c28eb5c3ac9",
+        "self_test_pulses": 0,
+        "sha256": "d6c0906fa28976a18cb9b8c9f4579ed22658015e91e5171c81fbde89ae2089c2",
+        "snapshot_count": 69,
+        "watch_switches": [
+          0,
+          1,
+          10,
+          11,
+          17,
+          20,
+          21,
+          30,
+          32,
+          40,
+          47,
+          60,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 68,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "banks-s22-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 227, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 55f920c5b7a1078810088578d2b10c078c34eb84b748987ab52d2abb02410043.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/banks.json",
+        "scenario_sha256": "9a8c6fdf5b1529fe467eaeca71e4f5e918795a3e52d08d3cc0064c28eb5c3ac9",
+        "self_test_pulses": 0,
+        "sha256": "20a894d2d3fad3f3951d56705e9b861c0c0030cfb7f6c41d63df73a5f393ebd4",
+        "snapshot_count": 69,
+        "watch_switches": [
+          0,
+          1,
+          10,
+          11,
+          17,
+          20,
+          21,
+          30,
+          32,
+          40,
+          47,
+          60,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "bonus",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/bonus.json",
+        "scenario_sha256": "6c0d8b671b1e093ad2dca55fad9fb6eb33800748181bb1d0113b678fd7596b83",
+        "self_test_pulses": 0,
+        "sha256": "16864de74a4bf42ff4c61cd616b36765ce18634e6f0d389e86a87d2e65f09bb0",
+        "snapshot_count": 60,
+        "watch_switches": [
+          2,
+          12,
+          17,
+          31,
+          32,
+          41,
+          47,
+          51,
+          61,
+          67,
+          70,
+          71
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "bonus-s17-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 194, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 50f35677917a8c43fe42dd3e60e1cb6cc455da900e9e036a40a3960a63aad954.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/bonus.json",
+        "scenario_sha256": "6c0d8b671b1e093ad2dca55fad9fb6eb33800748181bb1d0113b678fd7596b83",
+        "self_test_pulses": 0,
+        "sha256": "688d06942d0a342ec066746d769d1734291ceadbef344280028863899e32f854",
+        "snapshot_count": 60,
+        "watch_switches": [
+          2,
+          12,
+          17,
+          31,
+          32,
+          41,
+          47,
+          51,
+          61,
+          67,
+          70,
+          71
+        ]
+      },
+      {
+        "action_count": 22,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "bookkeeping",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/bookkeeping.json",
+        "scenario_sha256": "bbb895e2cc9ce0daa6ed4b77ed5861e964a63da086a6c0e20fedf67de7dbcea0",
+        "self_test_pulses": 15,
+        "sha256": "f482cb4113821b5ccfc0c7c5f60e0ce8c17769c6ad9e884cf43141c2294696b9",
+        "snapshot_count": 23,
+        "watch_switches": [
+          7,
+          17,
+          47,
+          57,
+          67
+        ]
+      },
+      {
+        "action_count": 7,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "coins",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/coins.json",
+        "scenario_sha256": "4b08e070c0d537f653813251f9b7583fb9cc0ac93b58aac64ce577fdd0507858",
+        "self_test_pulses": 0,
+        "sha256": "b89159b5562a3a0a1a354ecba9f6d30a260089ccd336f41968f1652bf2a236eb",
+        "snapshot_count": 8,
+        "watch_switches": [
+          17,
+          27,
+          37,
+          67
+        ]
+      },
+      {
+        "action_count": 7,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "coins-pricing",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [44, 211, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 7d8650fa8bd38af80d4323a068a044110d75d091e9371fe0c19035687ad98e43.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/coins.json",
+        "scenario_sha256": "4b08e070c0d537f653813251f9b7583fb9cc0ac93b58aac64ce577fdd0507858",
+        "self_test_pulses": 0,
+        "sha256": "3c321b0be3bfc1330f71295e599a6a9ab11450a75a175e12f1dc2dc19e2e1762",
+        "snapshot_count": 8,
+        "watch_switches": [
+          17,
+          27,
+          37,
+          67
+        ]
+      },
+      {
+        "action_count": 7,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "coins-s14-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [4, 227, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: a4bd3ead055d354fea3d9dab9f7d17acbaffe8421534d9ae3ea2ec821ea02482.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/coins.json",
+        "scenario_sha256": "4b08e070c0d537f653813251f9b7583fb9cc0ac93b58aac64ce577fdd0507858",
+        "self_test_pulses": 0,
+        "sha256": "134b8484bd4462160446fa77ce45b02b428855ed414384d6576c78311422ca70",
+        "snapshot_count": 8,
+        "watch_switches": [
+          17,
+          27,
+          37,
+          67
+        ]
+      },
+      {
+        "action_count": 7,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "coins-s28-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 55, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 84a428a2b329b8292e90e4810de619086b6bc1a0c59f1885d8f1e036e565b1cc.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/coins.json",
+        "scenario_sha256": "4b08e070c0d537f653813251f9b7583fb9cc0ac93b58aac64ce577fdd0507858",
+        "self_test_pulses": 0,
+        "sha256": "de36f14d20dbed2c2ed55706da8a70de571bc90bdd9cfeb03c0046f36b938d73",
+        "snapshot_count": 8,
+        "watch_switches": [
+          17,
+          27,
+          37,
+          67
+        ]
+      },
+      {
+        "action_count": 17,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "flippers",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/flippers.json",
+        "scenario_sha256": "b5f49b6f57c89dcae73d4820e79a8e104df09131fa661f1718bb251523ac9691",
+        "self_test_pulses": 0,
+        "sha256": "7800ff0c66e167715f3271a2ccbeb3d3f775d9603cefe33fbb3324f9f2706e13",
+        "snapshot_count": 18,
+        "watch_switches": [
+          17,
+          47,
+          57,
+          67,
+          112,
+          114
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "gameplay",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/gameplay.json",
+        "scenario_sha256": "b67eb047a4c61a862ba81ff3a76523a1c70d216d36960baf9c91e79933a62dae",
+        "self_test_pulses": 0,
+        "sha256": "b43ea6091167f73554839a5d7df2feba2502368460224d1a067c99d14b8fef9a",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "gameplay-s17-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 194, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 50f35677917a8c43fe42dd3e60e1cb6cc455da900e9e036a40a3960a63aad954.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/gameplay.json",
+        "scenario_sha256": "b67eb047a4c61a862ba81ff3a76523a1c70d216d36960baf9c91e79933a62dae",
+        "self_test_pulses": 0,
+        "sha256": "f1b5fdfed06d3aab4df81351ddb345513b9291ecc245c5fb65d500989eefde72",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "gameplay-s20-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 203, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: bf1a71330a3da7e21dcb4c2d9edbbee0e25b67d32f21d40b527efb8df0455938.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/gameplay.json",
+        "scenario_sha256": "b67eb047a4c61a862ba81ff3a76523a1c70d216d36960baf9c91e79933a62dae",
+        "self_test_pulses": 0,
+        "sha256": "a31f5739ab1ceac03ce0820e726637f6e9f5fc8261cc6dff69130426eeed29d8",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "gameplay-s21-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 211, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: dc49bfe79dc4de9567b7430b6868688df00ac59032e2d781103bb693b4897b53.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/gameplay.json",
+        "scenario_sha256": "b67eb047a4c61a862ba81ff3a76523a1c70d216d36960baf9c91e79933a62dae",
+        "self_test_pulses": 0,
+        "sha256": "5fbcfcd2414a1f531b996c0e7bf77cef6f00ebbd59bfed63d397956c677d2520",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "gameplay-s22-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 227, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 55f920c5b7a1078810088578d2b10c078c34eb84b748987ab52d2abb02410043.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/gameplay.json",
+        "scenario_sha256": "b67eb047a4c61a862ba81ff3a76523a1c70d216d36960baf9c91e79933a62dae",
+        "self_test_pulses": 0,
+        "sha256": "f645311f86a8c6f15ce36887d20a7ea8207ad6f29ee3b9ea2259c27fceabcacf",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "gameplay-s25-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 62, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: e94d22d0f1e4e9a4a8f2c720b28af906da74607b6e5f3165f1f491ae00263605.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/gameplay.json",
+        "scenario_sha256": "b67eb047a4c61a862ba81ff3a76523a1c70d216d36960baf9c91e79933a62dae",
+        "self_test_pulses": 0,
+        "sha256": "3e66c0c8d57cc6e64cc3aa4ce2d58002204290c584c00ea7bbfa8df85ba95c9f",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "gameplay-s26-s27-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 57, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 8c7fe4d2a30143ec3fb053c5ddfc705243eb970a915a6b9e24f3db2a82a50cc4.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/gameplay.json",
+        "scenario_sha256": "b67eb047a4c61a862ba81ff3a76523a1c70d216d36960baf9c91e79933a62dae",
+        "self_test_pulses": 0,
+        "sha256": "b7572cd49c59abd50770b9778ce6f9cb67cf2ddb804a6fb603d28ead357ffd90",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "holes-123",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/holes-123.json",
+        "scenario_sha256": "7c8b4025a3789a6b2361d473a0244e82502fe9e499c9e9e5a1277b34d8d6165c",
+        "self_test_pulses": 0,
+        "sha256": "6281d144588e72a78a3a5e98da7a80a189e1a2b9c8e3e3895b6ffcc411806458",
+        "snapshot_count": 60,
+        "watch_switches": [
+          2,
+          12,
+          17,
+          22,
+          32,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "holes-123-s17-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 194, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 50f35677917a8c43fe42dd3e60e1cb6cc455da900e9e036a40a3960a63aad954.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/holes-123.json",
+        "scenario_sha256": "7c8b4025a3789a6b2361d473a0244e82502fe9e499c9e9e5a1277b34d8d6165c",
+        "self_test_pulses": 0,
+        "sha256": "aa98bf4b82c3cd62c172ce3376f2a00c14ea3fde40be4147dada38744844ed03",
+        "snapshot_count": 60,
+        "watch_switches": [
+          2,
+          12,
+          17,
+          22,
+          32,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "holes-132",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/holes-132.json",
+        "scenario_sha256": "975085059f80d8c8d93d31b3e0027c22625b7ab36e778853d0980fc411820566",
+        "self_test_pulses": 0,
+        "sha256": "a7439e3709e037a0706a8a9c87944e3fc296d1529f062101d6404daab0b39ee9",
+        "snapshot_count": 60,
+        "watch_switches": [
+          2,
+          12,
+          17,
+          22,
+          32,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "holes-312",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/holes-312.json",
+        "scenario_sha256": "0b3e9f91da26fb82d157fd72291026d9248b0535c501e6194c7c959d708bda4f",
+        "self_test_pulses": 0,
+        "sha256": "d0e5ec9a5ba0367a01fb51c1016812c39bbb5e7e9c71c0a58b8d877c97a217d8",
+        "snapshot_count": 60,
+        "watch_switches": [
+          2,
+          12,
+          17,
+          22,
+          32,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "lanes-ab",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/lanes-ab.json",
+        "scenario_sha256": "59c43b92cb1842b8e60267fb9cfd7e5796739eee54d67a43cfda5a67b13ba9b4",
+        "self_test_pulses": 0,
+        "sha256": "2149517bbf1ad69e8a8071ebdaeda42843d46098bc9b47f75cb7a4a4193fe9c8",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          10,
+          17,
+          20,
+          30,
+          31,
+          32,
+          40,
+          41,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "lanes-ab-s17-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 194, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 50f35677917a8c43fe42dd3e60e1cb6cc455da900e9e036a40a3960a63aad954.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/lanes-ab.json",
+        "scenario_sha256": "59c43b92cb1842b8e60267fb9cfd7e5796739eee54d67a43cfda5a67b13ba9b4",
+        "self_test_pulses": 0,
+        "sha256": "2d1489664335550b7f2c96152288e1db1d3a6b4018d3a59cdfa4c88711ad0dbc",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          10,
+          17,
+          20,
+          30,
+          31,
+          32,
+          40,
+          41,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "lanes-ab-s21-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 211, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: dc49bfe79dc4de9567b7430b6868688df00ac59032e2d781103bb693b4897b53.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/lanes-ab.json",
+        "scenario_sha256": "59c43b92cb1842b8e60267fb9cfd7e5796739eee54d67a43cfda5a67b13ba9b4",
+        "self_test_pulses": 0,
+        "sha256": "6b1094d8a09a8154b87de988016e67db354c7e4a04fe8574770f3481d1f11614",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          10,
+          17,
+          20,
+          30,
+          31,
+          32,
+          40,
+          41,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "lanes-ab-s22-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 227, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 55f920c5b7a1078810088578d2b10c078c34eb84b748987ab52d2abb02410043.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/lanes-ab.json",
+        "scenario_sha256": "59c43b92cb1842b8e60267fb9cfd7e5796739eee54d67a43cfda5a67b13ba9b4",
+        "self_test_pulses": 0,
+        "sha256": "7026db0454981291df102b6f887e5d277188a1f323190e29efd52957e68e6b00",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          10,
+          17,
+          20,
+          30,
+          31,
+          32,
+          40,
+          41,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "lanes-ba",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/lanes-ba.json",
+        "scenario_sha256": "508dfc0a34981627d90f5f7f869004d131777624be2c9c30456950ee4859990c",
+        "self_test_pulses": 0,
+        "sha256": "41a8312752923602c3d061f7bbdc7dccdfa1be61eb500ba5d1f6f019b3f50222",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          10,
+          17,
+          20,
+          30,
+          31,
+          32,
+          40,
+          41,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 14,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "no-score",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/no-score.json",
+        "scenario_sha256": "2a7bae78b45bcdb0ddfb0def1a151242b7db985653a5187bb4e7a559e8d844a9",
+        "self_test_pulses": 0,
+        "sha256": "040bec00c9f606884f685f6ead576c9c1be9b0037ef085fdf651df6b2dbf4860",
+        "snapshot_count": 15,
+        "watch_switches": [
+          17,
+          32,
+          47,
+          67
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "players",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/players.json",
+        "scenario_sha256": "2cdcd85414cd0e48f5cd4b072ef35557c94c703daf08c9de717ebcb18572e1e0",
+        "self_test_pulses": 0,
+        "sha256": "1f8f8a48cf2b91ea78faf57062209fa05cc17d5e3efd65c143c0f07068f0be35",
+        "snapshot_count": 60,
+        "watch_switches": [
+          17,
+          32,
+          42,
+          47,
+          67
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "players-s18-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 193, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: bcf2a0b5f3f275f4da6c2861b9dbe970601aaefe235ca0c651d1dc18ab3d6252.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/players.json",
+        "scenario_sha256": "2cdcd85414cd0e48f5cd4b072ef35557c94c703daf08c9de717ebcb18572e1e0",
+        "self_test_pulses": 0,
+        "sha256": "a815250df8750dbac62bf57a426b44ffb2d2892ad52fed8b566b3a3cea321f93",
+        "snapshot_count": 60,
+        "watch_switches": [
+          17,
+          32,
+          42,
+          47,
+          67
+        ]
+      },
+      {
+        "action_count": 75,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "service",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/service.json",
+        "scenario_sha256": "85b1a1bfbd17b6b9da7481eb78b676fc848b2eadf4f3c47da5a7342be0975bcb",
+        "self_test_pulses": 6,
+        "sha256": "499feb9ec0c44be55d882dda45242c0076239d858c0e5020c18111ad4558ce5e",
+        "snapshot_count": 76,
+        "watch_switches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ]
+      },
+      {
+        "action_count": 10,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "slam",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/slam.json",
+        "scenario_sha256": "6126ce95f6aacf265125ee49741617623a4331b36b04fe1c04d333ca77f2cfd8",
+        "self_test_pulses": 0,
+        "sha256": "782b04f316e1fa87cab04607222a8861b9763860a4e7d2740254a046c876482b",
+        "snapshot_count": 11,
+        "watch_switches": [
+          -1,
+          17,
+          32,
+          47,
+          67
+        ]
+      },
+      {
+        "action_count": 68,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-banks",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-banks.json",
+        "scenario_sha256": "3e17770ec8da9aa353de9e5b73a9c753230fc7fc0ec2591a39d0a8bbe9bea597",
+        "self_test_pulses": 0,
+        "sha256": "90193bf24fa168b508bff9a47104146530a49629cb2466570f7cf969804489d1",
+        "snapshot_count": 69,
+        "watch_switches": [
+          0,
+          1,
+          10,
+          11,
+          17,
+          20,
+          21,
+          30,
+          32,
+          40,
+          47,
+          60,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-bonus",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-bonus.json",
+        "scenario_sha256": "6e8a20e2ad154b68da563e9ed6dc75ee9028f01aadb14fd83f6fece050fec2b5",
+        "self_test_pulses": 0,
+        "sha256": "511d93eb4f32f9c36d9489791c280e18560e0eba5e6bde53b009bc6fe1e71877",
+        "snapshot_count": 60,
+        "watch_switches": [
+          2,
+          12,
+          17,
+          31,
+          32,
+          41,
+          47,
+          51,
+          61,
+          67,
+          70,
+          71
+        ]
+      },
+      {
+        "action_count": 7,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-coins",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-coins.json",
+        "scenario_sha256": "77a120b568a18a6c02874cf979b7e9632c9b54bfa433f6e9425c3f80ed357d52",
+        "self_test_pulses": 0,
+        "sha256": "a50c589fd6661af6981bb23194c2828bd6f1bf27098ddb421eacf1f5b7f00ec1",
+        "snapshot_count": 8,
+        "watch_switches": [
+          17,
+          27,
+          37,
+          67
+        ]
+      },
+      {
+        "action_count": 17,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-flippers",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-flippers.json",
+        "scenario_sha256": "d40bdfff006433512c348c26fd4aa5dce6dbc376606c5a12ecfa1217fac93427",
+        "self_test_pulses": 0,
+        "sha256": "b11498d1084cdedea043c7e9247578a84e9e250ed5e65744d784e87b6b16f790",
+        "snapshot_count": 18,
+        "watch_switches": [
+          17,
+          47,
+          57,
+          67,
+          112,
+          114
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-gameplay",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-gameplay.json",
+        "scenario_sha256": "d6ca810953651850c9b5df335efb87ff98a47e50331f5a71fb61149943cee675",
+        "self_test_pulses": 0,
+        "sha256": "ff2ff7bcbecbeeebd4b132c97b9953fdfd20bbba41abed39820aaae417bbff0f",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-holes-123",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-holes-123.json",
+        "scenario_sha256": "89e617ad00f7ebbc5abb3e156963f1e72e313fc6ac450169e92558ffa4a658cc",
+        "self_test_pulses": 0,
+        "sha256": "582ec30919507273bf22a3a42a570836d7271f083ad77bb13253bff70dfc5487",
+        "snapshot_count": 60,
+        "watch_switches": [
+          2,
+          12,
+          17,
+          22,
+          32,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-lanes-ab",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-lanes-ab.json",
+        "scenario_sha256": "58824a7053e492d8d1c479c25791a403550d8e4b8fcd2d18c7b148fe6939c639",
+        "self_test_pulses": 0,
+        "sha256": "d826fc228a0b7d9dc4ef658a4fe40a5dba2c4508eaee1af7459ea50ce7721dcf",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          10,
+          17,
+          20,
+          30,
+          31,
+          32,
+          40,
+          41,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-players",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-players.json",
+        "scenario_sha256": "28df2c5bcdbe7570e4fa9af37e3df627f785ed613e5bea104edcc36763f1f9ec",
+        "self_test_pulses": 0,
+        "sha256": "c277993b700bca47262a2dc498fbda45e7151e84cf4da6ff6880b01be379317d",
+        "snapshot_count": 60,
+        "watch_switches": [
+          17,
+          32,
+          42,
+          47,
+          67
+        ]
+      },
+      {
+        "action_count": 75,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-service",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-service.json",
+        "scenario_sha256": "44865e03edc7627f410228e6045fce23a38246401a561fb45e13c3ae3238d97d",
+        "self_test_pulses": 6,
+        "sha256": "a17ca1070952ebcddfa4cb574f5bcf041442e4402a9c0fd5e991d7aa38f93a1d",
+        "snapshot_count": 76,
+        "watch_switches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76
+        ]
+      },
+      {
+        "action_count": 18,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-tilt",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-tilt.json",
+        "scenario_sha256": "2bedf7c209284944c02587430608eada8cba0399272d8b8bfd489734b2a080b4",
+        "self_test_pulses": 0,
+        "sha256": "9d5fade49fb0c462eb524656bd3607b4c113d8d76c3438d793a2e12adcaa07b2",
+        "snapshot_count": 19,
+        "watch_switches": [
+          12,
+          17,
+          31,
+          32,
+          47,
+          57,
+          67
+        ]
+      },
+      {
+        "action_count": 40,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spiderm7-top-target",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spiderm7-top-target.json",
+        "scenario_sha256": "e42163b138080b094727d9d82e38e56ca46d02efe32d230f4f5bfb06dab0c1ee",
+        "self_test_pulses": 0,
+        "sha256": "0ea9e0bf81119916fead3e7a63dfe40ca45ee6b1cbc36330877e588838052881",
+        "snapshot_count": 41,
+        "watch_switches": [
+          1,
+          11,
+          17,
+          21,
+          31,
+          32,
+          41,
+          47,
+          60,
+          67,
+          70,
+          71
+        ]
+      },
+      {
+        "action_count": 23,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spots",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spots.json",
+        "scenario_sha256": "ffc3e90eb95f4010668b66dcc274e7568ab2e33c297011e8fa41cb7f86b32677",
+        "self_test_pulses": 0,
+        "sha256": "bfbab83559614a1bf1a7ef7cb61da2876bc3c692ee3cf4a1d33260b8086579f1",
+        "snapshot_count": 24,
+        "watch_switches": [
+          0,
+          10,
+          17,
+          20,
+          30,
+          40,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 23,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "spots-s17-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 194, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 50f35677917a8c43fe42dd3e60e1cb6cc455da900e9e036a40a3960a63aad954.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/spots.json",
+        "scenario_sha256": "ffc3e90eb95f4010668b66dcc274e7568ab2e33c297011e8fa41cb7f86b32677",
+        "self_test_pulses": 0,
+        "sha256": "3f2279f7150f7966e502bf8522f43241da2844ad4953f8720fd57ba13ff7d706",
+        "snapshot_count": 24,
+        "watch_switches": [
+          0,
+          10,
+          17,
+          20,
+          30,
+          40,
+          47,
+          67,
+          72
+        ]
+      },
+      {
+        "action_count": 18,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "tilt",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/tilt.json",
+        "scenario_sha256": "debc130d837bf0a0ac6004a186f4ccb1053886d2979e0b18a1e824c4349356fd",
+        "self_test_pulses": 0,
+        "sha256": "1e238445e07657f5a8cda471a0436aa58e56bebbc81f6b34d24c6175a8ae6513",
+        "snapshot_count": 19,
+        "watch_switches": [
+          12,
+          17,
+          31,
+          32,
+          47,
+          57,
+          67
+        ]
+      },
+      {
+        "action_count": 14,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "tilt-ends-game-s29-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 47, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 55e7b0bd4a20fe2c61008a77a152b75e4ca34e23b551ed1ff1a688665c04f59e.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/tilt-ends-game.json",
+        "scenario_sha256": "9f0abe1cc20ba833e81e5ccd875e0dd2556d09d92c8d73fcd224d821fc78f259",
+        "self_test_pulses": 0,
+        "sha256": "56ad31bc94470844e7c4f0781a9310fbd873107fce2f4ebf7ae07e760077ac28",
+        "snapshot_count": 15,
+        "watch_switches": [
+          17,
+          31,
+          32,
+          47,
+          57,
+          67
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "tones",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 1] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 4dcf836eacf4712b7f6c95c7a044075e5d39ee8c56cb6484150f6d809b4d09fe.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/gameplay.json",
+        "scenario_sha256": "b67eb047a4c61a862ba81ff3a76523a1c70d216d36960baf9c91e79933a62dae",
+        "self_test_pulses": 0,
+        "sha256": "2342fc629f369276fb252a7cf63e0afe181acbbfdbc7689e8ddbfc05e99ab12e",
+        "snapshot_count": 39,
+        "watch_switches": [
+          0,
+          1,
+          17,
+          31,
+          32,
+          41,
+          42,
+          47,
+          50,
+          51,
+          60,
+          61,
+          67,
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "action_count": 40,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "top-target",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 195, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: d7784673bde22d0d215e1be9c2fcafcad7ddd5b33472f3fa35f2ac80abb0db67.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/top-target.json",
+        "scenario_sha256": "3032745f013ba758df2857308aa8a9bd4fa9d95fd07f2efcd01131ab26e4ca82",
+        "self_test_pulses": 0,
+        "sha256": "f4b456cd779f90180866b6eea3d909f98efc72926dc802d6c1047302254ddcbf",
+        "snapshot_count": 41,
+        "watch_switches": [
+          1,
+          11,
+          17,
+          21,
+          31,
+          32,
+          41,
+          47,
+          60,
+          67,
+          70,
+          71
+        ]
+      },
+      {
+        "action_count": 40,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "top-target-s17-off",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 194, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 50f35677917a8c43fe42dd3e60e1cb6cc455da900e9e036a40a3960a63aad954.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/top-target.json",
+        "scenario_sha256": "3032745f013ba758df2857308aa8a9bd4fa9d95fd07f2efcd01131ab26e4ca82",
+        "self_test_pulses": 0,
+        "sha256": "8882725f9e663629f6824f8eb33566fd4e847a85426988e7a208f1bd55999147",
+        "snapshot_count": 41,
+        "watch_switches": [
+          1,
+          11,
+          17,
+          21,
+          31,
+          32,
+          41,
+          47,
+          60,
+          67,
+          70,
+          71
+        ]
+      },
+      {
+        "action_count": 40,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "top-target-s21-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 211, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: dc49bfe79dc4de9567b7430b6868688df00ac59032e2d781103bb693b4897b53.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/top-target.json",
+        "scenario_sha256": "3032745f013ba758df2857308aa8a9bd4fa9d95fd07f2efcd01131ab26e4ca82",
+        "self_test_pulses": 0,
+        "sha256": "5c0a9bbf56f1f21f08ecfd83eef3ad757e860c99c41276b8a29beea50f8c694f",
+        "snapshot_count": 41,
+        "watch_switches": [
+          1,
+          11,
+          17,
+          21,
+          31,
+          32,
+          41,
+          47,
+          60,
+          67,
+          70,
+          71
+        ]
+      },
+      {
+        "action_count": 40,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 67
+          }
+        ],
+        "name": "top-target-s22-on",
+        "nvram_initialization": "New state directory with a preset NVRAM file of 302 bytes, zeros with the option bytes [0, 195, 227, 63, 0, 0] at offset 296 (S1-S8 first, S1 the lowest bit; the last byte holds the two switches of the sound board). SHA-256 of the preset: 55f920c5b7a1078810088578d2b10c078c34eb84b748987ab52d2abb02410043.",
+        "scenario_path": "tools/harness-scenarios/gts80/the-amazing-spider-man-1980/top-target.json",
+        "scenario_sha256": "3032745f013ba758df2857308aa8a9bd4fa9d95fd07f2efcd01131ab26e4ca82",
+        "self_test_pulses": 0,
+        "sha256": "9bfb2c77d9706935f98b3a25d18cc07d2a37ebbf231d3b65d22f5fd4b741f7aa",
+        "snapshot_count": 41,
+        "watch_switches": [
+          1,
+          11,
+          17,
+          21,
+          31,
+          32,
+          41,
+          47,
+          60,
+          67,
+          70,
+          71
+        ]
+      }
+    ],
+    "rom_archive_sha256": "119adc52a66f1ec8c0ea75b21589c1d53cdf078888696c1eb4c47e69675bf003"
+  },
+  "source": {
+    "attribution": "PinMAME contributors and the curator",
+    "kind": "runtime_scenario",
+    "license": "Locally generated factual observations; ROM and NVRAM files are not redistributed",
+    "path": "runtime-evidence/gottlieb.the-amazing-spider-man.1980/manifest.json",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "bd570a510158799842a25838138661340ece012789acb5472c1c944dc2f1e1ef"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

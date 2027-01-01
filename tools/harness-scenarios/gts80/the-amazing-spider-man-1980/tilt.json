@@ -1,0 +1,142 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spidermn",
+  "notes": "Tilt in play, shots after it, and the next ball.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "003 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "004 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "005 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 A rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "008 tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "009 10 point contact after the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "010 A rollover after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "011 hole 2 after the tilt: ball drops in"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 14,
+      "label": "012 hole 2 after the tilt: kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 2,
+      "label": "013 hole 2 after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "014 ball 1 in outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20,
+      "label": "015 ball 1: outhole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "016 ball after ball 1 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "017 10 point contact on the next ball"
+    },
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "018 end"
+    }
+  ]
+}

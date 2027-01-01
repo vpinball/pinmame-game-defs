@@ -1,0 +1,492 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spidermn",
+  "notes": "Completing the right bank raises both banks, lights the spinning target and, in turn, the left bank's extra ball.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "003 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "004 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "005 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "007 left target 1 drops first"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "008 right target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "009 right target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "010 right target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "011 right target 4 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "012 right target 5 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "013 right bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "014 right bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "015 right bank raised 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "016 right bank raised 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.8,
+      "label": "017 right bank raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 1,
+      "label": "018 left target raised with the right bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "019 spin target lit, turn 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "020 spin target lit, turn 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "021 spin target lit, turn 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "022 pop bumper 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "023 pop bumper 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "024 left target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "025 left target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "026 left target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "027 left bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "028 left bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.8,
+      "label": "029 left bank raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "030 pop bumper 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "031 second left target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "032 second left target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "033 second left target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "034 second left bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "035 second left bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.8,
+      "label": "036 second left bank raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "037 third left target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "038 third left target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "039 third left target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "040 third left bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "041 third left bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 1.8,
+      "label": "042 third left bank raised"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "043 10 point contact after the banks"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "044 ball 1 in outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20,
+      "label": "045 ball 1: outhole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "046 ball after ball 1 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "047 10 point contact on the next ball"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "048 spin target on the next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "049 next ball right target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "050 next ball right target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "051 next ball right target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "052 next ball right target 4 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "053 next ball right target 5 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "054 next ball right bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "055 next ball right bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "056 next ball right bank raised 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "057 next ball right bank raised 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.8,
+      "label": "058 next ball right bank raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "059 next ball again right target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "060 next ball again right target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "061 next ball again right target 3 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.5,
+      "label": "062 next ball again right target 4 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "063 next ball again right target 5 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "064 next ball again right bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "065 next ball again right bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "066 next ball again right bank raised 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "067 next ball again right bank raised 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.8,
+      "label": "068 next ball again right bank raised"
+    }
+  ]
+}

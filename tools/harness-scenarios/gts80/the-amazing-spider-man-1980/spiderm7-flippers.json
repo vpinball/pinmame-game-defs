@@ -1,0 +1,131 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spiderm7",
+  "notes": "The flipper buttons before the game, in play, after a tilt.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "003 right flipper button before the game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "004 right flipper button released before the game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "005 left flipper button before the game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "006 left flipper button released before the game"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "007 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "008 ball leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "009 right flipper button in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "010 right flipper button released in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "011 left flipper button in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "012 left flipper button released in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 120,
+      "settle_s": 2,
+      "label": "013 tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "014 right flipper button after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "015 right flipper button released after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "016 left flipper button after the tilt"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 0.6,
+      "label": "017 left flipper button released after the tilt"
+    }
+  ]
+}

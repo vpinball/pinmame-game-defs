@@ -1,0 +1,282 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spidermn",
+  "notes": "A and B light the middle right target's extra ball while its spot is lit.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "003 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "004 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "005 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 B rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 A rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "009 pop bumper 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "010 pop bumper 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 pop bumper 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "012 pop bumper 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "013 pop bumper 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "014 pop bumper 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "015 pop bumper 7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "016 right target 3 drops with the extra ball lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "017 10 point contact after it"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "018 right target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "019 right target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "020 right target 4 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "021 right target 5 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 0,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "022 right bank raised 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 10,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "023 right bank raised 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "024 right bank raised 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "025 right bank raised 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 0.02,
+      "label": "026 right bank raised 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "027 bank is up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "028 right target 3 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "029 A again"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "030 B again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "031 ball 1 in outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20,
+      "label": "032 ball 1: outhole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "033 ball after ball 1 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "034 10 point contact on the next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "035 ball 2 in outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20,
+      "label": "036 ball 2: outhole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "037 ball after ball 2 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "038 10 point contact on the ball after that"
+    }
+  ]
+}

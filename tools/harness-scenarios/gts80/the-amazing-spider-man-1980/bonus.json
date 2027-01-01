@@ -1,0 +1,433 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "spidermn",
+  "notes": "The bonus from 1,000 to its maximum, one side target hit at a time, and its collection in hole 2.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 120,
+      "settle_s": 1,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "003 replay button pressed"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 14,
+      "label": "004 outhole coil fires at the start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "005 replay button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "006 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "007 side target 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "008 side target 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "009 side target 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "010 side target 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "011 side target 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "012 side target 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "013 side target 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "014 side target 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "015 side target 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "016 side target 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "017 side target 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "018 side target 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "019 side target 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "020 side target 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "021 side target 15"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "022 side target 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "023 side target 17"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "024 side target 18"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "025 side target 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "026 side target 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "027 side target 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "028 top target lights the multi-bonus"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "029 hole 2 collects: ball drops in"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 14,
+      "label": "030 hole 2 collects: kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 5,
+      "label": "031 hole 2 collects"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "032 side target after the collection"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "033 A rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "034 B rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "035 right return 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "036 left return 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "037 right return 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "038 left return 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "039 right return 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "040 left return 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "041 right return 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "042 left return 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "043 right return 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "044 left return 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "045 side target 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "046 side target 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "047 side target 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "048 side target 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "049 side target 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "050 side target 27"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "051 side target 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 0.9,
+      "label": "052 side target 29"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "053 hole 1 at the maximum: ball drops in"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "timeout_s": 14,
+      "label": "054 hole 1 at the maximum: kicker fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 3,
+      "label": "055 hole 1 at the maximum"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "056 ball 1 in outhole"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20,
+      "label": "057 ball 1: outhole coil fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 3,
+      "label": "058 ball after ball 1 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "059 10 point contact on ball 2"
+    }
+  ]
+}

@@ -133,19 +133,20 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Lost World moved from partial to author_ready.
 		# Vector moved from partial to author_ready.
 		# Space Invaders moved from partial to author_ready.
+		# The Amazing Spider-Man moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
 				# Bobby Orr's Power Play moved from partial to author_ready.
 				# Star Trek (Bally) moved from partial to author_ready.
 				# Airborne moved from partial to author_ready.
-				"author_ready_count": 109,
+				"author_ready_count": 110,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 710,
+				"partial_count": 709,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
