@@ -141,13 +141,14 @@ class Pinball2000CatalogTests(unittest.TestCase):
 				# Bobby Orr's Power Play moved from partial to author_ready.
 				# Star Trek (Bally) moved from partial to author_ready.
 				# Airborne moved from partial to author_ready.
-				"author_ready_count": 111,
+				# Six Million Dollar Man moved from partial to author_ready.
+				"author_ready_count": 112,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 708,
+				"partial_count": 707,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

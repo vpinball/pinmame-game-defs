@@ -1,0 +1,6087 @@
+{
+  "drivers": {
+    "smman": {
+      "rom_archive_sha256": "9c8c3f46acd99d7862c4ab827ad9843117fd62e51069c5242d6cac84f037399a",
+      "score_digits": 6
+    },
+    "smmanb": {
+      "rom_archive_sha256": "e3d25af3e2f28158dbdc5349a62fce0bbc361b7fbbd13d4212f4018b7eeda7ec",
+      "score_digits": 7
+    },
+    "smmanc": {
+      "rom_archive_sha256": "e02eb0a142ea1f053875b8f2cba10e8876b09d38d758b26a35fe92d06831dedb",
+      "score_digits": 6
+    },
+    "smmand": {
+      "rom_archive_sha256": "5bc6ac6fc23ce3fff93f92fffba42c2894d17eec1be060c30689fd5363887a11",
+      "score_digits": 6
+    }
+  },
+  "format": "by35-runtime-claims",
+  "game": "smman",
+  "idle_after_power_on": [],
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "bally.six-million-dollar-man.1977",
+  "observed_runs": [
+    "smman-gameplay",
+    "smman-bionic"
+  ],
+  "output": "evidence/runtime/by35/six-million-dollar-man-1977-harness.json",
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "until_s": 8.0
+  },
+  "reset_runs": [
+    "smman-gameplay",
+    "smmanb-gameplay",
+    "smmanc-gameplay",
+    "smmand-gameplay"
+  ],
+  "retained_root": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness",
+  "runs": {
+    "smman-bionic": {
+      "driver": "smman",
+      "file": "smman-bionic.json",
+      "note": "The five parts of the bionic number closed in turn three times: the lanes 18 and 17 and the targets 24, 23 and 22. The fifth part pays 50,000 more and five more bonus steps, flashes the five lamps, and starts again. Coil 17 goes on with the first completion and holds the gate open until a ball closes the right outlane 14, or until the drain. After the second completion lamp 55 is lit, and the third one pays 20,000 more, 70,000 in all.",
+      "scenario": "smman-bionic.json",
+      "sha256": "8d7b0e09a3457d00543ca4bd2c3f6326ae72967a989acfab93868becbc8f9a89"
+    },
+    "smman-bonus": {
+      "driver": "smman",
+      "file": "smman-bonus.json",
+      "note": "Eighteen spinner turns: each scores 10 and lights the next pair of the sequence 20, 36, 52 and 5, and the fifth turn adds a bonus step and starts again. Thirty closures of the lane 17 then add one step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops; the drain pays 29,000. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number.",
+      "scenario": "smman-bonus.json",
+      "sha256": "d7500dd527d05ea107c15ee7b2b1dcf4dc51536f2b1506e60d6c41bbbf6a2fc5"
+    },
+    "smman-drop-targets": {
+      "driver": "smman",
+      "file": "smman-drop-targets.json",
+      "note": "The bank knocked down four times, top target first. Each target scores 30 and the last one another 3,000 and the pulse of the bank reset 15. The first bank lights the spinner lamps 25 and 57, and a turn then scores 1,000; the award lamp moves from 12 to 28. The second bank pays 20,000 on top, where the manual gives an extra ball, and lights 44; the third and the fourth pay 20,000 again, where the manual gives a special. The option switches S14 and S15 stood at PinMAME's defaults, both off. A drain with one target down pulses 15 as well, and the next ball starts with 12.",
+      "scenario": "smman-drop-targets.json",
+      "sha256": "1bf3b4c925abbca8326d93f80152d5ea7eeb273cfffa7ee0e339c767913ac9f3"
+    },
+    "smman-gameplay": {
+      "driver": "smman",
+      "file": "smman-gameplay.json",
+      "note": "Two coins on 10 give two credits, and the credit button 6 is pressed with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 and score 10, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 and score 100. The rebound contact 26 scores 10 and a spinner 10 for each turn. The top targets 27 and 28 score 100. The center target 29 scores 500 and pulses 13, which raises the post, with lamp 53. The button 25, for 10 points, and the flipper feed lanes 35, for 500, pulse 1, which lowers it. The top lanes 18 and 17 and the left targets 24 and 23 score 500 and one bonus step each and light their part of the bionic number: 9, 56, 40 and 24. The saucer 32 scores 3,000 and three bonus steps, pulses 13 and then 8. The outlanes 15 and 14 score 1,000. 12, 13, 19, 30, 31, 33 and 34 score nothing. 84 raises 47 and 48, 82 raises 45 and 46. Every award of 500 points toggles lamp 41, which has no bulb. The drain pays the bonus. The tilt 7 pulses 1, drops 19 and lights 61; afterwards the flipper button and a slingshot do nothing and the drain pays nothing. The slam 16 restarts the program.",
+      "scenario": "smman-gameplay.json",
+      "sha256": "a5e9c87ab829c37518519f1dbb314877221655c72468a40681843cabace64d4d"
+    },
+    "smman-saucer": {
+      "driver": "smman",
+      "file": "smman-saucer.json",
+      "note": "Seven visits to the saucer. They score 3,000, 5,000, 30, 30, 30, 10,000 and 10,000, each with three bonus steps and the pulses of 13 and 8. The lamps follow as 51, 37, 58, 42, 26 and 10: 58 stands for the 2X, 42 for the 3X and 26 for the 5X bonus. The fifth visit, which sets 5X, also lights the right outlane special 23. The special then changes between 23 and 39 with every award of 500 points, and not with the 10 and 100 point scores in between. The unlit left outlane scores 1,000, the lit right one 20,000 each time. The drain pays 24,000 five times, 120,000.",
+      "scenario": "smman-saucer.json",
+      "sha256": "e6c616b516be08786c4f07b72176c8a46ebafaf9a36834ad0b582161f6a3a1e4"
+    },
+    "smman-six-players": {
+      "driver": "smman",
+      "file": "smman-six-players.json",
+      "note": "Twelve coins on 10 stop at five credits. Four presses of the credit button start four players; two more coins during the first ball and two more presses add the players 5 and 6. Their lamps follow as 14, 30, 46, 62, 15 and 31, and each score shows on its own display. Coin chute III 9 and chute II 11 each add one credit.",
+      "scenario": "smman-six-players.json",
+      "sha256": "3e4a4c7ad063216f061e3c848df8e0be85aa9fec192e0d4dbdb3afa8fa98f0f0"
+    },
+    "smman-solenoid-test": {
+      "driver": "smman",
+      "file": "smman-solenoid-test.json",
+      "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on the displays of players 1 to 4: 1 post up (13), 2 outhole kicker (7), 3 knocker (6), 4 saucer (8), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 drop target reset (15), 11 post down (1), 12 gate (17), 13 coin lockout (18), 14 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (15), post up (13), post down (1) and the saucer (8), and raises 18 and 20.",
+      "scenario": "smman-solenoid-test.json",
+      "sha256": "b4511b963360503e1e33aa622244ddcb27e9f7c9c8e19a6c93968b673e063931"
+    },
+    "smman-switch-test": {
+      "driver": "smman",
+      "file": "smman-switch-test.json",
+      "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 14.",
+      "scenario": "smman-switch-test.json",
+      "sha256": "bcc1350aafc650b80f308f69b9ebce3563e59c5d6da10eca9915f5e8aeb8d85b"
+    },
+    "smmanb-bionic": {
+      "driver": "smmanb",
+      "file": "smmanb-bionic.json",
+      "note": "The same scenario on the seven-digit set of 2004. The five parts of the bionic number closed in turn three times: the lanes 18 and 17 and the targets 24, 23 and 22. The fifth part pays 50,000 more and five more bonus steps, flashes the five lamps, and starts again. Coil 17 goes on with the first completion and holds the gate open until a ball closes the right outlane 14, or until the drain. After the second completion lamp 55 is lit, and the third one pays 20,000 more, 70,000 in all. In this run the slingshot hit that opens the next ball fired its coil without adding its 10 points.",
+      "scenario": "smman-bionic.json",
+      "sha256": "811affa02b5648ba9057e645c9949dd7368f76dc8f2912065f36c955551d5d94"
+    },
+    "smmanb-bonus": {
+      "driver": "smmanb",
+      "file": "smmanb-bonus.json",
+      "note": "The same scenario on the seven-digit set of 2004. Eighteen spinner turns: each scores 10 and lights the next pair of the sequence 20, 36, 52 and 5, and the fifth turn adds a bonus step and starts again. Thirty closures of the lane 17 then add one step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops; the drain pays 29,000. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number.",
+      "scenario": "smman-bonus.json",
+      "sha256": "9ce60881c1bd55b741186c268610d73363b61e2d71d0d4d993b7d4415f704d90"
+    },
+    "smmanb-drop-targets": {
+      "driver": "smmanb",
+      "file": "smmanb-drop-targets.json",
+      "note": "The same scenario on the seven-digit set of 2004. The bank knocked down four times, top target first. Each target scores 30 and the last one another 3,000 and the pulse of the bank reset 15. The first bank lights the spinner lamps 25 and 57, and a turn then scores 1,000; the award lamp moves from 12 to 28. The second bank pays 20,000 on top, where the manual gives an extra ball, and lights 44; the third and the fourth pay 20,000 again, where the manual gives a special. The option switches S14 and S15 stood at PinMAME's defaults, both off. A drain with one target down pulses 15 as well, and the next ball starts with 12.",
+      "scenario": "smman-drop-targets.json",
+      "sha256": "74526bfc1149f0573303e659e67ab9ad6994faf0e84e89a3387a36fe50df6e0c"
+    },
+    "smmanb-gameplay": {
+      "driver": "smmanb",
+      "file": "smmanb-gameplay.json",
+      "note": "The same scenario on the seven-digit set of 2004. Two coins on 10 give two credits, and the credit button 6 is pressed with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 and score 10, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 and score 100. The rebound contact 26 scores 10 and a spinner 10 for each turn. The top targets 27 and 28 score 100. The center target 29 scores 500 and pulses 13, which raises the post, with lamp 53. The button 25, for 10 points, and the flipper feed lanes 35, for 500, pulse 1, which lowers it. The top lanes 18 and 17 and the left targets 24 and 23 score 500 and one bonus step each and light their part of the bionic number: 9, 56, 40 and 24. The saucer 32 scores 3,000 and three bonus steps, pulses 13 and then 8. The outlanes 15 and 14 score 1,000. 12, 13, 19, 30, 31, 33 and 34 score nothing. 84 raises 47 and 48, 82 raises 45 and 46. Every award of 500 points toggles lamp 41, which has no bulb. The drain pays the bonus. The tilt 7 pulses 1, drops 19 and lights 61; afterwards the flipper button and a slingshot do nothing and the drain pays nothing. The slam 16 restarts the program.",
+      "scenario": "smman-gameplay.json",
+      "sha256": "7a4db5ebff1bfcf25bc625a2c566085bd5db6e529c962d0d32f357e4226505d7"
+    },
+    "smmanb-saucer": {
+      "driver": "smmanb",
+      "file": "smmanb-saucer.json",
+      "note": "The same scenario on the seven-digit set of 2004. Seven visits to the saucer. They score 3,000, 5,000, 30, 30, 30, 10,000 and 10,000, each with three bonus steps and the pulses of 13 and 8. The lamps follow as 51, 37, 58, 42, 26 and 10: 58 stands for the 2X, 42 for the 3X and 26 for the 5X bonus. The fifth visit, which sets 5X, also lights the right outlane special 23. The special then changes between 23 and 39 with every award of 500 points, and not with the 10 and 100 point scores in between. The unlit left outlane scores 1,000, the lit right one 20,000 each time. The drain pays 24,000 five times, 120,000.",
+      "scenario": "smman-saucer.json",
+      "sha256": "b17ab304f94f8d3a86624f27027818a9ee2689dd4ce03fe21be3aaec650402ee"
+    },
+    "smmanb-six-players": {
+      "driver": "smmanb",
+      "file": "smmanb-six-players.json",
+      "note": "The same scenario on the seven-digit set of 2004. Twelve coins on 10 stop at five credits. Four presses of the credit button start four players; two more coins during the first ball and two more presses add the players 5 and 6. Their lamps follow as 14, 30, 46, 62, 15 and 31, and each score shows on its own display. Coin chute III 9 and chute II 11 each add one credit.",
+      "scenario": "smman-six-players.json",
+      "sha256": "856c95510658006dbe8b4d3c532a398b395c3754050d04c0cc832cf033873902"
+    },
+    "smmanb-solenoid-test": {
+      "driver": "smmanb",
+      "file": "smmanb-solenoid-test.json",
+      "note": "The same scenario on the seven-digit set of 2004. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on the displays of players 1 to 4: 1 post up (13), 2 outhole kicker (7), 3 knocker (6), 4 saucer (8), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 drop target reset (15), 11 post down (1), 12 gate (17), 13 coin lockout (18), 14 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (15), post up (13), post down (1) and the saucer (8), and raises 18 and 20.",
+      "scenario": "smman-solenoid-test.json",
+      "sha256": "582aaba292774b8dfc82d07a7396679005f15fc55dd12f2fa2f3de8a0cd1f566"
+    },
+    "smmanb-switch-test": {
+      "driver": "smmanb",
+      "file": "smmanb-switch-test.json",
+      "note": "The same scenario on the seven-digit set of 2004. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 14.",
+      "scenario": "smman-switch-test.json",
+      "sha256": "35893d62885dd1b45379870b8b90eeea984ff89168dd5c3d6c7a2b029cd3c661"
+    },
+    "smmanc-bionic": {
+      "driver": "smmanc",
+      "file": "smmanc-bionic.json",
+      "note": "The same scenario on the free-play set rev. 3 of 2008. The five parts of the bionic number closed in turn three times: the lanes 18 and 17 and the targets 24, 23 and 22. The fifth part pays 50,000 more and five more bonus steps, flashes the five lamps, and starts again. Coil 17 goes on with the first completion and holds the gate open until a ball closes the right outlane 14, or until the drain. After the second completion lamp 55 is lit, and the third one pays 20,000 more, 70,000 in all.",
+      "scenario": "smman-bionic.json",
+      "sha256": "f6d4fc8d42b2ff6302969adccc103bfa684ff44b931b41819c8eb00d70866be4"
+    },
+    "smmanc-bonus": {
+      "driver": "smmanc",
+      "file": "smmanc-bonus.json",
+      "note": "The same scenario on the free-play set rev. 3 of 2008. Eighteen spinner turns: each scores 10 and lights the next pair of the sequence 20, 36, 52 and 5, and the fifth turn adds a bonus step and starts again. Thirty closures of the lane 17 then add one step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops; the drain pays 29,000. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number.",
+      "scenario": "smman-bonus.json",
+      "sha256": "19c9a43a007c64fceb04286a7dd7b95611d52411ce5ba349a2e4f300de311770"
+    },
+    "smmanc-drop-targets": {
+      "driver": "smmanc",
+      "file": "smmanc-drop-targets.json",
+      "note": "The same scenario on the free-play set rev. 3 of 2008. The bank knocked down four times, top target first. Each target scores 30 and the last one another 3,000 and the pulse of the bank reset 15. The first bank lights the spinner lamps 25 and 57, and a turn then scores 1,000; the award lamp moves from 12 to 28. The second bank pays 20,000 on top, where the manual gives an extra ball, and lights 44; the third and the fourth pay 20,000 again, where the manual gives a special. The option switches S14 and S15 stood at PinMAME's defaults, both off. A drain with one target down pulses 15 as well, and the next ball starts with 12.",
+      "scenario": "smman-drop-targets.json",
+      "sha256": "df89086d6f80a2d5d2dc97bc96c282efbef8ebba0940c718a2f46abda4c1e394"
+    },
+    "smmanc-gameplay": {
+      "driver": "smmanc",
+      "file": "smmanc-gameplay.json",
+      "note": "The same scenario on the free-play set rev. 3 of 2008. Two coins on 10 give two credits, and the credit button 6 is pressed with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 and score 10, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 and score 100. The rebound contact 26 scores 10 and a spinner 10 for each turn. The top targets 27 and 28 score 100. The center target 29 scores 500 and pulses 13, which raises the post, with lamp 53. The button 25, for 10 points, and the flipper feed lanes 35, for 500, pulse 1, which lowers it. The top lanes 18 and 17 and the left targets 24 and 23 score 500 and one bonus step each and light their part of the bionic number: 9, 56, 40 and 24. The saucer 32 scores 3,000 and three bonus steps, pulses 13 and then 8. The outlanes 15 and 14 score 1,000. 12, 13, 19, 30, 31, 33 and 34 score nothing. 84 raises 47 and 48, 82 raises 45 and 46. Every award of 500 points toggles lamp 41, which has no bulb. The drain pays the bonus. The tilt 7 pulses 1, drops 19 and lights 61; afterwards the flipper button and a slingshot do nothing and the drain pays nothing. The slam 16 restarts the program. In this run the first slingshot hit of ball 2 fired its coil without adding its 10 points.",
+      "scenario": "smman-gameplay.json",
+      "sha256": "0aae9612a5200bba4af3b58f88171326061c47927051539e326a965cffd97aff"
+    },
+    "smmanc-saucer": {
+      "driver": "smmanc",
+      "file": "smmanc-saucer.json",
+      "note": "The same scenario on the free-play set rev. 3 of 2008. Seven visits to the saucer. They score 3,000, 5,000, 30, 30, 30, 10,000 and 10,000, each with three bonus steps and the pulses of 13 and 8. The lamps follow as 51, 37, 58, 42, 26 and 10: 58 stands for the 2X, 42 for the 3X and 26 for the 5X bonus. The fifth visit, which sets 5X, also lights the right outlane special 23. The special then changes between 23 and 39 with every award of 500 points, and not with the 10 and 100 point scores in between. The unlit left outlane scores 1,000, the lit right one 20,000 each time. The drain pays 24,000 five times, 120,000.",
+      "scenario": "smman-saucer.json",
+      "sha256": "ea2ed240ca084cbff10da396201582dc089711a17c752eb1a950a892fac4b4bc"
+    },
+    "smmanc-six-players": {
+      "driver": "smmanc",
+      "file": "smmanc-six-players.json",
+      "note": "The same scenario on the free-play set rev. 3 of 2008. Twelve coins on 10 stop at five credits. Four presses of the credit button start four players; two more coins during the first ball and two more presses add the players 5 and 6. Their lamps follow as 14, 30, 46, 62, 15 and 31, and each score shows on its own display. Coin chute III 9 and chute II 11 each add one credit.",
+      "scenario": "smman-six-players.json",
+      "sha256": "52fd8faab1dcb7e1ca10b258ae186ad3551fa9ea3336cb3de7a9d8beee76e086"
+    },
+    "smmanc-solenoid-test": {
+      "driver": "smmanc",
+      "file": "smmanc-solenoid-test.json",
+      "note": "The same scenario on the free-play set rev. 3 of 2008. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on the displays of players 1 to 4: 1 post up (13), 2 outhole kicker (7), 3 knocker (6), 4 saucer (8), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 drop target reset (15), 11 post down (1), 12 gate (17), 13 coin lockout (18), 14 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (15), post up (13), post down (1) and the saucer (8), and raises 18 and 20.",
+      "scenario": "smman-solenoid-test.json",
+      "sha256": "c1c58ffcae065142f1f21d859b8a7766b010c32c6b940c3a3a5eef788b56b179"
+    },
+    "smmanc-switch-test": {
+      "driver": "smmanc",
+      "file": "smmanc-switch-test.json",
+      "note": "The same scenario on the free-play set rev. 3 of 2008. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 14.",
+      "scenario": "smman-switch-test.json",
+      "sha256": "c6b1f1b19669cd3f3dcfce1bc0ed0c7bae517fbb79d7c2420b8af64552fdf56d"
+    },
+    "smmand-bionic": {
+      "driver": "smmand",
+      "file": "smmand-bionic.json",
+      "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. The five parts of the bionic number closed in turn three times: the lanes 18 and 17 and the targets 24, 23 and 22. The fifth part pays 50,000 more and five more bonus steps, flashes the five lamps, and starts again. Coil 17 goes on with the first completion and holds the gate open until a ball closes the right outlane 14, or until the drain. After the second completion lamp 55 is lit, and the third one pays 20,000 more, 70,000 in all.",
+      "scenario": "smman-bionic.json",
+      "sha256": "9681961102d486d31da7f652f4c1ffcc9abe233459422e0f5811a09694276a88"
+    },
+    "smmand-bonus": {
+      "driver": "smmand",
+      "file": "smmand-bonus.json",
+      "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Eighteen spinner turns: each scores 10 and lights the next pair of the sequence 20, 36, 52 and 5, and the fifth turn adds a bonus step and starts again. Thirty closures of the lane 17 then add one step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops; the drain pays 29,000. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number.",
+      "scenario": "smman-bonus.json",
+      "sha256": "99f68474999f95bf74e3812768882ed0098206b840b3d1ca8142eff5e9bd0eae"
+    },
+    "smmand-drop-targets": {
+      "driver": "smmand",
+      "file": "smmand-drop-targets.json",
+      "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. The bank knocked down four times, top target first. Each target scores 30 and the last one another 3,000 and the pulse of the bank reset 15. The first bank lights the spinner lamps 25 and 57, and a turn then scores 1,000; the award lamp moves from 12 to 28. The second bank pays 20,000 on top, where the manual gives an extra ball, and lights 44; the third and the fourth pay 20,000 again, where the manual gives a special. The option switches S14 and S15 stood at PinMAME's defaults, both off. A drain with one target down pulses 15 as well, and the next ball starts with 12.",
+      "scenario": "smman-drop-targets.json",
+      "sha256": "13451c02945dd5aaac46930b396d9eab5cf031b1d79c1a9a7bf452047397f6c2"
+    },
+    "smmand-gameplay": {
+      "driver": "smmand",
+      "file": "smmand-gameplay.json",
+      "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Two coins on 10 give two credits, and the credit button 6 is pressed with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 and score 10, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 and score 100. The rebound contact 26 scores 10 and a spinner 10 for each turn. The top targets 27 and 28 score 100. The center target 29 scores 500 and pulses 13, which raises the post, with lamp 53. The button 25, for 10 points, and the flipper feed lanes 35, for 500, pulse 1, which lowers it. The top lanes 18 and 17 and the left targets 24 and 23 score 500 and one bonus step each and light their part of the bionic number: 9, 56, 40 and 24. The saucer 32 scores 3,000 and three bonus steps, pulses 13 and then 8. The outlanes 15 and 14 score 1,000. 12, 13, 19, 30, 31, 33 and 34 score nothing. 84 raises 47 and 48, 82 raises 45 and 46. Every award of 500 points toggles lamp 41, which has no bulb. The drain pays the bonus. The tilt 7 pulses 1, drops 19 and lights 61; afterwards the flipper button and a slingshot do nothing and the drain pays nothing. The slam 16 restarts the program.",
+      "scenario": "smman-gameplay.json",
+      "sha256": "a62e78eca92cd5933105bac88f957beb7fa0080c003646618e660aa52b37ee14"
+    },
+    "smmand-saucer": {
+      "driver": "smmand",
+      "file": "smmand-saucer.json",
+      "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Seven visits to the saucer. They score 3,000, 5,000, 30, 30, 30, 10,000 and 10,000, each with three bonus steps and the pulses of 13 and 8. The lamps follow as 51, 37, 58, 42, 26 and 10: 58 stands for the 2X, 42 for the 3X and 26 for the 5X bonus. The fifth visit, which sets 5X, also lights the right outlane special 23. The special then changes between 23 and 39 with every award of 500 points, and not with the 10 and 100 point scores in between. The unlit left outlane scores 1,000, the lit right one 20,000 each time. The drain pays 24,000 five times, 120,000.",
+      "scenario": "smman-saucer.json",
+      "sha256": "59fc6e73c59fdddfe56c5e52f43cd4755954457612952f2e3e98be0c20312962"
+    },
+    "smmand-six-players": {
+      "driver": "smmand",
+      "file": "smmand-six-players.json",
+      "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Twelve coins on 10 stop at five credits. Four presses of the credit button start four players; two more coins during the first ball and two more presses add the players 5 and 6. Their lamps follow as 14, 30, 46, 62, 15 and 31, and each score shows on its own display. Coin chute III 9 and chute II 11 each add one credit.",
+      "scenario": "smman-six-players.json",
+      "sha256": "86e8760bb7ba1ac4184439b02aedc5a7afb0607ce3c55faeb3da4439a7e2cf60"
+    },
+    "smmand-solenoid-test": {
+      "driver": "smmand",
+      "file": "smmand-solenoid-test.json",
+      "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on the displays of players 1 to 4: 1 post up (13), 2 outhole kicker (7), 3 knocker (6), 4 saucer (8), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 drop target reset (15), 11 post down (1), 12 gate (17), 13 coin lockout (18), 14 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (15), post up (13), post down (1) and the saucer (8), and raises 18 and 20.",
+      "scenario": "smman-solenoid-test.json",
+      "sha256": "3a4b7fcd7b857ba90319e57679cd39ddb6b8d68ce3be7e8f247cd367b3fb8188"
+    },
+    "smmand-switch-test": {
+      "driver": "smmand",
+      "file": "smmand-switch-test.json",
+      "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 14.",
+      "scenario": "smman-switch-test.json",
+      "sha256": "9c5fc2c5bafb23bf4862d2629735e459a6a1e11652f0c9c9a99d44618b7e4502"
+    }
+  },
+  "solenoid_test": {
+    "pairs": {
+      "1": 13,
+      "10": 15,
+      "11": 1,
+      "12": 17,
+      "13": 18,
+      "14": 19,
+      "2": 7,
+      "3": 6,
+      "4": 8,
+      "5": 9,
+      "6": 10,
+      "7": 11,
+      "8": 12,
+      "9": 14
+    },
+    "runs": [
+      "smman-solenoid-test",
+      "smmanb-solenoid-test",
+      "smmanc-solenoid-test",
+      "smmand-solenoid-test"
+    ]
+  },
+  "steps": [
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 10 coin chute I"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        19,
+        7
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "step": "public 37 left slingshot"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 10,
+      "step": "public 37 left slingshot"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "step": "public 36 right slingshot"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 20,
+      "step": "public 36 right slingshot"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 12,
+      "step": "public 40 left thumper bumper"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 120,
+      "step": "public 40 left thumper bumper"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 22,
+      "step": "public 39 right thumper bumper"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 220,
+      "step": "public 39 right thumper bumper"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 32,
+      "step": "public 38 bottom thumper bumper"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 320,
+      "step": "public 38 bottom thumper bumper"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 33,
+      "step": "public 26 rebound and top rollover button"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 330,
+      "step": "public 26 rebound and top rollover button"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 34,
+      "step": "public 21 left spinner"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 340,
+      "step": "public 21 left spinner"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 35,
+      "step": "public 20 right spinner"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 350,
+      "step": "public 20 right spinner"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 45,
+      "step": "public 27 top right target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 450,
+      "step": "public 27 top right target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 55,
+      "step": "public 28 top left target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 550,
+      "step": "public 28 top left target"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "on": [
+        41,
+        53
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 105,
+      "step": "public 29 center target, post down"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "on": [
+        41,
+        53
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 1050,
+      "step": "public 29 center target, post down"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "off": [
+        41
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 155,
+      "step": "public 29 center target, post up"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "off": [
+        41
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 1550,
+      "step": "public 29 center target, post up"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off": [
+        53
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 156,
+      "step": "public 25 down-post button"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off": [
+        53
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 1560,
+      "step": "public 25 down-post button"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "on": [
+        41,
+        53
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 206,
+      "step": "public 29 center target again"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "on": [
+        41,
+        53
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 2060,
+      "step": "public 29 center target again"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off": [
+        41,
+        53
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 256,
+      "step": "public 35 flipper feed lane"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off": [
+        41,
+        53
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 2560,
+      "step": "public 35 flipper feed lane"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        7
+      ],
+      "on": [
+        9,
+        17,
+        41
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 306,
+      "step": "public 18 top left lane 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        7
+      ],
+      "on": [
+        9,
+        17,
+        41
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 3060,
+      "step": "public 18 top left lane 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        41,
+        54
+      ],
+      "on": [
+        33,
+        56
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 356,
+      "step": "public 17 top right lane 0"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        41,
+        54
+      ],
+      "on": [
+        33,
+        56
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 3560,
+      "step": "public 17 top right lane 0"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        38
+      ],
+      "on": [
+        40,
+        41,
+        49
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 406,
+      "step": "public 24 top left-side 0 target"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        38
+      ],
+      "on": [
+        40,
+        41,
+        49
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 4060,
+      "step": "public 24 top left-side 0 target"
+    },
+    {
+      "coils": [],
+      "off": [
+        22,
+        41,
+        49
+      ],
+      "on": [
+        2,
+        24
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 456,
+      "step": "public 23 middle left-side 0 target"
+    },
+    {
+      "coils": [],
+      "off": [
+        22,
+        41,
+        49
+      ],
+      "on": [
+        2,
+        24
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 4560,
+      "step": "public 23 middle left-side 0 target"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        2,
+        51
+      ],
+      "on": [
+        37,
+        41,
+        50,
+        53
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 756,
+      "step": "public 32 ball in the saucer, first visit"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        2,
+        51
+      ],
+      "on": [
+        37,
+        41,
+        50,
+        53
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 7560,
+      "step": "public 32 ball in the saucer, first visit"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off": [
+        53
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 757,
+      "step": "public 25 down-post button after the saucer"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off": [
+        53
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 7570,
+      "step": "public 25 down-post button after the saucer"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 857,
+      "step": "public 15 left outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 8570,
+      "step": "public 15 left outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 957,
+      "step": "public 14 right outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 9570,
+      "step": "public 14 right outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 12 unassigned position 12",
+      "unchanged": [
+        1,
+        17,
+        33,
+        49,
+        2,
+        18,
+        34,
+        50,
+        41,
+        20,
+        36,
+        52,
+        5
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 13 unassigned position 13",
+      "unchanged": [
+        1,
+        17,
+        33,
+        49,
+        2,
+        18,
+        34,
+        50,
+        41,
+        20,
+        36,
+        52,
+        5
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 19 unassigned position 19",
+      "unchanged": [
+        1,
+        17,
+        33,
+        49,
+        2,
+        18,
+        34,
+        50,
+        41,
+        20,
+        36,
+        52,
+        5
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 30 unassigned position 30",
+      "unchanged": [
+        1,
+        17,
+        33,
+        49,
+        2,
+        18,
+        34,
+        50,
+        41,
+        20,
+        36,
+        52,
+        5
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 31 unassigned position 31",
+      "unchanged": [
+        1,
+        17,
+        33,
+        49,
+        2,
+        18,
+        34,
+        50,
+        41,
+        20,
+        36,
+        52,
+        5
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 33 unassigned position 33",
+      "unchanged": [
+        1,
+        17,
+        33,
+        49,
+        2,
+        18,
+        34,
+        50,
+        41,
+        20,
+        36,
+        52,
+        5
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 34 unassigned position 34",
+      "unchanged": [
+        1,
+        17,
+        33,
+        49,
+        2,
+        18,
+        34,
+        50,
+        41,
+        20,
+        36,
+        52,
+        5
+      ]
+    },
+    {
+      "coils": [
+        47,
+        48
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 84 left flipper button held"
+    },
+    {
+      "coils": [
+        45,
+        46
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 82 right flipper button held"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "off": [
+        41
+      ],
+      "on": [
+        53
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 1007,
+      "step": "public 29 center target before the drain"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "off": [
+        41
+      ],
+      "on": [
+        53
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 10070,
+      "step": "public 29 center target before the drain"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        20,
+        36,
+        37,
+        50,
+        53
+      ],
+      "on": [
+        51
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 1807,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        20,
+        36,
+        37,
+        50,
+        53
+      ],
+      "on": [
+        51
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay"
+      ],
+      "score": 18070,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmanc-gameplay"
+      ],
+      "step": "public 36 right slingshot on ball 2"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 1808,
+      "step": "public 36 right slingshot on ball 2"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay"
+      ],
+      "score": 18080,
+      "step": "public 36 right slingshot on ball 2"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "on": [
+        41,
+        53
+      ],
+      "runs": [
+        "smmanc-gameplay"
+      ],
+      "score": 18570,
+      "step": "public 29 center target on ball 2"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "on": [
+        41,
+        53
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 1858,
+      "step": "public 29 center target on ball 2"
+    },
+    {
+      "coils": [
+        13
+      ],
+      "on": [
+        41,
+        53
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay"
+      ],
+      "score": 18580,
+      "step": "public 29 center target on ball 2"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "dropped": [
+        19
+      ],
+      "off": [
+        53
+      ],
+      "on": [
+        61
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 7 tilt"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 82 right flipper button held after the tilt"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 36 right slingshot after the tilt"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        19,
+        7
+      ],
+      "off": [
+        41,
+        61
+      ],
+      "runs": [
+        "smmanc-gameplay"
+      ],
+      "score": 18570,
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        19,
+        7
+      ],
+      "off": [
+        41,
+        61
+      ],
+      "runs": [
+        "smmand-gameplay"
+      ],
+      "score": 1858,
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        19,
+        7
+      ],
+      "off": [
+        41,
+        61
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay"
+      ],
+      "score": 18580,
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "coils": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "dropped": [
+        19
+      ],
+      "off": [
+        4,
+        6,
+        9,
+        12,
+        13,
+        14,
+        24,
+        40,
+        51,
+        56,
+        59
+      ],
+      "runs": [
+        "smman-gameplay",
+        "smmanb-gameplay",
+        "smmanc-gameplay",
+        "smmand-gameplay"
+      ],
+      "step": "public 16 slam"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets",
+        "smmand-drop-targets"
+      ],
+      "step": "public 10 coin chute I"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        19,
+        7
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets",
+        "smmand-drop-targets"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "step": "public 5 drop target A (top) down, first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 30,
+      "step": "public 5 drop target A (top) down, first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "step": "public 4 drop target B down, first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 60,
+      "step": "public 4 drop target B down, first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "step": "public 3 drop target C down, first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 90,
+      "step": "public 3 drop target C down, first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 12,
+      "step": "public 2 drop target D down, first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 120,
+      "step": "public 2 drop target D down, first bank"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        12
+      ],
+      "on": [
+        25,
+        28,
+        57
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 315,
+      "step": "public 1 drop target E (bottom) down, first bank"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        12
+      ],
+      "on": [
+        25,
+        28,
+        57
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 3150,
+      "step": "public 1 drop target E (bottom) down, first bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 415,
+      "step": "public 21 left spinner after the first bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 4150,
+      "step": "public 21 left spinner after the first bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 515,
+      "step": "public 20 right spinner after the first bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 5150,
+      "step": "public 20 right spinner after the first bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 518,
+      "step": "public 5 drop target A (top) down, second bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 5180,
+      "step": "public 5 drop target A (top) down, second bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 521,
+      "step": "public 4 drop target B down, second bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 5210,
+      "step": "public 4 drop target B down, second bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 524,
+      "step": "public 3 drop target C down, second bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 5240,
+      "step": "public 3 drop target C down, second bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 527,
+      "step": "public 2 drop target D down, second bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 5270,
+      "step": "public 2 drop target D down, second bank"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        28
+      ],
+      "on": [
+        44
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 2830,
+      "step": "public 1 drop target E (bottom) down, second bank"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "off": [
+        28
+      ],
+      "on": [
+        44
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 28300,
+      "step": "public 1 drop target E (bottom) down, second bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 2930,
+      "step": "public 21 left spinner after the second bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 29300,
+      "step": "public 21 left spinner after the second bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 3030,
+      "step": "public 20 right spinner after the second bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 30300,
+      "step": "public 20 right spinner after the second bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 3033,
+      "step": "public 5 drop target A (top) down, third bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 30330,
+      "step": "public 5 drop target A (top) down, third bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 3036,
+      "step": "public 4 drop target B down, third bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 30360,
+      "step": "public 4 drop target B down, third bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 3039,
+      "step": "public 3 drop target C down, third bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 30390,
+      "step": "public 3 drop target C down, third bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 3042,
+      "step": "public 2 drop target D down, third bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 30420,
+      "step": "public 2 drop target D down, third bank"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 5345,
+      "step": "public 1 drop target E (bottom) down, third bank"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 53450,
+      "step": "public 1 drop target E (bottom) down, third bank"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        5,
+        20,
+        36,
+        52
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 5445,
+      "step": "public 21 left spinner after the third bank"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        5,
+        20,
+        36,
+        52
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 54450,
+      "step": "public 21 left spinner after the third bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 5545,
+      "step": "public 20 right spinner after the third bank"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 55450,
+      "step": "public 20 right spinner after the third bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 5548,
+      "step": "public 5 drop target A (top) down, fourth bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 55480,
+      "step": "public 5 drop target A (top) down, fourth bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 5551,
+      "step": "public 4 drop target B down, fourth bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 55510,
+      "step": "public 4 drop target B down, fourth bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 5554,
+      "step": "public 3 drop target C down, fourth bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 55540,
+      "step": "public 3 drop target C down, fourth bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 5557,
+      "step": "public 2 drop target D down, fourth bank"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 55570,
+      "step": "public 2 drop target D down, fourth bank"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 7860,
+      "step": "public 1 drop target E (bottom) down, fourth bank"
+    },
+    {
+      "coils": [
+        15
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 78600,
+      "step": "public 1 drop target E (bottom) down, fourth bank"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        17,
+        20,
+        25,
+        44,
+        57
+      ],
+      "on": [
+        12
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 8060,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        17,
+        20,
+        25,
+        44,
+        57
+      ],
+      "on": [
+        12
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 80600,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 8061,
+      "step": "public 36 right slingshot after the drain"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 80610,
+      "step": "public 36 right slingshot after the drain"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 8062,
+      "step": "public 21 left spinner after the drain"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 80620,
+      "step": "public 21 left spinner after the drain"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 8065,
+      "step": "public 3 drop target C down alone"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 80650,
+      "step": "public 3 drop target C down alone"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        20
+      ],
+      "runs": [
+        "smmand-drop-targets"
+      ],
+      "score": 8165,
+      "step": "public 8 ball drains with one target down"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        20
+      ],
+      "runs": [
+        "smman-drop-targets",
+        "smmanb-drop-targets",
+        "smmanc-drop-targets"
+      ],
+      "score": 81650,
+      "step": "public 8 ball drains with one target down"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer",
+        "smmand-saucer"
+      ],
+      "step": "public 10 coin chute I"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        19,
+        7
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer",
+        "smmand-saucer"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        1,
+        51
+      ],
+      "on": [
+        37,
+        41,
+        49,
+        53
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 300,
+      "step": "public 32 ball in the saucer, visit 1"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        1,
+        51
+      ],
+      "on": [
+        37,
+        41,
+        49,
+        53
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 3000,
+      "step": "public 32 ball in the saucer, visit 1"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        37,
+        41,
+        49
+      ],
+      "on": [
+        34,
+        58
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 800,
+      "step": "public 32 ball in the saucer, visit 2"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        37,
+        41,
+        49
+      ],
+      "on": [
+        34,
+        58
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 8000,
+      "step": "public 32 ball in the saucer, visit 2"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        34,
+        58
+      ],
+      "on": [
+        19,
+        42
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 803,
+      "step": "public 32 ball in the saucer, visit 3"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        34,
+        58
+      ],
+      "on": [
+        19,
+        42
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 8030,
+      "step": "public 32 ball in the saucer, visit 3"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        42
+      ],
+      "on": [
+        26,
+        33
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 806,
+      "step": "public 32 ball in the saucer, visit 4"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        42
+      ],
+      "on": [
+        26,
+        33
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 8060,
+      "step": "public 32 ball in the saucer, visit 4"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        26,
+        33
+      ],
+      "on": [
+        10,
+        18,
+        23
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 809,
+      "step": "public 32 ball in the saucer, visit 5"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        26,
+        33
+      ],
+      "on": [
+        10,
+        18,
+        23
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 8090,
+      "step": "public 32 ball in the saucer, visit 5"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 1809,
+      "step": "public 32 ball in the saucer, visit 6"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        18
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 18090,
+      "step": "public 32 ball in the saucer, visit 6"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        3,
+        19
+      ],
+      "on": [
+        17,
+        35
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2809,
+      "step": "public 32 ball in the saucer, visit 7"
+    },
+    {
+      "coils": [
+        13,
+        8
+      ],
+      "off": [
+        3,
+        19
+      ],
+      "on": [
+        17,
+        35
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28090,
+      "step": "public 32 ball in the saucer, visit 7"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2810,
+      "step": "public 36 right slingshot, outlane special lit, round 1"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28100,
+      "step": "public 36 right slingshot, outlane special lit, round 1"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2811,
+      "step": "public 37 left slingshot, outlane special lit, round 1"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28110,
+      "step": "public 37 left slingshot, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2812,
+      "step": "public 26 rebound, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28120,
+      "step": "public 26 rebound, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2813,
+      "step": "public 21 left spinner, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28130,
+      "step": "public 21 left spinner, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2814,
+      "step": "public 20 right spinner, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28140,
+      "step": "public 20 right spinner, outlane special lit, round 1"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2824,
+      "step": "public 40 left thumper bumper, outlane special lit, round 1"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28240,
+      "step": "public 40 left thumper bumper, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2834,
+      "step": "public 28 top left target, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28340,
+      "step": "public 28 top left target, outlane special lit, round 1"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off": [
+        23,
+        53
+      ],
+      "on": [
+        39,
+        41
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2884,
+      "step": "public 35 flipper feed lane, outlane special lit, round 1"
+    },
+    {
+      "coils": [
+        1
+      ],
+      "off": [
+        23,
+        53
+      ],
+      "on": [
+        39,
+        41
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 28840,
+      "step": "public 35 flipper feed lane, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        7,
+        17,
+        39,
+        41
+      ],
+      "on": [
+        9,
+        23,
+        33
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2934,
+      "step": "public 18 top left lane 5, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        7,
+        17,
+        39,
+        41
+      ],
+      "on": [
+        9,
+        23,
+        33
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29340,
+      "step": "public 18 top left lane 5, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2937,
+      "step": "public 5 drop target A, outlane special lit, round 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29370,
+      "step": "public 5 drop target A, outlane special lit, round 1"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2938,
+      "step": "public 36 right slingshot, outlane special lit, round 2"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29380,
+      "step": "public 36 right slingshot, outlane special lit, round 2"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2939,
+      "step": "public 37 left slingshot, outlane special lit, round 2"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29390,
+      "step": "public 37 left slingshot, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2940,
+      "step": "public 26 rebound, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29400,
+      "step": "public 26 rebound, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2941,
+      "step": "public 21 left spinner, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29410,
+      "step": "public 21 left spinner, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2942,
+      "step": "public 20 right spinner, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29420,
+      "step": "public 20 right spinner, outlane special lit, round 2"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2952,
+      "step": "public 40 left thumper bumper, outlane special lit, round 2"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29520,
+      "step": "public 40 left thumper bumper, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 2962,
+      "step": "public 28 top left target, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 29620,
+      "step": "public 28 top left target, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        23
+      ],
+      "on": [
+        39,
+        41
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 3012,
+      "step": "public 35 flipper feed lane, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        23
+      ],
+      "on": [
+        39,
+        41
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 30120,
+      "step": "public 35 flipper feed lane, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        39,
+        41
+      ],
+      "on": [
+        23,
+        49
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 3062,
+      "step": "public 18 top left lane 5, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        39,
+        41
+      ],
+      "on": [
+        23,
+        49
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 30620,
+      "step": "public 18 top left lane 5, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer",
+        "smmand-saucer"
+      ],
+      "step": "public 5 drop target A, outlane special lit, round 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 3162,
+      "step": "public 15 left outlane with specials"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 31620,
+      "step": "public 15 left outlane with specials"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 5162,
+      "step": "public 14 right outlane with specials"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 51620,
+      "step": "public 14 right outlane with specials"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 5163,
+      "step": "public 36 right slingshot after the specials"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 51630,
+      "step": "public 36 right slingshot after the specials"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 5263,
+      "step": "public 15 left outlane again"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 52630,
+      "step": "public 15 left outlane again"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 7263,
+      "step": "public 14 right outlane again"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 72630,
+      "step": "public 14 right outlane again"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        18,
+        18,
+        18,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        5,
+        10,
+        20,
+        23,
+        36,
+        52
+      ],
+      "on": [
+        51
+      ],
+      "runs": [
+        "smmand-saucer"
+      ],
+      "score": 19263,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        18,
+        18,
+        18,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        5,
+        10,
+        20,
+        23,
+        36,
+        52
+      ],
+      "on": [
+        51
+      ],
+      "runs": [
+        "smman-saucer",
+        "smmanb-saucer",
+        "smmanc-saucer"
+      ],
+      "score": 192630,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic",
+        "smmand-bionic"
+      ],
+      "step": "public 10 coin chute I"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        19,
+        7
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic",
+        "smmand-bionic"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        7
+      ],
+      "on": [
+        9,
+        17,
+        41
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 50,
+      "step": "public 18 top left lane 5, first completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        7
+      ],
+      "on": [
+        9,
+        17,
+        41
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 500,
+      "step": "public 18 top left lane 5, first completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        41,
+        54
+      ],
+      "on": [
+        33,
+        56
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 100,
+      "step": "public 17 top right lane 0, first completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        41,
+        54
+      ],
+      "on": [
+        33,
+        56
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 1000,
+      "step": "public 17 top right lane 0, first completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        38
+      ],
+      "on": [
+        40,
+        41,
+        49
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 150,
+      "step": "public 24 top left-side 0 target, first completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        38
+      ],
+      "on": [
+        40,
+        41,
+        49
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 1500,
+      "step": "public 24 top left-side 0 target, first completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        22,
+        41,
+        49
+      ],
+      "on": [
+        2,
+        24
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 200,
+      "step": "public 23 middle left-side 0 target, first completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        22,
+        41,
+        49
+      ],
+      "on": [
+        2,
+        24
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 2000,
+      "step": "public 23 middle left-side 0 target, first completion"
+    },
+    {
+      "coils": [
+        17
+      ],
+      "off": [
+        2
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 5200,
+      "step": "public 22 bottom left-side 0 target, first completion"
+    },
+    {
+      "coils": [
+        17
+      ],
+      "off": [
+        2
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 52000,
+      "step": "public 22 bottom left-side 0 target, first completion"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 5210,
+      "step": "public 38 bumper after the first completion"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 52100,
+      "step": "public 38 bumper after the first completion"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 5310,
+      "step": "public 14 right outlane with the gate open"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 53100,
+      "step": "public 14 right outlane with the gate open"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 5320,
+      "step": "public 38 bumper after the right outlane"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 53200,
+      "step": "public 38 bumper after the right outlane"
+    },
+    {
+      "coils": [],
+      "off": [
+        7
+      ],
+      "on": [
+        1,
+        9,
+        41
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 5370,
+      "step": "public 18 top left lane 5, second completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        7
+      ],
+      "on": [
+        1,
+        9,
+        41
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 53700,
+      "step": "public 18 top left lane 5, second completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        41,
+        54
+      ],
+      "on": [
+        17,
+        56
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 5420,
+      "step": "public 17 top right lane 0, second completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        41,
+        54
+      ],
+      "on": [
+        17,
+        56
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 54200,
+      "step": "public 17 top right lane 0, second completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        38
+      ],
+      "on": [
+        33,
+        40,
+        41
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 5470,
+      "step": "public 24 top left-side 0 target, second completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        38
+      ],
+      "on": [
+        33,
+        40,
+        41
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 54700,
+      "step": "public 24 top left-side 0 target, second completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        22,
+        33,
+        41
+      ],
+      "on": [
+        24,
+        49
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 5520,
+      "step": "public 23 middle left-side 0 target, second completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        22,
+        33,
+        41
+      ],
+      "on": [
+        24,
+        49
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 55200,
+      "step": "public 23 middle left-side 0 target, second completion"
+    },
+    {
+      "coils": [
+        17
+      ],
+      "off": [
+        49
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 10520,
+      "step": "public 22 bottom left-side 0 target, second completion"
+    },
+    {
+      "coils": [
+        17
+      ],
+      "off": [
+        49
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 105200,
+      "step": "public 22 bottom left-side 0 target, second completion"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 10530,
+      "step": "public 38 bumper after the second completion"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 105300,
+      "step": "public 38 bumper after the second completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        7,
+        19
+      ],
+      "on": [
+        9,
+        35,
+        41
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 10580,
+      "step": "public 18 top left lane 5, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        7,
+        19
+      ],
+      "on": [
+        9,
+        35,
+        41
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 105800,
+      "step": "public 18 top left lane 5, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        41,
+        54
+      ],
+      "on": [
+        1,
+        56
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 10630,
+      "step": "public 17 top right lane 0, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        41,
+        54
+      ],
+      "on": [
+        1,
+        56
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 106300,
+      "step": "public 17 top right lane 0, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        38
+      ],
+      "on": [
+        17,
+        40,
+        41
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 10680,
+      "step": "public 24 top left-side 0 target, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        38
+      ],
+      "on": [
+        17,
+        40,
+        41
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 106800,
+      "step": "public 24 top left-side 0 target, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        22,
+        41
+      ],
+      "on": [
+        24,
+        33
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 10730,
+      "step": "public 23 middle left-side 0 target, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        22,
+        41
+      ],
+      "on": [
+        24,
+        33
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 107300,
+      "step": "public 23 middle left-side 0 target, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 17730,
+      "step": "public 22 bottom left-side 0 target, third completion"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 177300,
+      "step": "public 22 bottom left-side 0 target, third completion"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 17731,
+      "step": "public 26 top rollover button after the third completion"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 177310,
+      "step": "public 26 top rollover button after the third completion"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 17741,
+      "step": "public 38 bumper after the top rollover button"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 177410,
+      "step": "public 38 bumper after the top rollover button"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        35,
+        55
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 20541,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        35,
+        55
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanb-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 205410,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmanb-bionic"
+      ],
+      "step": "public 36 right slingshot on the next ball"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-bionic"
+      ],
+      "score": 20542,
+      "step": "public 36 right slingshot on the next ball"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-bionic",
+        "smmanc-bionic"
+      ],
+      "score": 205420,
+      "step": "public 36 right slingshot on the next ball"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus",
+        "smmand-bonus"
+      ],
+      "step": "public 10 coin chute I"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        19,
+        7
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus",
+        "smmand-bonus"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 10,
+      "step": "public 21 left spinner, turn 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 2"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 20,
+      "step": "public 21 left spinner, turn 2"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 3"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 30,
+      "step": "public 21 left spinner, turn 3"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 4"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 40,
+      "step": "public 21 left spinner, turn 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        5,
+        20,
+        36,
+        52
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        5,
+        20,
+        36,
+        52
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 50,
+      "step": "public 21 left spinner, turn 5"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 6"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 60,
+      "step": "public 21 left spinner, turn 6"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 7"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 70,
+      "step": "public 21 left spinner, turn 7"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 8"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 80,
+      "step": "public 21 left spinner, turn 8"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "step": "public 21 left spinner, turn 9"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 90,
+      "step": "public 21 left spinner, turn 9"
+    },
+    {
+      "coils": [],
+      "off": [
+        5,
+        17,
+        20,
+        36,
+        52
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 10,
+      "step": "public 21 left spinner, turn 10"
+    },
+    {
+      "coils": [],
+      "off": [
+        5,
+        17,
+        20,
+        36,
+        52
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 100,
+      "step": "public 21 left spinner, turn 10"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 11,
+      "step": "public 21 left spinner, turn 11"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 110,
+      "step": "public 21 left spinner, turn 11"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 12,
+      "step": "public 21 left spinner, turn 12"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 120,
+      "step": "public 21 left spinner, turn 12"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 13,
+      "step": "public 20 right spinner, turn 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 130,
+      "step": "public 20 right spinner, turn 1"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 14,
+      "step": "public 20 right spinner, turn 2"
+    },
+    {
+      "coils": [],
+      "on": [
+        5
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 140,
+      "step": "public 20 right spinner, turn 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        5,
+        20,
+        33,
+        36,
+        52
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 15,
+      "step": "public 20 right spinner, turn 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        5,
+        20,
+        33,
+        36,
+        52
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 150,
+      "step": "public 20 right spinner, turn 3"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 16,
+      "step": "public 20 right spinner, turn 4"
+    },
+    {
+      "coils": [],
+      "on": [
+        20
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 160,
+      "step": "public 20 right spinner, turn 4"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 17,
+      "step": "public 20 right spinner, turn 5"
+    },
+    {
+      "coils": [],
+      "on": [
+        36
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 170,
+      "step": "public 20 right spinner, turn 5"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 18,
+      "step": "public 20 right spinner, turn 6"
+    },
+    {
+      "coils": [],
+      "on": [
+        52
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 180,
+      "step": "public 20 right spinner, turn 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        49,
+        54
+      ],
+      "on": [
+        2,
+        41,
+        56
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 68,
+      "step": "public 17 top right lane, advance 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        49,
+        54
+      ],
+      "on": [
+        2,
+        41,
+        56
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 680,
+      "step": "public 17 top right lane, advance 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        41
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 118,
+      "step": "public 17 top right lane, advance 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        41
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 1180,
+      "step": "public 17 top right lane, advance 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 168,
+      "step": "public 17 top right lane, advance 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 1680,
+      "step": "public 17 top right lane, advance 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        34,
+        41
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 218,
+      "step": "public 17 top right lane, advance 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        34,
+        41
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 2180,
+      "step": "public 17 top right lane, advance 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 268,
+      "step": "public 17 top right lane, advance 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 2680,
+      "step": "public 17 top right lane, advance 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        41
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 318,
+      "step": "public 17 top right lane, advance 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        41
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 3180,
+      "step": "public 17 top right lane, advance 6"
+    },
+    {
+      "coils": [],
+      "on": [
+        1,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 368,
+      "step": "public 17 top right lane, advance 7"
+    },
+    {
+      "coils": [],
+      "on": [
+        1,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 3680,
+      "step": "public 17 top right lane, advance 7"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        41
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 418,
+      "step": "public 17 top right lane, advance 8"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        41
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 4180,
+      "step": "public 17 top right lane, advance 8"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 468,
+      "step": "public 17 top right lane, advance 9"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 4680,
+      "step": "public 17 top right lane, advance 9"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        41
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 518,
+      "step": "public 17 top right lane, advance 10"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        41
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 5180,
+      "step": "public 17 top right lane, advance 10"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 568,
+      "step": "public 17 top right lane, advance 11"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 5680,
+      "step": "public 17 top right lane, advance 11"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        41
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 618,
+      "step": "public 17 top right lane, advance 12"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        41
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 6180,
+      "step": "public 17 top right lane, advance 12"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 668,
+      "step": "public 17 top right lane, advance 13"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 6680,
+      "step": "public 17 top right lane, advance 13"
+    },
+    {
+      "coils": [],
+      "off": [
+        34,
+        41
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 718,
+      "step": "public 17 top right lane, advance 14"
+    },
+    {
+      "coils": [],
+      "off": [
+        34,
+        41
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 7180,
+      "step": "public 17 top right lane, advance 14"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 768,
+      "step": "public 17 top right lane, advance 15"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 7680,
+      "step": "public 17 top right lane, advance 15"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        19,
+        41
+      ],
+      "on": [
+        35
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 818,
+      "step": "public 17 top right lane, advance 16"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        19,
+        41
+      ],
+      "on": [
+        35
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 8180,
+      "step": "public 17 top right lane, advance 16"
+    },
+    {
+      "coils": [],
+      "on": [
+        1,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 868,
+      "step": "public 17 top right lane, advance 17"
+    },
+    {
+      "coils": [],
+      "on": [
+        1,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 8680,
+      "step": "public 17 top right lane, advance 17"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        41
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 918,
+      "step": "public 17 top right lane, advance 18"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        41
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 9180,
+      "step": "public 17 top right lane, advance 18"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 968,
+      "step": "public 17 top right lane, advance 19"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 9680,
+      "step": "public 17 top right lane, advance 19"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        41
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1018,
+      "step": "public 17 top right lane, advance 20"
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        41
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 10180,
+      "step": "public 17 top right lane, advance 20"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1068,
+      "step": "public 17 top right lane, advance 21"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 10680,
+      "step": "public 17 top right lane, advance 21"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        41
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1118,
+      "step": "public 17 top right lane, advance 22"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        41
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 11180,
+      "step": "public 17 top right lane, advance 22"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1168,
+      "step": "public 17 top right lane, advance 23"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 11680,
+      "step": "public 17 top right lane, advance 23"
+    },
+    {
+      "coils": [],
+      "off": [
+        34,
+        41
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1218,
+      "step": "public 17 top right lane, advance 24"
+    },
+    {
+      "coils": [],
+      "off": [
+        34,
+        41
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 12180,
+      "step": "public 17 top right lane, advance 24"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3,
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1268,
+      "step": "public 17 top right lane, advance 25"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3,
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 12680,
+      "step": "public 17 top right lane, advance 25"
+    },
+    {
+      "coils": [],
+      "off": [
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1318,
+      "step": "public 17 top right lane, advance 26"
+    },
+    {
+      "coils": [],
+      "off": [
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 13180,
+      "step": "public 17 top right lane, advance 26"
+    },
+    {
+      "coils": [],
+      "on": [
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1368,
+      "step": "public 17 top right lane, advance 27"
+    },
+    {
+      "coils": [],
+      "on": [
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 13680,
+      "step": "public 17 top right lane, advance 27"
+    },
+    {
+      "coils": [],
+      "off": [
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1418,
+      "step": "public 17 top right lane, advance 28"
+    },
+    {
+      "coils": [],
+      "off": [
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 14180,
+      "step": "public 17 top right lane, advance 28"
+    },
+    {
+      "coils": [],
+      "on": [
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1468,
+      "step": "public 17 top right lane, advance 29"
+    },
+    {
+      "coils": [],
+      "on": [
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 14680,
+      "step": "public 17 top right lane, advance 29"
+    },
+    {
+      "coils": [],
+      "off": [
+        41
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 1518,
+      "step": "public 17 top right lane, advance 30"
+    },
+    {
+      "coils": [],
+      "off": [
+        41
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 15180,
+      "step": "public 17 top right lane, advance 30"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        20,
+        35,
+        36,
+        52
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 4418,
+      "step": "public 8 ball 1 drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        20,
+        35,
+        36,
+        52
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 44180,
+      "step": "public 8 ball 1 drains"
+    },
+    {
+      "coils": [
+        1,
+        15,
+        7
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 4418,
+      "step": "public 8 ball 2 drains without a score"
+    },
+    {
+      "coils": [
+        1,
+        15,
+        7
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 44180,
+      "step": "public 8 ball 2 drains without a score"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 4419,
+      "step": "public 36 right slingshot on ball 2"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 44190,
+      "step": "public 36 right slingshot on ball 2"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 4519,
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 45190,
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 4520,
+      "step": "public 36 right slingshot on ball 3"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 45200,
+      "step": "public 36 right slingshot on ball 3"
+    },
+    {
+      "coils": [
+        1,
+        18
+      ],
+      "dropped": [
+        19
+      ],
+      "off": [
+        13
+      ],
+      "on": [
+        27,
+        45
+      ],
+      "runs": [
+        "smmand-bonus"
+      ],
+      "score": 4620,
+      "step": "public 8 ball 3 drains"
+    },
+    {
+      "coils": [
+        1,
+        18
+      ],
+      "dropped": [
+        19
+      ],
+      "off": [
+        13
+      ],
+      "on": [
+        27,
+        45
+      ],
+      "runs": [
+        "smman-bonus",
+        "smmanb-bonus",
+        "smmanc-bonus"
+      ],
+      "score": 46200,
+      "step": "public 8 ball 3 drains"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 1"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 2"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 3"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 4"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 5"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 6"
+    },
+    {
+      "coils": [
+        18,
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 7"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 8"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 9"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 10"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 11"
+    },
+    {
+      "coils": [
+        18,
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 12"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        18,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        2,
+        20,
+        29,
+        36,
+        45,
+        52
+      ],
+      "on": [
+        1,
+        14
+      ],
+      "runs": [
+        "smmanb-six-players"
+      ],
+      "step": "public 6 credit button, player 1"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        18,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        2,
+        20,
+        29,
+        36,
+        45,
+        52
+      ],
+      "on": [
+        1,
+        14
+      ],
+      "runs": [
+        "smmanc-six-players"
+      ],
+      "step": "public 6 credit button, player 1"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        18,
+        18,
+        19,
+        7
+      ],
+      "off": [
+        2,
+        20,
+        29,
+        36,
+        45,
+        52
+      ],
+      "on": [
+        1,
+        14
+      ],
+      "runs": [
+        "smmand-six-players"
+      ],
+      "step": "public 6 credit button, player 1"
+    },
+    {
+      "coils": [
+        18,
+        15,
+        18,
+        18,
+        7,
+        19
+      ],
+      "runs": [
+        "smman-six-players"
+      ],
+      "step": "public 6 credit button, player 1"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 6 credit button, player 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 6 credit button, player 3"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 6 credit button, player 4"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 13 during the first ball"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 10 coin chute I, coin 14 during the first ball"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 6 credit button, player 5"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 6 credit button, player 6"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smmand-six-players"
+      ],
+      "step": "public 36 right slingshot by player 1"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players"
+      ],
+      "score": 10,
+      "step": "public 36 right slingshot by player 1"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        14
+      ],
+      "on": [
+        30
+      ],
+      "runs": [
+        "smmand-six-players"
+      ],
+      "score": 101,
+      "step": "public 8 player 1's ball drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        14
+      ],
+      "on": [
+        30
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players"
+      ],
+      "score": 1010,
+      "step": "public 8 player 1's ball drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 36 right slingshot by player 2"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        30
+      ],
+      "on": [
+        46
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 8 player 2's ball drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 36 right slingshot by player 3"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        46
+      ],
+      "on": [
+        62
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 8 player 3's ball drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 36 right slingshot by player 4"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        62
+      ],
+      "on": [
+        15
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 8 player 4's ball drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 36 right slingshot by player 5"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        15
+      ],
+      "on": [
+        31
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 8 player 5's ball drains"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 36 right slingshot by player 6"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        31
+      ],
+      "on": [
+        14
+      ],
+      "runs": [
+        "smmand-six-players"
+      ],
+      "score": 101,
+      "step": "public 8 player 6's ball drains"
+    },
+    {
+      "coils": [
+        1,
+        18,
+        15,
+        7
+      ],
+      "off": [
+        31
+      ],
+      "on": [
+        14
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players"
+      ],
+      "score": 1010,
+      "step": "public 8 player 6's ball drains"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smmand-six-players"
+      ],
+      "score": 101,
+      "step": "public 9 coin chute III"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players"
+      ],
+      "score": 1010,
+      "step": "public 9 coin chute III"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "runs": [
+        "smman-six-players",
+        "smmanb-six-players",
+        "smmanc-six-players",
+        "smmand-six-players"
+      ],
+      "step": "public 11 coin chute II"
+    }
+  ],
+  "switch_test": {
+    "coils": {
+      "36": [
+        14
+      ],
+      "37": [
+        12
+      ],
+      "38": [
+        11
+      ],
+      "39": [
+        10
+      ],
+      "40": [
+        9
+      ]
+    },
+    "runs": [
+      "smman-switch-test",
+      "smmanb-switch-test",
+      "smmanc-switch-test",
+      "smmand-switch-test"
+    ],
+    "shown": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "silent": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ]
+  }
+}

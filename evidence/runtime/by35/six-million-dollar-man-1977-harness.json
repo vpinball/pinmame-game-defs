@@ -1,0 +1,2717 @@
+{
+  "driver_ids": [
+    "smman",
+    "smmanb",
+    "smmanc",
+    "smmand"
+  ],
+  "extractor": {
+    "id": "tools/by35_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.six-million-dollar-man.1977"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/by35/<scenario>.json --output <external-run.json>. ROM archives of the other drivers, SHA-256: smmanb e3d25af3e2f28158dbdc5349a62fce0bbc361b7fbbd13d4212f4018b7eeda7ec, smmanc e02eb0a142ea1f053875b8f2cba10e8876b09d38d758b26a35fe92d06831dedb, smmand 5bc6ac6fc23ce3fff93f92fffba42c2894d17eec1be060c30689fd5363887a11. Every closure is a host stimulus. The claims each run is checked against are in tools/seeds/bally/six-million-dollar-man-1977-runtime.json (SHA-256 c5b171d55162d5f7a60738b8102c451c9c300173c9ba6d5a41386a524bc3c34e).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "smman",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "lamp_decoder_holes_not_seen": [
+        16,
+        32,
+        48,
+        64
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 37 left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 36 right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 40 left thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 39 right thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 38 bottom thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 26 rebound and top rollover button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 21 left spinner",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 20 right spinner",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 27 top right target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 28 top left target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 29 center target, post down",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 29 center target, post up",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 25 down-post button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 29 center target again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 35 flipper feed lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 18 top left lane 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 17 top right lane 0",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 24 top left-side 0 target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 23 middle left-side 0 target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 32 ball in the saucer, first visit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8,
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 32 ball leaves the saucer, first visit",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 25 down-post button after the saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 15 left outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            14
+          ],
+          "input_address": 14,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 14 right outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 12 unassigned position 12",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 13 unassigned position 13",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 19 unassigned position 19",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 30 unassigned position 30",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 31 unassigned position 31",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 33 unassigned position 33",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 34 unassigned position 34",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 84 left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 84 left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 82 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 29 center target before the drain",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            7,
+            15,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 36 right slingshot on ball 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 29 center target on ball 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 7 tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 82 right flipper button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 82 right flipper button released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 36 right slingshot after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 8 tilted ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            7,
+            15,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "smman-gameplay: public 16 slam",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            15,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 18 top left lane 5, first completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 17 top right lane 0, first completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 24 top left-side 0 target, first completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 23 middle left-side 0 target, first completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 22 bottom left-side 0 target, first completion",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 38 bumper after the first completion",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            14
+          ],
+          "input_address": 14,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 14 right outlane with the gate open",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 38 bumper after the right outlane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 18 top left lane 5, second completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 17 top right lane 0, second completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 24 top left-side 0 target, second completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 23 middle left-side 0 target, second completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 22 bottom left-side 0 target, second completion",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 38 bumper after the second completion",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 18 top left lane 5, third completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 17 top right lane 0, third completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 24 top left-side 0 target, third completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 23 middle left-side 0 target, third completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 22 bottom left-side 0 target, third completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 26 top rollover button after the third completion",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 38 bumper after the top rollover button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1,
+            7,
+            15,
+            17,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 8 next ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "smman-bionic: public 36 right slingshot on the next ball",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 13,
+        "10": 15,
+        "11": 1,
+        "12": 17,
+        "13": 18,
+        "14": 19,
+        "2": 7,
+        "3": 6,
+        "4": 8,
+        "5": 9,
+        "6": 10,
+        "7": 11,
+        "8": 12,
+        "9": 14
+      },
+      "runs": {
+        "smman-bionic": {
+          "note": "The five parts of the bionic number closed in turn three times: the lanes 18 and 17 and the targets 24, 23 and 22. The fifth part pays 50,000 more and five more bonus steps, flashes the five lamps, and starts again. Coil 17 goes on with the first completion and holds the gate open until a ball closes the right outlane 14, or until the drain. After the second completion lamp 55 is lit, and the third one pays 20,000 more, 70,000 in all."
+        },
+        "smman-bonus": {
+          "note": "Eighteen spinner turns: each scores 10 and lights the next pair of the sequence 20, 36, 52 and 5, and the fifth turn adds a bonus step and starts again. Thirty closures of the lane 17 then add one step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops; the drain pays 29,000. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number."
+        },
+        "smman-drop-targets": {
+          "note": "The bank knocked down four times, top target first. Each target scores 30 and the last one another 3,000 and the pulse of the bank reset 15. The first bank lights the spinner lamps 25 and 57, and a turn then scores 1,000; the award lamp moves from 12 to 28. The second bank pays 20,000 on top, where the manual gives an extra ball, and lights 44; the third and the fourth pay 20,000 again, where the manual gives a special. The option switches S14 and S15 stood at PinMAME's defaults, both off. A drain with one target down pulses 15 as well, and the next ball starts with 12."
+        },
+        "smman-gameplay": {
+          "note": "Two coins on 10 give two credits, and the credit button 6 is pressed with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 and score 10, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 and score 100. The rebound contact 26 scores 10 and a spinner 10 for each turn. The top targets 27 and 28 score 100. The center target 29 scores 500 and pulses 13, which raises the post, with lamp 53. The button 25, for 10 points, and the flipper feed lanes 35, for 500, pulse 1, which lowers it. The top lanes 18 and 17 and the left targets 24 and 23 score 500 and one bonus step each and light their part of the bionic number: 9, 56, 40 and 24. The saucer 32 scores 3,000 and three bonus steps, pulses 13 and then 8. The outlanes 15 and 14 score 1,000. 12, 13, 19, 30, 31, 33 and 34 score nothing. 84 raises 47 and 48, 82 raises 45 and 46. Every award of 500 points toggles lamp 41, which has no bulb. The drain pays the bonus. The tilt 7 pulses 1, drops 19 and lights 61; afterwards the flipper button and a slingshot do nothing and the drain pays nothing. The slam 16 restarts the program."
+        },
+        "smman-saucer": {
+          "note": "Seven visits to the saucer. They score 3,000, 5,000, 30, 30, 30, 10,000 and 10,000, each with three bonus steps and the pulses of 13 and 8. The lamps follow as 51, 37, 58, 42, 26 and 10: 58 stands for the 2X, 42 for the 3X and 26 for the 5X bonus. The fifth visit, which sets 5X, also lights the right outlane special 23. The special then changes between 23 and 39 with every award of 500 points, and not with the 10 and 100 point scores in between. The unlit left outlane scores 1,000, the lit right one 20,000 each time. The drain pays 24,000 five times, 120,000."
+        },
+        "smman-six-players": {
+          "note": "Twelve coins on 10 stop at five credits. Four presses of the credit button start four players; two more coins during the first ball and two more presses add the players 5 and 6. Their lamps follow as 14, 30, 46, 62, 15 and 31, and each score shows on its own display. Coin chute III 9 and chute II 11 each add one credit."
+        },
+        "smman-solenoid-test": {
+          "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on the displays of players 1 to 4: 1 post up (13), 2 outhole kicker (7), 3 knocker (6), 4 saucer (8), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 drop target reset (15), 11 post down (1), 12 gate (17), 13 coin lockout (18), 14 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (15), post up (13), post down (1) and the saucer (8), and raises 18 and 20."
+        },
+        "smman-switch-test": {
+          "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 14."
+        },
+        "smmanb-bionic": {
+          "note": "The same scenario on the seven-digit set of 2004. The five parts of the bionic number closed in turn three times: the lanes 18 and 17 and the targets 24, 23 and 22. The fifth part pays 50,000 more and five more bonus steps, flashes the five lamps, and starts again. Coil 17 goes on with the first completion and holds the gate open until a ball closes the right outlane 14, or until the drain. After the second completion lamp 55 is lit, and the third one pays 20,000 more, 70,000 in all. In this run the slingshot hit that opens the next ball fired its coil without adding its 10 points."
+        },
+        "smmanb-bonus": {
+          "note": "The same scenario on the seven-digit set of 2004. Eighteen spinner turns: each scores 10 and lights the next pair of the sequence 20, 36, 52 and 5, and the fifth turn adds a bonus step and starts again. Thirty closures of the lane 17 then add one step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops; the drain pays 29,000. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number."
+        },
+        "smmanb-drop-targets": {
+          "note": "The same scenario on the seven-digit set of 2004. The bank knocked down four times, top target first. Each target scores 30 and the last one another 3,000 and the pulse of the bank reset 15. The first bank lights the spinner lamps 25 and 57, and a turn then scores 1,000; the award lamp moves from 12 to 28. The second bank pays 20,000 on top, where the manual gives an extra ball, and lights 44; the third and the fourth pay 20,000 again, where the manual gives a special. The option switches S14 and S15 stood at PinMAME's defaults, both off. A drain with one target down pulses 15 as well, and the next ball starts with 12."
+        },
+        "smmanb-gameplay": {
+          "note": "The same scenario on the seven-digit set of 2004. Two coins on 10 give two credits, and the credit button 6 is pressed with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 and score 10, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 and score 100. The rebound contact 26 scores 10 and a spinner 10 for each turn. The top targets 27 and 28 score 100. The center target 29 scores 500 and pulses 13, which raises the post, with lamp 53. The button 25, for 10 points, and the flipper feed lanes 35, for 500, pulse 1, which lowers it. The top lanes 18 and 17 and the left targets 24 and 23 score 500 and one bonus step each and light their part of the bionic number: 9, 56, 40 and 24. The saucer 32 scores 3,000 and three bonus steps, pulses 13 and then 8. The outlanes 15 and 14 score 1,000. 12, 13, 19, 30, 31, 33 and 34 score nothing. 84 raises 47 and 48, 82 raises 45 and 46. Every award of 500 points toggles lamp 41, which has no bulb. The drain pays the bonus. The tilt 7 pulses 1, drops 19 and lights 61; afterwards the flipper button and a slingshot do nothing and the drain pays nothing. The slam 16 restarts the program."
+        },
+        "smmanb-saucer": {
+          "note": "The same scenario on the seven-digit set of 2004. Seven visits to the saucer. They score 3,000, 5,000, 30, 30, 30, 10,000 and 10,000, each with three bonus steps and the pulses of 13 and 8. The lamps follow as 51, 37, 58, 42, 26 and 10: 58 stands for the 2X, 42 for the 3X and 26 for the 5X bonus. The fifth visit, which sets 5X, also lights the right outlane special 23. The special then changes between 23 and 39 with every award of 500 points, and not with the 10 and 100 point scores in between. The unlit left outlane scores 1,000, the lit right one 20,000 each time. The drain pays 24,000 five times, 120,000."
+        },
+        "smmanb-six-players": {
+          "note": "The same scenario on the seven-digit set of 2004. Twelve coins on 10 stop at five credits. Four presses of the credit button start four players; two more coins during the first ball and two more presses add the players 5 and 6. Their lamps follow as 14, 30, 46, 62, 15 and 31, and each score shows on its own display. Coin chute III 9 and chute II 11 each add one credit."
+        },
+        "smmanb-solenoid-test": {
+          "note": "The same scenario on the seven-digit set of 2004. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on the displays of players 1 to 4: 1 post up (13), 2 outhole kicker (7), 3 knocker (6), 4 saucer (8), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 drop target reset (15), 11 post down (1), 12 gate (17), 13 coin lockout (18), 14 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (15), post up (13), post down (1) and the saucer (8), and raises 18 and 20."
+        },
+        "smmanb-switch-test": {
+          "note": "The same scenario on the seven-digit set of 2004. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 14."
+        },
+        "smmanc-bionic": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. The five parts of the bionic number closed in turn three times: the lanes 18 and 17 and the targets 24, 23 and 22. The fifth part pays 50,000 more and five more bonus steps, flashes the five lamps, and starts again. Coil 17 goes on with the first completion and holds the gate open until a ball closes the right outlane 14, or until the drain. After the second completion lamp 55 is lit, and the third one pays 20,000 more, 70,000 in all."
+        },
+        "smmanc-bonus": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. Eighteen spinner turns: each scores 10 and lights the next pair of the sequence 20, 36, 52 and 5, and the fifth turn adds a bonus step and starts again. Thirty closures of the lane 17 then add one step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops; the drain pays 29,000. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number."
+        },
+        "smmanc-drop-targets": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. The bank knocked down four times, top target first. Each target scores 30 and the last one another 3,000 and the pulse of the bank reset 15. The first bank lights the spinner lamps 25 and 57, and a turn then scores 1,000; the award lamp moves from 12 to 28. The second bank pays 20,000 on top, where the manual gives an extra ball, and lights 44; the third and the fourth pay 20,000 again, where the manual gives a special. The option switches S14 and S15 stood at PinMAME's defaults, both off. A drain with one target down pulses 15 as well, and the next ball starts with 12."
+        },
+        "smmanc-gameplay": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. Two coins on 10 give two credits, and the credit button 6 is pressed with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 and score 10, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 and score 100. The rebound contact 26 scores 10 and a spinner 10 for each turn. The top targets 27 and 28 score 100. The center target 29 scores 500 and pulses 13, which raises the post, with lamp 53. The button 25, for 10 points, and the flipper feed lanes 35, for 500, pulse 1, which lowers it. The top lanes 18 and 17 and the left targets 24 and 23 score 500 and one bonus step each and light their part of the bionic number: 9, 56, 40 and 24. The saucer 32 scores 3,000 and three bonus steps, pulses 13 and then 8. The outlanes 15 and 14 score 1,000. 12, 13, 19, 30, 31, 33 and 34 score nothing. 84 raises 47 and 48, 82 raises 45 and 46. Every award of 500 points toggles lamp 41, which has no bulb. The drain pays the bonus. The tilt 7 pulses 1, drops 19 and lights 61; afterwards the flipper button and a slingshot do nothing and the drain pays nothing. The slam 16 restarts the program. In this run the first slingshot hit of ball 2 fired its coil without adding its 10 points."
+        },
+        "smmanc-saucer": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. Seven visits to the saucer. They score 3,000, 5,000, 30, 30, 30, 10,000 and 10,000, each with three bonus steps and the pulses of 13 and 8. The lamps follow as 51, 37, 58, 42, 26 and 10: 58 stands for the 2X, 42 for the 3X and 26 for the 5X bonus. The fifth visit, which sets 5X, also lights the right outlane special 23. The special then changes between 23 and 39 with every award of 500 points, and not with the 10 and 100 point scores in between. The unlit left outlane scores 1,000, the lit right one 20,000 each time. The drain pays 24,000 five times, 120,000."
+        },
+        "smmanc-six-players": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. Twelve coins on 10 stop at five credits. Four presses of the credit button start four players; two more coins during the first ball and two more presses add the players 5 and 6. Their lamps follow as 14, 30, 46, 62, 15 and 31, and each score shows on its own display. Coin chute III 9 and chute II 11 each add one credit."
+        },
+        "smmanc-solenoid-test": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on the displays of players 1 to 4: 1 post up (13), 2 outhole kicker (7), 3 knocker (6), 4 saucer (8), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 drop target reset (15), 11 post down (1), 12 gate (17), 13 coin lockout (18), 14 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (15), post up (13), post down (1) and the saucer (8), and raises 18 and 20."
+        },
+        "smmanc-switch-test": {
+          "note": "The same scenario on the free-play set rev. 3 of 2008. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 14."
+        },
+        "smmand-bionic": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. The five parts of the bionic number closed in turn three times: the lanes 18 and 17 and the targets 24, 23 and 22. The fifth part pays 50,000 more and five more bonus steps, flashes the five lamps, and starts again. Coil 17 goes on with the first completion and holds the gate open until a ball closes the right outlane 14, or until the drain. After the second completion lamp 55 is lit, and the third one pays 20,000 more, 70,000 in all."
+        },
+        "smmand-bonus": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Eighteen spinner turns: each scores 10 and lights the next pair of the sequence 20, 36, 52 and 5, and the fifth turn adds a bonus step and starts again. Thirty closures of the lane 17 then add one step each. The bonus lamps step 1, 17, 33, 49, 2, 18, 34, 50, 3, 19 for 1,000 to 10,000, then 19 stays lit under 1 to 3 for 11,000 to 19,000, 35 alone shows 20,000 and 35 with 1 to 3 the values to 29,000, where the count stops; the drain pays 29,000. A ball that drains before it has scored is served again on the same ball. The game's end drops 19, lights 45 and 27 and shows the match number."
+        },
+        "smmand-drop-targets": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. The bank knocked down four times, top target first. Each target scores 30 and the last one another 3,000 and the pulse of the bank reset 15. The first bank lights the spinner lamps 25 and 57, and a turn then scores 1,000; the award lamp moves from 12 to 28. The second bank pays 20,000 on top, where the manual gives an extra ball, and lights 44; the third and the fourth pay 20,000 again, where the manual gives a special. The option switches S14 and S15 stood at PinMAME's defaults, both off. A drain with one target down pulses 15 as well, and the next ball starts with 12."
+        },
+        "smmand-gameplay": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Two coins on 10 give two credits, and the credit button 6 is pressed with the ball held on the outhole 8: the start pulses 15 and 7 and raises 19. In play the slingshots 37 and 36 fire 12 and 14 and score 10, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 and score 100. The rebound contact 26 scores 10 and a spinner 10 for each turn. The top targets 27 and 28 score 100. The center target 29 scores 500 and pulses 13, which raises the post, with lamp 53. The button 25, for 10 points, and the flipper feed lanes 35, for 500, pulse 1, which lowers it. The top lanes 18 and 17 and the left targets 24 and 23 score 500 and one bonus step each and light their part of the bionic number: 9, 56, 40 and 24. The saucer 32 scores 3,000 and three bonus steps, pulses 13 and then 8. The outlanes 15 and 14 score 1,000. 12, 13, 19, 30, 31, 33 and 34 score nothing. 84 raises 47 and 48, 82 raises 45 and 46. Every award of 500 points toggles lamp 41, which has no bulb. The drain pays the bonus. The tilt 7 pulses 1, drops 19 and lights 61; afterwards the flipper button and a slingshot do nothing and the drain pays nothing. The slam 16 restarts the program."
+        },
+        "smmand-saucer": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Seven visits to the saucer. They score 3,000, 5,000, 30, 30, 30, 10,000 and 10,000, each with three bonus steps and the pulses of 13 and 8. The lamps follow as 51, 37, 58, 42, 26 and 10: 58 stands for the 2X, 42 for the 3X and 26 for the 5X bonus. The fifth visit, which sets 5X, also lights the right outlane special 23. The special then changes between 23 and 39 with every award of 500 points, and not with the 10 and 100 point scores in between. The unlit left outlane scores 1,000, the lit right one 20,000 each time. The drain pays 24,000 five times, 120,000."
+        },
+        "smmand-six-players": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Twelve coins on 10 stop at five credits. Four presses of the credit button start four players; two more coins during the first ball and two more presses add the players 5 and 6. Their lamps follow as 14, 30, 46, 62, 15 and 31, and each score shows on its own display. Coin chute III 9 and chute II 11 each add one credit."
+        },
+        "smmand-solenoid-test": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on the displays of players 1 to 4: 1 post up (13), 2 outhole kicker (7), 3 knocker (6), 4 saucer (8), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 drop target reset (15), 11 post down (1), 12 gate (17), 13 coin lockout (18), 14 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, pulses the drop target reset (15), post up (13), post down (1) and the saucer (8), and raises 18 and 20."
+        },
+        "smmand-switch-test": {
+          "note": "The same scenario on the set of 2008 that scores a tenth of every value given here. The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. 40, 39 and 38 fire the thumper bumpers 9, 10 and 11, 37 and 36 the slingshots 12 and 14."
+        }
+      },
+      "solenoid_addresses_seen": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 29,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smman-bionic",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smman-bionic.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-bionic.json",
+        "scenario_sha256": "047f4b332e3bcd01bd86ea68bfc7d49c506b1996d8de3334d96e05f5e8356a23",
+        "self_test_pulses": 0,
+        "sha256": "8d7b0e09a3457d00543ca4bd2c3f6326ae72967a989acfab93868becbc8f9a89",
+        "snapshot_count": 30,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          14,
+          17,
+          18,
+          22,
+          23,
+          24,
+          26,
+          36,
+          38
+        ]
+      },
+      {
+        "action_count": 62,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smman-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smman-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-bonus.json",
+        "scenario_sha256": "106e14580111fc10017ec41eae9479ea1bfb2830fedaa35954f541d20a2bbc12",
+        "self_test_pulses": 0,
+        "sha256": "d7500dd527d05ea107c15ee7b2b1dcf4dc51536f2b1506e60d6c41bbbf6a2fc5",
+        "snapshot_count": 63,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          20,
+          21,
+          36
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smman-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smman-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-drop-targets.json",
+        "scenario_sha256": "9e357e434bef6d559241a6ddb73b6095f6bd26ffe2632b8d1c978fcaac7847d3",
+        "self_test_pulses": 0,
+        "sha256": "1bf3b4c925abbca8326d93f80152d5ea7eeb273cfffa7ee0e339c767913ac9f3",
+        "snapshot_count": 60,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          20,
+          21,
+          36
+        ]
+      },
+      {
+        "action_count": 51,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smman-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smman-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-gameplay.json",
+        "scenario_sha256": "a45df134c4d2ba0a3666a30e012af077baa5ba094238cd93381730aff8b7a371",
+        "self_test_pulses": 0,
+        "sha256": "a5e9c87ab829c37518519f1dbb314877221655c72468a40681843cabace64d4d",
+        "snapshot_count": 52,
+        "watch_switches": [
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 46,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smman-saucer",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smman-saucer.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-saucer.json",
+        "scenario_sha256": "0563286b8407df8d1ca81216c3ec55b9d4370c74647e5e0d3ca90d97dcf29e37",
+        "self_test_pulses": 0,
+        "sha256": "e6c616b516be08786c4f07b72176c8a46ebafaf9a36834ad0b582161f6a3a1e4",
+        "snapshot_count": 47,
+        "watch_switches": [
+          5,
+          6,
+          8,
+          10,
+          14,
+          15,
+          18,
+          20,
+          21,
+          26,
+          28,
+          32,
+          35,
+          36,
+          37,
+          40
+        ]
+      },
+      {
+        "action_count": 41,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smman-six-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smman-six-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-six-players.json",
+        "scenario_sha256": "8beaae00ccf519677a3e107e9be62db4f330adeaa8a7f0481bad1016d22a82d3",
+        "self_test_pulses": 0,
+        "sha256": "3e4a4c7ad063216f061e3c848df8e0be85aa9fec192e0d4dbdb3afa8fa98f0f0",
+        "snapshot_count": 42,
+        "watch_switches": [
+          6,
+          8,
+          9,
+          10,
+          11,
+          36
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "smman-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smman-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-solenoid-test.json",
+        "scenario_sha256": "88feb74ff90762c4d7e5f3c3cf941cd81377b5113c341a1ac5ce7b2973338310",
+        "self_test_pulses": 3,
+        "sha256": "b4511b963360503e1e33aa622244ddcb27e9f7c9c8e19a6c93968b673e063931",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "smman-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smman-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-switch-test.json",
+        "scenario_sha256": "31c3b75b1cfd3b48f26eb0f6d546c3939f4ee3e62a3476646852f607040b98c8",
+        "self_test_pulses": 5,
+        "sha256": "bcc1350aafc650b80f308f69b9ebce3563e59c5d6da10eca9915f5e8aeb8d85b",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 29,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanb-bionic",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanb-bionic.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-bionic.json",
+        "scenario_sha256": "047f4b332e3bcd01bd86ea68bfc7d49c506b1996d8de3334d96e05f5e8356a23",
+        "self_test_pulses": 0,
+        "sha256": "811affa02b5648ba9057e645c9949dd7368f76dc8f2912065f36c955551d5d94",
+        "snapshot_count": 30,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          14,
+          17,
+          18,
+          22,
+          23,
+          24,
+          26,
+          36,
+          38
+        ]
+      },
+      {
+        "action_count": 62,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanb-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanb-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-bonus.json",
+        "scenario_sha256": "106e14580111fc10017ec41eae9479ea1bfb2830fedaa35954f541d20a2bbc12",
+        "self_test_pulses": 0,
+        "sha256": "9ce60881c1bd55b741186c268610d73363b61e2d71d0d4d993b7d4415f704d90",
+        "snapshot_count": 63,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          20,
+          21,
+          36
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanb-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanb-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-drop-targets.json",
+        "scenario_sha256": "9e357e434bef6d559241a6ddb73b6095f6bd26ffe2632b8d1c978fcaac7847d3",
+        "self_test_pulses": 0,
+        "sha256": "74526bfc1149f0573303e659e67ab9ad6994faf0e84e89a3387a36fe50df6e0c",
+        "snapshot_count": 60,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          20,
+          21,
+          36
+        ]
+      },
+      {
+        "action_count": 51,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanb-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanb-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-gameplay.json",
+        "scenario_sha256": "a45df134c4d2ba0a3666a30e012af077baa5ba094238cd93381730aff8b7a371",
+        "self_test_pulses": 0,
+        "sha256": "7a4db5ebff1bfcf25bc625a2c566085bd5db6e529c962d0d32f357e4226505d7",
+        "snapshot_count": 52,
+        "watch_switches": [
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 46,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanb-saucer",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanb-saucer.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-saucer.json",
+        "scenario_sha256": "0563286b8407df8d1ca81216c3ec55b9d4370c74647e5e0d3ca90d97dcf29e37",
+        "self_test_pulses": 0,
+        "sha256": "b17ab304f94f8d3a86624f27027818a9ee2689dd4ce03fe21be3aaec650402ee",
+        "snapshot_count": 47,
+        "watch_switches": [
+          5,
+          6,
+          8,
+          10,
+          14,
+          15,
+          18,
+          20,
+          21,
+          26,
+          28,
+          32,
+          35,
+          36,
+          37,
+          40
+        ]
+      },
+      {
+        "action_count": 41,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanb-six-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanb-six-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-six-players.json",
+        "scenario_sha256": "8beaae00ccf519677a3e107e9be62db4f330adeaa8a7f0481bad1016d22a82d3",
+        "self_test_pulses": 0,
+        "sha256": "856c95510658006dbe8b4d3c532a398b395c3754050d04c0cc832cf033873902",
+        "snapshot_count": 42,
+        "watch_switches": [
+          6,
+          8,
+          9,
+          10,
+          11,
+          36
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "smmanb-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanb-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-solenoid-test.json",
+        "scenario_sha256": "88feb74ff90762c4d7e5f3c3cf941cd81377b5113c341a1ac5ce7b2973338310",
+        "self_test_pulses": 3,
+        "sha256": "582aaba292774b8dfc82d07a7396679005f15fc55dd12f2fa2f3de8a0cd1f566",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "smmanb-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanb-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-switch-test.json",
+        "scenario_sha256": "31c3b75b1cfd3b48f26eb0f6d546c3939f4ee3e62a3476646852f607040b98c8",
+        "self_test_pulses": 5,
+        "sha256": "35893d62885dd1b45379870b8b90eeea984ff89168dd5c3d6c7a2b029cd3c661",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 29,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanc-bionic",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanc-bionic.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-bionic.json",
+        "scenario_sha256": "047f4b332e3bcd01bd86ea68bfc7d49c506b1996d8de3334d96e05f5e8356a23",
+        "self_test_pulses": 0,
+        "sha256": "f6d4fc8d42b2ff6302969adccc103bfa684ff44b931b41819c8eb00d70866be4",
+        "snapshot_count": 30,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          14,
+          17,
+          18,
+          22,
+          23,
+          24,
+          26,
+          36,
+          38
+        ]
+      },
+      {
+        "action_count": 62,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanc-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanc-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-bonus.json",
+        "scenario_sha256": "106e14580111fc10017ec41eae9479ea1bfb2830fedaa35954f541d20a2bbc12",
+        "self_test_pulses": 0,
+        "sha256": "19c9a43a007c64fceb04286a7dd7b95611d52411ce5ba349a2e4f300de311770",
+        "snapshot_count": 63,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          20,
+          21,
+          36
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanc-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanc-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-drop-targets.json",
+        "scenario_sha256": "9e357e434bef6d559241a6ddb73b6095f6bd26ffe2632b8d1c978fcaac7847d3",
+        "self_test_pulses": 0,
+        "sha256": "df89086d6f80a2d5d2dc97bc96c282efbef8ebba0940c718a2f46abda4c1e394",
+        "snapshot_count": 60,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          20,
+          21,
+          36
+        ]
+      },
+      {
+        "action_count": 51,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanc-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanc-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-gameplay.json",
+        "scenario_sha256": "a45df134c4d2ba0a3666a30e012af077baa5ba094238cd93381730aff8b7a371",
+        "self_test_pulses": 0,
+        "sha256": "0aae9612a5200bba4af3b58f88171326061c47927051539e326a965cffd97aff",
+        "snapshot_count": 52,
+        "watch_switches": [
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 46,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanc-saucer",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanc-saucer.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-saucer.json",
+        "scenario_sha256": "0563286b8407df8d1ca81216c3ec55b9d4370c74647e5e0d3ca90d97dcf29e37",
+        "self_test_pulses": 0,
+        "sha256": "ea2ed240ca084cbff10da396201582dc089711a17c752eb1a950a892fac4b4bc",
+        "snapshot_count": 47,
+        "watch_switches": [
+          5,
+          6,
+          8,
+          10,
+          14,
+          15,
+          18,
+          20,
+          21,
+          26,
+          28,
+          32,
+          35,
+          36,
+          37,
+          40
+        ]
+      },
+      {
+        "action_count": 41,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmanc-six-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanc-six-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-six-players.json",
+        "scenario_sha256": "8beaae00ccf519677a3e107e9be62db4f330adeaa8a7f0481bad1016d22a82d3",
+        "self_test_pulses": 0,
+        "sha256": "52fd8faab1dcb7e1ca10b258ae186ad3551fa9ea3336cb3de7a9d8beee76e086",
+        "snapshot_count": 42,
+        "watch_switches": [
+          6,
+          8,
+          9,
+          10,
+          11,
+          36
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "smmanc-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanc-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-solenoid-test.json",
+        "scenario_sha256": "88feb74ff90762c4d7e5f3c3cf941cd81377b5113c341a1ac5ce7b2973338310",
+        "self_test_pulses": 3,
+        "sha256": "c1c58ffcae065142f1f21d859b8a7766b010c32c6b940c3a3a5eef788b56b179",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "smmanc-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmanc-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-switch-test.json",
+        "scenario_sha256": "31c3b75b1cfd3b48f26eb0f6d546c3939f4ee3e62a3476646852f607040b98c8",
+        "self_test_pulses": 5,
+        "sha256": "c6b1f1b19669cd3f3dcfce1bc0ed0c7bae517fbb79d7c2420b8af64552fdf56d",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 29,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmand-bionic",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmand-bionic.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-bionic.json",
+        "scenario_sha256": "047f4b332e3bcd01bd86ea68bfc7d49c506b1996d8de3334d96e05f5e8356a23",
+        "self_test_pulses": 0,
+        "sha256": "9681961102d486d31da7f652f4c1ffcc9abe233459422e0f5811a09694276a88",
+        "snapshot_count": 30,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          14,
+          17,
+          18,
+          22,
+          23,
+          24,
+          26,
+          36,
+          38
+        ]
+      },
+      {
+        "action_count": 62,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmand-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmand-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-bonus.json",
+        "scenario_sha256": "106e14580111fc10017ec41eae9479ea1bfb2830fedaa35954f541d20a2bbc12",
+        "self_test_pulses": 0,
+        "sha256": "99f68474999f95bf74e3812768882ed0098206b840b3d1ca8142eff5e9bd0eae",
+        "snapshot_count": 63,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          17,
+          20,
+          21,
+          36
+        ]
+      },
+      {
+        "action_count": 59,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmand-drop-targets",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmand-drop-targets.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-drop-targets.json",
+        "scenario_sha256": "9e357e434bef6d559241a6ddb73b6095f6bd26ffe2632b8d1c978fcaac7847d3",
+        "self_test_pulses": 0,
+        "sha256": "13451c02945dd5aaac46930b396d9eab5cf031b1d79c1a9a7bf452047397f6c2",
+        "snapshot_count": 60,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          20,
+          21,
+          36
+        ]
+      },
+      {
+        "action_count": 51,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmand-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmand-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-gameplay.json",
+        "scenario_sha256": "a45df134c4d2ba0a3666a30e012af077baa5ba094238cd93381730aff8b7a371",
+        "self_test_pulses": 0,
+        "sha256": "a62e78eca92cd5933105bac88f957beb7fa0080c003646618e660aa52b37ee14",
+        "snapshot_count": 52,
+        "watch_switches": [
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 46,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmand-saucer",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmand-saucer.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-saucer.json",
+        "scenario_sha256": "0563286b8407df8d1ca81216c3ec55b9d4370c74647e5e0d3ca90d97dcf29e37",
+        "self_test_pulses": 0,
+        "sha256": "59fc6e73c59fdddfe56c5e52f43cd4755954457612952f2e3e98be0c20312962",
+        "snapshot_count": 47,
+        "watch_switches": [
+          5,
+          6,
+          8,
+          10,
+          14,
+          15,
+          18,
+          20,
+          21,
+          26,
+          28,
+          32,
+          35,
+          36,
+          37,
+          40
+        ]
+      },
+      {
+        "action_count": 41,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "smmand-six-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmand-six-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-six-players.json",
+        "scenario_sha256": "8beaae00ccf519677a3e107e9be62db4f330adeaa8a7f0481bad1016d22a82d3",
+        "self_test_pulses": 0,
+        "sha256": "86e8760bb7ba1ac4184439b02aedc5a7afb0607ce3c55faeb3da4439a7e2cf60",
+        "snapshot_count": 42,
+        "watch_switches": [
+          6,
+          8,
+          9,
+          10,
+          11,
+          36
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "smmand-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmand-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-solenoid-test.json",
+        "scenario_sha256": "88feb74ff90762c4d7e5f3c3cf941cd81377b5113c341a1ac5ce7b2973338310",
+        "self_test_pulses": 3,
+        "sha256": "3a4b7fcd7b857ba90319e57679cd39ddb6b8d68ce3be7e8f247cd367b3fb8188",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "smmand-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness/smmand-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/smman-switch-test.json",
+        "scenario_sha256": "31c3b75b1cfd3b48f26eb0f6d546c3939f4ee3e62a3476646852f607040b98c8",
+        "self_test_pulses": 5,
+        "sha256": "9c5fc2c5bafb23bf4862d2629735e459a6a1e11652f0c9c9a99d44618b7e4502",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    ],
+    "rom_archive_sha256": "9c8c3f46acd99d7862c4ab827ad9843117fd62e51069c5242d6cac84f037399a"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/six-million-dollar-man-1977/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "dcd602bafcf48731d067d8779323cc405c67a2e3e18b5970954258ef5637a266"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

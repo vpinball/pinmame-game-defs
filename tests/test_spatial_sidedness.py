@@ -341,6 +341,13 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				"test compares the rear one. Its hole and the arm's opening are both measured on the scan of a bare board "
 				"and confirmed on others; the front contact lies on the other side of the arm.",
 		},
+		"bally.six-million-dollar-man.1977": {
+			("switch.left-slingshot", "device.left-slingshot"):
+				"CORRECT: verified 2027-01-01. Two leaf contacts stand behind the rubber, one toward each end, and this "
+				"test compares the rear one. Its hole is measured on the table's playfield picture and the arm's opening on "
+				"the photograph of an unused board, and both are confirmed on other boards; the front contact lies on the "
+				"other side of the arm.",
+		},
 		"bally.future-spa.1979": {
 			("switch.left-slingshot", "device.left-slingshot"):
 				"CORRECT: verified 2026-12-26. Two leaf contacts stand behind the rubber, one toward each end, and this "
