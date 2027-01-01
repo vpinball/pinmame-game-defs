@@ -1,0 +1,185 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 28.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 1",
+      "settle_s": 1.0,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 2",
+      "settle_s": 1.0,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "credit button, three balls in the trough",
+      "settle_s": 3.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "served ball leaves the outhole",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 3,
+      "type": "set_switch"
+    },
+    {
+      "label": "second ball leaves switch 2",
+      "settle_s": 0.1,
+      "state": 0,
+      "switch": 2,
+      "type": "set_switch"
+    },
+    {
+      "label": "second ball rolls into the outhole",
+      "settle_s": 0.2,
+      "state": 1,
+      "switch": 3,
+      "type": "set_switch"
+    },
+    {
+      "label": "third ball leaves switch 1",
+      "settle_s": 0.1,
+      "state": 0,
+      "switch": 1,
+      "type": "set_switch"
+    },
+    {
+      "label": "third ball rolls to switch 2",
+      "settle_s": 0.3,
+      "state": 1,
+      "switch": 2,
+      "type": "set_switch"
+    },
+    {
+      "label": "served ball in the shooter lane",
+      "settle_s": 1.5,
+      "state": 1,
+      "switch": 12,
+      "type": "set_switch"
+    },
+    {
+      "label": "ball plunged",
+      "settle_s": 0.8,
+      "state": 0,
+      "switch": 12,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 100,
+      "label": "top right lane",
+      "settle_s": 0.9,
+      "switch": 13,
+      "type": "pulse"
+    },
+    {
+      "label": "right flipper button held",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 82,
+      "type": "set_switch"
+    },
+    {
+      "label": "right flipper button released",
+      "settle_s": 0.6,
+      "state": 0,
+      "switch": 82,
+      "type": "set_switch"
+    },
+    {
+      "label": "left flipper button held",
+      "settle_s": 1.0,
+      "state": 1,
+      "switch": 84,
+      "type": "set_switch"
+    },
+    {
+      "label": "left flipper button released",
+      "settle_s": 0.6,
+      "state": 0,
+      "switch": 84,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 100,
+      "label": "record reset button in play",
+      "settle_s": 0.9,
+      "switch": 8,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 100,
+      "label": "switch 1 in play",
+      "settle_s": 0.9,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 100,
+      "label": "tilt: first warning",
+      "settle_s": 2.0,
+      "switch": 15,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 100,
+      "label": "tilt: second",
+      "settle_s": 2.0,
+      "switch": 15,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 100,
+      "label": "tilt: third",
+      "settle_s": 3.0,
+      "switch": 15,
+      "type": "pulse"
+    },
+    {
+      "label": "ball drains behind the two others",
+      "settle_s": 5.0,
+      "state": 1,
+      "switch": 1,
+      "type": "set_switch"
+    },
+    {
+      "label": "next ball",
+      "seconds": 1.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 100,
+      "label": "slam tilt",
+      "settle_s": 4.0,
+      "switch": 16,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 1
+    },
+    {
+      "state": 1,
+      "switch": 2
+    },
+    {
+      "state": 1,
+      "switch": 3
+    }
+  ],
+  "notes": "The flipper buttons, the record reset button, the trough contact 1 alone, three tilt closures, a drain and the slam contact.",
+  "version": 1
+}

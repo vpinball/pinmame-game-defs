@@ -203,6 +203,10 @@ def _devices(definition: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any]]]
         for device in definition.get(collection_name, []):
             if isinstance(device, dict):
                 yield collection_name[:-1], device
+    # A display is a device of the playfield only where it has a place there.
+    for display in definition.get("displays", []):
+        if isinstance(display, dict) and display.get("spatial", {}).get("placements"):
+            yield "display", display
 
 
 def _is_used_physical_playfield_candidate(device: dict[str, Any]) -> bool:
@@ -244,6 +248,8 @@ class RegisterCurator:
     register_seed_sha256: str
     page_sources: Mapping[str, str]
     lighting_note: str
+    # Devices whose lamps make up the general illumination of the playfield.
+    lighting_devices: tuple[str, ...] = ("gi.general-illumination",)
 
     def _seed(self, suffix: str) -> Path:
         return ROOT / "tools" / "seeds" / self.manufacturer / f"{self.slug}{suffix}"
@@ -347,12 +353,14 @@ class RegisterCurator:
 
     def validate_placements(self, definition: dict[str, Any], spatial_seed: dict[str, Any], register: dict[str, Any]) -> None:
         seen: set[str] = set()
-        for _, device in _devices(definition):
+        for collection, device in _devices(definition):
             placements = device["spatial"].get("placements", [])
             _require(bool(placements) or not _is_used_physical_playfield_candidate(device), f"{device['id']} is used on the playfield but has no placement")
             for number, placement in enumerate(placements, 1):
                 identifier = placement["id"]
                 x, y, sources = self.expected_placement(identifier, spatial_seed, register)
+                if collection == "display":  # a located display also names the sources of its digits
+                    sources = sources + [source for source in device["provenance"]["source_refs"] if source not in sources]
                 _require((placement["x"], placement["y"]) == (x, y), f"{identifier} is recorded at ({placement['x']}, {placement['y']}) but measured at ({x}, {y})")
                 _require(placement["provenance"] == {"source_refs": sources, "status": "validated"}, f"{identifier} must cite exactly the pictures that measure it")
                 figures = _extrapolated(identifier, spatial_seed, register)
@@ -394,7 +402,7 @@ class RegisterCurator:
         placements = [placement for device in devices for placement in device["spatial"].get("placements", [])]
         not_applicable = [device for device in devices if device["spatial"]["status"] == "not_applicable"]
         unplaced = [device["id"] for device in devices if _is_used_physical_playfield_candidate(device) and not device["spatial"].get("placements")]
-        lighting = next(device for device in devices if device["id"] == "gi.general-illumination")
+        lighting = [next(device for device in devices if device["id"] == identifier) for identifier in self.lighting_devices]
         beyond = {placement["id"]: figures for placement in placements if (figures := _extrapolated(placement["id"], spatial_seed, register))}
         object_offsets = [check["offset"] for position in register["positions"].values() for check in position["checks"] if "object" in check]
         report = {
@@ -428,8 +436,8 @@ class RegisterCurator:
                 "open_holes": register["open_holes"],
             },
             "general_illumination": {
-                "device": lighting["id"],
-                "bulbs": lighting["physical"]["quantity"],
+                "device": ", ".join(device["id"] for device in lighting),
+                "bulbs": sum(device["physical"]["quantity"] for device in lighting),
                 "note": self.lighting_note,
             },
             "projection_disclosures": list(spatial_seed["projection_disclosures"]),

@@ -88,6 +88,12 @@ GAMES = {
 		"elektra": (("857-04_2.732", 0xD2476720), ("720-53_6.732", 0xC2E92F80)),
 		"elektraa": (("857-04_2.732", 0xD2476720), ("7536fn.u6", 0x5C892AF6)),
 	},
+	"vector-1981": {
+		"vector": (("858-11_2.732", 0x323E286B), ("720-53_6.732", 0xC2E92F80)),
+		"vectora": (("858-11_2.732", 0x323E286B), ("7536fn.u6", 0x5C892AF6)),
+		# the archive names them as rev. 4 does, but they carry the CRC32 values of rev. 5
+		"vectorb": (("vectoru2.732", 0x6B2CBD42), ("vectoru6.732", 0xFE504D05)),
+	},
 }
 # Other revisions that a ROM archive holds under a driver's name: game -> name in the result -> (archive, members with their
 # own CRC32). They say nothing certain about the pinned set; they show whether its author kept the loop.

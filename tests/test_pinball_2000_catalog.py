@@ -131,18 +131,19 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Dolly Parton moved from partial to author_ready.
 		# Genie moved from partial to author_ready.
 		# Lost World moved from partial to author_ready.
+		# Vector moved from partial to author_ready.
 		self.assertEqual(
 			{
 				# World Poker Tour's promotion moves one more.
 				# Bobby Orr's Power Play moved from partial to author_ready.
 				# Star Trek (Bally) moved from partial to author_ready.
-				"author_ready_count": 106,
+				"author_ready_count": 107,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
 				# World Poker Tour's likewise.
-				"partial_count": 713,
+				"partial_count": 712,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

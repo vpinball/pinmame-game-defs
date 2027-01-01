@@ -175,7 +175,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Wipe Out now has a game-specific table/photo/runtime seed.
 		# Star Trek (Bally) now has a game-specific manual/table/photo/runtime seed.
 		# Lost World now has a game-specific manual/table/photo/runtime seed.
-		self.assertEqual(553, int(output.split("structural check OK: ")[1].split(" ")[0]))
+		# Vector now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(552, int(output.split("structural check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_identity_check_passes_with_the_retained_snapshot(self) -> None:
 		if not OPDB_SNAPSHOT.is_file():
@@ -232,7 +233,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 		# Wipe Out likewise replaces its promotion identity-only marker.
 		# Star Trek (Bally) likewise replaces its promotion identity-only marker.
 		# Lost World likewise replaces its promotion identity-only marker.
-		self.assertEqual(553, int(output.split("check OK: ")[1].split(" ")[0]))
+		# Vector now has a game-specific manual/table/photo/runtime seed.
+		self.assertEqual(552, int(output.split("check OK: ")[1].split(" ")[0]))
 
 	def test_promotion_check_fails_closed_without_the_retained_snapshot(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary_directory:
@@ -245,8 +247,8 @@ class DeterministicCuratorCheckTests(unittest.TestCase):
 			self.skipTest("pinned PinMAME checkout is not available")
 		output = run_tool("attach_pinmame_io.py", "--check")
 		self.assertIn("check OK:", output)
-		# Each game-specific curation replaces a bulk attachment; Fire! took the count below 90.
-		self.assertGreaterEqual(int(output.split("check OK: ")[1].split(" ")[0]), 80)
+		# Each game-specific curation replaces a bulk attachment; Fire! took the count below 90 and Vector below 80.
+		self.assertGreaterEqual(int(output.split("check OK: ")[1].split(" ")[0]), 70)
 
 	def test_pinmame_attachment_dry_runs_execute(self) -> None:
 		# Round-5 blocker: the tool's write path crashed on an unpack error that

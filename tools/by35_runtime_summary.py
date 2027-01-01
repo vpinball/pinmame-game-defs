@@ -74,6 +74,16 @@ def solenoid_test(run: dict[str, Any]) -> list[tuple[int, int]]:
     return pairs
 
 
+def relay_numbers(run: dict[str, Any], lamp: int) -> list[int]:
+    """Displayed numbers of the solenoid test that fired while the lamp output held the solenoid expander's relay."""
+    shown = readings(run)
+    times = [time for time, _ in shown]
+    first = next(time for time, text in shown if text == "01")
+    texts = {shown[bisect.bisect_right(times, e["time_s"] + 0.25) - 1][1] for e in run["events"]
+             if e["event"] == "solenoid" and e["state"] == 1 and e["time_s"] >= first - 0.25 and lamp in lit_at(run, e["time_s"])}
+    return sorted(int(text) for text in texts)
+
+
 def switch_test(run: dict[str, Any]) -> tuple[dict[int, set[str]], dict[int, list[int]]]:
     """What player 1's display showed and which coils fired while each switch was held closed."""
     shown, fired = {}, {}
@@ -111,6 +121,10 @@ def check_step(name: str, run: dict[str, Any], claim: dict[str, Any]) -> None:
     start, end = windows[label]
     if "coils" in claim:
         _require(coils_on(run, start, end) == claim["coils"], f"{name}: {label!r} fired {coils_on(run, start, end)}, not {claim['coils']}")
+    if "relay_coils" in claim:
+        held = [e["number"] for e in run["events"] if e["event"] == "solenoid" and e["state"] == 1 and start <= e["time_s"] < end
+                and claim["relay_lamp"] in lit_at(run, e["time_s"])]
+        _require(held == claim["relay_coils"], f"{name}: {label!r} fired {held} with the relay energized, not {claim['relay_coils']}")
     if "dropped" in claim:
         dropped = {e["number"] for e in run["events"] if e["event"] == "solenoid" and e["state"] == 0 and start <= e["time_s"] < end}
         _require(set(claim["dropped"]) <= dropped, f"{name}: {label!r} did not drop {claim['dropped']}")
@@ -147,6 +161,9 @@ def check_claims(seed: dict[str, Any], loaded: dict[str, dict[str, Any]]) -> lis
     for name in seed["solenoid_test"]["runs"]:
         found = solenoid_test(loaded[name])
         _require(found == pairs, f"{name}: the solenoid test pairs {found}")
+        if "relay" in seed["solenoid_test"]:
+            relay = relay_numbers(loaded[name], seed["solenoid_test"]["relay"]["lamp"])
+            _require(relay == seed["solenoid_test"]["relay"]["numbers"], f"{name}: the relay is energized for {relay}")
     claim = seed["switch_test"]
     for name in claim["runs"]:
         shown, fired = switch_test(loaded[name])

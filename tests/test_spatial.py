@@ -384,7 +384,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Genie moved from partial to author_ready.
 		# Star Trek (Bally) moved from partial to author_ready.
 		# Lost World moved from partial to author_ready.
-		self.assertEqual(106, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# Vector moved from partial to author_ready.
+		self.assertEqual(107, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -422,7 +423,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Genie moved from partial to author_ready.
 		# Star Trek (Bally) moved from partial to author_ready.
 		# Lost World moved from partial to author_ready.
-		self.assertEqual(106, report["author_ready_count"])
+		# Vector moved from partial to author_ready.
+		self.assertEqual(107, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -520,7 +522,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Genie moved from partial to author_ready.
 		# Star Trek (Bally) moved from partial to author_ready.
 		# Lost World moved from partial to author_ready.
-		self.assertEqual(699, report["partial_count"])
+		# Vector moved from partial to author_ready.
+		self.assertEqual(698, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(845, report["catalog_record_count"])
@@ -751,7 +754,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Genie moved from partial to author_ready.
 		# Star Trek (Bally) moved from partial to author_ready.
 		# Lost World moved from partial to author_ready.
-		self.assertEqual(683, report["missing_requirement_counts"]["spatial_placement"])
+		# Vector moved from partial to author_ready.
+		self.assertEqual(682, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -895,7 +899,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Genie moved from partial to author_ready.
 		# Star Trek (Bally) moved from partial to author_ready.
 		# Lost World moved from partial to author_ready.
-		self.assertEqual(106, catalog["summary"]["author_ready_count"])
+		# Vector moved from partial to author_ready.
+		self.assertEqual(107, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -979,7 +984,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Genie moved from partial to author_ready.
 		# Star Trek (Bally) moved from partial to author_ready.
 		# Lost World moved from partial to author_ready.
-		self.assertEqual(713, catalog["summary"]["partial_count"])
+		# Vector moved from partial to author_ready.
+		self.assertEqual(712, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(2, len(note_paths))

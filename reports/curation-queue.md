@@ -512,53 +512,53 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 506 | 1982 | Mysterian (Prototype) | Bally | partial | 13% |
 | 507 | 1982 | Rapid Fire | Bally | partial | 13% |
 | 508 | 1982 | Speakeasy | Bally | partial | 19% |
-| 509 | 1982 | Mike Bossy | Game Plan | partial | 6% |
-| 510 | 1982 | Super Nova | Game Plan | partial | 13% |
-| 511 | 1982 | Caveman | Gottlieb | partial | 13% |
-| 512 | 1982 | Devil's Dare | Gottlieb | author_ready | 100% |
-| 513 | 1982 | Eclipse | Gottlieb | partial | 13% |
-| 514 | 1982 | Haunted House | Gottlieb | partial | 94% |
-| 515 | 1982 | Punk! | Gottlieb | partial | 13% |
-| 516 | 1982 | Rocky | Gottlieb | partial | 13% |
-| 517 | 1982 | Spirit | Gottlieb | partial | 69% |
-| 518 | 1982 | Striker | Gottlieb | partial | 13% |
-| 519 | 1982 | Black Hole | LTD | partial | 13% |
-| 520 | 1982 | Speakeasy | LTD | partial | 6% |
-| 521 | 1982 | Zephy | LTD | partial | 6% |
-| 522 | 1982 | Cerberus | Playmatic | partial | 6% |
-| 523 | 1982 | Spain 82 | Playmatic | partial | 6% |
-| 524 | 1982 | Cue | Stern | partial | 19% |
-| 525 | 1982 | Dragonfist | Stern | partial | 19% |
-| 526 | 1982 | Orbitor 1 | Stern | partial | 94% |
-| 527 | 1982 | Gemini 2000 | Taito | partial | 6% |
-| 528 | 1982 | Gork | Taito | partial | 6% |
-| 529 | 1982 | Hawkman | Taito | partial | 6% |
-| 530 | 1982 | Lunelle | Taito | partial | 6% |
-| 531 | 1982 | Rally | Taito | partial | 6% |
-| 532 | 1982 | Shark (Taito) | Taito | partial | 6% |
-| 533 | 1982 | Snake Machine | Taito | partial | 6% |
-| 534 | 1982 | Speed Test | Taito | partial | 6% |
-| 535 | 1982 | Titan | Taito | partial | 6% |
-| 536 | 1982 | Vortex | Taito | partial | 6% |
-| 537 | 1982 | Zarza | Taito | partial | 6% |
-| 538 | 1982 | Cosmic Gunfight | Williams | partial | 13% |
-| 539 | 1982 | Defender | Williams | partial | 19% |
-| 540 | 1982 | Thunderball | Williams | partial | 13% |
-| 541 | 1982 | Varkon | Williams | partial | 13% |
-| 542 | 1982 | Warlok | Williams | partial | 19% |
-| 543 | 1982 | Spellbinder (L-0 BETA) | Williams / Jess M. Askey | partial | 6% |
-| 544 | 1982 | Soccer Kings | Zaccaria | partial | 13% |
-| 545 | 1981 | Centaur | Bally | author_ready | 100% |
-| 546 | 1981 | Eight Ball Deluxe | Bally | author_ready | 100% |
-| 547 | 1981 | Eight Ball Deluxe | Bally | partial | 6% |
-| 548 | 1981 | Elektra | Bally | author_ready | 100% |
-| 549 | 1981 | Embryon | Bally | author_ready | 100% |
-| 550 | 1981 | Fathom | Bally | author_ready | 100% |
-| 551 | 1981 | Flash Gordon | Bally | author_ready | 100% |
-| 552 | 1981 | Flash Gordon (Prototype) | Bally | partial | 13% |
-| 553 | 1981 | Medusa | Bally | author_ready | 100% |
-| 554 | 1981 | Spectrum | Bally | partial | 19% |
-| 555 | 1981 | Vector | Bally | partial | 19% |
+| 509 | 1982 | Vector | Bally | author_ready | 100% |
+| 510 | 1982 | Mike Bossy | Game Plan | partial | 6% |
+| 511 | 1982 | Super Nova | Game Plan | partial | 13% |
+| 512 | 1982 | Caveman | Gottlieb | partial | 13% |
+| 513 | 1982 | Devil's Dare | Gottlieb | author_ready | 100% |
+| 514 | 1982 | Eclipse | Gottlieb | partial | 13% |
+| 515 | 1982 | Haunted House | Gottlieb | partial | 94% |
+| 516 | 1982 | Punk! | Gottlieb | partial | 13% |
+| 517 | 1982 | Rocky | Gottlieb | partial | 13% |
+| 518 | 1982 | Spirit | Gottlieb | partial | 69% |
+| 519 | 1982 | Striker | Gottlieb | partial | 13% |
+| 520 | 1982 | Black Hole | LTD | partial | 13% |
+| 521 | 1982 | Speakeasy | LTD | partial | 6% |
+| 522 | 1982 | Zephy | LTD | partial | 6% |
+| 523 | 1982 | Cerberus | Playmatic | partial | 6% |
+| 524 | 1982 | Spain 82 | Playmatic | partial | 6% |
+| 525 | 1982 | Cue | Stern | partial | 19% |
+| 526 | 1982 | Dragonfist | Stern | partial | 19% |
+| 527 | 1982 | Orbitor 1 | Stern | partial | 94% |
+| 528 | 1982 | Gemini 2000 | Taito | partial | 6% |
+| 529 | 1982 | Gork | Taito | partial | 6% |
+| 530 | 1982 | Hawkman | Taito | partial | 6% |
+| 531 | 1982 | Lunelle | Taito | partial | 6% |
+| 532 | 1982 | Rally | Taito | partial | 6% |
+| 533 | 1982 | Shark (Taito) | Taito | partial | 6% |
+| 534 | 1982 | Snake Machine | Taito | partial | 6% |
+| 535 | 1982 | Speed Test | Taito | partial | 6% |
+| 536 | 1982 | Titan | Taito | partial | 6% |
+| 537 | 1982 | Vortex | Taito | partial | 6% |
+| 538 | 1982 | Zarza | Taito | partial | 6% |
+| 539 | 1982 | Cosmic Gunfight | Williams | partial | 13% |
+| 540 | 1982 | Defender | Williams | partial | 19% |
+| 541 | 1982 | Thunderball | Williams | partial | 13% |
+| 542 | 1982 | Varkon | Williams | partial | 13% |
+| 543 | 1982 | Warlok | Williams | partial | 19% |
+| 544 | 1982 | Spellbinder (L-0 BETA) | Williams / Jess M. Askey | partial | 6% |
+| 545 | 1982 | Soccer Kings | Zaccaria | partial | 13% |
+| 546 | 1981 | Centaur | Bally | author_ready | 100% |
+| 547 | 1981 | Eight Ball Deluxe | Bally | author_ready | 100% |
+| 548 | 1981 | Eight Ball Deluxe | Bally | partial | 6% |
+| 549 | 1981 | Elektra | Bally | author_ready | 100% |
+| 550 | 1981 | Embryon | Bally | author_ready | 100% |
+| 551 | 1981 | Fathom | Bally | author_ready | 100% |
+| 552 | 1981 | Flash Gordon | Bally | author_ready | 100% |
+| 553 | 1981 | Flash Gordon (Prototype) | Bally | partial | 13% |
+| 554 | 1981 | Medusa | Bally | author_ready | 100% |
+| 555 | 1981 | Spectrum | Bally | partial | 19% |
 | 556 | 1981 | Global Warfare | Game Plan | partial | 13% |
 | 557 | 1981 | Black Hole | Gottlieb | author_ready | 100% |
 | 558 | 1981 | Force II | Gottlieb | partial | 13% |
