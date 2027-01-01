@@ -362,7 +362,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 356 | 1986 | Lady Luck | Bally | partial | 13% |
 | 357 | 1986 | Motordome | Bally | partial | 13% |
 | 358 | 1986 | Special Force | Bally | partial | 19% |
-| 359 | 1986 | Strange Science | Bally | partial | 13% |
+| 359 | 1986 | Strange Science | Bally | author_ready | 100% |
 | 360 | 1986 | L'Hexagone | Christian Tabart (France) | partial | 13% |
 | 361 | 1986 | Kidnap | CICPlay | partial | 6% |
 | 362 | 1986 | Genesis | Gottlieb | author_ready | 100% |

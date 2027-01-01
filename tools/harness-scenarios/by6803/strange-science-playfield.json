@@ -1,0 +1,363 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Every switch step is a host stimulus. The run first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. One closure at a time on the playfield devices.",
+  "initial_switches": [
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    },
+    {
+      "switch": 36,
+      "state": 1
+    },
+    {
+      "switch": 37,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    5,
+    7
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 11,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": -7,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "Test button"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 150,
+      "settle_s": 0.6,
+      "label": "keypad A: menu step 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "keypad Enter: RESET FACTORY"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "keypad 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 150,
+      "settle_s": 0.4,
+      "label": "keypad 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0,
+      "label": "keypad Enter: factory settings"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 4.0,
+      "label": "keypad Game: leave the registers"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 0.5,
+      "label": "credit button"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "active_only": true,
+      "timeout_s": 9,
+      "label": "the out kicker serves ball 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "ball 1 leaves the trough: 33 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "ball 1 plunged over the right bubble lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "lower L lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 39,
+      "hold_ms": 80,
+      "settle_s": 1.2,
+      "label": "lower A lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 80,
+      "settle_s": 1.6,
+      "label": "lower B lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "middle bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "left bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 29,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "left slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "right slingshot"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "rebound"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "STRANGE top target"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "STRANGE middle target"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "STRANGE bottom target"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "SCIENCE top target"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "SCIENCE middle target"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "SCIENCE bottom target"
+    },
+    {
+      "type": "pulse",
+      "switch": 12,
+      "hold_ms": 80,
+      "settle_s": 2.0,
+      "label": "left bubble lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "left brain"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right brain"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "return lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "public 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "public 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "public 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.0,
+      "label": "public 31"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 1,
+      "settle_s": 0.55,
+      "label": "ball in the saucer"
+    },
+    {
+      "type": "set_switch",
+      "switch": 32,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "the saucer coil throws the ball out"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 80,
+      "settle_s": 3.5,
+      "label": "anti-gravity exit alone"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 80,
+      "settle_s": 4.0,
+      "label": "anti-gravity entrance alone"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 60,
+      "settle_s": 2.0,
+      "label": "right outlane"
+    }
+  ]
+}

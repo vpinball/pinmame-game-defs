@@ -1,0 +1,3931 @@
+{
+  "driver_ids": [
+    "strngscc",
+    "strngscg",
+    "strngsci"
+  ],
+  "extractor": {
+    "id": "tools/by6803_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.strange-science.1986"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/by6803/<scenario>.json --output <external-run.json>. ROM archives of the other drivers, SHA-256: strngscg f0ab74ba7b64d7994b323adf4cf21c876ec94dbbaca459fdf7982cea5aaa5ec0, strngsci 539b85fe78924c9e796c9ba9343ed02a08a2887b1aec14cab06f246634540d47. Every closure is a host stimulus. The claims each run is checked against are in tools/seeds/bally/strange-science-1986-runtime.json (SHA-256 b363d549440b5d8c3a9a99be70fc61622203c9f5ce14e3cc44933bd0e2a8ccca).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "strngscc",
+    "observations": {
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            -7
+          ],
+          "input_address": -7,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: Test button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad A: menu step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad A: menu step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad A: menu step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad A: menu step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad A: menu step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad A: menu step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad Enter: RESET FACTORY",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad Enter: factory settings",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: keypad Game: leave the registers",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: coin 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: coin 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: credit button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: ball 1 leaves the trough: 33 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: ball 1 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: lower L lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: lower A lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: lower B lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: middle bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: left bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: right bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            5
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            45
+          ],
+          "input_address": 45,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: rebound",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: STRANGE top target",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: STRANGE middle target",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: STRANGE bottom target",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: SCIENCE top target",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: SCIENCE middle target",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: SCIENCE bottom target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: left bubble lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            41
+          ],
+          "input_address": 41,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: left brain",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            42
+          ],
+          "input_address": 42,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: right brain",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: return lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: public 16",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: public 23",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: public 24",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: public 31",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: ball in the saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: the saucer coil throws the ball out",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: anti-gravity exit alone",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: anti-gravity entrance alone",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-playfield: right outlane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            -7
+          ],
+          "input_address": -7,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: Test button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad A: menu step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad A: menu step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad A: menu step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad A: menu step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad A: menu step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad A: menu step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad Enter: RESET FACTORY",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad Enter: factory settings",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: keypad Game: leave the registers",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: coin 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: coin 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: credit button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: ball 1 leaves the trough: 33 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: ball 1 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: left outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: left button: power saver",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: left button after the time",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: lower A lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: right button: lane change",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: right button: lane change again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: tilt bob: warning",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            15
+          ],
+          "input_address": 15,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: tilt bob again: tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: left flipper button after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: released after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: ball 1 in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: the outhole coil lifts the ball",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: ball 1 back in the trough: 33 closes",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-saver-lanes-tilt: ball 2 leaves the trough: 33 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            -7
+          ],
+          "input_address": -7,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: Test button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad A: menu step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad A: menu step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad A: menu step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad A: menu step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad A: menu step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad A: menu step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad Enter: RESET FACTORY",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad Enter: factory settings",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: keypad Game: leave the registers",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: coin 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: coin 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: credit button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 1 leaves the trough: 33 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 1 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 1 loaded into the atom smasher",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 2 leaves the trough: 34 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 2 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 2 loaded into the atom smasher",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 3 leaves the trough: 35 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 3 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 3 loaded into the atom smasher",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 4 leaves the trough: 36 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 4 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 4 loaded into the atom smasher",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 5 leaves the trough: 37 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 5 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: ball 5 loaded: all five released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-five: middle bumper with five balls",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            -7
+          ],
+          "input_address": -7,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: Test button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad A: menu step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad A: menu step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad A: menu step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad A: menu step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad A: menu step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad A: menu step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad Enter: RESET FACTORY",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad Enter: factory settings",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: keypad Game: leave the registers",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: coin 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: coin 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: credit button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 1 leaves the trough: 33 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 1 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 1 loaded into the atom smasher",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 2 leaves the trough: 34 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 2 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 2 loaded into the atom smasher",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 3 leaves the trough: 35 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 3 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            43
+          ],
+          "input_address": 43,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: ball 3 smashes one ball out over the unload lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: middle bumper with two balls",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            44
+          ],
+          "input_address": 44,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: a ball loaded during multi-ball: the rest released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: middle bumper with three balls",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: first ball in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: the outhole coil lifts it",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: 35 closes",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: second ball in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: the outhole coil lifts the second",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            34
+          ],
+          "input_address": 34,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: 34 closes",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "strange-science-atom-smasher-release: middle bumper with one ball",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            2
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            -7
+          ],
+          "input_address": -7,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: Test button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad A: menu step 1",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad A: menu step 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad A: menu step 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad A: menu step 4",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad A: menu step 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad A: menu step 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad Enter: RESET FACTORY",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad 6",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            18
+          ],
+          "input_address": 18,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad 5",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad Enter: factory settings",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: keypad Game: leave the registers",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: coin 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: coin 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: credit button",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 1 leaves the trough: 33 opens",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 1 plunged over the right bubble lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 1 in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: the outhole coil lifts ball 1",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 1 back in the trough",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 2 leaves the trough: 33 opens (drained game)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 2 plunged",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 2 in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: the outhole coil lifts ball 2",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 2 back in the trough",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 3 leaves the trough: 33 opens (drained game)",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            13
+          ],
+          "input_address": 13,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 3 plunged",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 3 in the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: the outhole coil lifts ball 3",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            19,
+            20
+          ],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "strange-science-three-drains: ball 3 back in the trough",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "14": 14,
+        "15": 15,
+        "17": 18,
+        "18": 20,
+        "19": 19,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "9": 9
+      },
+      "runs": {
+        "strange-science-anti-gravity": {
+          "note": "It first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. Entrance and exit of the anti-gravity loop six times, then the saucer and the right outlane."
+        },
+        "strange-science-atom-smasher-five": {
+          "note": "It first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. Five balls loaded into the atom smasher one after the other without an unload closure. The fifth releases all."
+        },
+        "strange-science-atom-smasher-release": {
+          "note": "It first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. Two balls in the atom smasher; the third knocks one out over the unload contact. A ball loaded during this multi-ball makes the ROM lower the pins."
+        },
+        "strange-science-coil-test": {
+          "note": "The solenoid test stepping by itself. The display names each coil with its transistor and connector pin just after the ROM pulses it. Public 13 and 16 get no screen."
+        },
+        "strange-science-lamp-test-backward": {
+          "note": "The same test stepped backward from the last lamp."
+        },
+        "strange-science-lamp-test-forward": {
+          "note": "The single lamps test stepping by itself. The display names each lamp with its transistor and connector pin while the ROM flashes it."
+        },
+        "strange-science-playfield": {
+          "note": "It first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. One closure at a time on the playfield devices."
+        },
+        "strange-science-saver-lanes-tilt": {
+          "note": "It first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. The left outlane with the power saver, the right button, both flipper buttons and two closures of the tilt bob. The first warns, the second tilts."
+        },
+        "strange-science-separator": {
+          "note": "It first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. The three holes of the particle separator, each with the lane below it."
+        },
+        "strange-science-spelling": {
+          "note": "It first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. The targets in turn until STRANGE SCIENCE is spelled. The flasher and the neon sign run after the second word."
+        },
+        "strange-science-switch-test-1": {
+          "note": "The switch test, public 1 to 12 held closed in turn."
+        },
+        "strange-science-switch-test-2": {
+          "note": "The switch test, the next addresses."
+        },
+        "strange-science-switch-test-3": {
+          "note": "The switch test, the next addresses."
+        },
+        "strange-science-switch-test-4": {
+          "note": "The switch test, the last matrix addresses, then public 81 to 88, which show no name."
+        },
+        "strange-science-three-drains": {
+          "note": "It first loads the factory settings through the keypad, because empty memory leaves no valid credit limit, then starts a credited game with five balls in the trough. Three balls drained in turn, to the end of the game."
+        },
+        "strngscg-coil-test": {
+          "note": "The solenoid test of the German set."
+        },
+        "strngscg-playfield": {
+          "note": "The playfield run on the German set. It fires the same coils; a coin does not pulse public 13."
+        },
+        "strngsci-coil-test": {
+          "note": "The solenoid test of the older set, revision A."
+        },
+        "strngsci-playfield": {
+          "note": "The playfield run on the older set, revision A."
+        }
+      },
+      "solenoid_addresses_seen": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 34,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strange-science-anti-gravity",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-anti-gravity.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-anti-gravity.json",
+        "scenario_sha256": "3086c2fe937053d54d338a28e7e034e57652273f3ef1052ac2c8581949b8b85c",
+        "self_test_pulses": 1,
+        "sha256": "f5102a74d754d1ec64a133d02f89eb35ac7d4b76bcc916081df5b8a045e13714",
+        "snapshot_count": 35,
+        "watch_switches": [
+          -7,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          17,
+          18,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strange-science-atom-smasher-five",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-atom-smasher-five.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-atom-smasher-five.json",
+        "scenario_sha256": "6d6af84d2f24748578c498c3a570527cbe728954a653da32e2322b51cf4ce814",
+        "self_test_pulses": 1,
+        "sha256": "1373883ed421053f1ece8624fb85eb33302a794ece2d26eab4daf5822cac8d4e",
+        "snapshot_count": 39,
+        "watch_switches": [
+          -7,
+          1,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          17,
+          18,
+          26,
+          33,
+          34,
+          35,
+          36,
+          37,
+          44
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strange-science-atom-smasher-release",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-atom-smasher-release.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-atom-smasher-release.json",
+        "scenario_sha256": "547195be3e83cbe9f85d76fa30cc744441bbdacb371a202d52a0e9776e188e0e",
+        "self_test_pulses": 1,
+        "sha256": "86779d00679454f4c461bd5839c318027e657f4be2bbb6425927f1be47908440",
+        "snapshot_count": 39,
+        "watch_switches": [
+          -7,
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          17,
+          18,
+          26,
+          33,
+          34,
+          35,
+          36,
+          37,
+          43,
+          44
+        ]
+      },
+      {
+        "action_count": 9,
+        "name": "strange-science-coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-coil-test.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-coil-test.json",
+        "scenario_sha256": "5399475671491aa5feb0fd4b29f84b502d59dd6b8f0e561b2d5b5f12d255c05d",
+        "self_test_pulses": 1,
+        "sha256": "d25669eb0b3bb4e347626fdcb23a39f72cfafc468ed2699e6d7e918e774bda3a",
+        "snapshot_count": 10,
+        "watch_switches": [
+          -7,
+          1,
+          5,
+          7,
+          12
+        ]
+      },
+      {
+        "action_count": 53,
+        "name": "strange-science-lamp-test-backward",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-lamp-test-backward.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-lamp-test-backward.json",
+        "scenario_sha256": "16740ff95aeccf3c5c753e7ca5993130b08b693b0779421153de06e2bfd6d419",
+        "self_test_pulses": 1,
+        "sha256": "f8e356481bcd68aebbdf2f2e953e95a916189417db6337204513307af85a44e3",
+        "snapshot_count": 54,
+        "watch_switches": [
+          -7,
+          1,
+          5,
+          7,
+          12,
+          20
+        ]
+      },
+      {
+        "action_count": 6,
+        "name": "strange-science-lamp-test-forward",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-lamp-test-forward.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-lamp-test-forward.json",
+        "scenario_sha256": "7efdaf0a6801316c1ff13a20514f2990389b8f2774d111f1dcfc0816f02cfdeb",
+        "self_test_pulses": 1,
+        "sha256": "9848f250c86c6e50c54d1255dd3d394991d29ab1c3cba58398ee536a24021b25",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          1,
+          5,
+          7,
+          12
+        ]
+      },
+      {
+        "action_count": 47,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strange-science-playfield",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-playfield.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-playfield.json",
+        "scenario_sha256": "e66bc6d7fd2ed56141a6d4263a8c255b2c965a8b253f4fd43019c525efe04b38",
+        "self_test_pulses": 1,
+        "sha256": "ccc6cc3ba159f67f072cd1af319897692a57e1695ca3740379481b4c7eed9de2",
+        "snapshot_count": 48,
+        "watch_switches": [
+          -7,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          45
+        ]
+      },
+      {
+        "action_count": 39,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strange-science-saver-lanes-tilt",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-saver-lanes-tilt.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-saver-lanes-tilt.json",
+        "scenario_sha256": "64bf8906e5180a71d880acfd44af0cfb9cecb4ecc46166966feb67117284fa19",
+        "self_test_pulses": 1,
+        "sha256": "5013f2ef2448e4d0a6a1262616175a534a4a07cadbd6796e35c0266b531cbf70",
+        "snapshot_count": 40,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          15,
+          17,
+          18,
+          33,
+          34,
+          35,
+          36,
+          37,
+          39,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 27,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strange-science-separator",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-separator.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-separator.json",
+        "scenario_sha256": "c61e80d512e11ee7f73cca8d920572ed5264665e399d2e240f6f1b2875bd3fa9",
+        "self_test_pulses": 1,
+        "sha256": "9f612dd45462cee592494ea34e0e98f386549d743ab14ab398e2e247cc8b29a1",
+        "snapshot_count": 28,
+        "watch_switches": [
+          -7,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          17,
+          18,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 68,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strange-science-spelling",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-spelling.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-spelling.json",
+        "scenario_sha256": "65089f327a36ac2b2483fe4d15e95bf180621464f594a36563e9e334fe75687c",
+        "self_test_pulses": 1,
+        "sha256": "db9674a91ef51aba944389a9284ded8b0a43b95b495c3780dc5a63cb1a3b8cb4",
+        "snapshot_count": 69,
+        "watch_switches": [
+          -7,
+          1,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          33,
+          34,
+          35,
+          36,
+          37
+        ]
+      },
+      {
+        "action_count": 32,
+        "name": "strange-science-switch-test-1",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-switch-test-1.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-switch-test-1.json",
+        "scenario_sha256": "706a2aad4721f83995d48907eda513413741811c3ce3fc09f0d7a281b7a20c0c",
+        "self_test_pulses": 1,
+        "sha256": "3f901f374affa56b19b99c846277459cbe6b71f74784ff26cc5fcc0d23a620ce",
+        "snapshot_count": 33,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "action_count": 32,
+        "name": "strange-science-switch-test-2",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-switch-test-2.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-switch-test-2.json",
+        "scenario_sha256": "9b878092dcc8e038782b3356858ac0940463ff4a473d53ac0aeb6e5ca20d6897",
+        "self_test_pulses": 1,
+        "sha256": "d7966213ee951316c12f437b27c49a4e4e1732861d97e311da3a27d40a6403bd",
+        "snapshot_count": 33,
+        "watch_switches": [
+          -7,
+          2,
+          5,
+          7,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      {
+        "action_count": 32,
+        "name": "strange-science-switch-test-3",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-switch-test-3.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-switch-test-3.json",
+        "scenario_sha256": "1aa171896956fcca0fce6930e6b8b94b8a71b2968bfbb780b0c83263a53302f3",
+        "self_test_pulses": 1,
+        "sha256": "8b6c44f5424baba6fce2b285f7179e84f43b216297f4bbca0caeaac3fcf38eaa",
+        "snapshot_count": 33,
+        "watch_switches": [
+          -7,
+          2,
+          5,
+          7,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      {
+        "action_count": 32,
+        "name": "strange-science-switch-test-4",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-switch-test-4.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-switch-test-4.json",
+        "scenario_sha256": "a8bbea6c74e29dad05d19a875595489b872bf37bc60f3b2160486591c4bb6e0b",
+        "self_test_pulses": 1,
+        "sha256": "fa9493f030207195c322ff8d21b43ba771d5d0669e330ab5274b62f0723b8e2c",
+        "snapshot_count": 33,
+        "watch_switches": [
+          -7,
+          2,
+          5,
+          7,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88
+        ]
+      },
+      {
+        "action_count": 35,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strange-science-three-drains",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strange-science-three-drains.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-three-drains.json",
+        "scenario_sha256": "2f3380ee255eb1654d606c88e45e75be21d4df792f2340b846fc4c8ba86e3402",
+        "self_test_pulses": 1,
+        "sha256": "e37fd5dbbf645ba98732bd275c3bc280910e06c74a996cb6c93b5422e8d24d93",
+        "snapshot_count": 36,
+        "watch_switches": [
+          -7,
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13,
+          17,
+          18,
+          33,
+          34,
+          35,
+          36,
+          37
+        ]
+      },
+      {
+        "action_count": 9,
+        "name": "strngscg-coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strngscg-coil-test.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-coil-test.json",
+        "scenario_sha256": "5399475671491aa5feb0fd4b29f84b502d59dd6b8f0e561b2d5b5f12d255c05d",
+        "self_test_pulses": 1,
+        "sha256": "4d4ebc0aee28d52e281fef789a8e966cf0a7519c3418c81bbc368ac9ac6efc07",
+        "snapshot_count": 10,
+        "watch_switches": [
+          -7,
+          1,
+          5,
+          7,
+          12
+        ]
+      },
+      {
+        "action_count": 47,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strngscg-playfield",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strngscg-playfield.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-playfield.json",
+        "scenario_sha256": "e66bc6d7fd2ed56141a6d4263a8c255b2c965a8b253f4fd43019c525efe04b38",
+        "self_test_pulses": 1,
+        "sha256": "440ff22579c90a1f2a3d5e57511450a2a420b15ba445a9fac731305bc1752783",
+        "snapshot_count": 48,
+        "watch_switches": [
+          -7,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          45
+        ]
+      },
+      {
+        "action_count": 9,
+        "name": "strngsci-coil-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strngsci-coil-test.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-coil-test.json",
+        "scenario_sha256": "5399475671491aa5feb0fd4b29f84b502d59dd6b8f0e561b2d5b5f12d255c05d",
+        "self_test_pulses": 1,
+        "sha256": "e8ce92e70bdf97a81998721047a628af2795823a0510a086e6867db65ac1938d",
+        "snapshot_count": 10,
+        "watch_switches": [
+          -7,
+          1,
+          5,
+          7,
+          12
+        ]
+      },
+      {
+        "action_count": 47,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          },
+          {
+            "state": 1,
+            "switch": 34
+          },
+          {
+            "state": 1,
+            "switch": 35
+          },
+          {
+            "state": 1,
+            "switch": 36
+          },
+          {
+            "state": 1,
+            "switch": 37
+          }
+        ],
+        "name": "strngsci-playfield",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/strange-science-1986/harness/strngsci-playfield.json",
+        "scenario_path": "tools/harness-scenarios/by6803/strange-science-playfield.json",
+        "scenario_sha256": "e66bc6d7fd2ed56141a6d4263a8c255b2c965a8b253f4fd43019c525efe04b38",
+        "self_test_pulses": 1,
+        "sha256": "50c2e24b5d43c1b7e775cdfcd415b1feb6eab542383d65d6efba8b501519b72c",
+        "snapshot_count": 48,
+        "watch_switches": [
+          -7,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          45
+        ]
+      }
+    ],
+    "rom_archive_sha256": "6469a02622a18a96572983288977af132d1bf767c9262c3740c78ea135942aad"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/strange-science-1986/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "994f7223dd22f2a53fac8d976a1ca4fccd9fe3698e5e446ef51aea727978c1ba"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
