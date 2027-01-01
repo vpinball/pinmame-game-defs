@@ -1,0 +1,57 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "raven",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. Every closure is a host stimulus and no time in it is a physical measurement. Lamp test and relay and solenoid test of the ROM.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    67
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "bookkeeping"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "lamp test"
+    },
+    {
+      "type": "wait",
+      "seconds": 36,
+      "label": "complete lamp test"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 7,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "max_pulses": 5,
+      "texts": [
+        "RELAY+SOLENOID TEST"
+      ],
+      "label": "relay and solenoid test"
+    },
+    {
+      "type": "wait",
+      "seconds": 50,
+      "label": "complete relay and solenoid test"
+    }
+  ]
+}

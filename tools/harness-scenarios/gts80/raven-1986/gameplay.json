@@ -1,0 +1,284 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "raven",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. Every closure is a host stimulus and no time in it is a physical measurement. One ball through every playfield switch but the bottom spot targets and the snipers, the drain, and a tilt on the next ball.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    67
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 73,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rollunder or star rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "pop bumper"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "pop bumper again"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "rubber"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.1,
+      "label": "spinner unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "spinner unlit again"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "return rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "spinner lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "outside rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top rollover 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right flipper switch"
+    },
+    {
+      "type": "pulse",
+      "switch": 75,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right flipper switch again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "left button"
+    },
+    {
+      "type": "set_switch",
+      "switch": 114,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "left button released"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "right button without switch 75"
+    },
+    {
+      "type": "set_switch",
+      "switch": 112,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "right button released"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top rollover 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top rollover 1 again"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top rollover 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top rollover 1 of set 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 53,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top rollover 2 of set 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top rollover 3 of set 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "left side rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 72,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "right side rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top spot 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top spot 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top spot 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top spot 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top spot 4 while strobing"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "drain"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "bonus and next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 150,
+      "settle_s": 5,
+      "label": "tilt"
+    }
+  ]
+}

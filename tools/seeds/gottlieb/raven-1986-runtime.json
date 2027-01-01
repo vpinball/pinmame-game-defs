@@ -1,0 +1,798 @@
+{
+  "format": "gts80b-runtime-claims",
+  "game": "raven",
+  "lamp_test": {
+    "from_s": 11.9,
+    "numbers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "opposites": {
+      "44": 48,
+      "45": 49,
+      "46": 50,
+      "47": 51
+    },
+    "run": "service-sweep",
+    "until_s": 38.3
+  },
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "gottlieb.raven.1986",
+  "observed_runs": [
+    "gameplay",
+    "snipers"
+  ],
+  "only_in_tests": [
+    3
+  ],
+  "output": "evidence/runtime/gts80/raven-1986-harness.json",
+  "output_test": {
+    "from_s": 38.7,
+    "lamps": [
+      0,
+      1,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "run": "service-sweep",
+    "solenoids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "until_s": 60.4
+  },
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "until_s": 2.0
+  },
+  "retained_root": "external:pinmame-review-artifacts/raven-1986/harness",
+  "rom_archive_sha256": "951fe60c24ce0c0daeec7025bac11e204b87433adf66fadc587d4643acda14e8",
+  "runs": {
+    "gameplay": {
+      "file": "gameplay.json",
+      "note": "Two coins at switch 17 give ten credits. The ball rests on the outhole contact 67 from the start; the ROM drops the four snipers (12 to 15), raises the ramp (16) and fires the outhole coil. 73 scores 3,000, a pop bumper 1,000, a rubber 30; bumpers and rubbers move the light between the side rollover lamps 47 and 51. The spinner scores 1,000, and 10,000 after a return rollover. An outside rollover scores 10,000. A lit top rollover scores 5,000, the third one lowers the ramp and moves the multiplier from 1X (34) to 2X (35), and to 3X (both) at the second set. The right flipper's switch 75 moves the lit rollover lamps, the cabinet buttons alone do not. The left side rollover scores 50,000 unlit and flashes the left corner lamp (4), the lit right one also raises the ramp, moves the multiplier and flashes the right corner lamp (7). Each top spot target scores 10,000 while it flashes; a fifth hit, while the four lamps strobe, 1,000 on an unlit one. After the drain the bonus is counted with both corner lamps. Tilt drops the relay Q.",
+      "scenario": "gameplay.json",
+      "sha256": "e6aabbbbfc36af4a06e775d3024b5a579e6c2cf62f15dae4854e8ae26d2f4259"
+    },
+    "helicopter": {
+      "file": "helicopter.json",
+      "note": "Ten spinner turns 0.12 s apart switch lamp output 2, the helicopter's motor relay, on at the third one; it goes off less than half a second after the last one. The lit spinner does the same. Ten turns 0.31 s apart never switch it on.",
+      "scenario": "helicopter.json",
+      "sha256": "e96cce0102a4a30f96a4f53be9161adbdb6da3c87e770c0627bdd1bdc6c3e4e0"
+    },
+    "service-sweep": {
+      "file": "service-sweep.json",
+      "note": "TEST MODE is entered with the self-test contact 07. LAMP TEST prints the numbers 2 to 11 and 17 to 47 and lights that output for about 0.13 s each; 48 to 51 are the opposites of 44 to 47. RELAY+SOLENOID TEST prints LAMP 0, 1 and 12 to 16, then SOLENOID 1 to 9, and pulses each: every printed number is the public one. LAMP 0 and 1 are the relays Q and T, which PinMAME repeats as solenoids 10 and 11. The ROM pulses solenoid 3 here, although nothing is fitted to it, and drives it nowhere else.",
+      "scenario": "service-sweep.json",
+      "sha256": "17196d8d7d86bfcd8675b8f933ce3fc4f63fdb47589a28629fb7fc9ba32aaf39"
+    },
+    "slam": {
+      "file": "slam.json",
+      "note": "The slam switch is normally closed, and the run starts with the public input at rest (0). Opening it (1) drops the relay Q and stops the game; the display shows all segments. Closing it again restarts the ROM, which repeats the coils of its power-on.",
+      "scenario": "slam.json",
+      "sha256": "f0f4d9ef52e01201eb01dd9004e883e11180e6415b5a6cf07e1339fbd136a152"
+    },
+    "sniper-contacts": {
+      "file": "sniper-contacts.json",
+      "note": "The contacts are held at the levels of the machine: open while the targets are up, closed while they are down. The ROM starts a game with all four closed and plays as in the other runs. A raised target's contact opens without a score; when it closes again it scores 50,000, and staying closed it does nothing more.",
+      "scenario": "sniper-contacts.json",
+      "sha256": "2f878b32d865a9aad9a80eaa9b8eb974ea610148d9893a656d8980ed8919cc91"
+    },
+    "snipers": {
+      "file": "snipers.json",
+      "note": "Three hits on the right spot targets raise the top right sniper (2), three on the left ones the bottom right one (6), later the top left one (1). Of the four sniper contacts only the one of the raised target scores, 50,000, and makes the bottom spot lamps strobe; the others score nothing. A bottom spot target hit while they strobe lights EXTRA (39), the next time BALL (40) and gives the extra ball, which pays 500,000 and fires the knocker because option switch 28, novelty, is on in PinMAME's defaults. A top spot target hit on its lit lamp while the top four strobe lowers the ramp.",
+      "scenario": "snipers.json",
+      "sha256": "117912579030bda1caca59bc96e44d5a89866190204ae5966b9699b702e27688"
+    },
+    "switch-test": {
+      "file": "switch-test.json",
+      "note": "SWITCH MATRIX TEST prints SWITCH nn CLOSED with the strobe as the first digit and the return as the second, which is the public number. All 36 numbers tried are named, including those without a contact on the playboard.",
+      "scenario": "switch-test.json",
+      "sha256": "a50d3a0d7512a86db4be0d66db0839a9687edf7b0c5d0aa0889d32e5a817d6d5"
+    }
+  },
+  "scenario_dir": "tools/harness-scenarios/gts80/raven-1986",
+  "steps": [
+    {
+      "coils": [
+        4,
+        7
+      ],
+      "run": "gameplay",
+      "step": "start"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "on": [
+        0,
+        9,
+        10,
+        11,
+        16,
+        34
+      ],
+      "pulsed": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "run": "gameplay",
+      "step": "serve"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 3000,
+      "step": "rollunder or star rollover"
+    },
+    {
+      "coils": [],
+      "off": [
+        51
+      ],
+      "on": [
+        47
+      ],
+      "run": "gameplay",
+      "score": 4000,
+      "step": "pop bumper"
+    },
+    {
+      "coils": [],
+      "off": [
+        47
+      ],
+      "on": [
+        51
+      ],
+      "run": "gameplay",
+      "score": 5000,
+      "step": "pop bumper again"
+    },
+    {
+      "coils": [],
+      "off": [
+        51
+      ],
+      "on": [
+        47
+      ],
+      "run": "gameplay",
+      "score": 5030,
+      "step": "rubber"
+    },
+    {
+      "run": "gameplay",
+      "score": 6030,
+      "step": "spinner unlit"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 7030,
+      "step": "spinner unlit again",
+      "unchanged": [
+        2,
+        21
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 8030,
+      "step": "return rollover"
+    },
+    {
+      "coils": [],
+      "flashing": [
+        21
+      ],
+      "run": "gameplay",
+      "score": 18030,
+      "step": "spinner lit"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 33030,
+      "step": "top rollover 1",
+      "unchanged": [
+        16
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        10
+      ],
+      "on": [
+        9
+      ],
+      "run": "gameplay",
+      "step": "right flipper switch"
+    },
+    {
+      "coils": [],
+      "off": [
+        11
+      ],
+      "on": [
+        10
+      ],
+      "run": "gameplay",
+      "step": "right flipper switch again"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "left button",
+      "unchanged": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "left button released",
+      "unchanged": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "right button without switch 75",
+      "unchanged": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "step": "right button released",
+      "unchanged": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "off": [
+        10
+      ],
+      "run": "gameplay",
+      "score": 38030,
+      "step": "top rollover 2"
+    },
+    {
+      "off": [
+        16
+      ],
+      "run": "gameplay",
+      "score": 43030,
+      "step": "top rollover 1 again"
+    },
+    {
+      "run": "gameplay",
+      "score": 48030,
+      "step": "top rollover 3"
+    },
+    {
+      "off": [
+        9
+      ],
+      "run": "gameplay",
+      "score": 53030,
+      "step": "top rollover 1 of set 2"
+    },
+    {
+      "run": "gameplay",
+      "score": 58030,
+      "step": "top rollover 2 of set 2"
+    },
+    {
+      "run": "gameplay",
+      "score": 63030,
+      "step": "top rollover 3 of set 2"
+    },
+    {
+      "coils": [
+        4
+      ],
+      "run": "gameplay",
+      "score": 113030,
+      "step": "left side rollover",
+      "unchanged": [
+        16,
+        34,
+        35,
+        36,
+        47,
+        51
+      ]
+    },
+    {
+      "coils": [
+        7
+      ],
+      "off": [
+        34,
+        35,
+        47
+      ],
+      "on": [
+        16,
+        36,
+        51
+      ],
+      "run": "gameplay",
+      "score": 163030,
+      "step": "right side rollover"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 173030,
+      "step": "top spot 1"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 183030,
+      "step": "top spot 2"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 193030,
+      "step": "top spot 3"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 203030,
+      "step": "top spot 4"
+    },
+    {
+      "coils": [],
+      "run": "gameplay",
+      "score": 204030,
+      "step": "top spot 4 while strobing"
+    },
+    {
+      "coils": [
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7,
+        4,
+        7
+      ],
+      "run": "gameplay",
+      "step": "bonus and next ball"
+    },
+    {
+      "coils": [],
+      "off": [
+        0
+      ],
+      "on": [
+        1
+      ],
+      "run": "gameplay",
+      "shows": "TILT",
+      "step": "tilt"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "score": 10000,
+      "step": "right spot 1, sweep 1"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "score": 20000,
+      "step": "right spot 2, sweep 1"
+    },
+    {
+      "coils": [
+        2
+      ],
+      "run": "snipers",
+      "score": 30000,
+      "step": "right spot 3, sweep 1"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "step": "top left sniper contact, sweep 1"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "score": 80000,
+      "step": "top right sniper contact, sweep 1"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "step": "bottom left sniper contact, sweep 1"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "step": "bottom right sniper contact, sweep 1"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "score": 90000,
+      "step": "strobing bottom spot 1"
+    },
+    {
+      "coils": [
+        6
+      ],
+      "run": "snipers",
+      "score": 130000,
+      "step": "left spot 3, sweep 2"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "step": "top left sniper contact, sweep 2"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "step": "top right sniper contact, sweep 2"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "step": "bottom left sniper contact, sweep 2"
+    },
+    {
+      "coils": [],
+      "run": "snipers",
+      "score": 180000,
+      "step": "bottom right sniper contact, sweep 2"
+    },
+    {
+      "coils": [
+        8
+      ],
+      "on": [
+        40
+      ],
+      "run": "snipers",
+      "score": 290000,
+      "step": "right spot 1, sweep 3"
+    },
+    {
+      "run": "snipers",
+      "score": 690000,
+      "step": "right spot 2, sweep 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        16
+      ],
+      "run": "snipers",
+      "score": 791000,
+      "step": "top spot 2 for the special"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "on": [
+        0,
+        16
+      ],
+      "pulsed": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "run": "sniper-contacts",
+      "step": "four targets down"
+    },
+    {
+      "coils": [
+        2
+      ],
+      "run": "sniper-contacts",
+      "score": 30000,
+      "step": "right spot 3"
+    },
+    {
+      "coils": [],
+      "run": "sniper-contacts",
+      "score": 80000,
+      "step": "sniper hit, contact 54 stays closed"
+    },
+    {
+      "coils": [],
+      "run": "sniper-contacts",
+      "score": 81000,
+      "step": "bottom spot while strobing"
+    },
+    {
+      "run": "helicopter",
+      "score": 2000,
+      "step": "spinner unlit, turn 2",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "on": [
+        2
+      ],
+      "run": "helicopter",
+      "step": "spinner unlit, turn 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "run": "helicopter",
+      "step": "after the unlit turns"
+    },
+    {
+      "run": "helicopter",
+      "score": 31000,
+      "step": "spinner lit, turn 2",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "on": [
+        2
+      ],
+      "run": "helicopter",
+      "step": "spinner lit, turn 3"
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 172000,
+      "step": "spinner lit again, turn 1",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 182000,
+      "step": "spinner lit again, turn 2",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 192000,
+      "step": "spinner lit again, turn 3",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 202000,
+      "step": "spinner lit again, turn 4",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 212000,
+      "step": "spinner lit again, turn 5",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 222000,
+      "step": "spinner lit again, turn 6",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 232000,
+      "step": "spinner lit again, turn 7",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 242000,
+      "step": "spinner lit again, turn 8",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 252000,
+      "step": "spinner lit again, turn 9",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "run": "helicopter",
+      "score": 262000,
+      "step": "spinner lit again, turn 10",
+      "unchanged": [
+        2
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        0
+      ],
+      "run": "slam",
+      "shows": "********",
+      "step": "slam switch open"
+    },
+    {
+      "coils": [
+        6,
+        5,
+        2,
+        1
+      ],
+      "run": "slam",
+      "step": "slam switch closed again"
+    }
+  ],
+  "switch_test": {
+    "numbers": [
+      10,
+      17,
+      20,
+      27,
+      37,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "run": "switch-test"
+  }
+}

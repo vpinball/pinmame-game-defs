@@ -266,7 +266,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 317 | NBA | `stern.nba.2009` | 88% |
 | 318 | Shaq Attaq | `gottlieb.shaq-attaq.1995` | 13% |
 | 319 | Harley Davidson | `sega.harley-davidson.1999` | 100% |
-| 320 | Raven | `gottlieb.raven.1986` | 13% |
+| 320 | Raven | `gottlieb.raven.1986` | 100% |
 | 321 | Striker Xtreme | `stern.striker-xtreme.2000` | 13% |
 | 322 | Orbitor 1 | `stern.orbitor-1.1982` | 94% |
 | 323 | Harley Davidson | `stern.harley-davidson.1999` | 100% |

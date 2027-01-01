@@ -1,0 +1,345 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "raven",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. Every closure is a host stimulus and no time in it is a physical measurement. Completions of the bottom spot targets raise a sniper each time; all four sniper contacts are then closed in turn.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    67
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right spot 1, sweep 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right spot 2, sweep 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right spot 3, sweep 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "top left sniper contact, sweep 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "top right sniper contact, sweep 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "bottom left sniper contact, sweep 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "bottom right sniper contact, sweep 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "strobing bottom spot 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "bottom spot after the strobe"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left spot 1, sweep 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left spot 2, sweep 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left spot 3, sweep 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "top left sniper contact, sweep 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "top right sniper contact, sweep 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "bottom left sniper contact, sweep 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "bottom right sniper contact, sweep 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right spot 1, sweep 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "right spot 2, sweep 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "right spot 3, sweep 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "top left sniper contact, sweep 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "top right sniper contact, sweep 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "bottom left sniper contact, sweep 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "bottom right sniper contact, sweep 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left spot 1, sweep 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left spot 2, sweep 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 61,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "left spot 3, sweep 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "top left sniper contact, sweep 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "top right sniper contact, sweep 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 64,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "bottom left sniper contact, sweep 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 150,
+      "settle_s": 0.7,
+      "label": "bottom right sniper contact, sweep 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top spot 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top spot 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "top spot 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "top spot 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "after the top spots"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "top spot 1 for the special"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "top spot 2 for the special"
+    },
+    {
+      "type": "pulse",
+      "switch": 60,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "top spot 3 for the special"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 150,
+      "settle_s": 1,
+      "label": "top spot 4 for the special"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "drain"
+    },
+    {
+      "type": "wait",
+      "seconds": 12,
+      "label": "bonus and next ball"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the outhole"
+    }
+  ]
+}

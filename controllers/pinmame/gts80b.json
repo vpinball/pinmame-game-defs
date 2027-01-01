@@ -78,10 +78,10 @@
       "id": "physical.output.direct-lamp",
       "direction": "controlled_device",
       "kind": "lamp",
-      "label": "Lamps of a board that steps by its own timer",
-      "address_rules": [{"minimum": 1, "maximum": 10}],
+      "label": "Lamps without a CPU output",
+      "address_rules": [{"minimum": 1, "maximum": 11}],
       "transports": {},
-      "notes": "Machine-local physical identities for lamps of an auxiliary lamp driver that runs freely, without a line from the CPU. A number has no meaning of its own: the machine definition names the lamps and the board output. They are not PinMAME output addresses and have no controller transport."
+      "notes": "Machine-local physical identities for lamps that no CPU output switches: those of an auxiliary lamp driver that steps by its own timer, and single ones that a contact powers. A number has no meaning of its own: the machine definition names the lamp and what powers it. They are not PinMAME output addresses and have no controller transport."
     }
   ],
   "sources": [

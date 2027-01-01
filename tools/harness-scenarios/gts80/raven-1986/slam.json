@@ -1,0 +1,69 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "raven",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. Every closure is a host stimulus and no time in it is a physical measurement. The slam switch during a game.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    67
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "ball served"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": -1,
+      "state": 1,
+      "settle_s": 3,
+      "label": "slam switch open"
+    },
+    {
+      "type": "set_switch",
+      "switch": -1,
+      "state": 0,
+      "settle_s": 6,
+      "label": "slam switch closed again"
+    }
+  ]
+}

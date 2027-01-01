@@ -1,0 +1,334 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "raven",
+  "notes": "Fresh empty NVRAM, binary output mode, HandleMechanics 0, no keyboard; public System 80B switch addresses only. Every closure is a host stimulus and no time in it is a physical measurement. The spinner turns many times in a row, unlit and lit, to see lamp output 2, the motor relay of the helicopter.",
+  "initial_switches": [
+    {
+      "switch": 67,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    67
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 17,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "left coin again"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 150,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "serve"
+    },
+    {
+      "type": "set_switch",
+      "switch": 67,
+      "state": 0,
+      "settle_s": 1.5,
+      "label": "ball leaves the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner unlit, turn 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "after the unlit turns"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "return rollover"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 12"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 40,
+      "settle_s": 0.08,
+      "label": "spinner lit, turn 15"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after the lit turns"
+    },
+    {
+      "type": "pulse",
+      "switch": 55,
+      "hold_ms": 150,
+      "settle_s": 0.8,
+      "label": "return rollover again"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 60,
+      "settle_s": 0.25,
+      "label": "spinner lit again, turn 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after the slower turns"
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "the spinner lamp runs out"
+    }
+  ]
+}
