@@ -708,7 +708,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 702 | 1978 | Middle Earth | Atari | partial | 13% |
 | 703 | 1978 | Space Riders | Atari | partial | 13% |
 | 704 | 1978 | Bobby Orr's Power Play | Bally | author_ready | 100% |
-| 705 | 1978 | Lost World | Bally | partial | 19% |
+| 705 | 1978 | Lost World | Bally | author_ready | 100% |
 | 706 | 1978 | Mata Hari | Bally | author_ready | 100% |
 | 707 | 1978 | Playboy | Bally | author_ready | 100% |
 | 708 | 1978 | Strikes and Spares | Bally | author_ready | 100% |

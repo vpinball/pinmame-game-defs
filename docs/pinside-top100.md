@@ -247,7 +247,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 296 | Hurricane | `williams.hurricane.1991` | 19% |
 | 296 | The Lost World Jurassic Park | `sega.the-lost-world-jurassic-park.1997` | 13% |
 | 298 | The Six Million Dollar Man | `bally.six-million-dollar-man.1977` | 19% |
-| 299 | Lost World | `bally.lost-world.1978` | 19% |
+| 299 | Lost World | `bally.lost-world.1978` | 100% |
 | 300 | Space Invaders | `bally.space-invaders.1980` | 19% |
 | 301 | Hook | `data-east.hook.1992` | 19% |
 | 302 | 24 | `stern.twenty-four.2009` | 94% |

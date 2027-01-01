@@ -1,0 +1,49 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 6 credit button without a coin",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot without a coin",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 Dragon's Den target without a coin",
+      "settle_s": 1.5,
+      "switch": 22,
+      "type": "pulse"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Start probe from empty NVRAM with the ball in the outhole (public 8 closed): the credit button is pressed without a coin, the ball is taken out of the outhole and two playfield contacts are closed. It shows whether the ROM starts a game without credits. Every closure is a host stimulus.",
+  "version": 1,
+  "watch_switches": [
+    8
+  ]
+}

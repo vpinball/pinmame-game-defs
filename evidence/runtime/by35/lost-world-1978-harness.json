@@ -1,0 +1,1866 @@
+{
+  "driver_ids": [
+    "lostwldb",
+    "lostwrld"
+  ],
+  "extractor": {
+    "id": "tools/by35_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.lost-world.1978"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game <driver> --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/by35/<scenario>.json --output <external-run.json>. ROM archives of the other drivers, SHA-256: lostwldb 229cf7fa26bd9ef4ef6e27c6b49ea286b106acf392c9fa25276a6d6d93c79f13. Every closure is a host stimulus. The claims each run is checked against are in tools/seeds/bally/lost-world-1978-runtime.json (SHA-256 bd4db40309b8f524bc4818f3a20b39511f03be24de4beeffb489cf5b22a3339f).",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "lostwrld",
+    "observations": {
+      "display_indices_seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "lamp_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "lamp_decoder_holes_not_seen": [
+        16,
+        32,
+        48,
+        64
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 37 left slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 36 right slingshot",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            14
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 40 left thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 39 right thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 38 bottom thumper bumper",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 1 right 10-point rebound",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 2 left 10-point rebound",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            17
+          ],
+          "input_address": 17,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 17 spinner",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 5 top rollover button and right top target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 22 Dragon's Den target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 23 left saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8,
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 24 right saucer",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8,
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            26
+          ],
+          "input_address": 26,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 26 left flipper feeder lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            25
+          ],
+          "input_address": 25,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 25 right flipper feeder lane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 4 left outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 3 right outlane",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 84 left flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 84 left flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 82 right flipper button held",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 83 upper left flipper position held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            83
+          ],
+          "input_address": 83,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 83 upper left flipper position released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 81 upper right flipper position held",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            81
+          ],
+          "input_address": 81,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 81 upper right flipper position released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 7 tilt",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 82 right flipper button held after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 82 right flipper button released",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            5
+          ],
+          "input_address": 5,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 5 top rollover button after the tilt",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 8 tilted ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            18,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "lostwrld-gameplay: public 16 slam",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 10 coin chute I",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 10 coin chute I again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            6
+          ],
+          "input_address": 6,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 6 credit button",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 8 ball leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 22 Dragon's Den target, no letter",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 32 A rollover",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 22 Dragon's Den target after the A rollover",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 31 B rollover",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 22 Dragon's Den target after the B rollover",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 30 C target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 22 Dragon's Den target after the C target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 29 D target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 22 Dragon's Den target after the D target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 28 E target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 22 Dragon's Den target after the E target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 27 F target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 22 Dragon's Den target after the F target",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 40 left thumper bumper, all letters",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 38 bottom thumper bumper, all letters",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 4 left outlane, all letters",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 3 right outlane, all letters",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 4 left outlane again",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            32
+          ],
+          "input_address": 32,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 32 A rollover, second round",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            31
+          ],
+          "input_address": 31,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 31 B rollover, second round",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 30 C target, second round",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 29 D target, second round",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 28 E target, second round",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            27
+          ],
+          "input_address": 27,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 27 F target, second round",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 8 ball drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 8 ball 2 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 22 Dragon's Den target on ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 30 C target on ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            29
+          ],
+          "input_address": 29,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 29 D target on ball 2",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 8 ball 2 drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            7,
+            18
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 8 ball 3 leaves the outhole",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            28
+          ],
+          "input_address": 28,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 28 E target on ball 3",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "lostwrld-letters: public 8 ball 3 drains",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            18,
+            19
+          ]
+        }
+      ],
+      "physical_service_solenoid_to_public": {
+        "1": 7,
+        "10": 18,
+        "11": 19,
+        "2": 6,
+        "3": 8,
+        "4": 13,
+        "5": 9,
+        "6": 10,
+        "7": 11,
+        "8": 12,
+        "9": 14
+      },
+      "runs": {
+        "lostwldb-bonus": {
+          "note": "Twelve turns of the spinner: each scores 10 and moves its lamp through 4, 20, 36, 52 and 5; the turn that leaves 5 for 4 steps the bonus. Thirty closures of address 5 then walk the bonus from 3,000 to its end at 29,000, lamps 35, 19 and 3. Further closures score 50 and leave it. Slingshots, thumper bumpers and rebounds scored the same each time and did not step the bonus. The drain added 29,000. On ball 3 the game ends at the drain."
+        },
+        "lostwldb-gameplay": {
+          "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start raises 19 and pulses 7. In play the slingshots 37 and 36 fire 12 and 14 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 for 100, 100 and 1,000, the rebound contacts 1 and 2 score 10. Each of these exchanges the two feeder lane lamps 12 and 28. The spinner scores 10 and moves its lamp from 4 to 20. Address 5 scores 50 and moves the bonus from 1,000 (1) to 2,000 (17). The Dragon's Den target scores 500. A saucer scores what is lit, nothing lit 100, moves the saucer value and the bonus on, and the ROM fires both saucer coils, 8 and 13, for either one. The left feeder lane, lit, scores 500 and moves the saucer value on; the right one, not lit, scores 500. The outlanes score 1,000. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain adds the bonus of 4,000 and pulses 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20."
+        },
+        "lostwldb-letters": {
+          "note": "Each of the six letters puts out its own lamp and scores 300 and a bonus step. A and B light the Dragon's Den 5,000 (53), C and D the 2X bonus (54), A to D the Den's extra ball (37) instead of 53. The target then scores 10,000 for the extra ball, with S14 and S15 off, and returns to 5,000. All six light the 5X bonus (22) in place of 2X and one outlane special, 60 or 44, which changes side with the feeder lanes' lamps at every bumper. The lit left outlane scores 50,000 and stays lit; the unlit right one scores 1,000. A second round of the letters scores 300 each and lights nothing but bonus steps. The drain counts the bonus of 13,000 five times and lights all letters again. C and D alone on ball 2 light 2X, and its drain pays 3,000 twice."
+        },
+        "lostwldb-no-coin": {
+          "note": "The credit button without a coin: nothing starts, 19 stays down and the slingshot and the Dragon's Den target score nothing. The free-play set behaves the same from an empty state."
+        },
+        "lostwldb-players": {
+          "note": "Four players on four credits: the credit button lights 14, 30, 46 and 62 for the number of players, one at a time. 15, 31, 47 and 63 follow the player who is up, and each drain hands on to the next."
+        },
+        "lostwldb-saucers": {
+          "note": "Ten visits to the saucers in one ball. The ROM scores what is lit and lights the next: 100 with nothing lit, then 1,000 (7), 2,000 (23), 4,000 (39), 6,000 (55), 8,000 (8), 10,000 (24) and the special (40). Visit 7 came while the coils of visit 6 still fired and was not counted. With S14 and S15 off the special scored 50,000, and 10,000 is lit again after it. Left and right saucer share the value. On ball 2 the value starts from nothing. The lit left feeder lane moves it on by one each time, the unlit right one does not. Each visit also steps the bonus."
+        },
+        "lostwldb-solenoid-test": {
+          "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 left (8) and 4 right saucer (13), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the two saucers 8 and 13 and raises 18."
+        },
+        "lostwldb-switch-test": {
+          "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. No coil fires in it, not even for the slingshots and thumper bumpers."
+        },
+        "lostwrld-bonus": {
+          "note": "Twelve turns of the spinner: each scores 10 and moves its lamp through 4, 20, 36, 52 and 5; the turn that leaves 5 for 4 steps the bonus. Thirty closures of address 5 then walk the bonus from 3,000 to its end at 29,000, lamps 35, 19 and 3. Further closures score 50 and leave it. Slingshots, thumper bumpers and rebounds scored the same each time and did not step the bonus. The drain added 29,000. On ball 3 the game ends at the drain."
+        },
+        "lostwrld-gameplay": {
+          "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start raises 19 and pulses 7. In play the slingshots 37 and 36 fire 12 and 14 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 for 100, 100 and 1,000, the rebound contacts 1 and 2 score 10. Each of these exchanges the two feeder lane lamps 12 and 28. The spinner scores 10 and moves its lamp from 4 to 20. Address 5 scores 50 and moves the bonus from 1,000 (1) to 2,000 (17). The Dragon's Den target scores 500. A saucer scores what is lit, nothing lit 100, moves the saucer value and the bonus on, and the ROM fires both saucer coils, 8 and 13, for either one. The left feeder lane, lit, scores 500 and moves the saucer value on; the right one, not lit, scores 500. The outlanes score 1,000. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain adds the bonus of 4,000 and pulses 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20."
+        },
+        "lostwrld-letters": {
+          "note": "Each of the six letters puts out its own lamp and scores 300 and a bonus step. A and B light the Dragon's Den 5,000 (53), C and D the 2X bonus (54), A to D the Den's extra ball (37) instead of 53. The target then scores 10,000 for the extra ball, with S14 and S15 off, and returns to 5,000. All six light the 5X bonus (22) in place of 2X and one outlane special, 60 or 44, which changes side with the feeder lanes' lamps at every bumper. The lit left outlane scores 50,000 and stays lit; the unlit right one scores 1,000. A second round of the letters scores 300 each and lights nothing but bonus steps. The drain counts the bonus of 13,000 five times and lights all letters again. C and D alone on ball 2 light 2X, and its drain pays 3,000 twice."
+        },
+        "lostwrld-no-coin": {
+          "note": "The credit button without a coin: nothing starts, 19 stays down and the slingshot and the Dragon's Den target score nothing. The free-play set behaves the same from an empty state."
+        },
+        "lostwrld-players": {
+          "note": "Four players on four credits: the credit button lights 14, 30, 46 and 62 for the number of players, one at a time. 15, 31, 47 and 63 follow the player who is up, and each drain hands on to the next."
+        },
+        "lostwrld-saucers": {
+          "note": "Ten visits to the saucers in one ball. The ROM scores what is lit and lights the next: 100 with nothing lit, then 1,000 (7), 2,000 (23), 4,000 (39), 6,000 (55), 8,000 (8), 10,000 (24) and the special (40). Visit 7 came while the coils of visit 6 still fired and was not counted. With S14 and S15 off the special scored 50,000, and 10,000 is lit again after it. Left and right saucer share the value. On ball 2 the value starts from nothing. The lit left feeder lane moves it on by one each time, the unlit right one does not. Each visit also steps the bonus."
+        },
+        "lostwrld-solenoid-test": {
+          "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 left (8) and 4 right saucer (13), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the two saucers 8 and 13 and raises 18."
+        },
+        "lostwrld-switch-test": {
+          "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. No coil fires in it, not even for the slingshots and thumper bumpers."
+        }
+      },
+      "solenoid_addresses_seen": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 76,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwldb-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwldb-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-bonus.json",
+        "scenario_sha256": "435517a2544f4be380a7d0d5f6e4c8c6b507a242e9857904514ef50f7ba43e9c",
+        "self_test_pulses": 0,
+        "sha256": "806438c5a0f72f841c5293a538ab79b91f404eae841ed7265a44ccdf1a2bcaa5",
+        "snapshot_count": 77,
+        "watch_switches": [
+          1,
+          2,
+          5,
+          6,
+          8,
+          10,
+          17,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwldb-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwldb-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-gameplay.json",
+        "scenario_sha256": "a168af0f4459314d00a88574a02e454295abaeb1407176b99a465349a3b6a4ce",
+        "self_test_pulses": 0,
+        "sha256": "408ea18d277f6557c1a2d089b46d6873463fa8c4e90b3e51035a694058a6172e",
+        "snapshot_count": 38,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          22,
+          23,
+          24,
+          25,
+          26,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwldb-letters",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwldb-letters.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-letters.json",
+        "scenario_sha256": "406fb29c1d815d7809226b2b0dfdf24a9ecb181e29dadc0e28716dd99032422f",
+        "self_test_pulses": 0,
+        "sha256": "69968a5d465533458757f7fa2e540c4ae013e035bd042d96b1caac70a77bd9e3",
+        "snapshot_count": 39,
+        "watch_switches": [
+          3,
+          4,
+          6,
+          8,
+          10,
+          22,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          38,
+          40
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwldb-no-coin",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwldb-no-coin.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-no-coin.json",
+        "scenario_sha256": "be5671cfe2b340bcf4c4781c07a9302f21f1f0ef8fb83bd93ed0a5312e64a9df",
+        "self_test_pulses": 0,
+        "sha256": "fb03811bd05d865c38c2eb760cf601c50a94b6986a8a20ee97d0026a63fd0ce5",
+        "snapshot_count": 6,
+        "watch_switches": [
+          6,
+          8,
+          22,
+          37
+        ]
+      },
+      {
+        "action_count": 22,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwldb-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwldb-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-players.json",
+        "scenario_sha256": "3d423ed39a371676982917e570803b2012bc52795776a34476b8269718e7cbea",
+        "self_test_pulses": 0,
+        "sha256": "8bd1ce750ca0a3385e964fa23abef0b2d264379d3f33a9ca1bcd00a30157f0df",
+        "snapshot_count": 23,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          22
+        ]
+      },
+      {
+        "action_count": 28,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwldb-saucers",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwldb-saucers.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-saucers.json",
+        "scenario_sha256": "4c1d448b07d59dc756ba0f7218d18966c09d988f7f27e9ffaba4d96277507906",
+        "self_test_pulses": 0,
+        "sha256": "ad451b6b5cbed3f716f0c323c2a69bbce62eb92bbdad64f6d5233160abdf9c2f",
+        "snapshot_count": 29,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          23,
+          24,
+          25,
+          26
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "lostwldb-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwldb-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-solenoid-test.json",
+        "scenario_sha256": "b28baa93bf25051f8337cd52ab60da6bb3e1b55eb13d4a2a9c380852091bff0d",
+        "self_test_pulses": 3,
+        "sha256": "63612356945ef0a0973cb92eaae929cff36f028e778340ccc789973bed0aa552",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "lostwldb-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwldb-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-switch-test.json",
+        "scenario_sha256": "16a710e261276efeb56d0c2d3fe469ae74654c53ca4e7f6995982d96096ca1a3",
+        "self_test_pulses": 5,
+        "sha256": "fd073a2c03dda3a5c7d4dde60fd0bf2d996451da9b51a3d748b30a49a86683ce",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      {
+        "action_count": 76,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwrld-bonus",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwrld-bonus.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-bonus.json",
+        "scenario_sha256": "435517a2544f4be380a7d0d5f6e4c8c6b507a242e9857904514ef50f7ba43e9c",
+        "self_test_pulses": 0,
+        "sha256": "d1faad676845312e9d7b13164189f1e26098e9ce8e20fe897fd208601759b3bc",
+        "snapshot_count": 77,
+        "watch_switches": [
+          1,
+          2,
+          5,
+          6,
+          8,
+          10,
+          17,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "action_count": 37,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwrld-gameplay",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwrld-gameplay.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-gameplay.json",
+        "scenario_sha256": "a168af0f4459314d00a88574a02e454295abaeb1407176b99a465349a3b6a4ce",
+        "self_test_pulses": 0,
+        "sha256": "0cc9fad3e7b8fbca909a50212fbb131730dc28895abc039ce67f484f895049c4",
+        "snapshot_count": 38,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          16,
+          17,
+          22,
+          23,
+          24,
+          25,
+          26,
+          36,
+          37,
+          38,
+          39,
+          40,
+          81,
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "action_count": 38,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwrld-letters",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwrld-letters.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-letters.json",
+        "scenario_sha256": "406fb29c1d815d7809226b2b0dfdf24a9ecb181e29dadc0e28716dd99032422f",
+        "self_test_pulses": 0,
+        "sha256": "b39236c9bb9c33c24e27a87f2259df753f162562a25e80b1a04fcbfb86e9924f",
+        "snapshot_count": 39,
+        "watch_switches": [
+          3,
+          4,
+          6,
+          8,
+          10,
+          22,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          38,
+          40
+        ]
+      },
+      {
+        "action_count": 5,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwrld-no-coin",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwrld-no-coin.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-no-coin.json",
+        "scenario_sha256": "be5671cfe2b340bcf4c4781c07a9302f21f1f0ef8fb83bd93ed0a5312e64a9df",
+        "self_test_pulses": 0,
+        "sha256": "ceba7d68cb8a1b1b962417e807596340b58c1f910b7f995e84de68ed90ebcf31",
+        "snapshot_count": 6,
+        "watch_switches": [
+          6,
+          8,
+          22,
+          37
+        ]
+      },
+      {
+        "action_count": 22,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwrld-players",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwrld-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-players.json",
+        "scenario_sha256": "3d423ed39a371676982917e570803b2012bc52795776a34476b8269718e7cbea",
+        "self_test_pulses": 0,
+        "sha256": "4ce460cea6d9d253308fcc24e3553dafc6ba30b2538a82c9017869f90778e91a",
+        "snapshot_count": 23,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          22
+        ]
+      },
+      {
+        "action_count": 28,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "lostwrld-saucers",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwrld-saucers.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-saucers.json",
+        "scenario_sha256": "4c1d448b07d59dc756ba0f7218d18966c09d988f7f27e9ffaba4d96277507906",
+        "self_test_pulses": 0,
+        "sha256": "b857b8617974f741fcf5fce11731af6488ece078a74107808650c5a9974b6391",
+        "snapshot_count": 29,
+        "watch_switches": [
+          6,
+          8,
+          10,
+          23,
+          24,
+          25,
+          26
+        ]
+      },
+      {
+        "action_count": 5,
+        "name": "lostwrld-solenoid-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwrld-solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-solenoid-test.json",
+        "scenario_sha256": "b28baa93bf25051f8337cd52ab60da6bb3e1b55eb13d4a2a9c380852091bff0d",
+        "self_test_pulses": 3,
+        "sha256": "3cddbe966fc16de61dc7b6376754441c32535f455f29f56b7ac108d27bdd7d7f",
+        "snapshot_count": 6,
+        "watch_switches": [
+          -7
+        ]
+      },
+      {
+        "action_count": 103,
+        "name": "lostwrld-switch-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and sends no keyboard input",
+        "retained_from": "external:pinmame-review-artifacts/lost-world-1978/harness/lostwrld-switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/lostwrld-switch-test.json",
+        "scenario_sha256": "16a710e261276efeb56d0c2d3fe469ae74654c53ca4e7f6995982d96096ca1a3",
+        "self_test_pulses": 5,
+        "sha256": "ef14375551bccdb3462fb2dfd8539c2a09bfcdcf8bd6e0bed7a805ebfe177aa4",
+        "snapshot_count": 104,
+        "watch_switches": [
+          -7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    ],
+    "rom_archive_sha256": "e4e486276912d1960a1f68d534c6b95ef16b14aeed173325d45d8ff1f95af986"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of the directory's manifest.json, built by tools/build_external_evidence_manifest.py over every other file below source.path. Individual run hashes are in runtime.raw_runs.",
+    "path": "external:pinmame-review-artifacts/lost-world-1978/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "19268a00325bc00552fa980b9b5e44a536256d5d7b5553e40ef9f774b58239bc"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

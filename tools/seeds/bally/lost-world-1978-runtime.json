@@ -1,0 +1,2623 @@
+{
+  "drivers": {
+    "lostwldb": {
+      "rom_archive_sha256": "229cf7fa26bd9ef4ef6e27c6b49ea286b106acf392c9fa25276a6d6d93c79f13",
+      "score_digits": 6
+    },
+    "lostwrld": {
+      "rom_archive_sha256": "e4e486276912d1960a1f68d534c6b95ef16b14aeed173325d45d8ff1f95af986",
+      "score_digits": 6
+    }
+  },
+  "format": "by35-runtime-claims",
+  "game": "lostwrld",
+  "idle_after_power_on": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    15,
+    17,
+    20
+  ],
+  "library_sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5",
+  "machine_id": "bally.lost-world.1978",
+  "observed_runs": [
+    "lostwrld-gameplay",
+    "lostwrld-letters"
+  ],
+  "output": "evidence/runtime/by35/lost-world-1978-harness.json",
+  "pinmame_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+  "power_on": {
+    "coils": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "until_s": 7.0
+  },
+  "reset_runs": [
+    "lostwrld-gameplay",
+    "lostwldb-gameplay"
+  ],
+  "retained_root": "external:pinmame-review-artifacts/lost-world-1978/harness",
+  "runs": {
+    "lostwldb-bonus": {
+      "driver": "lostwldb",
+      "file": "lostwldb-bonus.json",
+      "note": "Twelve turns of the spinner: each scores 10 and moves its lamp through 4, 20, 36, 52 and 5; the turn that leaves 5 for 4 steps the bonus. Thirty closures of address 5 then walk the bonus from 3,000 to its end at 29,000, lamps 35, 19 and 3. Further closures score 50 and leave it. Slingshots, thumper bumpers and rebounds scored the same each time and did not step the bonus. The drain added 29,000. On ball 3 the game ends at the drain.",
+      "scenario": "lostwrld-bonus.json",
+      "sha256": "806438c5a0f72f841c5293a538ab79b91f404eae841ed7265a44ccdf1a2bcaa5"
+    },
+    "lostwldb-gameplay": {
+      "driver": "lostwldb",
+      "file": "lostwldb-gameplay.json",
+      "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start raises 19 and pulses 7. In play the slingshots 37 and 36 fire 12 and 14 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 for 100, 100 and 1,000, the rebound contacts 1 and 2 score 10. Each of these exchanges the two feeder lane lamps 12 and 28. The spinner scores 10 and moves its lamp from 4 to 20. Address 5 scores 50 and moves the bonus from 1,000 (1) to 2,000 (17). The Dragon's Den target scores 500. A saucer scores what is lit, nothing lit 100, moves the saucer value and the bonus on, and the ROM fires both saucer coils, 8 and 13, for either one. The left feeder lane, lit, scores 500 and moves the saucer value on; the right one, not lit, scores 500. The outlanes score 1,000. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain adds the bonus of 4,000 and pulses 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20.",
+      "scenario": "lostwrld-gameplay.json",
+      "sha256": "408ea18d277f6557c1a2d089b46d6873463fa8c4e90b3e51035a694058a6172e"
+    },
+    "lostwldb-letters": {
+      "driver": "lostwldb",
+      "file": "lostwldb-letters.json",
+      "note": "Each of the six letters puts out its own lamp and scores 300 and a bonus step. A and B light the Dragon's Den 5,000 (53), C and D the 2X bonus (54), A to D the Den's extra ball (37) instead of 53. The target then scores 10,000 for the extra ball, with S14 and S15 off, and returns to 5,000. All six light the 5X bonus (22) in place of 2X and one outlane special, 60 or 44, which changes side with the feeder lanes' lamps at every bumper. The lit left outlane scores 50,000 and stays lit; the unlit right one scores 1,000. A second round of the letters scores 300 each and lights nothing but bonus steps. The drain counts the bonus of 13,000 five times and lights all letters again. C and D alone on ball 2 light 2X, and its drain pays 3,000 twice.",
+      "scenario": "lostwrld-letters.json",
+      "sha256": "69968a5d465533458757f7fa2e540c4ae013e035bd042d96b1caac70a77bd9e3"
+    },
+    "lostwldb-no-coin": {
+      "driver": "lostwldb",
+      "file": "lostwldb-no-coin.json",
+      "note": "The credit button without a coin: nothing starts, 19 stays down and the slingshot and the Dragon's Den target score nothing. The free-play set behaves the same from an empty state.",
+      "scenario": "lostwrld-no-coin.json",
+      "sha256": "fb03811bd05d865c38c2eb760cf601c50a94b6986a8a20ee97d0026a63fd0ce5"
+    },
+    "lostwldb-players": {
+      "driver": "lostwldb",
+      "file": "lostwldb-players.json",
+      "note": "Four players on four credits: the credit button lights 14, 30, 46 and 62 for the number of players, one at a time. 15, 31, 47 and 63 follow the player who is up, and each drain hands on to the next.",
+      "scenario": "lostwrld-players.json",
+      "sha256": "8bd1ce750ca0a3385e964fa23abef0b2d264379d3f33a9ca1bcd00a30157f0df"
+    },
+    "lostwldb-saucers": {
+      "driver": "lostwldb",
+      "file": "lostwldb-saucers.json",
+      "note": "Ten visits to the saucers in one ball. The ROM scores what is lit and lights the next: 100 with nothing lit, then 1,000 (7), 2,000 (23), 4,000 (39), 6,000 (55), 8,000 (8), 10,000 (24) and the special (40). Visit 7 came while the coils of visit 6 still fired and was not counted. With S14 and S15 off the special scored 50,000, and 10,000 is lit again after it. Left and right saucer share the value. On ball 2 the value starts from nothing. The lit left feeder lane moves it on by one each time, the unlit right one does not. Each visit also steps the bonus.",
+      "scenario": "lostwrld-saucers.json",
+      "sha256": "ad451b6b5cbed3f716f0c323c2a69bbce62eb92bbdad64f6d5233160abdf9c2f"
+    },
+    "lostwldb-solenoid-test": {
+      "driver": "lostwldb",
+      "file": "lostwldb-solenoid-test.json",
+      "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 left (8) and 4 right saucer (13), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the two saucers 8 and 13 and raises 18.",
+      "scenario": "lostwrld-solenoid-test.json",
+      "sha256": "63612356945ef0a0973cb92eaae929cff36f028e778340ccc789973bed0aa552"
+    },
+    "lostwldb-switch-test": {
+      "driver": "lostwldb",
+      "file": "lostwldb-switch-test.json",
+      "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. No coil fires in it, not even for the slingshots and thumper bumpers.",
+      "scenario": "lostwrld-switch-test.json",
+      "sha256": "fd073a2c03dda3a5c7d4dde60fd0bf2d996451da9b51a3d748b30a49a86683ce"
+    },
+    "lostwrld-bonus": {
+      "driver": "lostwrld",
+      "file": "lostwrld-bonus.json",
+      "note": "Twelve turns of the spinner: each scores 10 and moves its lamp through 4, 20, 36, 52 and 5; the turn that leaves 5 for 4 steps the bonus. Thirty closures of address 5 then walk the bonus from 3,000 to its end at 29,000, lamps 35, 19 and 3. Further closures score 50 and leave it. Slingshots, thumper bumpers and rebounds scored the same each time and did not step the bonus. The drain added 29,000. On ball 3 the game ends at the drain.",
+      "scenario": "lostwrld-bonus.json",
+      "sha256": "d1faad676845312e9d7b13164189f1e26098e9ce8e20fe897fd208601759b3bc"
+    },
+    "lostwrld-gameplay": {
+      "driver": "lostwrld",
+      "file": "lostwrld-gameplay.json",
+      "note": "Two coins on 10 and the credit button 6 with the ball held on the outhole 8: the start raises 19 and pulses 7. In play the slingshots 37 and 36 fire 12 and 14 for 10 points, the thumper bumpers 40, 39 and 38 fire 9, 10 and 11 for 100, 100 and 1,000, the rebound contacts 1 and 2 score 10. Each of these exchanges the two feeder lane lamps 12 and 28. The spinner scores 10 and moves its lamp from 4 to 20. Address 5 scores 50 and moves the bonus from 1,000 (1) to 2,000 (17). The Dragon's Den target scores 500. A saucer scores what is lit, nothing lit 100, moves the saucer value and the bonus on, and the ROM fires both saucer coils, 8 and 13, for either one. The left feeder lane, lit, scores 500 and moves the saucer value on; the right one, not lit, scores 500. The outlanes score 1,000. Holding 84 raises 47 and 48, holding 82 raises 45 and 46; 81 and 83 change no output. The drain adds the bonus of 4,000 and pulses 7. The tilt 7 drops 19 and lights 61, and the flipper button then raises nothing. The slam 16 restarts the program, which repeats the power-on pulse of 17 to 20.",
+      "scenario": "lostwrld-gameplay.json",
+      "sha256": "0cc9fad3e7b8fbca909a50212fbb131730dc28895abc039ce67f484f895049c4"
+    },
+    "lostwrld-letters": {
+      "driver": "lostwrld",
+      "file": "lostwrld-letters.json",
+      "note": "Each of the six letters puts out its own lamp and scores 300 and a bonus step. A and B light the Dragon's Den 5,000 (53), C and D the 2X bonus (54), A to D the Den's extra ball (37) instead of 53. The target then scores 10,000 for the extra ball, with S14 and S15 off, and returns to 5,000. All six light the 5X bonus (22) in place of 2X and one outlane special, 60 or 44, which changes side with the feeder lanes' lamps at every bumper. The lit left outlane scores 50,000 and stays lit; the unlit right one scores 1,000. A second round of the letters scores 300 each and lights nothing but bonus steps. The drain counts the bonus of 13,000 five times and lights all letters again. C and D alone on ball 2 light 2X, and its drain pays 3,000 twice.",
+      "scenario": "lostwrld-letters.json",
+      "sha256": "b39236c9bb9c33c24e27a87f2259df753f162562a25e80b1a04fcbfb86e9924f"
+    },
+    "lostwrld-no-coin": {
+      "driver": "lostwrld",
+      "file": "lostwrld-no-coin.json",
+      "note": "The credit button without a coin: nothing starts, 19 stays down and the slingshot and the Dragon's Den target score nothing. The free-play set behaves the same from an empty state.",
+      "scenario": "lostwrld-no-coin.json",
+      "sha256": "ceba7d68cb8a1b1b962417e807596340b58c1f910b7f995e84de68ed90ebcf31"
+    },
+    "lostwrld-players": {
+      "driver": "lostwrld",
+      "file": "lostwrld-players.json",
+      "note": "Four players on four credits: the credit button lights 14, 30, 46 and 62 for the number of players, one at a time. 15, 31, 47 and 63 follow the player who is up, and each drain hands on to the next.",
+      "scenario": "lostwrld-players.json",
+      "sha256": "4ce460cea6d9d253308fcc24e3553dafc6ba30b2538a82c9017869f90778e91a"
+    },
+    "lostwrld-saucers": {
+      "driver": "lostwrld",
+      "file": "lostwrld-saucers.json",
+      "note": "Ten visits to the saucers in one ball. The ROM scores what is lit and lights the next: 100 with nothing lit, then 1,000 (7), 2,000 (23), 4,000 (39), 6,000 (55), 8,000 (8), 10,000 (24) and the special (40). Visit 7 came while the coils of visit 6 still fired and was not counted. With S14 and S15 off the special scored 50,000, and 10,000 is lit again after it. Left and right saucer share the value. On ball 2 the value starts from nothing. The lit left feeder lane moves it on by one each time, the unlit right one does not. Each visit also steps the bonus.",
+      "scenario": "lostwrld-saucers.json",
+      "sha256": "b857b8617974f741fcf5fce11731af6488ece078a74107808650c5a9974b6391"
+    },
+    "lostwrld-solenoid-test": {
+      "driver": "lostwrld",
+      "file": "lostwrld-solenoid-test.json",
+      "note": "Self-test pressed three times from an empty state; the third press starts the solenoid test, which fires one output at a time and shows its number on every score display: 1 outhole kicker (7), 2 knocker (6), 3 left (8) and 4 right saucer (13), 5 left (9), 6 right (10) and 7 bottom thumper bumper (11), 8 left (12) and 9 right slingshot (14), 10 coin lockout (18), 11 flipper relay (19). Every later cycle repeats this order. At power-on the ROM raises 17, 18, 19 and 20 together once, then pulses the two saucers 8 and 13 and raises 18.",
+      "scenario": "lostwrld-solenoid-test.json",
+      "sha256": "3cddbe966fc16de61dc7b6376754441c32535f455f29f56b7ac108d27bdd7d7f"
+    },
+    "lostwrld-switch-test": {
+      "driver": "lostwrld",
+      "file": "lostwrld-switch-test.json",
+      "note": "The switch test shows 01 to 40 for public 1 to 40, each closed alone, and nothing for 41 to 48. No coil fires in it, not even for the slingshots and thumper bumpers.",
+      "scenario": "lostwrld-switch-test.json",
+      "sha256": "ef14375551bccdb3462fb2dfd8539c2a09bfcdcf8bd6e0bed7a805ebfe177aa4"
+    }
+  },
+  "solenoid_test": {
+    "pairs": {
+      "1": 7,
+      "10": 18,
+      "11": 19,
+      "2": 6,
+      "3": 8,
+      "4": 13,
+      "5": 9,
+      "6": 10,
+      "7": 11,
+      "8": 12,
+      "9": 14
+    },
+    "runs": [
+      "lostwrld-solenoid-test",
+      "lostwldb-solenoid-test"
+    ]
+  },
+  "steps": [
+    {
+      "coils": [
+        19,
+        7
+      ],
+      "off": [
+        45
+      ],
+      "on": [
+        1,
+        4,
+        14,
+        15
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 6 credit button"
+    },
+    {
+      "coils": [
+        12
+      ],
+      "off": [
+        28
+      ],
+      "on": [
+        12
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 10,
+      "step": "public 37 left slingshot"
+    },
+    {
+      "coils": [
+        14
+      ],
+      "off": [
+        12
+      ],
+      "on": [
+        28
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 20,
+      "step": "public 36 right slingshot"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        28
+      ],
+      "on": [
+        12
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 120,
+      "step": "public 40 left thumper bumper"
+    },
+    {
+      "coils": [
+        10
+      ],
+      "off": [
+        12
+      ],
+      "on": [
+        28
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 220,
+      "step": "public 39 right thumper bumper"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "off": [
+        28
+      ],
+      "on": [
+        12
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 1220,
+      "step": "public 38 bottom thumper bumper"
+    },
+    {
+      "coils": [],
+      "off": [
+        12
+      ],
+      "on": [
+        28
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 1230,
+      "step": "public 1 right 10-point rebound"
+    },
+    {
+      "coils": [],
+      "off": [
+        28
+      ],
+      "on": [
+        12
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 1240,
+      "step": "public 2 left 10-point rebound"
+    },
+    {
+      "coils": [],
+      "off": [
+        4,
+        12
+      ],
+      "on": [
+        20,
+        28
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 1250,
+      "step": "public 17 spinner"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 1300,
+      "step": "public 5 top rollover button and right top target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 1800,
+      "step": "public 22 Dragon's Den target"
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        17,
+        28
+      ],
+      "on": [
+        7,
+        12,
+        33
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 1900,
+      "step": "public 23 left saucer"
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        7,
+        12,
+        33
+      ],
+      "on": [
+        23,
+        28,
+        49
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 2900,
+      "step": "public 24 right saucer"
+    },
+    {
+      "coils": [],
+      "off": [
+        23
+      ],
+      "on": [
+        39
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 3400,
+      "step": "public 26 left flipper feeder lane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 3900,
+      "step": "public 25 right flipper feeder lane",
+      "unchanged": [
+        39,
+        55
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 4900,
+      "step": "public 4 left outlane"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 5900,
+      "step": "public 3 right outlane"
+    },
+    {
+      "coils": [
+        47,
+        48
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 84 left flipper button held"
+    },
+    {
+      "coils": [
+        45,
+        46
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 82 right flipper button held"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 83 upper left flipper position held"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 81 upper right flipper position held"
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "off": [
+        20,
+        39,
+        49
+      ],
+      "on": [
+        1,
+        4
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score": 9900,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "dropped": [
+        19
+      ],
+      "on": [
+        61
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 7 tilt"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 82 right flipper button held after the tilt"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "score_before": 9900,
+      "step": "public 5 top rollover button after the tilt"
+    },
+    {
+      "coils": [
+        18,
+        7,
+        19
+      ],
+      "off": [
+        17,
+        61
+      ],
+      "on": [
+        1
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 8 tilted ball drains"
+    },
+    {
+      "coils": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "dropped": [
+        18,
+        19
+      ],
+      "runs": [
+        "lostwrld-gameplay",
+        "lostwldb-gameplay"
+      ],
+      "step": "public 16 slam"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 500,
+      "step": "public 22 Dragon's Den target, no letter"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        58
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 800,
+      "step": "public 32 A rollover"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 1300,
+      "step": "public 22 Dragon's Den target after the A rollover"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        42
+      ],
+      "on": [
+        33,
+        53
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 1600,
+      "step": "public 31 B rollover"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 6600,
+      "step": "public 22 Dragon's Den target after the B rollover",
+      "unchanged": [
+        53
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        33,
+        57
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 6900,
+      "step": "public 30 C target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 11900,
+      "step": "public 22 Dragon's Den target after the C target"
+    },
+    {
+      "coils": [],
+      "off": [
+        41,
+        49,
+        53
+      ],
+      "on": [
+        2,
+        37,
+        54
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 12200,
+      "step": "public 29 D target"
+    },
+    {
+      "coils": [],
+      "off": [
+        37
+      ],
+      "on": [
+        53
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 22200,
+      "step": "public 22 Dragon's Den target after the D target"
+    },
+    {
+      "coils": [],
+      "off": [
+        2,
+        25
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 22500,
+      "step": "public 28 E target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 27500,
+      "step": "public 22 Dragon's Den target after the E target"
+    },
+    {
+      "coils": [],
+      "off": [
+        9,
+        18,
+        54
+      ],
+      "on": [
+        22,
+        34,
+        60
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 27800,
+      "step": "public 27 F target"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 32800,
+      "step": "public 22 Dragon's Den target after the F target"
+    },
+    {
+      "coils": [
+        9
+      ],
+      "off": [
+        12,
+        60
+      ],
+      "on": [
+        28,
+        44
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 32900,
+      "step": "public 40 left thumper bumper, all letters"
+    },
+    {
+      "coils": [
+        11
+      ],
+      "off": [
+        28,
+        44
+      ],
+      "on": [
+        12,
+        60
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 33900,
+      "step": "public 38 bottom thumper bumper, all letters"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 83900,
+      "step": "public 4 left outlane, all letters",
+      "unchanged": [
+        44,
+        60
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 84900,
+      "step": "public 3 right outlane, all letters"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 134900,
+      "step": "public 4 left outlane again"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 135200,
+      "step": "public 32 A rollover, second round",
+      "unchanged": [
+        22,
+        37,
+        38,
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 135500,
+      "step": "public 31 B rollover, second round",
+      "unchanged": [
+        22,
+        37,
+        38,
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        3
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 135800,
+      "step": "public 30 C target, second round",
+      "unchanged": [
+        22,
+        37,
+        38,
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "off": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 136100,
+      "step": "public 29 D target, second round",
+      "unchanged": [
+        22,
+        37,
+        38,
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 136400,
+      "step": "public 28 E target, second round",
+      "unchanged": [
+        22,
+        37,
+        38,
+        54
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 136700,
+      "step": "public 27 F target, second round",
+      "unchanged": [
+        22,
+        37,
+        38,
+        54
+      ]
+    },
+    {
+      "coils": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        7
+      ],
+      "off": [
+        22,
+        53,
+        60
+      ],
+      "on": [
+        9,
+        25,
+        41,
+        42,
+        57,
+        58
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 201700,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 202200,
+      "step": "public 22 Dragon's Den target on ball 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        1,
+        57
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 202500,
+      "step": "public 30 C target on ball 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        17,
+        41
+      ],
+      "on": [
+        33,
+        54
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 202800,
+      "step": "public 29 D target on ball 2",
+      "unchanged": [
+        37
+      ]
+    },
+    {
+      "coils": [
+        18,
+        18,
+        7
+      ],
+      "off": [
+        54
+      ],
+      "on": [
+        41,
+        57
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "score": 208800,
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "dropped": [
+        19
+      ],
+      "off": [
+        13
+      ],
+      "on": [
+        27,
+        45
+      ],
+      "runs": [
+        "lostwrld-letters",
+        "lostwldb-letters"
+      ],
+      "step": "public 8 ball 3 drains"
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        1
+      ],
+      "on": [
+        7,
+        17
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 100,
+      "step": "public 23 left saucer visit 1"
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        7,
+        17
+      ],
+      "on": [
+        23,
+        33
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 1100,
+      "step": "public 23 left saucer visit 2"
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        23,
+        33
+      ],
+      "on": [
+        39,
+        49
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 3100,
+      "step": "public 23 left saucer visit 3"
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        39,
+        49
+      ],
+      "on": [
+        2,
+        55
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 7100,
+      "step": "public 23 left saucer visit 4"
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        2,
+        55
+      ],
+      "on": [
+        8,
+        18
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 13100,
+      "step": "public 23 left saucer visit 5"
+    },
+    {
+      "off": [
+        8,
+        18
+      ],
+      "on": [
+        24,
+        34
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 21100,
+      "step": "public 23 left saucer visit 6"
+    },
+    {
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score_before": 21100,
+      "step": "public 23 left saucer visit 7",
+      "unchanged": [
+        24,
+        34,
+        40,
+        50
+      ]
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        24,
+        34
+      ],
+      "on": [
+        40,
+        50
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 31100,
+      "step": "public 23 left saucer visit 8"
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        40,
+        50
+      ],
+      "on": [
+        3,
+        24
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 81100,
+      "step": "public 24 right saucer after the special"
+    },
+    {
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 81600,
+      "step": "public 26 left flipper feeder lane after the special",
+      "unchanged": [
+        24,
+        40
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 82100,
+      "step": "public 25 right flipper feeder lane after the special",
+      "unchanged": [
+        24,
+        40
+      ]
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "off": [
+        3,
+        24
+      ],
+      "on": [
+        1
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 91100,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [],
+      "off": [],
+      "on": [
+        7
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 91600,
+      "step": "public 26 left flipper feeder lane 1 on ball 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 92100,
+      "step": "public 25 right flipper feeder lane 1 on ball 2",
+      "unchanged": [
+        7,
+        23,
+        39,
+        55,
+        8
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        7
+      ],
+      "on": [
+        23
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 92600,
+      "step": "public 26 left flipper feeder lane 2 on ball 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 93100,
+      "step": "public 25 right flipper feeder lane 2 on ball 2",
+      "unchanged": [
+        7,
+        23,
+        39,
+        55,
+        8
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        23
+      ],
+      "on": [
+        39
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 93600,
+      "step": "public 26 left flipper feeder lane 3 on ball 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 94100,
+      "step": "public 25 right flipper feeder lane 3 on ball 2",
+      "unchanged": [
+        7,
+        23,
+        39,
+        55,
+        8
+      ]
+    },
+    {
+      "coils": [],
+      "off": [
+        39
+      ],
+      "on": [
+        55
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 94600,
+      "step": "public 26 left flipper feeder lane 4 on ball 2"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 95100,
+      "step": "public 25 right flipper feeder lane 4 on ball 2",
+      "unchanged": [
+        7,
+        23,
+        39,
+        55,
+        8
+      ]
+    },
+    {
+      "coils": [
+        8,
+        13
+      ],
+      "off": [
+        1,
+        55
+      ],
+      "on": [
+        8,
+        17
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 101100,
+      "step": "public 24 right saucer on ball 2"
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "off": [
+        8
+      ],
+      "runs": [
+        "lostwrld-saucers",
+        "lostwldb-saucers"
+      ],
+      "score": 103100,
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [],
+      "off": [
+        4
+      ],
+      "on": [
+        20
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 10,
+      "step": "public 17 spinner turn 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        20
+      ],
+      "on": [
+        36
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 20,
+      "step": "public 17 spinner turn 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        36
+      ],
+      "on": [
+        52
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 30,
+      "step": "public 17 spinner turn 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        52
+      ],
+      "on": [
+        5
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 40,
+      "step": "public 17 spinner turn 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        5,
+        1
+      ],
+      "on": [
+        4,
+        17
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 50,
+      "step": "public 17 spinner turn 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        4
+      ],
+      "on": [
+        20
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 60,
+      "step": "public 17 spinner turn 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        20
+      ],
+      "on": [
+        36
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 70,
+      "step": "public 17 spinner turn 7"
+    },
+    {
+      "coils": [],
+      "off": [
+        36
+      ],
+      "on": [
+        52
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 80,
+      "step": "public 17 spinner turn 8"
+    },
+    {
+      "coils": [],
+      "off": [
+        52
+      ],
+      "on": [
+        5
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 90,
+      "step": "public 17 spinner turn 9"
+    },
+    {
+      "coils": [],
+      "off": [
+        5,
+        17
+      ],
+      "on": [
+        4,
+        33
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 100,
+      "step": "public 17 spinner turn 10"
+    },
+    {
+      "coils": [],
+      "off": [
+        4
+      ],
+      "on": [
+        20
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 110,
+      "step": "public 17 spinner turn 11"
+    },
+    {
+      "coils": [],
+      "off": [
+        20
+      ],
+      "on": [
+        36
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 120,
+      "step": "public 17 spinner turn 12"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 170,
+      "step": "public 5 top rollover button and right top target 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 220,
+      "step": "public 5 top rollover button and right top target 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 270,
+      "step": "public 5 top rollover button and right top target 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 320,
+      "step": "public 5 top rollover button and right top target 4"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 370,
+      "step": "public 5 top rollover button and right top target 5"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 420,
+      "step": "public 5 top rollover button and right top target 6"
+    },
+    {
+      "coils": [],
+      "off": [
+        3
+      ],
+      "on": [
+        19
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 470,
+      "step": "public 5 top rollover button and right top target 7"
+    },
+    {
+      "coils": [],
+      "off": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 520,
+      "step": "public 5 top rollover button and right top target 8"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 570,
+      "step": "public 5 top rollover button and right top target 9"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 620,
+      "step": "public 5 top rollover button and right top target 10"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 670,
+      "step": "public 5 top rollover button and right top target 11"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 720,
+      "step": "public 5 top rollover button and right top target 12"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 770,
+      "step": "public 5 top rollover button and right top target 13"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 820,
+      "step": "public 5 top rollover button and right top target 14"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 870,
+      "step": "public 5 top rollover button and right top target 15"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 920,
+      "step": "public 5 top rollover button and right top target 16"
+    },
+    {
+      "coils": [],
+      "off": [
+        3,
+        19
+      ],
+      "on": [
+        35
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 970,
+      "step": "public 5 top rollover button and right top target 17"
+    },
+    {
+      "coils": [],
+      "off": [],
+      "on": [
+        1
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1020,
+      "step": "public 5 top rollover button and right top target 18"
+    },
+    {
+      "coils": [],
+      "off": [
+        1
+      ],
+      "on": [
+        17
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1070,
+      "step": "public 5 top rollover button and right top target 19"
+    },
+    {
+      "coils": [],
+      "off": [
+        17
+      ],
+      "on": [
+        33
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1120,
+      "step": "public 5 top rollover button and right top target 20"
+    },
+    {
+      "coils": [],
+      "off": [
+        33
+      ],
+      "on": [
+        49
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1170,
+      "step": "public 5 top rollover button and right top target 21"
+    },
+    {
+      "coils": [],
+      "off": [
+        49
+      ],
+      "on": [
+        2
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1220,
+      "step": "public 5 top rollover button and right top target 22"
+    },
+    {
+      "coils": [],
+      "off": [
+        2
+      ],
+      "on": [
+        18
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1270,
+      "step": "public 5 top rollover button and right top target 23"
+    },
+    {
+      "coils": [],
+      "off": [
+        18
+      ],
+      "on": [
+        34
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1320,
+      "step": "public 5 top rollover button and right top target 24"
+    },
+    {
+      "coils": [],
+      "off": [
+        34
+      ],
+      "on": [
+        50
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1370,
+      "step": "public 5 top rollover button and right top target 25"
+    },
+    {
+      "coils": [],
+      "off": [
+        50
+      ],
+      "on": [
+        3
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1420,
+      "step": "public 5 top rollover button and right top target 26"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1470,
+      "step": "public 5 top rollover button and right top target 27",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1520,
+      "step": "public 5 top rollover button and right top target 28",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1570,
+      "step": "public 5 top rollover button and right top target 29",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1620,
+      "step": "public 5 top rollover button and right top target 30",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1720,
+      "step": "public 40 left thumper bumper 1",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 1820,
+      "step": "public 39 right thumper bumper 1",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 2820,
+      "step": "public 38 bottom thumper bumper 1",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 2830,
+      "step": "public 1 right 10-point rebound 1",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 2840,
+      "step": "public 2 left 10-point rebound 1",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 2850,
+      "step": "public 37 left slingshot 1",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 2860,
+      "step": "public 36 right slingshot 1",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 2960,
+      "step": "public 40 left thumper bumper 2",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 3060,
+      "step": "public 39 right thumper bumper 2",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 4060,
+      "step": "public 38 bottom thumper bumper 2",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 4070,
+      "step": "public 1 right 10-point rebound 2",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 4080,
+      "step": "public 2 left 10-point rebound 2",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 4090,
+      "step": "public 37 left slingshot 2",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 4100,
+      "step": "public 36 right slingshot 2",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        9
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 4200,
+      "step": "public 40 left thumper bumper 3",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        10
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 4300,
+      "step": "public 39 right thumper bumper 3",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        11
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 5300,
+      "step": "public 38 bottom thumper bumper 3",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 5310,
+      "step": "public 1 right 10-point rebound 3",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 5320,
+      "step": "public 2 left 10-point rebound 3",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        12
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 5330,
+      "step": "public 37 left slingshot 3",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        14
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 5340,
+      "step": "public 36 right slingshot 3",
+      "unchanged": [
+        3,
+        35
+      ]
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "off": [
+        3,
+        35,
+        36
+      ],
+      "on": [
+        1,
+        4
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 34340,
+      "step": "public 8 ball drains"
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "score": 36440,
+      "step": "public 8 ball 2 drains"
+    },
+    {
+      "coils": [
+        18
+      ],
+      "dropped": [
+        19
+      ],
+      "off": [
+        13
+      ],
+      "on": [
+        27,
+        45
+      ],
+      "runs": [
+        "lostwrld-bonus",
+        "lostwldb-bonus"
+      ],
+      "step": "public 8 ball 3 drains"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-no-coin",
+        "lostwldb-no-coin"
+      ],
+      "step": "public 6 credit button without a coin",
+      "unchanged": [
+        14,
+        15,
+        45
+      ]
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-no-coin",
+        "lostwldb-no-coin"
+      ],
+      "step": "public 37 left slingshot without a coin"
+    },
+    {
+      "coils": [],
+      "runs": [
+        "lostwrld-no-coin",
+        "lostwldb-no-coin"
+      ],
+      "step": "public 22 Dragon's Den target without a coin"
+    },
+    {
+      "coils": [
+        19,
+        7
+      ],
+      "off": [],
+      "on": [
+        14,
+        15
+      ],
+      "runs": [
+        "lostwrld-players",
+        "lostwldb-players"
+      ],
+      "step": "public 6 credit button, player 1"
+    },
+    {
+      "coils": [],
+      "off": [
+        14
+      ],
+      "on": [
+        30
+      ],
+      "runs": [
+        "lostwrld-players",
+        "lostwldb-players"
+      ],
+      "step": "public 6 credit button, player 2"
+    },
+    {
+      "coils": [],
+      "off": [
+        30
+      ],
+      "on": [
+        46
+      ],
+      "runs": [
+        "lostwrld-players",
+        "lostwldb-players"
+      ],
+      "step": "public 6 credit button, player 3"
+    },
+    {
+      "coils": [],
+      "off": [
+        46
+      ],
+      "on": [
+        62
+      ],
+      "runs": [
+        "lostwrld-players",
+        "lostwldb-players"
+      ],
+      "step": "public 6 credit button, player 4"
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "off": [
+        15
+      ],
+      "on": [
+        31
+      ],
+      "runs": [
+        "lostwrld-players",
+        "lostwldb-players"
+      ],
+      "step": "public 8 ball drains, player 1"
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "off": [
+        31
+      ],
+      "on": [
+        47
+      ],
+      "runs": [
+        "lostwrld-players",
+        "lostwldb-players"
+      ],
+      "step": "public 8 ball drains, player 2"
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "off": [
+        47
+      ],
+      "on": [
+        63
+      ],
+      "runs": [
+        "lostwrld-players",
+        "lostwldb-players"
+      ],
+      "step": "public 8 ball drains, player 3"
+    },
+    {
+      "coils": [
+        18,
+        7
+      ],
+      "off": [
+        63
+      ],
+      "on": [
+        15
+      ],
+      "runs": [
+        "lostwrld-players",
+        "lostwldb-players"
+      ],
+      "step": "public 8 ball drains, player 4"
+    }
+  ],
+  "switch_test": {
+    "coils": {},
+    "runs": [
+      "lostwrld-switch-test",
+      "lostwldb-switch-test"
+    ],
+    "shown": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "silent": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ]
+  }
+}

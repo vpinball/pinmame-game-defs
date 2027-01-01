@@ -86,9 +86,10 @@ CORPUS_REPOSITORIES = (
 # Genie's curation replaces its 25 imported candidate devices from two corpus scripts.
 # Wipe Out's curation replaces its 107 imported candidate devices from one corpus script.
 # Star Trek's (Bally 1979) curation replaces its 28 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 206
-EXPECTED_ATTACHED_DEVICES = 8940
-EXPECTED_ATTACHED_SCRIPTS = 239
+# Lost World's curation replaces its 61 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 205
+EXPECTED_ATTACHED_DEVICES = 8879
+EXPECTED_ATTACHED_SCRIPTS = 238
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
