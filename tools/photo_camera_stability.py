@@ -174,9 +174,9 @@ def _fit(size: tuple[float, float], controls: Controls, start: Vector, fixed: di
 
 
 class _Found(NamedTuple):
-	"""The cameras with every lens to be tried for one photograph, and the focal lengths they span."""
+	"""The cameras with every lens to be tried for one photograph, or for the photographs of one camera, and the focal lengths they span."""
 
-	states: list[Vector]
+	states: list[Any]
 	range: dict[str, Any]
 
 
@@ -275,14 +275,21 @@ def lenses(photo: dict[str, Any], levels: dict[str, float], bounds: tuple[float,
 	return _lenses(photo, levels, bounds, objects, lens_range).states
 
 
-def _shared(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str) -> _Lenses:
+def _shared(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str) -> _Found:
+	"""As ``_lenses``, for photographs of one camera: what ``_solved_shared`` finds, solved once for the same content."""
 	if any("focal" in photo for photo in photos.values()):
 		raise ValueError("photographs of one camera have their focal length fitted, not given")
-	misses = {key: photo_cameras.misses_of(_size(photo), _controls(photo, levels, bounds, objects)) for key, photo in photos.items()}
-	long_side = {key: max(_size(photo)) / 1000 for key, photo in photos.items()}
+	views = [(key, _size(photo), _controls(photo, levels, bounds, objects), photo["start"]) for key, photo in photos.items()]
+	return _remembered(_solved_shared, views, lens_range)
+
+
+def _solved_shared(views: list[tuple[str, tuple[float, float], Controls, Vector]], lens_range: str) -> _Found:
+	misses = {key: photo_cameras.misses_of(size, controls) for key, size, controls, _ in views}
+	long_side = {key: max(size) / 1000 for key, size, _, _ in views}
+	starts = {key: first for key, _, _, first in views}
 
 	def solve(focal: float | None, distortion: float | None, start: dict[str, Vector] | None = None) -> dict[str, Vector]:
-		known = start or {key: photo["start"] for key, photo in photos.items()}
+		known = start or starts
 		poses = {key: list(camera[2:]) for key, camera in known.items()}
 		if focal is not None:
 			for key, camera in known.items():
@@ -294,7 +301,7 @@ def _shared(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds:
 			"""The best cameras with this lens: each photograph's place and direction depend on no other photograph."""
 			given = {**fixed, **dict(zip(free, values))}
 			result = {}
-			for key, photo in photos.items():
+			for key in starts:
 				lens = [given[0] * long_side[key], given[1]]
 				pose = photo_cameras.least_squares(lambda pose: misses[key](lens + pose), poses[key], photo_cameras.CAMERA_STEPS[2:])
 				result[key] = lens + pose
@@ -308,11 +315,12 @@ def _shared(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds:
 			lambda values: _squares(residuals(values)), [first[i] for i in free], [0.02] * len(free),
 		) if free else []
 		return cameras(values)
-	return _Lenses(
+	found = _Lenses(
 		solve, lambda state: next(camera[0] / long_side[key] for key, camera in state.items()),
 		lambda state: sum(_squares(misses[key](camera)) for key, camera in state.items()), 1.0,
-		sum(photo["start"][0] / long_side[key] for key, photo in photos.items()) / len(photos), None, lens_range,
+		sum(first[0] / long_side[key] for key, first in starts.items()) / len(starts), None, lens_range,
 	)
+	return _Found(found.states, found.range())
 
 
 def shared_lenses(photos: dict[str, dict[str, Any]], levels: dict[str, float], bounds: tuple[float, float], objects: Objects, lens_range: str = "change") -> list[dict[str, Vector]]:
@@ -448,7 +456,7 @@ class _Seed:
 			else:
 				shared = _shared(members, levels, self.bounds, self.objects, self.lens_range)
 				self.units[unit] = shared.states
-				self.ranges.update({key: shared.range() for key in members})
+				self.ranges.update({key: copy.deepcopy(shared.range) for key in members})
 		return self.units[unit]
 
 	def views(self, reads: dict[str, str], cameras: dict[str, Vector]) -> list[tuple[Vector, tuple[float, float], Vector]]:

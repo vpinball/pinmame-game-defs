@@ -106,11 +106,13 @@ def measure(layout: Layout, root: Path = ROOT) -> dict[str, Any]:
 	settled = wiring.settled(seed, objects, {name: item for name, item in pages["positions"].items() if "extrapolation" not in item})
 	if not all(settled.values()):
 		raise ValueError(f"nothing independent checks {sorted(name for name, checked in settled.items() if not checked)}")
+	# Before the cameras, whose fits take long: an object that no page confirms is refused at once.
+	confirmed = wiring.confirm(seed, objects)
 	sight = {**objects, **wiring.drawn_points(seed, objects), **{name: tuple(point) for name, point in views["artwork"].items()}}
 	seen = photo_cameras.evaluate(views, sight)
 	moved, lenses = stability(views, sight)
 	figures = {
-		"pages": pages["pages"], "positions": pages["positions"], "confirmed": wiring.confirm(seed, objects), "raised": wiring.raised(seed, objects, seen["parts"]),
+		"pages": pages["pages"], "positions": pages["positions"], "confirmed": confirmed, "raised": wiring.raised(seed, objects, seen["parts"]),
 		"cameras": seen["photos"], "photographs": seen["parts"], "stability": moved, "lenses": lenses, "drawn": {},
 	}
 	if layout.panel:

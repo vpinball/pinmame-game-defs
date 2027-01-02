@@ -336,6 +336,58 @@ class StabilityTests(unittest.TestCase):
 		with mock.patch.object(photo_cameras, "least_squares", side_effect=ValueError("asked")), self.assertRaisesRegex(ValueError, "asked"):
 			photo_camera_stability.lenses(photo, {}, SHAPE, objects)
 
+	def test_every_change_of_photographs_of_one_camera_is_fitted_again(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("abc", "post")}})
+		photos = {key: {**seed["photos"][key], "camera": "one"} for key in "abc"}
+		raised = next(iter(photos["b"]["controls"]))
+		photos["b"]["levels"] = {raised: "flat"}
+		solve, fits = photo_cameras.least_squares, []
+
+		def counted(*given: object) -> list[float]:
+			fits.append(1)
+			return solve(*given)
+
+		def tried(photos: dict, objects: dict, lens_range: str = "change", bounds: tuple[float, float] = SHAPE, levels: dict[str, float] = {"flat": 0.0}) -> tuple[list[dict[str, list[float]]], int]:
+			del fits[:]
+			return photo_camera_stability.shared_lenses(photos, levels, bounds, objects, lens_range), len(fits)
+		with mock.patch.object(photo_cameras, "least_squares", counted):
+			first, times = tried(photos, objects)
+			self.assertGreater(times, 0)
+			self.assertEqual((first, 0), tried(copy.deepcopy(photos), dict(objects)))
+			# What a caller does with the cameras stays with the caller.
+			kept = copy.deepcopy(first)
+			first[0]["a"][0] = 99.0
+			first.pop()
+			self.assertEqual((kept, 0), tried(photos, objects))
+			photo, name = photos["b"], next(iter(objects))
+			read, place, start = photo["reads"][name], objects[name], photo["start"]
+			changes = {
+				"a read": ({**photos, "b": {**photo, "reads": {**photo["reads"], name: [read[0] + 0.5, read[1]]}}}, objects),
+				"a control's place": (photos, {**objects, name: (place[0] + 1e-4, place[1])}),
+				"a photograph less": ({key: photos[key] for key in "ab"}, objects),
+				"the size of a picture": ({**photos, "b": {**photo, "image": {**photo["image"], "width": photo["image"]["width"] + 2}}}, objects),
+				"a control's level": (photos, objects, "change", SHAPE, {"flat": 5.0}),
+				"the range": (photos, objects, "controls"),
+				"the bounds": (photos, objects, "change", (SHAPE[0] + 1, SHAPE[1])),
+			}
+			for label, change in changes.items():
+				with self.subTest(label):
+					found, times = tried(*change)
+					self.assertGreater(times, 0)
+					self.assertNotEqual(kept, found)
+			self.assertGreater(tried({**photos, "b": {**photo, "start": [start[0] * 1.001, *start[1:]]}}, objects)[1], 0)
+			self.assertGreater(tried({key: photos[key] for key in "acb"}, objects)[1], 0)
+			with mock.patch.object(photo_camera_stability, "FOCAL_CHANGE", 0.1):
+				found, times = tried(photos, objects)
+			self.assertGreater(times, 0)
+			self.assertNotEqual(kept, found)
+		# A replaced solver is asked, whatever is remembered.
+		with mock.patch.object(photo_cameras, "least_squares", side_effect=ValueError("asked")), self.assertRaisesRegex(ValueError, "asked"):
+			photo_camera_stability.shared_lenses(photos, {"flat": 0.0}, SHAPE, objects)
+		# A given focal length is refused, whatever is remembered.
+		with self.assertRaisesRegex(ValueError, "fitted, not given"):
+			photo_camera_stability.shared_lenses({**photos, "b": {**photo, "focal": FOCAL}}, {}, SHAPE, objects)
+
 	def test_points_left_out_are_never_the_farthest(self) -> None:
 		"""Mixtures of moves, as ``reach`` has them, and points on a line, on a circle and in one place."""
 		moves = [(0.01 * math.cos(3 * i), 0.01 * math.sin(5 * i)) for i in range(8)]
