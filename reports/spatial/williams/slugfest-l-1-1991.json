@@ -1,5 +1,5 @@
 {
-  "decision": "partial: no physical socket, hidden-sensor or cam measurement is invented",
+  "decision": "partial: the flash lamps, the parts of the raised target board and two switches are measured but not confirmed by a second source",
   "extraction": {
     "algorithm": "tools/build_external_evidence_manifest.py: case-sensitive POSIX paths sorted; each path,size,SHA256; compact sorted-key UTF-8 JSON plus LF; manifest pair excluded",
     "file_count": 3636,
@@ -8,17 +8,2773 @@
   },
   "format": "pinmame-spatial-blockers",
   "limitations": [
-    "53 insert Light centers are report-only reference candidates. They are invisible non-bulb insert overlays; no canonical emitter placement is asserted without physical socket reconciliation.",
-    "Three ramp-flasher Light centers are report-only candidates; canonical physical #912 socket positions are omitted until reconciled.",
-    "GI strings 0/3/4 have no physical bulb inventory or coordinates. Backbox/control-panel devices use not_applicable; no clamping of out-of-range cabinet Light coordinates.",
-    "No registration anchor, baked-mesh primitive origin, Flasher sprite or lightmap receiver is used as a physical placement.",
-    "Model 60001 original dispenser is the physical baseline; later dispenser/cosmetic models and ticket conversion are documented but not fully recreated."
+    "The table's insert lights and flasher lights are reference candidates only. The photographs replace them: up to 0.049 apart, most at the outer ends of the third insert row.",
+    "Home plate, lamp 68, rests on one picture that encloses it and on the factory drawing. Lamps 12-18 rest on two pictures of different machines fitted a little beyond their controls.",
+    "GI strings 0, 1, 2 and 4, the bleachers, the control panel and the display are cabinet or backbox parts and have no playfield position; no cabinet object is clamped onto the playfield.",
+    "No registration anchor, baked-mesh primitive origin, Flasher sprite or lightmap receiver is used as a physical placement."
   ],
-  "located_device_count": 7,
+  "located_device_count": 79,
   "machine_id": "williams.slugfest-l-1.1991",
   "manual_sha256": "94d1bce9eaca3dd1b8df72d66050edba3310afdffd86a2a8927ceffb86b9820a",
+  "measurements": {
+    "below_board": {
+      "limit": 0.03,
+      "parts": {
+        "bat-coil": {
+          "confirmed": true,
+          "height": -49,
+          "inside": true,
+          "mixed": 0.013,
+          "photos": 3,
+          "worst": 0.034,
+          "x": 0.193,
+          "y": 0.912
+        },
+        "front-switch": {
+          "confirmed": true,
+          "height": -78,
+          "inside": true,
+          "mixed": 0.014,
+          "photos": 3,
+          "worst": 0.021,
+          "x": 0.548,
+          "y": 0.969
+        },
+        "magnet": {
+          "confirmed": true,
+          "height": 16,
+          "inside": true,
+          "mixed": 0.018,
+          "photos": 2,
+          "worst": 0.041,
+          "x": 0.498,
+          "y": 0.744
+        },
+        "pitch-motor": {
+          "confirmed": true,
+          "height": -110,
+          "inside": true,
+          "mixed": 0.007,
+          "photos": 3,
+          "worst": 0.02,
+          "x": 0.374,
+          "y": 0.566
+        },
+        "pitch-opto": {
+          "confirmed": true,
+          "height": -53,
+          "inside": true,
+          "mixed": 0.008,
+          "photos": 3,
+          "worst": 0.017,
+          "x": 0.367,
+          "y": 0.624
+        },
+        "ramp-motor": {
+          "confirmed": true,
+          "height": -66,
+          "inside": true,
+          "mixed": 0.011,
+          "photos": 3,
+          "worst": 0.069,
+          "x": 0.272,
+          "y": 0.355
+        },
+        "ramp-opto": {
+          "confirmed": false,
+          "height": -68,
+          "inside": true,
+          "mixed": 0.031,
+          "photos": 2,
+          "worst": 0.051,
+          "x": 0.495,
+          "y": 0.378
+        },
+        "rear-switch": {
+          "confirmed": false,
+          "height": -123,
+          "inside": false,
+          "mixed": 0.017,
+          "photos": 3,
+          "worst": 0.036,
+          "x": 0.616,
+          "y": 0.154
+        },
+        "tilt-front": {
+          "confirmed": true,
+          "height": -19,
+          "inside": true,
+          "mixed": 0.019,
+          "photos": 3,
+          "worst": 0.03,
+          "x": 0.171,
+          "y": 0.97
+        },
+        "tilt-side": {
+          "confirmed": true,
+          "height": -20,
+          "inside": true,
+          "mixed": 0.009,
+          "photos": 2,
+          "worst": 0.017,
+          "x": 0.075,
+          "y": 0.801
+        }
+      }
+    },
+    "inserts": [
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0019
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0119
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0135
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0048
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0034
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0051
+          }
+        ],
+        "lamp": 12,
+        "picture": "overlay-back",
+        "rests_on": "two pictures, extrapolated (overlay-back: 0.0525 beyond its controls, 4 controls held out over 0.1328, worst error 0.0057; front-c: 0.0537 beyond its controls, 4 controls held out over 0.1328, worst error 0.0086; the two pictures differ by 0.0034)",
+        "x": 0.112,
+        "y": 0.182
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.003
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0196
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0041
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0007
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0015
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0017
+          }
+        ],
+        "lamp": 13,
+        "picture": "overlay-back",
+        "rests_on": "two pictures, extrapolated (overlay-back: 0.003 beyond its controls, 2 controls held out over 0.0509, worst error 0.004; front-c: 0.0038 beyond its controls, 2 controls held out over 0.0509, worst error 0.0055; the two pictures differ by 0.0015)",
+        "x": 0.241,
+        "y": 0.168
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0037
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0071
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0112
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0012
+          },
+          {
+            "against": "front-a",
+            "offset": 0.003
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0014
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0009
+          }
+        ],
+        "lamp": 14,
+        "picture": "overlay-back",
+        "rests_on": "two pictures, extrapolated (overlay-back: 0.0039 beyond its controls, 2 controls held out over 0.0094, worst error 0.0047; front-c: 0.0039 beyond its controls, 2 controls held out over 0.0094, worst error 0.0027; the two pictures differ by 0.0014)",
+        "x": 0.371,
+        "y": 0.16
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0042
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0043
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0049
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0014
+          },
+          {
+            "against": "front-a",
+            "offset": 0.003
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0019
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.002
+          }
+        ],
+        "lamp": 15,
+        "picture": "overlay-back",
+        "rests_on": "two pictures, extrapolated (overlay-back: 0.0022 beyond its controls, 2 controls held out over 0.0099, worst error 0.0043; front-c: 0.0022 beyond its controls, 2 controls held out over 0.0099, worst error 0.0027; the two pictures differ by 0.0019)",
+        "x": 0.499,
+        "y": 0.157
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0036
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0202
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0093
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0019
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0019
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0011
+          }
+        ],
+        "lamp": 16,
+        "picture": "overlay-back",
+        "rests_on": "two pictures, extrapolated (overlay-back: 0.0036 beyond its controls, 2 controls held out over 0.0093, worst error 0.0045; front-c: 0.0036 beyond its controls, 2 controls held out over 0.0093, worst error 0.0025; the two pictures differ by 0.0019)",
+        "x": 0.628,
+        "y": 0.16
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0019
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0077
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0112
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0089
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0015
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0028
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0006
+          }
+        ],
+        "lamp": 17,
+        "picture": "overlay-back",
+        "rests_on": "two pictures, extrapolated (overlay-back: 0.0032 beyond its controls, 2 controls held out over 0.0508, worst error 0.0038; front-c: 0.0043 beyond its controls, 2 controls held out over 0.0508, worst error 0.006; the two pictures differ by 0.0028)",
+        "x": 0.756,
+        "y": 0.168
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0021
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0079
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0124
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0066
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0017
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0042
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0012
+          }
+        ],
+        "lamp": 18,
+        "picture": "overlay-back",
+        "rests_on": "two pictures, extrapolated (overlay-back: 0.0518 beyond its controls, 4 controls held out over 0.136, worst error 0.0061; front-c: 0.0559 beyond its controls, 4 controls held out over 0.1368, worst error 0.0068; the two pictures differ by 0.0042)",
+        "x": 0.884,
+        "y": 0.182
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0041
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0156
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0078
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0027
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0012
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0019
+          }
+        ],
+        "lamp": 22,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.135,
+        "y": 0.225
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0009
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0081
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0024
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0026
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0023
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0014
+          }
+        ],
+        "lamp": 23,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.257,
+        "y": 0.213
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0008
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.002
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0009
+          },
+          {
+            "against": "front-c",
+            "offset": 0.002
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0005
+          }
+        ],
+        "lamp": 24,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.377,
+        "y": 0.204
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0039
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0123
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0115
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0031
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0032
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0008
+          }
+        ],
+        "lamp": 25,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.499,
+        "y": 0.202
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0012
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0041
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0023
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0035
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.001
+          }
+        ],
+        "lamp": 26,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.619,
+        "y": 0.204
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.001
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0095
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0057
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.009
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0019
+          },
+          {
+            "against": "front-c",
+            "offset": 0.003
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0019
+          }
+        ],
+        "lamp": 27,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.74,
+        "y": 0.212
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0026
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0044
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0067
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0025
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0021
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0022
+          }
+        ],
+        "lamp": 28,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.859,
+        "y": 0.224
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.004
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0029
+          },
+          {
+            "against": "front-a",
+            "offset": 0.001
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0018
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0019
+          }
+        ],
+        "lamp": 32,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.16,
+        "y": 0.269
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0016
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0074
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0068
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0024
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0018
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0025
+          }
+        ],
+        "lamp": 33,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.272,
+        "y": 0.257
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0017
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0022
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0051
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0009
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0027
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0021
+          }
+        ],
+        "lamp": 34,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.385,
+        "y": 0.249
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0025
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0145
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0021
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0029
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0006
+          }
+        ],
+        "lamp": 35,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.499,
+        "y": 0.247
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0012
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0013
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0029
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.002
+          }
+        ],
+        "lamp": 36,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.611,
+        "y": 0.249
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0025
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0072
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0026
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0033
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.004
+          }
+        ],
+        "lamp": 37,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.724,
+        "y": 0.257
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0042
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0072
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0121
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0022
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0038
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0034
+          }
+        ],
+        "lamp": 38,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.836,
+        "y": 0.268
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0132
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0065
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0065
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0023
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.01
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0074
+          }
+        ],
+        "lamp": 41,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.374,
+        "y": 0.815
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0121
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0071
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0026
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0053
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0085
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.002
+          }
+        ],
+        "lamp": 42,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.336,
+        "y": 0.788
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0093
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0062
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0031
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0043
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0064
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0022
+          }
+        ],
+        "lamp": 43,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.297,
+        "y": 0.761
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0082
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0103
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0024
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0021
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0064
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0072
+          }
+        ],
+        "lamp": 44,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.259,
+        "y": 0.734
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0062
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0007
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0032
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0037
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.004
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0033
+          }
+        ],
+        "lamp": 45,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.219,
+        "y": 0.707
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0062
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0037
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0034
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0052
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0048
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.002
+          }
+        ],
+        "lamp": 46,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.18,
+        "y": 0.68
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.006
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0078
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0069
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0086
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0083
+          }
+        ],
+        "lamp": 47,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.14,
+        "y": 0.654
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0091
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0026
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0069
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.006
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0034
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0142
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0099
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0044
+          }
+        ],
+        "lamp": 48,
+        "picture": "underside-a",
+        "rests_on": "enclosed by controls",
+        "x": 0.093,
+        "y": 0.622
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0075
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.004
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0053
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0144
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0049
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0041
+          }
+        ],
+        "lamp": 51,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.12,
+        "y": 0.58
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0061
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.009
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0101
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0073
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0076
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0076
+          }
+        ],
+        "lamp": 52,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.166,
+        "y": 0.553
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0016
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0061
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0103
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0133
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0048
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0029
+          }
+        ],
+        "lamp": 53,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.201,
+        "y": 0.526
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0078
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0046
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0038
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0023
+          }
+        ],
+        "lamp": 54,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.241,
+        "y": 0.511
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0063
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0018
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0013
+          }
+        ],
+        "lamp": 55,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.296,
+        "y": 0.495
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0032
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0023
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0133
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0082
+          }
+        ],
+        "lamp": 56,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.355,
+        "y": 0.48
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0054
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0049
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0036
+          }
+        ],
+        "lamp": 57,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.416,
+        "y": 0.472
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.001
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0066
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0109
+          },
+          {
+            "against": "front-c",
+            "offset": 0.0127
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0077
+          }
+        ],
+        "lamp": 58,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.496,
+        "y": 0.464
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0055
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0095
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0159
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0143
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0074
+          }
+        ],
+        "lamp": 61,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.58,
+        "y": 0.469
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0088
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0075
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0062
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.008
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0052
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0015
+          }
+        ],
+        "lamp": 62,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.641,
+        "y": 0.481
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.009
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0086
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0109
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0103
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0073
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0071
+          }
+        ],
+        "lamp": 63,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.699,
+        "y": 0.489
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0145
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0124
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0124
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0131
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0097
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0061
+          }
+        ],
+        "lamp": 64,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.748,
+        "y": 0.503
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0166
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0131
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0152
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0152
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0045
+          }
+        ],
+        "lamp": 65,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.792,
+        "y": 0.524
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0138
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0109
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0104
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0097
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0123
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0037
+          }
+        ],
+        "lamp": 66,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.835,
+        "y": 0.55
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0142
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0101
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0116
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0054
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0036
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0056
+          }
+        ],
+        "lamp": 67,
+        "picture": "overlay-back",
+        "rests_on": "enclosed by controls",
+        "x": 0.868,
+        "y": 0.579
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0107
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0138
+          }
+        ],
+        "lamp": 68,
+        "picture": "bare-board",
+        "rests_on": "one picture and the factory drawing",
+        "x": 0.498,
+        "y": 0.901
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0128
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0063
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0055
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0096
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0022
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.004
+          }
+        ],
+        "lamp": 71,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.861,
+        "y": 0.653
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.008
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0064
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0053
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0108
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0041
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0033
+          }
+        ],
+        "lamp": 72,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.82,
+        "y": 0.681
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0046
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0033
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0066
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0067
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0061
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0029
+          }
+        ],
+        "lamp": 73,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.78,
+        "y": 0.708
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0036
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0072
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0069
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0082
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0063
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0036
+          }
+        ],
+        "lamp": 74,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.741,
+        "y": 0.735
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0046
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0079
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.008
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0081
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0057
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0035
+          }
+        ],
+        "lamp": 75,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.702,
+        "y": 0.762
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0087
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0137
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0077
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0078
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0069
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0073
+          }
+        ],
+        "lamp": 76,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.662,
+        "y": 0.789
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0111
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0176
+          },
+          {
+            "against": "underside-a",
+            "offset": 0.0043
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.0054
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0109
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0127
+          }
+        ],
+        "lamp": 77,
+        "picture": "bare-board",
+        "rests_on": "enclosed by controls",
+        "x": 0.622,
+        "y": 0.815
+      },
+      {
+        "checks": [
+          {
+            "against": "factory drawing",
+            "offset": 0.0028
+          },
+          {
+            "against": "bare-board",
+            "offset": 0.0153
+          },
+          {
+            "against": "overlay-back",
+            "offset": 0.0156
+          },
+          {
+            "against": "underside-b",
+            "offset": 0.003
+          },
+          {
+            "against": "underside-c",
+            "offset": 0.0053
+          },
+          {
+            "against": "front-a",
+            "offset": 0.0095
+          },
+          {
+            "against": "front-c",
+            "offset": 0.012
+          },
+          {
+            "against": "lit-board",
+            "offset": 0.0165
+          }
+        ],
+        "lamp": 78,
+        "picture": "underside-a",
+        "rests_on": "enclosed by controls",
+        "x": 0.896,
+        "y": 0.623
+      }
+    ],
+    "limit": 0.025,
+    "pictures": {
+      "bare-board": {
+        "controls": 36,
+        "leave_one_out_max": 0.0181,
+        "residual_max": 0.0158
+      },
+      "front-a": {
+        "controls": 24,
+        "leave_one_out_max": 0.0113,
+        "residual_max": 0.0095
+      },
+      "front-c": {
+        "controls": 24,
+        "leave_one_out_max": 0.0131,
+        "residual_max": 0.011
+      },
+      "lit-board": {
+        "controls": 53,
+        "leave_one_out_max": 0.0245,
+        "residual_max": 0.02
+      },
+      "overlay-back": {
+        "controls": 56,
+        "leave_one_out_max": 0.0189,
+        "residual_max": 0.0172
+      },
+      "underside-a": {
+        "controls": 42,
+        "leave_one_out_max": 0.0496,
+        "residual_max": 0.0214
+      },
+      "underside-b": {
+        "controls": 45,
+        "leave_one_out_max": 0.0584,
+        "residual_max": 0.0192
+      },
+      "underside-c": {
+        "controls": 38,
+        "leave_one_out_max": 0.0183,
+        "residual_max": 0.0171
+      }
+    }
+  },
+  "photographs": {
+    "directory": "williams.slugfest-l-1.1991/playfield-2027",
+    "manifest_sha256": "07a9cd670429483985f3f2c40bb0a9334693a306affe68a09f990da30d2caf0b"
+  },
+  "placements": [
+    {
+      "device": "switch.41",
+      "label": "Left Target Panel",
+      "points": [
+        [
+          0.117106,
+          0.159426
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.42",
+      "label": "Target Panel 2 Left",
+      "points": [
+        [
+          0.244591,
+          0.155535
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.43",
+      "label": "Target Panel 3 Left",
+      "points": [
+        [
+          0.372295,
+          0.154143
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.44",
+      "label": "Center Target Panel",
+      "points": [
+        [
+          0.5,
+          0.15375
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.45",
+      "label": "Target Panel 3 Right",
+      "points": [
+        [
+          0.627705,
+          0.154143
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.46",
+      "label": "Target Panel 2 Right",
+      "points": [
+        [
+          0.755409,
+          0.155535
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.47",
+      "label": "Right Target Panel",
+      "points": [
+        [
+          0.882894,
+          0.161176
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.51",
+      "label": "Back Row Trough",
+      "points": [
+        [
+          0.616,
+          0.154
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.52",
+      "label": "Strike Trough",
+      "points": [
+        [
+          0.548,
+          0.969
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "switch.54",
+      "label": "Pitch Home",
+      "points": [
+        [
+          0.367,
+          0.624
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "switch.55",
+      "label": "Ramp Timing Opto",
+      "points": [
+        [
+          0.495,
+          0.378
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.56",
+      "label": "Playfield Tilt 1",
+      "points": [
+        [
+          0.171,
+          0.97
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "switch.57",
+      "label": "Playfield Tilt 2",
+      "points": [
+        [
+          0.075,
+          0.801
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "switch.61",
+      "label": "Left Grandstand Return",
+      "points": [
+        [
+          0.212,
+          0.022
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.62",
+      "label": "Middle Grandstand Return",
+      "points": [
+        [
+          0.496,
+          0.021
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "switch.63",
+      "label": "Right Grandstand Return",
+      "points": [
+        [
+          0.781,
+          0.02
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "solenoid.1",
+      "label": "Baseball Bat",
+      "points": [
+        [
+          0.193,
+          0.912
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "solenoid.2",
+      "label": "Pitch Magnet",
+      "points": [
+        [
+          0.498,
+          0.744
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "solenoid.20",
+      "label": "Left Ramp Flasher",
+      "points": [
+        [
+          0.396,
+          0.316
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "solenoid.21",
+      "label": "Center Ramp Motor",
+      "points": [
+        [
+          0.272,
+          0.355
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "solenoid.22",
+      "label": "Pitch Motor Fast Drive",
+      "points": [
+        [
+          0.374,
+          0.566
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "solenoid.23",
+      "label": "Pitch Motor Medium Drive",
+      "points": [
+        [
+          0.374,
+          0.566
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "solenoid.24",
+      "label": "Pitch Motor Slow Drive",
+      "points": [
+        [
+          0.374,
+          0.566
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "solenoid.25",
+      "label": "Center Ramp Flasher",
+      "points": [
+        [
+          0.472,
+          0.287
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "solenoid.26",
+      "label": "Right Ramp Flasher",
+      "points": [
+        [
+          0.592,
+          0.291
+        ]
+      ],
+      "status": "observed"
+    },
+    {
+      "device": "lamp.12",
+      "label": "Out Top Left",
+      "points": [
+        [
+          0.112,
+          0.182
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.13",
+      "label": "Out Top 2 Left",
+      "points": [
+        [
+          0.241,
+          0.168
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.14",
+      "label": "Out Top 3 Left",
+      "points": [
+        [
+          0.371,
+          0.16
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.15",
+      "label": "Out Top Center",
+      "points": [
+        [
+          0.499,
+          0.157
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.16",
+      "label": "Out Top 3 Right",
+      "points": [
+        [
+          0.628,
+          0.16
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.17",
+      "label": "Out Top 2 Right",
+      "points": [
+        [
+          0.756,
+          0.168
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.18",
+      "label": "Out Top Right",
+      "points": [
+        [
+          0.884,
+          0.182
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.22",
+      "label": "Single Middle Left",
+      "points": [
+        [
+          0.135,
+          0.225
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.23",
+      "label": "Double Middle 2 Left",
+      "points": [
+        [
+          0.257,
+          0.213
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.24",
+      "label": "Single Middle 3 Left",
+      "points": [
+        [
+          0.377,
+          0.204
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.25",
+      "label": "Sacrifice Middle Center",
+      "points": [
+        [
+          0.499,
+          0.202
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.26",
+      "label": "Single Middle 2 Right",
+      "points": [
+        [
+          0.619,
+          0.204
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.27",
+      "label": "Double Middle 1 Right",
+      "points": [
+        [
+          0.74,
+          0.212
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.28",
+      "label": "Single Middle Right",
+      "points": [
+        [
+          0.859,
+          0.224
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.32",
+      "label": "Double Bottom Left",
+      "points": [
+        [
+          0.16,
+          0.269
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.33",
+      "label": "Single Bottom 2 Left",
+      "points": [
+        [
+          0.272,
+          0.257
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.34",
+      "label": "Triple Bottom 3 Left",
+      "points": [
+        [
+          0.385,
+          0.249
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.35",
+      "label": "Home Run Bottom Center",
+      "points": [
+        [
+          0.499,
+          0.247
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.36",
+      "label": "Triple Bottom 2 Right",
+      "points": [
+        [
+          0.611,
+          0.249
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.37",
+      "label": "Single Bottom 1 Right",
+      "points": [
+        [
+          0.724,
+          0.257
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.38",
+      "label": "Double Bottom Right",
+      "points": [
+        [
+          0.836,
+          0.268
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.41",
+      "label": "Runner #32",
+      "points": [
+        [
+          0.374,
+          0.815
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.42",
+      "label": "Runner #31",
+      "points": [
+        [
+          0.336,
+          0.788
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.43",
+      "label": "Runner #30",
+      "points": [
+        [
+          0.297,
+          0.761
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.44",
+      "label": "Runner #29",
+      "points": [
+        [
+          0.259,
+          0.734
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.45",
+      "label": "Runner #28",
+      "points": [
+        [
+          0.219,
+          0.707
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.46",
+      "label": "Runner #27",
+      "points": [
+        [
+          0.18,
+          0.68
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.47",
+      "label": "Runner #26",
+      "points": [
+        [
+          0.14,
+          0.654
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.48",
+      "label": "Runner #25 (Third Base)",
+      "points": [
+        [
+          0.093,
+          0.622
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.51",
+      "label": "Runner #24",
+      "points": [
+        [
+          0.12,
+          0.58
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.52",
+      "label": "Runner #23",
+      "points": [
+        [
+          0.166,
+          0.553
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.53",
+      "label": "Runner #22",
+      "points": [
+        [
+          0.201,
+          0.526
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.54",
+      "label": "Runner #21",
+      "points": [
+        [
+          0.241,
+          0.511
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.55",
+      "label": "Runner #20",
+      "points": [
+        [
+          0.296,
+          0.495
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.56",
+      "label": "Runner #19",
+      "points": [
+        [
+          0.355,
+          0.48
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.57",
+      "label": "Runner #18",
+      "points": [
+        [
+          0.416,
+          0.472
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.58",
+      "label": "Runner #17 (Second Base)",
+      "points": [
+        [
+          0.496,
+          0.464
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.61",
+      "label": "Runner #16",
+      "points": [
+        [
+          0.58,
+          0.469
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.62",
+      "label": "Runner #15",
+      "points": [
+        [
+          0.641,
+          0.481
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.63",
+      "label": "Runner #14",
+      "points": [
+        [
+          0.699,
+          0.489
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.64",
+      "label": "Runner #13",
+      "points": [
+        [
+          0.748,
+          0.503
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.65",
+      "label": "Runner #12",
+      "points": [
+        [
+          0.792,
+          0.524
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.66",
+      "label": "Runner #11",
+      "points": [
+        [
+          0.835,
+          0.55
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.67",
+      "label": "Runner #10",
+      "points": [
+        [
+          0.868,
+          0.579
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.68",
+      "label": "Runner #1 (Home)",
+      "points": [
+        [
+          0.498,
+          0.901
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.71",
+      "label": "Runner #8",
+      "points": [
+        [
+          0.861,
+          0.653
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.72",
+      "label": "Runner #7",
+      "points": [
+        [
+          0.82,
+          0.681
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.73",
+      "label": "Runner #6",
+      "points": [
+        [
+          0.78,
+          0.708
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.74",
+      "label": "Runner #5",
+      "points": [
+        [
+          0.741,
+          0.735
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.75",
+      "label": "Runner #4",
+      "points": [
+        [
+          0.702,
+          0.762
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.76",
+      "label": "Runner #3",
+      "points": [
+        [
+          0.662,
+          0.789
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.77",
+      "label": "Runner #2",
+      "points": [
+        [
+          0.622,
+          0.815
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "lamp.78",
+      "label": "Runner #9 (First Base)",
+      "points": [
+        [
+          0.896,
+          0.623
+        ]
+      ],
+      "status": "validated"
+    },
+    {
+      "device": "gi.3",
+      "label": "GI Outfield",
+      "points": [
+        [
+          0.166,
+          0.134
+        ],
+        [
+          0.172,
+          0.151
+        ],
+        [
+          0.3,
+          0.123
+        ],
+        [
+          0.299,
+          0.14
+        ],
+        [
+          0.432,
+          0.119
+        ],
+        [
+          0.429,
+          0.135
+        ],
+        [
+          0.565,
+          0.117
+        ],
+        [
+          0.561,
+          0.134
+        ],
+        [
+          0.701,
+          0.123
+        ],
+        [
+          0.694,
+          0.141
+        ],
+        [
+          0.821,
+          0.136
+        ],
+        [
+          0.81,
+          0.152
+        ]
+      ],
+      "status": "observed"
+    }
+  ],
   "projection_classes": [
-    "Seven target contacts projected onto script-bound CardFaceContact trigger centers; actual rear switch-wire positions remain unmeasured."
+    "Seven target contacts projected onto the table's CardFaceContact trigger centers, which stand for the card faces and not for the switch wires behind them.",
+    "Twelve target board lamps and three home run openings projected from the assembly drawing, laid as a whole on the seven target contacts."
   ],
   "reference_candidates": [
     {
@@ -800,6 +3556,85 @@
   ],
   "script_sha256": "162f1067a1c0c1f72509b69cde2dc9381f26ccb425f56830e1c8792041fa1f25",
   "table_sha256": "c75825c0c39fcd89cc9d6c7c60d18fe3257e2c0a07a6321f43306c6d8e244424",
+  "target_board_fit": [
+    {
+      "drawing": [
+        0.119,
+        0.171
+      ],
+      "switch": 41,
+      "table": [
+        0.117106,
+        0.159426
+      ]
+    },
+    {
+      "drawing": [
+        0.244,
+        0.154
+      ],
+      "switch": 42,
+      "table": [
+        0.244591,
+        0.155535
+      ]
+    },
+    {
+      "drawing": [
+        0.371,
+        0.148
+      ],
+      "switch": 43,
+      "table": [
+        0.372295,
+        0.154143
+      ]
+    },
+    {
+      "drawing": [
+        0.5,
+        0.146
+      ],
+      "switch": 44,
+      "table": [
+        0.5,
+        0.15375
+      ]
+    },
+    {
+      "drawing": [
+        0.63,
+        0.147
+      ],
+      "switch": 45,
+      "table": [
+        0.627705,
+        0.154143
+      ]
+    },
+    {
+      "drawing": [
+        0.761,
+        0.157
+      ],
+      "switch": 46,
+      "table": [
+        0.755409,
+        0.155535
+      ]
+    },
+    {
+      "drawing": [
+        0.875,
+        0.171
+      ],
+      "switch": 47,
+      "table": [
+        0.882894,
+        0.161176
+      ]
+    }
+  ],
   "transform": {
     "convention": "x left 0/right 1; y rear 0/front 1",
     "rounding_decimal_places": 6,
@@ -808,374 +3643,84 @@
   },
   "unresolved": [
     {
+      "id": "switch.41",
+      "label": "Left Target Panel",
+      "reason": "The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible."
+    },
+    {
+      "id": "switch.42",
+      "label": "Target Panel 2 Left",
+      "reason": "The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible."
+    },
+    {
+      "id": "switch.43",
+      "label": "Target Panel 3 Left",
+      "reason": "The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible."
+    },
+    {
+      "id": "switch.44",
+      "label": "Center Target Panel",
+      "reason": "The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible."
+    },
+    {
+      "id": "switch.45",
+      "label": "Target Panel 3 Right",
+      "reason": "The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible."
+    },
+    {
+      "id": "switch.46",
+      "label": "Target Panel 2 Right",
+      "reason": "The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible."
+    },
+    {
+      "id": "switch.47",
+      "label": "Right Target Panel",
+      "reason": "The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible."
+    },
+    {
       "id": "switch.51",
       "label": "Back Row Trough",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "switch.52",
-      "label": "Strike Trough",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "switch.54",
-      "label": "Pitch Home",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "Seen on three undersides that agree, but it lies just outside the controls, so nothing bounds the error there."
     },
     {
       "id": "switch.55",
       "label": "Ramp Timing Opto",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "switch.56",
-      "label": "Playfield Tilt 1",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "switch.57",
-      "label": "Playfield Tilt 2",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "Seen on two undersides, but the result moves by more than the limit of 0.03 with the lens."
     },
     {
       "id": "switch.61",
       "label": "Left Grandstand Return",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "Laid on the table's target contacts from the assembly drawing; no picture shows the part together with enough known points to confirm it."
     },
     {
       "id": "switch.62",
       "label": "Middle Grandstand Return",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "Laid on the table's target contacts from the assembly drawing; no picture shows the part together with enough known points to confirm it."
     },
     {
       "id": "switch.63",
       "label": "Right Grandstand Return",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "solenoid.1",
-      "label": "Baseball Bat",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "solenoid.2",
-      "label": "Pitch Magnet",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "Laid on the table's target contacts from the assembly drawing; no picture shows the part together with enough known points to confirm it."
     },
     {
       "id": "solenoid.20",
       "label": "Left Ramp Flasher",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "solenoid.21",
-      "label": "Center Ramp Motor",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "solenoid.22",
-      "label": "Pitch Motor Fast Drive",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "solenoid.23",
-      "label": "Pitch Motor Medium Drive",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "solenoid.24",
-      "label": "Pitch Motor Slow Drive",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "One picture of one machine shows the lamp; the undersides of three others hide the socket."
     },
     {
       "id": "solenoid.25",
       "label": "Center Ramp Flasher",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "One picture of one machine shows the lamp; the undersides of three others hide the socket."
     },
     {
       "id": "solenoid.26",
       "label": "Right Ramp Flasher",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.12",
-      "label": "Out Top Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.13",
-      "label": "Out Top 2 Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.14",
-      "label": "Out Top 3 Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.15",
-      "label": "Out Top Center",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.16",
-      "label": "Out Top 3 Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.17",
-      "label": "Out Top 2 Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.18",
-      "label": "Out Top Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.22",
-      "label": "Single Middle Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.23",
-      "label": "Double Middle 2 Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.24",
-      "label": "Single Middle 3 Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.25",
-      "label": "Sacrifice Middle Center",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.26",
-      "label": "Single Middle 2 Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.27",
-      "label": "Double Middle 1 Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.28",
-      "label": "Single Middle Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.32",
-      "label": "Double Bottom Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.33",
-      "label": "Single Bottom 2 Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.34",
-      "label": "Triple Bottom 3 Left",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.35",
-      "label": "Home Run Bottom Center",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.36",
-      "label": "Triple Bottom 2 Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.37",
-      "label": "Single Bottom 1 Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.38",
-      "label": "Double Bottom Right",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.41",
-      "label": "Runner #32",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.42",
-      "label": "Runner #31",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.43",
-      "label": "Runner #30",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.44",
-      "label": "Runner #29",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.45",
-      "label": "Runner #28",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.46",
-      "label": "Runner #27",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.47",
-      "label": "Runner #26",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.48",
-      "label": "Runner #25 (Third Base)",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.51",
-      "label": "Runner #24",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.52",
-      "label": "Runner #23",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.53",
-      "label": "Runner #22",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.54",
-      "label": "Runner #21",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.55",
-      "label": "Runner #20",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.56",
-      "label": "Runner #19",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.57",
-      "label": "Runner #18",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.58",
-      "label": "Runner #17 (Second Base)",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.61",
-      "label": "Runner #16",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.62",
-      "label": "Runner #15",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.63",
-      "label": "Runner #14",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.64",
-      "label": "Runner #13",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.65",
-      "label": "Runner #12",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.66",
-      "label": "Runner #11",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.67",
-      "label": "Runner #10",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.68",
-      "label": "Runner #1 (Home)",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.71",
-      "label": "Runner #8",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.72",
-      "label": "Runner #7",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.73",
-      "label": "Runner #6",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.74",
-      "label": "Runner #5",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.75",
-      "label": "Runner #4",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.76",
-      "label": "Runner #3",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.77",
-      "label": "Runner #2",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "lamp.78",
-      "label": "Runner #9 (First Base)",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "gi.0",
-      "label": "GI Infield Top",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "One picture of one machine shows the lamp; the undersides of three others hide the socket."
     },
     {
       "id": "gi.3",
       "label": "GI Outfield",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
-    },
-    {
-      "id": "gi.4",
-      "label": "GI Infield Bottom",
-      "reason": "Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate."
+      "reason": "Laid on the table's target contacts from the assembly drawing; no picture shows the part together with enough known points to confirm it."
     }
   ],
   "version": 1

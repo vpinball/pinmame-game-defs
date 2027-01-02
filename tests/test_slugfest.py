@@ -21,7 +21,10 @@ sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_slugfest as curator  # noqa: E402
+import build_slugfest_runtime_evidence as mechanism_runs  # noqa: E402
 import slugfest_harness  # noqa: E402
+import slugfest_mechanism_probe  # noqa: E402
+import slugfest_spatial as spatial  # noqa: E402
 from build_external_evidence_manifest import check_manifest  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes  # noqa: E402
 
@@ -133,7 +136,9 @@ class SlugfestMachineBuilderTests(unittest.TestCase):
         self.assertNotIn("initial_active", button)
         self.assertIn("operator pushbutton", button["physical"]["notes"])
         self.assertIn("table simplification", button["physical"]["notes"])
-        self.assertEqual("J121-11", self.gi[3]["wiring"]["drive_connection"])
+        # The manual prints J121-11 for Outfield; T.6 of the ROM gives that pin to Infield Bottom on both headers.
+        self.assertEqual("J121-10", self.gi[3]["wiring"]["drive_connection"])
+        self.assertIn("J121-11", self.gi[3]["physical"]["notes"])
         self.assertEqual("J120-11", self.gi[4]["wiring"]["drive_connection"])
 
     def test_native_switch_edges_prove_named_active_levels_and_virtual_pairs(self) -> None:
@@ -169,7 +174,7 @@ class SlugfestMachineBuilderTests(unittest.TestCase):
                 self.assertEqual(["internal.wpc-state"], output["roles"])
                 self.assertEqual("virtual", output["spatial"]["reason"])
                 self.assertNotIn("part_number", output["physical"])
-                self.assertIn("physical function remain unproven", output["physical"]["notes"])
+                self.assertIn("not a separate device", output["physical"]["notes"])
         relay = self.solenoids[31]
         self.assertEqual("used", relay["availability"])
         self.assertEqual("relay", relay["kind"])
@@ -210,37 +215,95 @@ class SlugfestMachineBuilderTests(unittest.TestCase):
                 self.assertEqual("cabinet_or_service", spatial["reason"])
                 self.assertNotIn("placements", spatial)
 
-    def test_only_target_projections_are_canonical_and_light_references_stay_in_report(self) -> None:
-        seed = curator.seed()
-        report = curator.build_report(self.machine)
-        projections = [row for row in seed["placements"] if row["classification"] == "target-face projection"]
-        inserts = [row for row in seed["placements"] if row["classification"] == "candidate insert reference (not bulb)"]
-        flashers = [row for row in seed["placements"] if row["classification"] == "candidate flasher Light center"]
-        self.assertEqual(set(range(41, 48)), {row["address"] for row in projections})
+    def test_positions_say_what_confirms_them(self) -> None:
+        located = {(device["binding"]["group"], device["binding"]["device"]): device["spatial"]
+                   for device in self.machine["inputs"] + self.machine["outputs"] if "placements" in device["spatial"]}
+        inserts = {row["address"] for row in curator.seed()["placements"] if row["group"] == curator.LAMP}
         self.assertEqual(53, len(inserts))
-        self.assertEqual({20, 25, 26}, {row["address"] for row in flashers})
+        validated = {(curator.LAMP, address) for address in inserts}
+        validated |= {(curator.SWITCH, address) for address in (52, 54, 56, 57)} | {(curator.SOLENOID, address) for address in (1, 2, 21, 22, 23, 24)}
+        observed = {(curator.SWITCH, address) for address in (*range(41, 48), 51, 55, 61, 62, 63)} | {(curator.SOLENOID, address) for address in (20, 25, 26)} | {(curator.GI, 3)}
+        self.assertEqual(validated, {key for key, value in located.items() if value["status"] == "validated"})
+        self.assertEqual(observed, {key for key, value in located.items() if value["status"] == "observed"})
+        self.assertEqual(observed, set(curator.OPEN_POSITIONS))
+        for key, value in located.items():
+            with self.subTest(device=key):
+                self.assertEqual({value["status"]}, {place["provenance"]["status"] for place in value["placements"]})
+                self.assertEqual(12 if key == (curator.GI, 3) else 1, len(value["placements"]))
+        # The seven lamps measured beyond the controls give their figures.
+        for address in inserts:
+            self.assertEqual(12 <= address <= 18, "the two pictures differ by" in self.lamps[address]["physical"].get("notes", ""))
         for address in range(41, 48):
-            spatial = self.switches[address]["spatial"]
-            self.assertEqual("observed", spatial["status"])
+            self.assertEqual(f"placement.cardfacecontact{address - 40}", self.switches[address]["spatial"]["placements"][0]["id"])
             self.assertIn("projection", self.switches[address]["physical"]["notes"])
-            self.assertEqual("observed", spatial["placements"][0]["provenance"]["status"])
-        for address in (20, 25, 26):
-            self.assertNotIn("spatial", self.solenoids[address])
-        for address in {row["address"] for row in inserts}:
-            self.assertNotIn("spatial", self.lamps[address])
-        self.assertEqual(63, len(report["reference_candidates"]))
+        # One motor: its three circuits share one place.
+        self.assertEqual(1, len({(p["x"], p["y"]) for a in (22, 23, 24) for p in self.solenoids[a]["spatial"]["placements"]}))
+        # The location drawing prints 56 near the front edge and 57 at the left side.
+        front, side = (self.switches[address]["spatial"]["placements"][0] for address in (56, 57))
+        self.assertGreater(front["y"], side["y"])
+        self.assertGreater(front["x"], side["x"])
         self.assertEqual("partial", self.machine["coverage"]["status"])
-        self.assertIn("spatial_placement", self.machine["coverage"]["missing"])
+        self.assertEqual(["spatial_placement"], self.machine["coverage"]["missing"])
+        self.assertTrue(all("spatial" in device for device in self.machine["inputs"] + self.machine["outputs"]))
 
-    def test_gi_does_not_infer_bulb_quantities_from_script_helpers(self) -> None:
-        # Playfield/backbox helpers are not a physical inventory. Pitch-control four
-        # lamps are a separate factory-table fact, so retain that sole direct count.
-        for address in (0, 1, 3, 4):
-            with self.subTest(gi=address):
-                self.assertNotIn("quantity", self.gi[address]["physical"])
-                self.assertIn("No quantity inferred", self.gi[address]["physical"]["notes"])
-        self.assertEqual(4, self.gi[2]["physical"]["quantity"])
+    def test_gi_strings_follow_the_factory_lamp_boards(self) -> None:
+        self.assertEqual({0: 8, 1: None, 2: 4, 3: 12, 4: 8}, {address: device["physical"].get("quantity") for address, device in self.gi.items()})
+        for address in (0, 1, 2, 4):
+            self.assertEqual("cabinet_or_service", self.gi[address]["spatial"]["reason"])
+        for address in (0, 4):
+            self.assertIn("A-14589", self.gi[address]["physical"]["notes"])
         self.assertRegex(self.gi[2]["physical"]["notes"], r"PDF\s*97\s*/\s*2-37")
+        rows = re.findall(r"^\| (\d) \| (.+?) \| (\S+) (\S+) \| (\S+) \S+ \| (\S+) \S+ \| \S+ 5 AMP S\.B\. \| (Q\d+) \|$",
+                          (curator.EXCERPT_ROOT / "gi-wiring.md").read_text(encoding="utf-8"), re.M)
+        self.assertEqual(5, len(rows))
+        for callback, _, drive, power, playfield, backbox, driver in rows:
+            wiring = self.gi[int(callback)]["wiring"]
+            self.assertEqual((drive, power, driver), (wiring["drive_wire"], wiring["power_wire"], wiring["driver_transistor"]))
+            self.assertIn(wiring["drive_connection"], (playfield, backbox))
+
+    def test_rom_wiring_excerpt_repeats_the_pinned_frames(self) -> None:
+        text = (curator.EXCERPT_ROOT / "gi-wiring.md").read_text(encoding="utf-8")
+        rows = [line for line in text.splitlines() if "G.I. " in line and line.startswith("| ")]
+        for reading in mechanism_runs.READINGS["gi-wiring"].values():
+            title, _, value = reading.partition(" / ")
+            row = next(line for line in rows if f"| {title} |" in line)
+            self.assertIn(re.sub(r"^(P\.F\.|B\.B\.|DRIVER) ", "", value), row)
+
+    def test_mechanisms_state_what_the_runs_measured(self) -> None:
+        runs = json.loads(curator.MECHANISM_PATH.read_bytes())["runtime"]["observations"]["runs"]
+        note = {name: run["note"] for name, run in runs.items()}
+        mechanisms = {item["id"].split(".")[1]: item for item in self.machine["mechanisms"]}
+        knowledge = " ".join(curator.KNOWLEDGE_SEED_PATH.read_text(encoding="utf-8").split())
+        for mechanism, run, values in (
+            ("center-ramp", "ramp-two-openings", ("0.01-0.09 s",)), ("center-ramp", "ramp-openings-swapped", ("2.28-2.70 s",)),
+            ("center-ramp", "ramp-opto-clear", ("0.93-1.02 s",)), ("center-ramp", "home-runs", ("0.12 s",)),
+            ("pitcher", "pitch-opto-stuck", ("0.81 s",)), ("bat", "home-runs", ("0.02-0.04 s", "0.13-0.14 s")),
+            ("card-dispenser", "home-runs", ("0.16-0.24 s",)), ("card-dispenser", "dispenser-jam", ("1.87-2.02 s", "0.95-1.07 s")),
+        ):
+            for value in values:
+                with self.subTest(mechanism=mechanism, value=value):
+                    self.assertIn(value, note[run])
+                    self.assertIn(value, mechanisms[mechanism]["behavior"])
+                    self.assertIn(value, knowledge)
+        self.assertIn("4 runs of motor 27 and 4 cards", note["home-runs"])
+        self.assertIn("The first run began 0.15 s after", note["home-runs"])
+        self.assertIn("tried 8 times", note["dispenser-jam"])
+        self.assertIn("started 8 more tries 0.05 s after", note["dispenser-jam"])
+        # Each range over several runs is the envelope of the ranges that the runs give.
+        def envelope(pattern: str) -> tuple[float, float]:
+            values = [float(v) for run in ("pitch-test", "two-player-pitches", "one-player-pitches") for pair in re.findall(pattern, note[run]) for v in pair]
+            return min(values), max(values)
+        self.assertEqual((0.04, 0.18), envelope(r"motor stopped ([\d.]+)-([\d.]+) s"))
+        self.assertEqual((0.0, 0.06), envelope(r"magnet came on ([\d.]+)-([\d.]+) s"))
+        self.assertEqual((0.20, 0.48), envelope(r"stayed on for ([\d.]+)-([\d.]+) s"))
+        for button, name, circuits in ((32, "Fast Ball", "22 without the magnet"), (33, "Changeup", "24 with magnet 2"), (34, "Curve", "23+24 with magnet 2"), (35, "Screw Ball", "23 with magnet 2")):
+            self.assertIn(f"{name} button {button}: {circuits} (2)", note["two-player-pitches"])
+            row = f"| {name} | {button} | {circuits.split()[0].replace('+', ' and ')} | {'yes' if 'with magnet' in circuits else 'no'} |"
+            self.assertIn(row, curator.KNOWLEDGE_SEED_PATH.read_text(encoding="utf-8"))
+        self.assertIn("9 pitches: 24 with magnet 2 (2); 24 without the magnet (1); 23 without the magnet (3); 23 with magnet 2 (3)", note["one-player-pitches"])
+        for name in ("center-ramp", "pitcher", "card-dispenser", "bat"):
+            self.assertEqual("validated", mechanisms[name]["provenance"]["status"])
+            self.assertIn(curator.MECHANISMS, mechanisms[name]["provenance"]["source_refs"])
 
     def test_full_hashes_and_excerpt_provenance_are_present(self) -> None:
         sources = _source_by_id(self.machine)
@@ -278,7 +341,8 @@ class SlugfestMachineBuilderTests(unittest.TestCase):
         self.assertEqual(curator.SCRIPT_SHA256, report["script_sha256"])
         self.assertEqual(curator.MANUAL_SHA256, report["manual_sha256"])
         self.assertEqual(curator.EXTRACTION_MANIFEST_SHA256, report["extraction"]["manifest_sha256"])
-        self.assertEqual(7, report["located_device_count"])
+        self.assertEqual(79, report["located_device_count"])
+        self.assertEqual(16, len(report["unresolved"]))
         self.assertEqual(63, len(report["reference_candidates"]))
         self.assertIn("target contacts projected", report["projection_classes"][0])
 
@@ -307,6 +371,51 @@ class SlugfestSeedGuardTests(unittest.TestCase):
 
     def test_seed_rejects_source_identity_hash_drift(self) -> None:
         self._assert_seed_rejected(lambda value: value.__setitem__("table_sha256", "0" * 64), "does not identify")
+
+
+class SlugfestSpatialSeedTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.register = json.loads((ROOT / spatial.REGISTER).read_bytes())
+        self.cameras = json.loads((ROOT / spatial.CAMERAS).read_bytes())
+
+    def test_a_moved_read_is_refused(self) -> None:
+        read = self.register["positions"]["lamp.46"]["read"]
+        self.register["pages"]["bare-board"]["reads"][read]["pixel"][0] += 60
+        with self.assertRaises(ValueError):
+            spatial.evaluate(self.register)
+
+    def test_home_plate_is_the_only_insert_without_two_confirmed_pictures(self) -> None:
+        result = spatial.evaluate(self.register)
+        loose = {name for name, item in result["positions"].items() if not item["enclosed"] and "extrapolation" not in item}
+        self.assertEqual({"lamp.68"}, loose)
+        extrapolated = {name for name, item in result["positions"].items() if "extrapolation" in item}
+        self.assertEqual({f"lamp.{address}" for address in range(12, 19)}, extrapolated)
+        with patch.object(spatial, "ONE_PHOTOGRAPH", set()), self.assertRaisesRegex(ValueError, "without the agreed confirmation"):
+            spatial.evaluate(self.register)
+
+    def test_only_the_rear_switch_and_ramp_opto_stay_unconfirmed(self) -> None:
+        parts = spatial.below_board(self.cameras, spatial.camera_objects(self.register, spatial.evaluate(self.register)))
+        self.assertEqual({"rear-switch", "ramp-opto"}, {name for name, part in parts.items() if not part["confirmed"]})
+        self.assertFalse(parts["rear-switch"]["inside"])
+        self.assertGreater(parts["ramp-opto"]["mixed"], self.cameras["limit"])
+
+    def test_the_target_board_drawing_fits_the_table_without_distortion(self) -> None:
+        contacts = {row["address"]: (row["x"], row["y"]) for row in curator.seed()["placements"] if row["group"] == curator.SWITCH}
+        board = spatial.target_board(self.register, contacts)
+        for address, point in zip(range(41, 48), board["fit"]):
+            self.assertLess(max(abs(point[0] - contacts[address][0]), abs(point[1] - contacts[address][1])), 0.013)
+        # Two lamps per gap, the rear one farther back, between its neighbours.
+        for gap in range(6):
+            rear, front = board["sockets"][2 * gap:2 * gap + 2]
+            self.assertLess(rear[1], front[1])
+            self.assertTrue(contacts[41 + gap][0] < front[0] < contacts[42 + gap][0])
+            self.assertTrue(contacts[41 + gap][0] < rear[0] < contacts[42 + gap][0])
+
+    def test_host_model_cam_windows(self) -> None:
+        windows = slugfest_mechanism_probe.parse_windows("0.3-0.48,0.6-1")
+        self.assertEqual([0, 1, 0, 1], [slugfest_mechanism_probe.blocked(phase, windows) for phase in (0.1, 0.4, 0.55, 0.9)])
+        with self.assertRaises(ValueError):
+            slugfest_mechanism_probe.parse_windows("0.6-0.3")
 
 
 class SlugfestDeterminismTests(unittest.TestCase):
@@ -345,6 +454,8 @@ class SlugfestDeterminismTests(unittest.TestCase):
             runtime_path = temporary / "evidence" / "runtime" / "wpc-alpha" / "slugfest-switch-edges.json"
             runtime_path.parent.mkdir(parents=True)
             runtime_path.write_bytes(curator.RUNTIME_PATH.read_bytes())
+            mechanism_path = runtime_path.with_name(curator.MECHANISM_PATH.name)
+            mechanism_path.write_bytes(curator.MECHANISM_PATH.read_bytes())
             machine_path = temporary / "machines" / "partial" / "williams" / "slugfest-l-1-1991.json"
             report_path = temporary / "reports" / "spatial" / "williams" / "slugfest-l-1-1991.json"
             knowledge_path = temporary / "knowledge" / "williams" / "slugfest-l-1-1991.md"
@@ -362,6 +473,7 @@ class SlugfestDeterminismTests(unittest.TestCase):
                 ROOT=temporary,
                 EXCERPT_ROOT=temporary_excerpts,
                 RUNTIME_PATH=runtime_path,
+                MECHANISM_PATH=mechanism_path,
                 MACHINE_PATH=machine_path,
                 REPORT_PATH=report_path,
                 KNOWLEDGE_PATH=knowledge_path,
@@ -412,6 +524,17 @@ class SlugfestRetainedEvidenceTests(unittest.TestCase):
             pixel_bytes = frame.split(b"\n", 3)[-1]
             self.assertEqual(4096, len(pixel_bytes))
             self.assertEqual(item["pixel_sha256"], hashlib.sha256(pixel_bytes).hexdigest())
+
+    def test_retained_pictures_and_mechanism_runs_reproduce_the_seeds_and_the_evidence(self) -> None:
+        review_root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+        if not review_root:
+            self.skipTest("retained review-artifact root not configured")
+        mechanism_runs.verify(Path(review_root))
+        register, cameras = (json.loads((ROOT / path).read_bytes()) for path in (spatial.REGISTER, spatial.CAMERAS))
+        spatial.verify(register, cameras, Path(review_root))
+        next(iter(cameras["photos"]["underside-a"]["reads"].values()))[0] += 1
+        with self.assertRaisesRegex(ValueError, "did not measure"):
+            spatial.verify(register, cameras, Path(review_root))
 
     def test_verify_external_sources_is_a_clean_no_op_without_configured_roots(self) -> None:
         with patch.dict(os.environ, _no_external_roots()):

@@ -1,0 +1,272 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sf_l1",
+  "notes": "Lets the Ramp Test repeat its down and up moves while the host model turns the ramp cam.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 0
+    },
+    {
+      "switch": 24,
+      "state": 1
+    },
+    {
+      "switch": 28,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    51,
+    52,
+    54,
+    55
+  ],
+  "actions": [
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "Leave the factory settings notice",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 8,
+      "texts": [
+        "MAIN MENU B. BOOKKEEPING"
+      ],
+      "max_pulses": 8,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "Reach the main menu"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 7,
+      "texts": [
+        "MAIN MENU T. TESTS"
+      ],
+      "max_pulses": 5,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "Select Tests"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 8,
+      "texts": [
+        "T.1 SWITCH EDGES"
+      ],
+      "max_pulses": 2,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "Open the test menu"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 1",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 2",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 3",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 4",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 5",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 6",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 7",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 8",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 9",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 10",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 11",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "label": "enter the ramp test",
+      "hold_ms": 150,
+      "settle_s": 3
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 0"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 8"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 9"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 12"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 13"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 14"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 15"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 16"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 17"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 18"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 19"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 20"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 21"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 22"
+    },
+    {
+      "type": "wait",
+      "seconds": 1,
+      "label": "ramp test 23"
+    }
+  ]
+}

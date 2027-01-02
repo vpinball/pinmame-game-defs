@@ -1,0 +1,194 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sf_l1",
+  "notes": "A home run while no card ever passes the prize opto, then the Unjammed button.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 0
+    },
+    {
+      "switch": 24,
+      "state": 1
+    },
+    {
+      "switch": 28,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    51,
+    52,
+    54,
+    55
+  ],
+  "actions": [
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "Leave the factory settings notice",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "label": "close the coin door",
+      "settle_s": 8
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 1",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 2",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 3",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 4",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "label": "start a one-player game",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "introduction"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 33,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 0, pitch button 33"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 0 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "label": "bat",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "label": "middle grandstand",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "label": "ball in the rear trough",
+      "hold_ms": 150,
+      "settle_s": 8
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "no card 0"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "no card 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "no card 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "no card 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "no card 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "no card 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "label": "unjammed button",
+      "hold_ms": 150,
+      "settle_s": 6
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "retry 0"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "retry 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "retry 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "retry 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "retry 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "retry 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "retry 6"
+    }
+  ]
+}

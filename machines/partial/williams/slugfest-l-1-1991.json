@@ -9,18 +9,14 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
-      "physical_wiring": "observed",
+      "mechanisms": "validated",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
-      "semantic_naming": "observed",
+      "semantic_naming": "validated",
       "spatial_placement": "observed",
-      "variant_coverage": "observed"
+      "variant_coverage": "validated"
     },
     "missing": [
-      "input_semantics",
-      "output_semantics",
-      "mechanism_behavior",
-      "variant_differences",
       "spatial_placement"
     ],
     "status": "partial"
@@ -976,7 +972,8 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "runtime.slugfest.sf-l1.switch-edges",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -1137,7 +1134,8 @@
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -1243,7 +1241,8 @@
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -1296,7 +1295,8 @@
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -1349,7 +1349,8 @@
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -1402,7 +1403,8 @@
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -1455,7 +1457,8 @@
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -1508,7 +1511,8 @@
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -2192,7 +2196,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. Game-specific fitment is from PDF 99. Williams parts catalog 16-9190-B printed 6-12 identifies exact part 5647-12133-08 under Micro Switches and Associated Assemblies; the shared catalog establishes construction only.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. It lies just behind the rear row of inserts, where no control surrounds it, so the position that the undersides of three machines give stays observed. Game-specific fitment is from PDF 99. Williams parts catalog 16-9190-B printed 6-12 identifies exact part 5647-12133-08 under Micro Switches and Associated Assemblies; the shared catalog establishes construction only.",
         "part_number": "5647-12133-08",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -2202,9 +2206,30 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2",
-          "manual.williams.red-parts.microswitches"
+          "manual.williams.red-parts.microswitches",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-51",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.616,
+            "y": 0.154
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC CPU",
@@ -2235,7 +2260,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. Game-specific fitment is from PDF 99. Williams parts catalog 16-9190-B printed 6-12 identifies exact part 5647-12133-08 under Micro Switches and Associated Assemblies; the shared catalog establishes construction only.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. Its position comes from cameras fitted to the wired undersides of three machines, which agree within the limit. Game-specific fitment is from PDF 99. Williams parts catalog 16-9190-B printed 6-12 identifies exact part 5647-12133-08 under Micro Switches and Associated Assemblies; the shared catalog establishes construction only.",
         "part_number": "5647-12133-08",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -2245,7 +2270,28 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2",
-          "manual.williams.red-parts.microswitches"
+          "manual.williams.red-parts.microswitches",
+          "runtime.slugfest.sf-l1.mechanisms"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-52",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.548,
+            "y": 0.969
+          }
         ],
         "status": "validated"
       },
@@ -2324,7 +2370,7 @@
       "normally_closed": true,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. Location table part 14-7959 is the motor; PDF 79 shows its separate cam/opto bracket. Normally-closed matrix construction follows mask 54 and the script's blocked/cycle feedback, not the beam's visual rest state.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. Its position comes from cameras fitted to the wired undersides of three machines, which agree within the limit. Location table part 14-7959 is the motor; PDF 79 shows its separate cam/opto bracket. Normally-closed matrix construction follows mask 54 and the script's blocked/cycle feedback, not the beam's visual rest state.",
         "quantity": 1,
         "switch_type": "opto"
       },
@@ -2333,7 +2379,28 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "runtime.slugfest.sf-l1.switch-edges",
+          "runtime.slugfest.sf-l1.mechanisms"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-54",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.367,
+            "y": 0.624
+          }
         ],
         "status": "validated"
       },
@@ -2366,7 +2433,7 @@
       "normally_closed": true,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. Two undersides show it, and its position moves by more than the limit of 0.03 with the lens, so it stays observed.",
         "part_number": "A-14693",
         "quantity": 1,
         "switch_type": "opto"
@@ -2376,9 +2443,30 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "runtime.slugfest.sf-l1.switch-edges",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-55",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.495,
+            "y": 0.378
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC CPU",
@@ -2409,7 +2497,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. Its position comes from cameras fitted to the wired undersides of three machines, which agree within the limit. Of the two tilt switches it is the one near the front edge; the location drawing prints 56 there and 57 at the left side.",
         "part_number": "SW-1A-117",
         "quantity": 1,
         "switch_type": "tilt"
@@ -2419,6 +2507,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-56",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.171,
+            "y": 0.97
+          }
         ],
         "status": "validated"
       },
@@ -2451,7 +2559,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. Its position comes from cameras fitted to the wired undersides of two machines, which agree within the limit. Of the two tilt switches it is the one at the left side, where the location drawing prints 57.",
         "part_number": "SW-1A-117",
         "quantity": 1,
         "switch_type": "tilt"
@@ -2461,6 +2569,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-57",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.075,
+            "y": 0.801
+          }
         ],
         "status": "validated"
       },
@@ -2539,7 +2667,7 @@
       "normally_closed": true,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. The position is the opening of the home run bracket on the factory drawing of the target board, laid on the table's seven target contacts. One picture of the opto board does not confirm it, so it stays observed.",
         "part_number": "A-14447",
         "quantity": 1,
         "switch_type": "opto"
@@ -2549,9 +2677,30 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "runtime.slugfest.sf-l1.switch-edges",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-61",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.212,
+            "y": 0.022
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC CPU",
@@ -2582,7 +2731,7 @@
       "normally_closed": true,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. The position is the opening of the home run bracket on the factory drawing of the target board, laid on the table's seven target contacts. One picture of the opto board does not confirm it, so it stays observed.",
         "part_number": "A-14447",
         "quantity": 1,
         "switch_type": "opto"
@@ -2592,9 +2741,30 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "runtime.slugfest.sf-l1.switch-edges",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-62",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.496,
+            "y": 0.021
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC CPU",
@@ -2625,7 +2795,7 @@
       "normally_closed": true,
       "physical": {
         "location": "Playfield",
-        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME.",
+        "notes": "Public state is consumed as published. The WPC CPU reads the matrix directly; masked active-high optos are inverted by PinMAME. The position is the opening of the home run bracket on the factory drawing of the target board, laid on the table's seven target contacts. One picture of the opto board does not confirm it, so it stays observed.",
         "part_number": "A-14447",
         "quantity": 1,
         "switch_type": "opto"
@@ -2638,6 +2808,26 @@
           "runtime.slugfest.sf-l1.switch-edges"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-63",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.781,
+            "y": 0.02
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC CPU",
@@ -3619,24 +3809,22 @@
           "value": "111"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 111,
         "group": "pinmame.input.switch"
       },
       "id": "switch.111",
       "kind": "virtual",
-      "label": "Generic Emulator Flipper Column 111",
+      "label": "Unused Generic Flipper Input 111",
       "physical": {
-        "notes": "No physical flippers or EOS are declared by sfGameData. 112/114 are generic host buttons; the retained script also writes 112 alongside real Bat 26. Other column bits are not synthesized, but wpc_r can read the column. No untried absence claim or invented hardware is made."
+        "notes": "Public position of PinMAME's generic flipper column. SlugFest has no flippers and declares no input here, so it is explicitly unused."
       },
       "provenance": {
         "source_refs": [
-          "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "pinmame.core.97aa922bf8e4"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -3645,7 +3833,7 @@
           ],
           "status": "validated"
         },
-        "reason": "virtual",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -3665,7 +3853,7 @@
       "kind": "virtual",
       "label": "Generic Emulator Flipper Column 112",
       "physical": {
-        "notes": "No physical flippers or EOS are declared by sfGameData. 112/114 are generic host buttons; the retained script also writes 112 alongside real Bat 26. Other column bits are not synthesized, but wpc_r can read the column. No untried absence claim or invented hardware is made."
+        "notes": "Generic host button of PinMAME's flipper column. No flipper, button or EOS contact is fitted or declared by sfGameData, yet core.c makes the virtual outputs 45-48 of this input while 31 is on, and the retained script writes 112 beside the real Bat Button 26. Leave it at 0."
       },
       "provenance": {
         "source_refs": [
@@ -3693,24 +3881,22 @@
           "value": "113"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 113,
         "group": "pinmame.input.switch"
       },
       "id": "switch.113",
       "kind": "virtual",
-      "label": "Generic Emulator Flipper Column 113",
+      "label": "Unused Generic Flipper Input 113",
       "physical": {
-        "notes": "No physical flippers or EOS are declared by sfGameData. 112/114 are generic host buttons; the retained script also writes 112 alongside real Bat 26. Other column bits are not synthesized, but wpc_r can read the column. No untried absence claim or invented hardware is made."
+        "notes": "Public position of PinMAME's generic flipper column. SlugFest has no flippers and declares no input here, so it is explicitly unused."
       },
       "provenance": {
         "source_refs": [
-          "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "pinmame.core.97aa922bf8e4"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -3719,7 +3905,7 @@
           ],
           "status": "validated"
         },
-        "reason": "virtual",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -3739,7 +3925,7 @@
       "kind": "virtual",
       "label": "Generic Emulator Flipper Column 114",
       "physical": {
-        "notes": "No physical flippers or EOS are declared by sfGameData. 112/114 are generic host buttons; the retained script also writes 112 alongside real Bat 26. Other column bits are not synthesized, but wpc_r can read the column. No untried absence claim or invented hardware is made."
+        "notes": "Generic host button of PinMAME's flipper column. No flipper, button or EOS contact is fitted or declared by sfGameData, yet core.c makes the virtual outputs 45-48 of this input while 31 is on, and the retained script writes 112 beside the real Bat Button 26. Leave it at 0."
       },
       "provenance": {
         "source_refs": [
@@ -3767,24 +3953,22 @@
           "value": "115"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 115,
         "group": "pinmame.input.switch"
       },
       "id": "switch.115",
       "kind": "virtual",
-      "label": "Generic Emulator Flipper Column 115",
+      "label": "Unused Generic Flipper Input 115",
       "physical": {
-        "notes": "No physical flippers or EOS are declared by sfGameData. 112/114 are generic host buttons; the retained script also writes 112 alongside real Bat 26. Other column bits are not synthesized, but wpc_r can read the column. No untried absence claim or invented hardware is made."
+        "notes": "Public position of PinMAME's generic flipper column. SlugFest has no flippers and declares no input here, so it is explicitly unused."
       },
       "provenance": {
         "source_refs": [
-          "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "pinmame.core.97aa922bf8e4"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -3793,7 +3977,7 @@
           ],
           "status": "validated"
         },
-        "reason": "virtual",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -3804,24 +3988,22 @@
           "value": "116"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 116,
         "group": "pinmame.input.switch"
       },
       "id": "switch.116",
       "kind": "virtual",
-      "label": "Generic Emulator Flipper Column 116",
+      "label": "Unused Generic Flipper Input 116",
       "physical": {
-        "notes": "No physical flippers or EOS are declared by sfGameData. 112/114 are generic host buttons; the retained script also writes 112 alongside real Bat 26. Other column bits are not synthesized, but wpc_r can read the column. No untried absence claim or invented hardware is made."
+        "notes": "Public position of PinMAME's generic flipper column. SlugFest has no flippers and declares no input here, so it is explicitly unused."
       },
       "provenance": {
         "source_refs": [
-          "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "pinmame.core.97aa922bf8e4"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -3830,7 +4012,7 @@
           ],
           "status": "validated"
         },
-        "reason": "virtual",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -3841,24 +4023,22 @@
           "value": "117"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 117,
         "group": "pinmame.input.switch"
       },
       "id": "switch.117",
       "kind": "virtual",
-      "label": "Generic Emulator Flipper Column 117",
+      "label": "Unused Generic Flipper Input 117",
       "physical": {
-        "notes": "No physical flippers or EOS are declared by sfGameData. 112/114 are generic host buttons; the retained script also writes 112 alongside real Bat 26. Other column bits are not synthesized, but wpc_r can read the column. No untried absence claim or invented hardware is made."
+        "notes": "Public position of PinMAME's generic flipper column. SlugFest has no flippers and declares no input here, so it is explicitly unused."
       },
       "provenance": {
         "source_refs": [
-          "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "pinmame.core.97aa922bf8e4"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -3867,7 +4047,7 @@
           ],
           "status": "validated"
         },
-        "reason": "virtual",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -3878,24 +4058,22 @@
           "value": "118"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 118,
         "group": "pinmame.input.switch"
       },
       "id": "switch.118",
       "kind": "virtual",
-      "label": "Generic Emulator Flipper Column 118",
+      "label": "Unused Generic Flipper Input 118",
       "physical": {
-        "notes": "No physical flippers or EOS are declared by sfGameData. 112/114 are generic host buttons; the retained script also writes 112 alongside real Bat 26. Other column bits are not synthesized, but wpc_r can read the column. No untried absence claim or invented hardware is made."
+        "notes": "Public position of PinMAME's generic flipper column. SlugFest has no flippers and declares no input here, so it is explicitly unused."
       },
       "provenance": {
         "source_refs": [
-          "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2",
-          "runtime.slugfest.sf-l1.switch-edges"
+          "pinmame.core.97aa922bf8e4"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -3904,7 +4082,7 @@
           ],
           "status": "validated"
         },
-        "reason": "virtual",
+        "reason": "unused",
         "status": "not_applicable"
       }
     },
@@ -4127,7 +4305,7 @@
   ],
   "knowledge": {
     "path": "knowledge/williams/slugfest-l-1-1991.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "williams.slugfest-l-1.1991",
@@ -4155,16 +4333,17 @@
         "solenoid.1"
       ],
       "assembly_part_number": "A-14464",
-      "behavior": "Coil 1/plunger and roller linkage swing the bat; extension spring returns it against the adjustable stop. Button 26 is a cabinet command, not bat EOS. The retained table moves directly from BatPress/BatRelease while observing 1; its fallback does not prove physical coil timing.",
+      "behavior": "Coil 1 pulls a plunger, drive arm and roller linkage that swing the bat around its shaft; an extension spring returns it against an adjustable rubber stop. Button 26 on the control panel asks for a swing and there is no end-of-stroke switch. In the run with the home runs the ROM drove the coil 0.02-0.04 s after the button for 0.13-0.14 s, with the button held for 0.15 s. The retained table instead moves its bat straight from the button.",
       "id": "mechanism.bat",
       "kind": "other",
       "label": "Baseball Bat",
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.26"
@@ -4177,16 +4356,17 @@
         "solenoid.24"
       ],
       "assembly_part_number": "A-14356",
-      "behavior": "One 14-7959 motor receives three speed branches through A-14381 regulator. It rotates clockwise viewed from left, drives pitch plate through one ball from the six-ball return queue and reports a timing-cam opto 54. Home is arm toward front/beam clear. Slow/medium/fast are branches of one motor, not three mechanisms; ROM errors can follow absent home feedback. Table delays are tuning, not measured cam widths.",
+      "behavior": "One 14-7959 motor gets its speed from three circuits that join through the A-14381 regulator. It turns clockwise seen from the left and carries a pitch plate that takes one ball from the trough behind it and rolls it toward the bat, one pitch per turn. Opto 54 is clear while the arm points to the front (home) and blocked while it swings round. Fast ball: 22. Changeup: 24. Curve: 23 and 24 together. Screw ball: 23. In a two-player game the buttons 32-35 choose the pitch; in a one-player game any of them only asks for a pitch and the ROM chooses, in the retained run between 23 and 24, with and without the magnet. The ROM keeps the motor on until 54 has been blocked and is clear again, and switches it off 0.04-0.18 s later. If 54 never changes, it gives up after 0.81 s on circuit 23 and does not try again by itself.",
       "id": "mechanism.pitcher",
       "kind": "motorized",
       "label": "Three-speed Pitcher",
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.54"
@@ -4197,14 +4377,15 @@
         "solenoid.2"
       ],
       "assembly_part_number": "A-14696",
-      "behavior": "One under-playfield B-20-9608 magnet deflects slower pitches; fast pitches are little affected. No dedicated position or ball sensor belongs to the magnet. The retained table substitutes lateral force profiles and uses 2 as an acknowledgement, so its force/timing is not a physical calibration.",
+      "behavior": "One B-20-9608 magnet below the board bends the path of a slow pitch and hardly affects a fast one. The ROM switches it on up to 0.06 s after opto 54 has cleared, when the ball has just left the pitcher, for 0.20-0.48 s. It goes with every changeup, curve and screw ball of a two-player game, with some pitches of a one-player game and with no fast ball. It has no sensor.",
       "id": "mechanism.pitch-magnet",
       "kind": "other",
       "label": "Pitch-path Magnet",
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -4215,16 +4396,17 @@
         "solenoid.21"
       ],
       "assembly_part_number": "A-14290",
-      "behavior": "One counter-clockwise motor (viewed from left) and cam raise/lower the center ramp, with timing opto 55. T.12 normally stops with beam clear and reports MOVING/ERROR. Both up/down endpoint semantics require the cam phase/history; clear alone is not proof of which height. Retained model initializes down and supplies modeled cam occlusion; phase windows and timing remain table tuning.",
+      "behavior": "One motor, counter-clockwise seen from the left, turns a cam that lifts the center ramp during one half of its turn and lowers it during the other. The cam has two unequal openings that pass opto 55. The motor stops with the beam clear, in the short opening when the ramp is down and in the long one when it is up, so each move is half a turn: clear, blocked, clear. The ROM tells the two ends apart only by these lengths. In T.12 a cam whose longer blocked part leads from the short to the long opening passed without an error, and motor 21 stopped 0.01-0.09 s after the beam had cleared; with the two blocked parts exchanged the motor ran on for 2.28-2.70 s and every move ended in Error, Not Down or Error, Not Up; with the beam held clear it gave up after 0.93-1.02 s with the same errors. The speed and the angles of that cam are inputs of the test and not measurements. When the start-up notice is left the ROM runs the motor once, to the short opening. Pinch Hit 31 raises the ramp 0.12 s after the press, and the home run that followed lowered it.",
       "id": "mechanism.center-ramp",
       "kind": "motorized",
       "label": "Center Up/Down Ramp",
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.55"
@@ -4233,7 +4415,7 @@
     {
       "actuators": [],
       "assembly_part_number": "A-14150",
-      "behavior": "Seven independent A-14452-1..-7 rotating panels actuate their own A-14697 switch wire 41..47 from left to right. Results belong to the lit inserts and ROM. Rear deflector/guide sends the ball into the return trough. No reset solenoid or drop-target latch is fitted; the table's face triggers are contact proxies.",
+      "behavior": "Seven independent card panels A-14452-1..-7 hang in an arc on a board behind the playfield. A ball that hits one turns it against its own switch wire, 41..47 from left to right, and falls into the rear trough. The lit insert in front of the panel decides the result. Nothing latches and there is no reset coil.",
       "id": "mechanism.target-panels",
       "kind": "other",
       "label": "Seven Rotating Target Panels",
@@ -4257,14 +4439,15 @@
     {
       "actuators": [],
       "assembly_part_number": "A-14446",
-      "behavior": "Left/middle/right shaped ramps behind the target row lead through three separate A-14315/A-14316 optical paths 61/62/63 into gravity returns. These report ball passage, not center-ramp position. Preserve the selected route until the ball clears its beam and joins the return; do not pulse all three for one ball.",
+      "behavior": "Bracket A-14446 stands behind the target panels with a left, a middle and a right opening. A ball that leaves the raised ramp high enough flies over the panels into one of them, breaks that opening's beam (A-14315 emitter, A-14316 detector; switch 61, 62 or 63) and falls into the return. Each beam counts as a home run, whatever the position of the ramp: in the retained runs 62 scored with the ramp down and 61 with it up. Pulse only the opening that the ball used.",
       "id": "mechanism.grandstand-returns",
       "kind": "other",
       "label": "Three Grandstand / Home Run Returns",
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -4277,14 +4460,15 @@
     {
       "actuators": [],
       "assembly_part_number": "A-14621",
-      "behavior": "Rear/back-row return 51 and front strike trough 52 join adjustable passive ramps and the lowest trough feeding the single pitcher. Six balls are physical inventory; conserve them rather than create/destroy on every pitch. Height mismatch, guide pressure or a blocked trough can prevent a serve after a command. Sensor locations and exact handoff time remain unmeasured.",
+      "behavior": "Six balls circulate by gravity alone. A ball that comes to rest behind the targets or the home run openings passes switch 51 in the rear trough, a ball that the batter misses or that rolls back passes switch 52 in the front trough, and both troughs lead through adjustable ramps to the lowest trough, which feeds the pitcher. In the retained one-player run every pitch ended on 52 without a swing, and the next batter was up when the sixth one arrived there. No switch counts the balls in the trough, so a recreation has to keep the six balls itself.",
       "id": "mechanism.six-ball-return",
       "kind": "other",
       "label": "Six-ball Gravity Return",
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -4298,16 +4482,17 @@
         "solenoid.27"
       ],
       "assembly_part_number": "A-14471",
-      "behavior": "Motor 27 drives the original cable/pulley, piston and guide-rod feed under the card magazine, with extension-spring return; optical prize 23 confirms passage and low 27 senses stock. Unjammed 28 is an operator acknowledgement button after clearing a fault, not a healthy-state sensor. Low lamp 28 is normally off, on when low and blinks jam/empty; A.6.06 chooses stop or ignore dispenser errors. One-card gap and chute adjustment prevent double feed/hung cards. The table substitutes held 28=1, pulses 23 on confirmed advancement and models stock; its 15-card capacity and ms windows are tuning, not the factory 1030-card magazine. Revised A-14471-1 and ticket conversion are separate options, not simultaneously fitted hardware.",
+      "behavior": "Gear motor 27 pulls a piston by cable and pulley and pushes the lowest card out of the magazine; an extension spring returns it. Opto 23 sees the card leave. The ROM runs the motor until 23 closes, stops it 0.16-0.24 s later, strikes knocker 7 and starts the next card; a home run paid two cards with factory settings. Without a card it tries eight times, 1.87-2.02 s on and 0.95-1.07 s apart, and then flashes lamp 28 while the game goes on. Button 28, on the dispenser's board, restarts it with eight more tries after the jam is cleared. Switch 27 reports low stock, which lights lamp 28 steadily. A.6.06 chooses whether to ignore dispenser errors. The magazine holds about 1,030 cards. The revised dispenser A-14471-1 and the ticket dispenser are alternatives and not fitted together with this one.",
       "id": "mechanism.card-dispenser",
       "kind": "motorized",
       "label": "Original Card Dispenser",
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.23",
@@ -4320,14 +4505,15 @@
         "solenoid.7"
       ],
       "assembly_part_number": "B-10686-1",
-      "behavior": "Cabinet AE-23-800 coil 7 strikes its mechanical stop and returns; no playfield ball path or sensor belongs to it.",
+      "behavior": "Cabinet coil AE-23-800 strikes its mechanical stop and returns. The ROM strikes it once for each card that passes opto 23; no ball or sensor belongs to it.",
       "id": "mechanism.knocker",
       "kind": "kicker",
       "label": "Cabinet Knocker",
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -4356,7 +4542,7 @@
       "label": "Baseball Bat",
       "physical": {
         "location": "Playfield",
-        "notes": "Factory bat coil A-14499, A-14464 linkage; assembly list says bat coil assembly A-14789. Retained table's direct bat fallback animates from the player button and only observes output 1, so its motion/timing is not proof of coil-driven factory behavior.",
+        "notes": "Factory bat coil A-14499, A-14464 linkage; assembly list says bat coil assembly A-14789. In the run with the home runs the ROM drives it 0.02-0.04 s after button 26 for 0.13-0.14 s. The retained table swings its bat from the button and only watches output 1.",
         "part_number": "A-14499",
         "quantity": 1
       },
@@ -4364,7 +4550,28 @@
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-1",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.193,
+            "y": 0.912
+          }
         ],
         "status": "validated"
       },
@@ -4397,6 +4604,7 @@
       "label": "Pitch Magnet",
       "physical": {
         "location": "Playfield",
+        "notes": "The ROM switches it on up to 0.06 s after pitch opto 54 has cleared, for 0.20-0.48 s, on changeups, curves and screw balls and never on a fast ball.",
         "part_number": "B-20-9608",
         "quantity": 1
       },
@@ -4404,7 +4612,28 @@
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-2",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.498,
+            "y": 0.744
+          }
         ],
         "status": "validated"
       },
@@ -4629,6 +4858,7 @@
       "label": "Knocker",
       "physical": {
         "location": "Cabinet/rear upright Bleachers Assembly",
+        "notes": "Cabinet knocker; the ROM strikes it once for each card that passes prize opto 23.",
         "part_number": "AE-23-800",
         "quantity": 1
       },
@@ -4636,7 +4866,8 @@
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -5265,8 +5496,8 @@
       "kind": "flasher",
       "label": "Left Ramp Flasher",
       "physical": {
-        "location": "Playfield",
-        "notes": "Script-bound Light center is a candidate only: physical #912 socket center has not been reconciled against the factory ramp drawing. No VPX Flasher sprite or lightmap receiver is used.",
+        "location": "Below the playfield, behind the HIT THE HECKLER window in front of the center ramp",
+        "notes": "A #912 bulb in a bracket screwed to the underside of the playfield, lying over the HIT THE HECKLER window. Placed at the socket, because that bracket carries no bulb in the picture. One picture of one machine gives the position. The undersides of three others hide the socket behind brackets and the ramp's rail, so it stays observed.",
         "part_number": "912",
         "quantity": 1
       },
@@ -5277,6 +5508,25 @@
           "vpx-script.slugfest-v1-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-20",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.396,
+            "y": 0.316
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC Power Driver",
@@ -5307,6 +5557,7 @@
       "label": "Center Ramp Motor",
       "physical": {
         "location": "Playfield",
+        "notes": "One motor that always turns the same way; each run moves the ramp by half a cam turn, up or down in alternation. See mechanism.center-ramp for the cam's openings.",
         "part_number": "14-7960",
         "quantity": 1
       },
@@ -5314,7 +5565,28 @@
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-21",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.272,
+            "y": 0.355
+          }
         ],
         "status": "validated"
       },
@@ -5347,14 +5619,35 @@
       "label": "Pitch Motor Fast Drive",
       "physical": {
         "location": "Playfield",
-        "notes": "One shared 14-7959 pitch motor, three speed-select drive branches. PDF 106/3-4 A-14381 regulator joins Fast 22/Medium 23/Slow 24 through its separate resistor paths to that motor. Do not create three physical motors or add their quantities.",
+        "notes": "One shared 14-7959 pitch motor, three speed-select drive branches. PDF 106/3-4 A-14381 regulator joins Fast 22/Medium 23/Slow 24 through its separate resistor paths to that motor. Do not create three physical motors or add their quantities. The ROM runs 22 alone for a fast ball.",
         "part_number": "14-7959"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-22",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.374,
+            "y": 0.566
+          }
         ],
         "status": "validated"
       },
@@ -5387,14 +5680,35 @@
       "label": "Pitch Motor Medium Drive",
       "physical": {
         "location": "Playfield",
-        "notes": "One shared 14-7959 pitch motor, three speed-select drive branches. PDF 106/3-4 A-14381 regulator joins Fast 22/Medium 23/Slow 24 through its separate resistor paths to that motor. Do not create three physical motors or add their quantities.",
+        "notes": "One shared 14-7959 pitch motor, three speed-select drive branches. PDF 106/3-4 A-14381 regulator joins Fast 22/Medium 23/Slow 24 through its separate resistor paths to that motor. Do not create three physical motors or add their quantities. The ROM runs 23 alone for a screw ball and together with 24 for a curve.",
         "part_number": "14-7959"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-23",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.374,
+            "y": 0.566
+          }
         ],
         "status": "validated"
       },
@@ -5427,14 +5741,35 @@
       "label": "Pitch Motor Slow Drive",
       "physical": {
         "location": "Playfield",
-        "notes": "One shared 14-7959 pitch motor, three speed-select drive branches. PDF 106/3-4 A-14381 regulator joins Fast 22/Medium 23/Slow 24 through its separate resistor paths to that motor. Do not create three physical motors or add their quantities.",
+        "notes": "One shared 14-7959 pitch motor, three speed-select drive branches. PDF 106/3-4 A-14381 regulator joins Fast 22/Medium 23/Slow 24 through its separate resistor paths to that motor. Do not create three physical motors or add their quantities. The ROM runs 24 alone for a changeup and together with 23 for a curve.",
         "part_number": "14-7959"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-24",
+            "provenance": {
+              "source_refs": [
+                "photo-cameras.slugfest",
+                "photos.slugfest.pinside",
+                "photo.slugfest.ipdb-27255"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.374,
+            "y": 0.566
+          }
         ],
         "status": "validated"
       },
@@ -5466,8 +5801,8 @@
       "kind": "flasher",
       "label": "Center Ramp Flasher",
       "physical": {
-        "location": "Playfield",
-        "notes": "Script-bound Light center is a candidate only: physical #912 socket center has not been reconciled against the factory ramp drawing. No VPX Flasher sprite or lightmap receiver is used.",
+        "location": "Below the playfield, behind the HIT THE HECKLER window in front of the center ramp",
+        "notes": "A #912 bulb in a bracket screwed to the underside of the playfield, lying over the HIT THE HECKLER window. Placed at the bulb. One picture of one machine gives the position. The undersides of three others hide the socket behind brackets and the ramp's rail, so it stays observed.",
         "part_number": "912",
         "quantity": 1
       },
@@ -5478,6 +5813,25 @@
           "vpx-script.slugfest-v1-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-25",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.472,
+            "y": 0.287
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC Power Driver",
@@ -5507,8 +5861,8 @@
       "kind": "flasher",
       "label": "Right Ramp Flasher",
       "physical": {
-        "location": "Playfield",
-        "notes": "Script-bound Light center is a candidate only: physical #912 socket center has not been reconciled against the factory ramp drawing. No VPX Flasher sprite or lightmap receiver is used.",
+        "location": "Below the playfield, behind the HIT THE HECKLER window in front of the center ramp",
+        "notes": "A #912 bulb in a bracket screwed to the underside of the playfield, lying over the HIT THE HECKLER window. Placed at the bulb; the rail covers its socket. One picture of one machine gives the position. The undersides of three others hide the socket behind brackets and the ramp's rail, so it stays observed.",
         "part_number": "912",
         "quantity": 1
       },
@@ -5519,6 +5873,25 @@
           "vpx-script.slugfest-v1-2"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-26",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.592,
+            "y": 0.291
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC Power Driver",
@@ -5556,7 +5929,8 @@
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -5608,7 +5982,8 @@
         "source_refs": [
           "pinmame.core.97aa922bf8e4",
           "manual.williams.slugfest.1991",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -5642,7 +6017,7 @@
       "kind": "virtual",
       "label": "J111 GPIO State 5",
       "physical": {
-        "notes": "Virtual public mirror of WPC_GILAMPS bit 5, unconditionally exported by wpc.c. This defines register-state meaning independently of whether this ROM toggles it. Any attached J111 load and game-specific physical function remain unproven; no physical load or quantity is claimed."
+        "notes": "Virtual public mirror of WPC_GILAMPS bit 5, unconditionally exported by wpc.c. This defines register-state meaning independently of whether this ROM toggles it. It is a live controller state of the CPU board's general-purpose header J111, not a separate device: the manual's input and output tables list none for it."
       },
       "provenance": {
         "source_refs": [
@@ -5675,7 +6050,7 @@
       "kind": "virtual",
       "label": "J111 GPIO State 6",
       "physical": {
-        "notes": "Virtual public mirror of WPC_GILAMPS bit 6, unconditionally exported by wpc.c. This defines register-state meaning independently of whether this ROM toggles it. Any attached J111 load and game-specific physical function remain unproven; no physical load or quantity is claimed."
+        "notes": "Virtual public mirror of WPC_GILAMPS bit 6, unconditionally exported by wpc.c. This defines register-state meaning independently of whether this ROM toggles it. It is a live controller state of the CPU board's general-purpose header J111, not a separate device: the manual's input and output tables list none for it."
       },
       "provenance": {
         "source_refs": [
@@ -6347,7 +6722,7 @@
       "label": "Out Top Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines. The rear row lies just outside the other controls. Two pictures of different machines were therefore tested by leaving out controls at least as far away, and both agree with each other and with the drawing (overlay-back: 0.0525 beyond its controls, 4 controls held out over 0.1328, worst error 0.0057; front-c: 0.0537 beyond its controls, 4 controls held out over 0.1328, worst error 0.0086; the two pictures differ by 0.0034).",
         "part_number": "555",
         "quantity": 1
       },
@@ -6356,6 +6731,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-12",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.112,
+            "y": 0.182
+          }
         ],
         "status": "validated"
       },
@@ -6388,7 +6783,7 @@
       "label": "Out Top 2 Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines. The rear row lies just outside the other controls. Two pictures of different machines were therefore tested by leaving out controls at least as far away, and both agree with each other and with the drawing (overlay-back: 0.003 beyond its controls, 2 controls held out over 0.0509, worst error 0.004; front-c: 0.0038 beyond its controls, 2 controls held out over 0.0509, worst error 0.0055; the two pictures differ by 0.0015).",
         "part_number": "555",
         "quantity": 1
       },
@@ -6397,6 +6792,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-13",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.241,
+            "y": 0.168
+          }
         ],
         "status": "validated"
       },
@@ -6429,7 +6844,7 @@
       "label": "Out Top 3 Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines. The rear row lies just outside the other controls. Two pictures of different machines were therefore tested by leaving out controls at least as far away, and both agree with each other and with the drawing (overlay-back: 0.0039 beyond its controls, 2 controls held out over 0.0094, worst error 0.0047; front-c: 0.0039 beyond its controls, 2 controls held out over 0.0094, worst error 0.0027; the two pictures differ by 0.0014).",
         "part_number": "555",
         "quantity": 1
       },
@@ -6438,6 +6853,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-14",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.371,
+            "y": 0.16
+          }
         ],
         "status": "validated"
       },
@@ -6470,7 +6905,7 @@
       "label": "Out Top Center",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines. The rear row lies just outside the other controls. Two pictures of different machines were therefore tested by leaving out controls at least as far away, and both agree with each other and with the drawing (overlay-back: 0.0022 beyond its controls, 2 controls held out over 0.0099, worst error 0.0043; front-c: 0.0022 beyond its controls, 2 controls held out over 0.0099, worst error 0.0027; the two pictures differ by 0.0019).",
         "part_number": "555",
         "quantity": 1
       },
@@ -6479,6 +6914,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-15",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.499,
+            "y": 0.157
+          }
         ],
         "status": "validated"
       },
@@ -6511,7 +6966,7 @@
       "label": "Out Top 3 Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines. The rear row lies just outside the other controls. Two pictures of different machines were therefore tested by leaving out controls at least as far away, and both agree with each other and with the drawing (overlay-back: 0.0036 beyond its controls, 2 controls held out over 0.0093, worst error 0.0045; front-c: 0.0036 beyond its controls, 2 controls held out over 0.0093, worst error 0.0025; the two pictures differ by 0.0019).",
         "part_number": "555",
         "quantity": 1
       },
@@ -6520,6 +6975,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-16",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.628,
+            "y": 0.16
+          }
         ],
         "status": "validated"
       },
@@ -6552,7 +7027,7 @@
       "label": "Out Top 2 Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines. The rear row lies just outside the other controls. Two pictures of different machines were therefore tested by leaving out controls at least as far away, and both agree with each other and with the drawing (overlay-back: 0.0032 beyond its controls, 2 controls held out over 0.0508, worst error 0.0038; front-c: 0.0043 beyond its controls, 2 controls held out over 0.0508, worst error 0.006; the two pictures differ by 0.0028).",
         "part_number": "555",
         "quantity": 1
       },
@@ -6561,6 +7036,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-17",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.756,
+            "y": 0.168
+          }
         ],
         "status": "validated"
       },
@@ -6593,7 +7088,7 @@
       "label": "Out Top Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines. The rear row lies just outside the other controls. Two pictures of different machines were therefore tested by leaving out controls at least as far away, and both agree with each other and with the drawing (overlay-back: 0.0518 beyond its controls, 4 controls held out over 0.136, worst error 0.0061; front-c: 0.0559 beyond its controls, 4 controls held out over 0.1368, worst error 0.0068; the two pictures differ by 0.0042).",
         "part_number": "555",
         "quantity": 1
       },
@@ -6602,6 +7097,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-18",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.884,
+            "y": 0.182
+          }
         ],
         "status": "validated"
       },
@@ -6685,7 +7200,7 @@
       "label": "Single Middle Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -6694,6 +7209,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-22",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.135,
+            "y": 0.225
+          }
         ],
         "status": "validated"
       },
@@ -6726,7 +7261,7 @@
       "label": "Double Middle 2 Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -6735,6 +7270,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-23",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.257,
+            "y": 0.213
+          }
         ],
         "status": "validated"
       },
@@ -6767,7 +7322,7 @@
       "label": "Single Middle 3 Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -6776,6 +7331,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-24",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.377,
+            "y": 0.204
+          }
         ],
         "status": "validated"
       },
@@ -6808,7 +7383,7 @@
       "label": "Sacrifice Middle Center",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -6817,6 +7392,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-25",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.499,
+            "y": 0.202
+          }
         ],
         "status": "validated"
       },
@@ -6849,7 +7444,7 @@
       "label": "Single Middle 2 Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -6858,6 +7453,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-26",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.619,
+            "y": 0.204
+          }
         ],
         "status": "validated"
       },
@@ -6890,7 +7505,7 @@
       "label": "Double Middle 1 Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -6899,6 +7514,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-27",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.74,
+            "y": 0.212
+          }
         ],
         "status": "validated"
       },
@@ -6931,7 +7566,7 @@
       "label": "Single Middle Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -6940,6 +7575,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-28",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.859,
+            "y": 0.224
+          }
         ],
         "status": "validated"
       },
@@ -7023,7 +7678,7 @@
       "label": "Double Bottom Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7032,6 +7687,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-32",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.16,
+            "y": 0.269
+          }
         ],
         "status": "validated"
       },
@@ -7064,7 +7739,7 @@
       "label": "Single Bottom 2 Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7073,6 +7748,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-33",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.272,
+            "y": 0.257
+          }
         ],
         "status": "validated"
       },
@@ -7105,7 +7800,7 @@
       "label": "Triple Bottom 3 Left",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7114,6 +7809,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-34",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.385,
+            "y": 0.249
+          }
         ],
         "status": "validated"
       },
@@ -7146,7 +7861,7 @@
       "label": "Home Run Bottom Center",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7155,6 +7870,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-35",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.499,
+            "y": 0.247
+          }
         ],
         "status": "validated"
       },
@@ -7187,7 +7922,7 @@
       "label": "Triple Bottom 2 Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7196,6 +7931,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-36",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.611,
+            "y": 0.249
+          }
         ],
         "status": "validated"
       },
@@ -7228,7 +7983,7 @@
       "label": "Single Bottom 1 Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7237,6 +7992,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-37",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.724,
+            "y": 0.257
+          }
         ],
         "status": "validated"
       },
@@ -7269,7 +8044,7 @@
       "label": "Double Bottom Right",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7278,6 +8053,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-38",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.836,
+            "y": 0.268
+          }
         ],
         "status": "validated"
       },
@@ -7310,7 +8105,7 @@
       "label": "Runner #32",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7319,6 +8114,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-41",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.374,
+            "y": 0.815
+          }
         ],
         "status": "validated"
       },
@@ -7351,7 +8166,7 @@
       "label": "Runner #31",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7360,6 +8175,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-42",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.336,
+            "y": 0.788
+          }
         ],
         "status": "validated"
       },
@@ -7392,7 +8227,7 @@
       "label": "Runner #30",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7401,6 +8236,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-43",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.297,
+            "y": 0.761
+          }
         ],
         "status": "validated"
       },
@@ -7433,7 +8288,7 @@
       "label": "Runner #29",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7442,6 +8297,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-44",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.259,
+            "y": 0.734
+          }
         ],
         "status": "validated"
       },
@@ -7474,7 +8349,7 @@
       "label": "Runner #28",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7483,6 +8358,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-45",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.219,
+            "y": 0.707
+          }
         ],
         "status": "validated"
       },
@@ -7515,7 +8410,7 @@
       "label": "Runner #27",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7524,6 +8419,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-46",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.18,
+            "y": 0.68
+          }
         ],
         "status": "validated"
       },
@@ -7556,7 +8471,7 @@
       "label": "Runner #26",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7565,6 +8480,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-47",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.14,
+            "y": 0.654
+          }
         ],
         "status": "validated"
       },
@@ -7597,7 +8532,7 @@
       "label": "Runner #25 (Third Base)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7606,6 +8541,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-48",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.093,
+            "y": 0.622
+          }
         ],
         "status": "validated"
       },
@@ -7638,7 +8593,7 @@
       "label": "Runner #24",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7647,6 +8602,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-51",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.12,
+            "y": 0.58
+          }
         ],
         "status": "validated"
       },
@@ -7679,7 +8654,7 @@
       "label": "Runner #23",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7688,6 +8663,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-52",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.166,
+            "y": 0.553
+          }
         ],
         "status": "validated"
       },
@@ -7720,7 +8715,7 @@
       "label": "Runner #22",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7729,6 +8724,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-53",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.201,
+            "y": 0.526
+          }
         ],
         "status": "validated"
       },
@@ -7761,7 +8776,7 @@
       "label": "Runner #21",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7770,6 +8785,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-54",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.241,
+            "y": 0.511
+          }
         ],
         "status": "validated"
       },
@@ -7802,7 +8837,7 @@
       "label": "Runner #20",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7811,6 +8846,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-55",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.296,
+            "y": 0.495
+          }
         ],
         "status": "validated"
       },
@@ -7843,7 +8898,7 @@
       "label": "Runner #19",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7852,6 +8907,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-56",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.355,
+            "y": 0.48
+          }
         ],
         "status": "validated"
       },
@@ -7884,7 +8959,7 @@
       "label": "Runner #18",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7893,6 +8968,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-57",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.416,
+            "y": 0.472
+          }
         ],
         "status": "validated"
       },
@@ -7925,7 +9020,7 @@
       "label": "Runner #17 (Second Base)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7934,6 +9029,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-58",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.496,
+            "y": 0.464
+          }
         ],
         "status": "validated"
       },
@@ -7966,7 +9081,7 @@
       "label": "Runner #16",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -7975,6 +9090,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-61",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.58,
+            "y": 0.469
+          }
         ],
         "status": "validated"
       },
@@ -8007,7 +9142,7 @@
       "label": "Runner #15",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8016,6 +9151,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-62",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.641,
+            "y": 0.481
+          }
         ],
         "status": "validated"
       },
@@ -8048,7 +9203,7 @@
       "label": "Runner #14",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8057,6 +9212,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-63",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.699,
+            "y": 0.489
+          }
         ],
         "status": "validated"
       },
@@ -8089,7 +9264,7 @@
       "label": "Runner #13",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8098,6 +9273,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-64",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.748,
+            "y": 0.503
+          }
         ],
         "status": "validated"
       },
@@ -8130,7 +9325,7 @@
       "label": "Runner #12",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8139,6 +9334,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-65",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.792,
+            "y": 0.524
+          }
         ],
         "status": "validated"
       },
@@ -8171,7 +9386,7 @@
       "label": "Runner #11",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8180,6 +9395,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-66",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.835,
+            "y": 0.55
+          }
         ],
         "status": "validated"
       },
@@ -8212,7 +9447,7 @@
       "label": "Runner #10",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8221,6 +9456,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-67",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.868,
+            "y": 0.579
+          }
         ],
         "status": "validated"
       },
@@ -8253,7 +9508,7 @@
       "label": "Runner #1 (Home)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines. Home plate lies in front of every control of the restored lit board, so that picture agrees without confirming; the position rests on the bare board, whose controls enclose it, and on the factory drawing, which draws the insert and lies 0.011 away.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8262,6 +9517,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-68",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.498,
+            "y": 0.901
+          }
         ],
         "status": "validated"
       },
@@ -8294,7 +9569,7 @@
       "label": "Runner #8",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8303,6 +9578,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-71",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.861,
+            "y": 0.653
+          }
         ],
         "status": "validated"
       },
@@ -8335,7 +9630,7 @@
       "label": "Runner #7",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8344,6 +9639,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-72",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.82,
+            "y": 0.681
+          }
         ],
         "status": "validated"
       },
@@ -8376,7 +9691,7 @@
       "label": "Runner #6",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8385,6 +9700,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-73",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.78,
+            "y": 0.708
+          }
         ],
         "status": "validated"
       },
@@ -8417,7 +9752,7 @@
       "label": "Runner #5",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8426,6 +9761,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-74",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.741,
+            "y": 0.735
+          }
         ],
         "status": "validated"
       },
@@ -8458,7 +9813,7 @@
       "label": "Runner #4",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8467,6 +9822,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-75",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.702,
+            "y": 0.762
+          }
         ],
         "status": "validated"
       },
@@ -8499,7 +9874,7 @@
       "label": "Runner #3",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8508,6 +9883,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-76",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.662,
+            "y": 0.789
+          }
         ],
         "status": "validated"
       },
@@ -8540,7 +9935,7 @@
       "label": "Runner #2",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8549,6 +9944,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-77",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.622,
+            "y": 0.815
+          }
         ],
         "status": "validated"
       },
@@ -8581,7 +9996,7 @@
       "label": "Runner #9 (First Base)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "The report retains its script-bound insert Light center as a candidate reference only. That invisible non-bulb Light covers the insert, not an observed socket. Manual establishes one #555 bulb per insert; no canonical emitter coordinate is asserted before a factory-drawing/physical reconciliation.",
+        "notes": "One #555 bulb on a lamp board below the insert. The position is the middle of the insert hole, measured on photographs of the board and checked against the factory drawing and other machines.",
         "part_number": "555",
         "quantity": 1
       },
@@ -8590,6 +10005,26 @@
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.slugfest-v1-2"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-78",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "photos.slugfest.pinside",
+                "manual.williams.slugfest.1991"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.896,
+            "y": 0.623
+          }
         ],
         "status": "validated"
       },
@@ -9011,17 +10446,29 @@
       "kind": "gi",
       "label": "GI Infield Top",
       "physical": {
-        "location": "Playfield",
-        "notes": "Five factory strings use callback indices 0-4. Script cohorts are visual proxies and regional/provisional assignments, not a physical socket inventory. No quantity inferred from helpers.",
-        "part_number": "555"
+        "location": "Cabinet, upper row of the inside light panel",
+        "notes": "Lamp board A-14589 of the inside light panel A-14611 carries sixteen lamps in two rows of eight. The manual lists that panel with the cabinet and draws it in front of the playfield's front edge. The ROM names the two strings Infield Top and Infield Bottom, and an owner saw the lower row dark while the upper one worked. The ROM prints J120-7 and J121-7 for this string; the manual's table gives J121-7.",
+        "part_number": "555",
+        "quantity": 8
       },
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.williams.slugfest.1991"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "WPC Power Driver",
@@ -9048,14 +10495,15 @@
       "label": "GI Backbox",
       "physical": {
         "location": "Backbox",
-        "notes": "Five factory strings use callback indices 0-4. Script cohorts are visual proxies and regional/provisional assignments, not a physical socket inventory. No quantity inferred from helpers.",
+        "notes": "The manual gives neither a number nor a drawing of the backbox lamps. The ROM prints J120-8 and J121-8; the manual's table gives J120-8.",
         "part_number": "555"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -9094,7 +10542,7 @@
       "label": "GI Pitch Lamps",
       "physical": {
         "location": "Control panel",
-        "notes": "Five factory strings use callback indices 0-4. Script cohorts are visual proxies and regional/provisional assignments, not a physical socket inventory. No quantity inferred from helpers. PDF 97/2-37 separately lists four #555 pitch-control GI lamps A-D.",
+        "notes": "PDF 97/2-37 lists four #555 pitch-control GI lamps A-D at the pitch buttons. The ROM prints J120-9 and J121-9; the manual's table gives J120-9.",
         "part_number": "555",
         "quantity": 4
       },
@@ -9102,7 +10550,8 @@
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
@@ -9140,21 +10589,208 @@
       "kind": "gi",
       "label": "GI Outfield",
       "physical": {
-        "location": "Playfield",
-        "notes": "Five factory strings use callback indices 0-4. Script cohorts are visual proxies and regional/provisional assignments, not a physical socket inventory. No quantity inferred from helpers.",
-        "part_number": "555"
+        "location": "Raised target board behind the playfield's rear edge",
+        "notes": "Two lamps, one behind the other, in each of the six gaps between the seven targets of A-14150: a socket and bulb assembly A-12887 and a single lamp and diode assembly A-12224-1. The sockets are placed by laying that drawing on the table's seven target contacts; no second source confirms them, so they stay observed. The manual's table prints J121-11, which both headers give to Infield Bottom. The ROM prints J120-10 and J121-10 for this string, so the record uses pin 10 of the header that the manual names.",
+        "part_number": "555",
+        "quantity": 12
       },
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
       },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.gi-3-1-rear",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.166,
+            "y": 0.134
+          },
+          {
+            "id": "placement.gi-3-1-front",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.172,
+            "y": 0.151
+          },
+          {
+            "id": "placement.gi-3-2-rear",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.3,
+            "y": 0.123
+          },
+          {
+            "id": "placement.gi-3-2-front",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.299,
+            "y": 0.14
+          },
+          {
+            "id": "placement.gi-3-3-rear",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.432,
+            "y": 0.119
+          },
+          {
+            "id": "placement.gi-3-3-front",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.429,
+            "y": 0.135
+          },
+          {
+            "id": "placement.gi-3-4-rear",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.565,
+            "y": 0.117
+          },
+          {
+            "id": "placement.gi-3-4-front",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.561,
+            "y": 0.134
+          },
+          {
+            "id": "placement.gi-3-5-rear",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.701,
+            "y": 0.123
+          },
+          {
+            "id": "placement.gi-3-5-front",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.694,
+            "y": 0.141
+          },
+          {
+            "id": "placement.gi-3-6-rear",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.821,
+            "y": 0.136
+          },
+          {
+            "id": "placement.gi-3-6-front",
+            "provenance": {
+              "source_refs": [
+                "photo-register.slugfest",
+                "manual.williams.slugfest.1991",
+                "vpx-table.slugfest-v1-2"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.81,
+            "y": 0.152
+          }
+        ],
+        "status": "observed"
+      },
       "wiring": {
         "board": "WPC Power Driver",
-        "drive_connection": "J121-11",
+        "drive_connection": "J121-10",
         "drive_wire": "WHT-GRN",
         "driver_transistor": "Q16",
         "power_wire": "GRN"
@@ -9176,17 +10812,29 @@
       "kind": "gi",
       "label": "GI Infield Bottom",
       "physical": {
-        "location": "Playfield",
-        "notes": "Five factory strings use callback indices 0-4. Script cohorts are visual proxies and regional/provisional assignments, not a physical socket inventory. No quantity inferred from helpers.",
-        "part_number": "555"
+        "location": "Cabinet, lower row of the inside light panel",
+        "notes": "Lamp board A-14589 of the inside light panel A-14611 carries sixteen lamps in two rows of eight. The manual lists that panel with the cabinet and draws it in front of the playfield's front edge. The ROM names the two strings Infield Top and Infield Bottom, and an owner saw the lower row dark while the upper one worked. The ROM prints J120-11 and J121-11; the manual's table gives J120-11.",
+        "part_number": "555",
+        "quantity": 8
       },
       "provenance": {
         "source_refs": [
           "manual.williams.slugfest.1991",
           "pinmame.core.97aa922bf8e4",
-          "vpx-script.slugfest-v1-2"
+          "vpx-script.slugfest-v1-2",
+          "runtime.slugfest.sf-l1.mechanisms"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.williams.slugfest.1991"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "WPC Power Driver",
@@ -9259,6 +10907,51 @@
           "path": "evidence/excerpts/williams.slugfest-l-1.1991/manual-mechanisms.md",
           "reviewed": true,
           "sha256": "955e131559db6ecdfa844ba4e3216190692c73655dd96a8e1bca7e7a05143694",
+          "transcribed_by": "Curator; rendered source visually checked"
+        },
+        {
+          "id": "excerpt.slugfest.parts-by-location",
+          "locator": "PDF 62 / printed 2-2, complete page",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/parts-by-location.md",
+          "reviewed": true,
+          "sha256": "54856ea85d6a08aa1078a452c1cec8e2005441a082e4dbb0d34ba1c0aa350ce7",
+          "transcribed_by": "Curator; rendered source visually checked"
+        },
+        {
+          "id": "excerpt.slugfest.playfield-inserts",
+          "image": "evidence/excerpts/williams.slugfest-l-1.1991/playfield-inserts.webp",
+          "image_derivation": "Williams_1991_SlugFest_First_Model_Operations_Manual_April_1991_with_paginated_schematics.pdf page 101, crop box 0.5,0.11,0.92,0.64, scanned page rendered at its native resolution (embedded image xref 714, 1832px across 6.11in), rendered at 150 dpi, grayscale, 536x875 WebP quality 60, PyMuPDF 1.26.3",
+          "image_sha256": "97fcc824b631f4ca3f9f4291ab5c229cbe081ef89a17cb4a0d6b9be33ab13652",
+          "locator": "PDF101, drawing crop; exact region in image_derivation",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/playfield-inserts.md",
+          "reviewed": true,
+          "sha256": "a8bccf5d7163be24bb6637e72c1c662cb5eb880ce3c6e5f5334477d4c1783e96",
+          "transcribed_by": "Curator; rendered source visually checked"
+        },
+        {
+          "id": "excerpt.slugfest.target-board",
+          "image": "evidence/excerpts/williams.slugfest-l-1.1991/target-board.webp",
+          "image_derivation": "Williams_1991_SlugFest_First_Model_Operations_Manual_April_1991_with_paginated_schematics.pdf page 86, crop box 0.1,0.1,0.96,0.48, scanned page rendered at its native resolution (embedded image xref 602, 1968px across 6.56in), rendered at 170 dpi, grayscale, 1244x711 WebP quality 55, PyMuPDF 1.26.3",
+          "image_sha256": "5ab6d429802e2f4191f3b7685b431cfcace98e4aba39ab9e3dcd26dcf280b64b",
+          "locator": "PDF86, drawing crop; exact region in image_derivation",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/target-board.md",
+          "reviewed": true,
+          "sha256": "d609018ab227c38c545b842ed3c4c89a6601b90de176b7169928d6e808d8e076",
+          "transcribed_by": "Curator; rendered source visually checked"
+        },
+        {
+          "id": "excerpt.slugfest.inside-light-panel",
+          "image": "evidence/excerpts/williams.slugfest-l-1.1991/inside-light-panel.webp",
+          "image_derivation": "Williams_1991_SlugFest_First_Model_Operations_Manual_April_1991_with_paginated_schematics.pdf page 90, crop box 0.09,0.13,0.91,0.52, scanned page rendered at its native resolution (embedded image xref 632, 1832px across 6.11in), rendered at 150 dpi, grayscale, 1047x644 WebP quality 60, PyMuPDF 1.26.3",
+          "image_sha256": "5ea47526a1d48b32fe8bae36bbe2eba65321257335479b64e50893a25c58a7ef",
+          "locator": "PDF90, drawing crop; exact region in image_derivation",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/inside-light-panel.md",
+          "reviewed": true,
+          "sha256": "ec157652d082571bb06acd61c492eb4c05053794129d1c7fea7d6a05e6ef1fe1",
           "transcribed_by": "Curator; rendered source visually checked"
         },
         {
@@ -9502,6 +11195,144 @@
       "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
       "sha256": "908a6c75621d8993d5136d58e3a442cd74c647d054c7c3e51550a7802fb84cec",
       "uri": "evidence/runtime/wpc-alpha/slugfest-switch-edges.json"
+    },
+    {
+      "attribution": "Williams firmware; PinMAME contributors; visual frame transcription",
+      "excerpts": [
+        {
+          "id": "excerpt.slugfest.gi-wiring",
+          "locator": "T.6 information pages of all five strings",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/gi-wiring.md",
+          "reviewed": true,
+          "sha256": "adcb8795da8dc3173ff64cbae01abf6de361e9b29fe3f22a7ccc0c7dd58aa92c",
+          "transcribed_by": "Curator; rendered source visually checked"
+        }
+      ],
+      "id": "runtime.slugfest.sf-l1.mechanisms",
+      "kind": "runtime_scenario",
+      "license": "BSD-3-Clause (harness/emulator); ROM bytes and full traces not redistributed",
+      "locator": "Ten fresh sf_l1 runs with a host model of the cams and the card: T.6 wiring pages, T.12 Ramp Test, T.13 Pitch Test, one- and two-player pitches, home runs, an empty dispenser and a stuck pitch opto; raw runs retained at review-artifacts/williams.slugfest-l-1.1991/harness-2027",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "af5aa104ce8a9597ed5f570cc670d70cd31bea851b7bce0f7b6e6fc9c3e7811d",
+      "uri": "evidence/runtime/wpc-alpha/slugfest-mechanisms-and-service-tests.json"
+    },
+    {
+      "acquired_at": "2027-01-02T00:11:00Z",
+      "attribution": "Pinside forum members",
+      "excerpts": [
+        {
+          "id": "excerpt.slugfest.photographs",
+          "locator": "Content of each picture and the owner's post",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/photographs.md",
+          "reviewed": true,
+          "sha256": "740d91041819402e397ac3300066f4e787b99135b30eb22b122ea8e8c1bc9981",
+          "transcribed_by": "Curator; rendered source visually checked"
+        },
+        {
+          "id": "excerpt.slugfest.spatial-method",
+          "locator": "How the pictures, drawings and table were fitted",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/spatial-method.md",
+          "reviewed": true,
+          "sha256": "574c4340f6495ec7a309fb409040c8e038c04e8714ffe9a66488b014d628cd0f",
+          "transcribed_by": "Curator; rendered source visually checked"
+        }
+      ],
+      "id": "photos.slugfest.pinside",
+      "kind": "human_review",
+      "license": "NOASSERTION; photographers retain rights, pictures retained locally and not redistributed",
+      "locator": "Fourteen owners' pictures from four topics and one owner's post, retained at review-artifacts/williams.slugfest-l-1.1991/playfield-2027; the digest is that folder's manifest, and its sources.json gives each picture's address, topic, post and time",
+      "sha256": "07a9cd670429483985f3f2c40bb0a9334693a306affe68a09f990da30d2caf0b",
+      "uri": "https://pinside.com/pinball/forum/topic/slugfest-restoration"
+    },
+    {
+      "attribution": "Internet Pinball Database; John Gray",
+      "excerpts": [
+        {
+          "id": "excerpt.slugfest.photographs",
+          "locator": "Content of each picture and the owner's post",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/photographs.md",
+          "reviewed": true,
+          "sha256": "740d91041819402e397ac3300066f4e787b99135b30eb22b122ea8e8c1bc9981",
+          "transcribed_by": "Curator; rendered source visually checked"
+        },
+        {
+          "id": "excerpt.slugfest.spatial-method",
+          "locator": "How the pictures, drawings and table were fitted",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/spatial-method.md",
+          "reviewed": true,
+          "sha256": "574c4340f6495ec7a309fb409040c8e038c04e8714ffe9a66488b014d628cd0f",
+          "transcribed_by": "Curator; rendered source visually checked"
+        }
+      ],
+      "id": "photo.slugfest.ipdb-27255",
+      "kind": "human_review",
+      "license": "NOASSERTION; photographers retain rights, pictures retained locally and not redistributed",
+      "locator": "IPDB picture 27255 of a wired playfield underside, retained as photos/ipdb-27255.jpg",
+      "sha256": "a1148eff0d3f6535401b1bd8566039ac25fe3da267ba49eb7d2276dab31e9103",
+      "uri": "https://www.ipdb.org/showpic.pl?id=3281&picno=27255"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "excerpt.slugfest.photographs",
+          "locator": "Content of each picture and the owner's post",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/photographs.md",
+          "reviewed": true,
+          "sha256": "740d91041819402e397ac3300066f4e787b99135b30eb22b122ea8e8c1bc9981",
+          "transcribed_by": "Curator; rendered source visually checked"
+        },
+        {
+          "id": "excerpt.slugfest.spatial-method",
+          "locator": "How the pictures, drawings and table were fitted",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/spatial-method.md",
+          "reviewed": true,
+          "sha256": "574c4340f6495ec7a309fb409040c8e038c04e8714ffe9a66488b014d628cd0f",
+          "transcribed_by": "Curator; rendered source visually checked"
+        }
+      ],
+      "id": "photo-register.slugfest",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "53 insert positions on 8 pictures of five machines and the factory drawing (tools/slugfest_spatial.py, tools/playfield_register.py, limit 0.025), the flash lamps of one picture and the target board drawing",
+      "sha256": "2c87f7709d598022709c72c98bfc13563aab589fa7b6c96cbe4f3ebf6f7eee1b",
+      "uri": "internal:tools/seeds/williams/slugfest-l-1-1991-photo-register.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "excerpt.slugfest.photographs",
+          "locator": "Content of each picture and the owner's post",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/photographs.md",
+          "reviewed": true,
+          "sha256": "740d91041819402e397ac3300066f4e787b99135b30eb22b122ea8e8c1bc9981",
+          "transcribed_by": "Curator; rendered source visually checked"
+        },
+        {
+          "id": "excerpt.slugfest.spatial-method",
+          "locator": "How the pictures, drawings and table were fitted",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.slugfest-l-1.1991/spatial-method.md",
+          "reviewed": true,
+          "sha256": "574c4340f6495ec7a309fb409040c8e038c04e8714ffe9a66488b014d628cd0f",
+          "transcribed_by": "Curator; rendered source visually checked"
+        }
+      ],
+      "id": "photo-cameras.slugfest",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "10 parts below the board seen by cameras fitted to the wired undersides of three machines (tools/photo_cameras.py, tools/photo_camera_stability.py, limit 0.03)",
+      "sha256": "cfe33430990c3a8c3a5704e18a930879786da79cd5d9264b029e4534303925af",
+      "uri": "internal:tools/seeds/williams/slugfest-l-1-1991-photo-cameras.json"
     }
   ]
 }

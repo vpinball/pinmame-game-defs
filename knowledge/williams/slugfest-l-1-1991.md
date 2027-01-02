@@ -1,10 +1,9 @@
 # SlugFest (First Model), Williams 1991
 
-Coverage: **partial**. Model 60001 is identified and its physical I/O and moving
-inventory are documented, but physical emitter/sensor measurements, exact cam
-behavior, generic emulator inputs/J111 physical loads and later dispenser configurations
-remain bounded gaps. The raw insert/light references are candidates in the spatial
-report; they are not promoted into physical bulb positions.
+Coverage: **partial**, with only the placement of a few parts open. SlugFest is a pitch-and-bat game and not a
+pinball machine: a motor rolls a ball at the player, who swings a bat at seven card targets behind the field. Its
+inputs, outputs, mechanisms and both ROMs are settled. The section on positions at the end names the parts whose
+place rests on a single source.
 
 ## Physical identity and firmware
 
@@ -90,9 +89,8 @@ playfield. Bleacher controlled lamps 11/21/31 are independent #555 circuits,
 not copies of the flasher callbacks. The retained AllLamps collection omits all
 three; that is a table omission, not evidence of absent hardware.
 
-Outputs 29/30 are used virtual mirrors of WPC_GILAMPS bits 5/6: pinned code
-defines their register-state meaning even though attached J111 loads and this
-game's physical use remain unproven. Output 31 is the physical RLY1 on the
+Outputs 29/30 are virtual mirrors of WPC_GILAMPS bits 5/6, the state of the CPU board's general-purpose header J111.
+The manual's tables list no device for them. Output 31 is the physical RLY1 on the
 fitted rear-cabinet A-12697-1 Power Driver Board. The game's manual names relay
 part 5580-08994-01; its schematic shows T7 through R208/Q99 driving the coil.
 The BOM says 4PDT while the drawn symbol says DPDT; neither reading establishes
@@ -101,9 +99,8 @@ WPC_GILAMPS bit 7 at 31, observed during native service navigation. There is no
 game-on output 19. Output 32 is an unused constant-zero virtual state channel.
 Core code can fabricate virtual 45–48 from generic buttons 112/114 with 31 enabled,
 even though this machine has no flippers. These must not be interpreted as bat
-power/hold windings. The generic column is preserved without inventing physical
-flippers or claiming the ROM never reads a bit merely because a probe names no
-switch. Outputs 32–44 and 49/50 have no fitted device through this game's declared
+power/hold windings. Leave 112 and 114 at 0. The other six positions of that column, 111, 113 and 115–118, belong to nothing in this
+game. Outputs 32–44 and 49/50 have no fitted device through this game's declared
 pre-Fliptronic/no-simulator paths.
 
 ## Mechanics and ball conservation
@@ -120,58 +117,100 @@ component as a microswitch. The shared component table establishes its type;
 the game's own manual establishes where it is fitted. See
 [the complete component table excerpt](../../evidence/excerpts/williams.slugfest-l-1.1991/component-microswitches.md).
 
-The A-14356 pitcher encloses a motor-driven pitch plate between curved guides
-and two spring-steel covers. It rotates clockwise viewed from the left, with a
-timing cam through the opto bracket. Its front-pointing arm is the unblocked home
-state 54. Fast/medium/slow outputs choose motor speed; the magnet affects slow
-pitches much more than fast ones. Too much guide pressure prevents a slow ball
-from feeding, and incorrect upper cover/deflector adjustment launches a fast
-ball into the air. T.13 reports PITCHING, BLOCKED/UNBLOCKED and ERROR. The
-retained script's trajectory forces, ball radius, deadlines and opto windows are
-implementation tuning, not factory dimensions or measured motor timing.
+The A-14356 pitcher encloses a motor-driven pitch plate between curved guides and two spring-steel covers. It rotates
+clockwise seen from the left, with a timing cam in opto 54. The beam is clear while the arm points to the front, which
+is the rest position, and blocked while the plate swings round. One turn throws one ball.
 
-A-14464's bat coil/plunger pulls its drive arm and roller linkage against an
-extension spring, swinging the bat around its shaft. The spring restores rest
-against an adjustable stop/bumper. The assembly's A-14789 coil-assembly name
-and the driver table's A-14499 identify separate documented source roles.
-Button 26 is a command, not an EOS. The current table deliberately moves the bat
-from `BatPress/BatRelease` and only observes coil 1; that fallback is not proof
-that the physical coil is optional or that its duty follows the fallback timing.
+The ROM picks the speed by switching the motor's three circuits:
 
-A-14290's single lift motor and cam cycle the center ramp up and down. The
-motor is counter-clockwise viewed from the left; opto 55 is normally unblocked
-when stopped. Clear feedback alone does not identify which height the cam has
-reached: phase/history is required. T.12 reports MOVING, BLOCKED/UNBLOCKED and
-ERROR. The table initializes down and models phase-dependent occlusion; its
-assumed angular windows, endpoint timing and startup suppression do not measure
-the factory cam. Preserve a failed transition as a jam/error, rather than clearing
-the error merely because a command was sent.
+| Pitch | Button | Circuits | Magnet 2 |
+| --- | --- | --- | --- |
+| Fast Ball | 32 | 22 | no |
+| Changeup | 33 | 24 | yes |
+| Curve | 34 | 23 and 24 | yes |
+| Screw Ball | 35 | 23 | yes |
+
+This table holds for a two-player game, where the second player pitches. In a one-player game the same buttons only ask
+for the next pitch. Nine presses of 32 in a row gave circuit 23 six times and 24 three times, five of the nine with the
+magnet. The motor stays on until 54 has been blocked and is clear again, and stops 0.04-0.18 s later. The magnet
+comes on up to 0.06 s after the beam has cleared and stays on for 0.20-0.48 s. If 54 never changes, the ROM gives
+up after 0.81 s on circuit 23 and does not try again by itself. T.13 steps through all eight combinations of the
+three circuits, the pair 23 and 24, and the magnet.
+
+Too much guide pressure keeps a slow ball from feeding, and a badly set upper cover or deflector throws a fast ball into
+the air. The retained script's forces, ball radius and delays are its own tuning. So are the speeds of the test's cam:
+only the order of the events and the ROM's reaction times above are findings.
+
+A-14464's bat coil pulls its drive arm and roller linkage against an extension spring and swings the bat around its
+shaft. The spring returns it to an adjustable stop. The coil assembly is called A-14789 on that page and A-14499 in the
+driver table. Button 26 is a command and not an end-of-stroke switch. In the run with the home runs the ROM drove coil 1 for 0.13-0.14 s, starting
+0.02-0.04 s after the button. The retained table moves its bat straight from the button and only watches coil 1.
+
+A-14290's motor and cam move the center ramp up and down. The motor turns one way only, counter-clockwise seen from the
+left, and each move is half a turn. The cam has two openings for opto 55, a long one and a short one, and the motor
+stops in one of them: in the short one when the ramp is down, in the long one when it is up. Opto 55 is therefore clear
+at both ends and blocked in between. Three runs of T.12 with a modelled cam show what the ROM needs:
+
+- Longer blocked part on the way from the short to the long opening: eight moves without an error. Every Move Ramp Down
+  ended in the short opening and every Move Ramp Up in the long one, and the motor stopped 0.01-0.09 s after the beam
+  had cleared.
+- The two blocked parts exchanged: the motor ran on for 2.28-2.70 s and every move ended in Error, Not Down or Error,
+  Not Up.
+- Beam held clear: the motor gave up after 0.93-1.02 s with the same errors.
+
+An owner's picture of the cam disc shows a small square opening beside the end of a longer curved one, which agrees. The
+real angles and speed were not measured; a recreation that keeps the order and the unequal lengths satisfies the ROM.
+The cam tried in the first run has openings of 0.30 and 0.12 of a turn and blocked parts of 0.18 and 0.40, at one turn
+per second.
+
+After the start-up notice the ROM runs the motor once and stops it in the short opening. Pinch Hit 31 raises the ramp
+0.12 s after the press, and the home run that followed lowered it. Keep a failed move as a fault: the ROM sees only
+the beam and not the height of the ramp.
 
 Seven A-14452 target panels in A-14150 rotate independently and actuate their own
 A-14697 switch wires. They are not a drop-target bank and have no reset coil.
 The ROM owns which lit result scores. A rear wireform/deflector routes a returning
 ball. A-14446's three shaped grandstand return ramps have independent left,
 middle and right opto paths 61/62/63 using A-14315 emitters/A-14316 detectors.
-They sense passage into gravity returns, not the height of the center ramp.
+They sense a ball on its way into the return and not the height of the ramp. Each of them scores a home run: in the
+retained runs 62 did so with the ramp down and 61 with the ramp up; 63 was not tried.
 
-Original A-14471's A-14469 gear motor, A-14527 cable/pulley, piston, guide rod
-and extension spring form the card-feed linkage beneath the pressure-loaded
-magazine. Optical prize 23 confirms passage and low 27 reports stock. Operator
-Unjammed 28 acknowledges a corrected jam/empty condition and resumes remaining
-awards; it does not continuously sense healthy feed. Low lamp 28 is off normally,
-on for low stock and blinks when jammed/empty. A.6.06 chooses stop or ignore
-dispenser errors. The factory capacity is about 1,030 cards,
-with around 30 left when considered empty; about 1,000 can be dispensed per fill.
-Card thickness and one-card chute gap matter: the next card can retain the
-dispensed one, and excessive humidity or unsuitable cards can stop feed. The
-table's 15-card stock and 120/180/60/140 ms cycle are simulation choices. In a
-recreation, acknowledge a card only when it actually advances; a motor command
-alone must not award one. A fault can leave prize 23 quiet; recovery requires an
-operator press of 28 after the physical fault is cleared.
+The original A-14471 card dispenser pushes one card at a time out of a pressure-loaded magazine. Gear motor A-14469 pulls
+a piston along a guide rod through cable and pulley A-14527, and an extension spring returns it. Optical switch 23 sees
+the card leave and 27 reports low stock. Button 28 on the dispenser's board is pressed after a jam is cleared.
+
+A home run paid two cards with factory settings. The ROM starts motor 27 0.15 s after the grandstand beam, stops it
+0.16-0.24 s after the card reaches 23, strikes knocker 7 once and starts the next card. Without a card it tries eight
+times, 1.87-2.02 s on and 0.95-1.07 s apart, and then flashes lamp 28 while the game goes on. Pressing 28 starts eight
+more tries 0.05 s later. Lamp 28 is off normally, steady for low stock and flashing for a jam or an empty magazine.
+A.6.06 chooses whether the game stops on dispenser errors.
+
+The magazine holds about 1,030 cards and counts as empty with around 30 left. Card thickness and the one-card gap at
+the chute matter: a wrong gap lets the next card hold back the one that is leaving, and humidity or unsuitable cards
+stop the feed. The retained table's stock of 15 cards and its delays are its own. A recreation should close 23 only
+when a card really passes, and never for the motor command alone.
 
 The knocker is a cabinet striker with no ball route or sensor. Three control
 speed branches, a magnet, a knocker and a card-low lamp must not be conflated
-with interchangeable coils merely because they share the solenoid transport.
+with interchangeable coils merely because they share the solenoid transport. The ROM strikes the knocker once for each
+card.
+
+## General illumination
+
+The ROM's T.6 prints wires, connector pins, fuse and driver of each string, and agrees with the manual but for one pin:
+the manual puts the Outfield string on J121-11, which is the pin of Infield Bottom. The ROM gives pin 10.
+
+| Callback | String | Lamps |
+| --- | --- | --- |
+| 0 | Infield Top | upper row of eight on the inside light panel A-14611 |
+| 1 | Backbox | backbox; the manual gives no number |
+| 2 | Pitch Lamps | four at the pitch buttons of the control panel |
+| 3 | Outfield | twelve on the target board A-14150, two in each gap between the targets |
+| 4 | Infield Bottom | lower row of eight on the inside light panel |
+
+The inside light panel stands in the cabinet in front of the playfield's front edge and shines over the infield. The
+manual lists it with the cabinet parts. An owner whose lower row stayed dark while the upper one worked shows that the
+rows are separate strings. The retained table's light cohorts are its own and no inventory of sockets.
 
 ## Spatial evidence and remaining work
 
@@ -181,29 +220,29 @@ It is reproducible with the repository manifest helper, including every sorted
 relative POSIX filename, size and SHA-256. The table bounds are 0,0 to 1100,2000;
 coordinates use x left 0/right 1, y rear 0/front 1, rounded to six places.
 
-Seven card-face trigger centers are explicit observed projections for the hidden
-target contacts. They are not surveyed switch-wire centers. The 53 script-bound
-insert Lights are invisible non-bulb insert overlays; their raw centers are useful
-report-only references, not canonical emitter coordinates. Three script-bound
-ramp-flasher Lights also remain report-only candidates until reconciled with
-actual #912 sockets. No registration anchor, baked primitive origin, lightmap
-receiver or Flasher sprite supplies an asserted physical placement. The report
-keeps all candidate object names and raw coordinates so a future physical survey
-can resolve them without re-extracting the table.
+The table's insert lights are up to 0.049 away from the real holes, so the record does not use them. All 53 insert lamps
+are measured on photographs of a bare board, a removed overlay and wired undersides, and checked against the factory
+drawing and pictures of other machines. Five machines are involved. Lamp 68, home plate, rests on the bare board and the
+drawing alone.
 
-Bleachers/backbox displays and lamps and the separate control-panel lights are
-classified cabinet/rear-panel from the factory assemblies, including control
-Light objects beyond y=2000; they are never clamped onto the playfield. Five GI
-strings are physically named and wired. Backbox and four pitch-control #555s
-use cabinet classification. Actual playfield socket counts/positions on GI0/3/4
-are unknown. The script explicitly calls several cohorts regional/provisional;
-their helpers cannot establish electrical branch membership or bulb quantities.
+Bat coil, pitch motor, ramp motor, magnet, front trough switch 52, pitch opto 54 and both tilt switches are located from
+below on the undersides of two or three machines. The tilt switch near the front edge is 56 and the one at the left side
+is 57.
 
-Promotion requires a reconciled physical bulb/sensor/actuator survey, measured
-pitch/ramp cam geometry and response behavior (including startup and jams),
-bounded meaningful use of the generic inputs and any fitted J111 loads, and full documented
-later-dispenser/ticket option behavior if those versions are to be claimed.
-Retained sources, excerpts, exact hashes and runtime scenarios are portable in
-the definition; full manuals, community VPX, ROM bytes and raw traces stay in
-the external evidence roots. No unresolved physical disagreement is disguised
-as a source-name conflict, and independent review does not confer maintainer approval.
+These positions are measured but rest on one source, and they alone keep the record partial:
+
+- Flash lamps 20, 25 and 26. They hang in brackets below the playfield and lie over the HIT THE HECKLER window in front of
+  the ramp, where they light its words. One picture shows them. On three other undersides brackets and the ramp's rail
+  hide the sockets. A second picture from below into that window, with its frame visible, would settle them.
+- Target switches 41-47, the twelve Outfield lamps and the grandstand optos 61-63 on the raised target board. The switches
+  use the table's card faces and the rest the factory drawing laid on those seven points. Pictures of the card panels
+  agree only to 0.02-0.03. A square picture of the board from above, together with the playfield's rear inserts, would
+  settle them.
+- Rear trough switch 51 lies just outside the points that the pictures can be fitted to, and ramp opto 55 moves by more
+  than the limit with the lens. One more wired underside that shows the rear edge straight on would settle both.
+
+The bleachers, backbox, control panel and inside light panel belong to the cabinet and have no playfield position. Table
+objects beyond the front edge are never moved onto the playfield.
+
+Sources, excerpts, hashes and scenarios are portable in the definition. Manuals, the table, ROMs, pictures and raw runs
+stay in the external evidence folders.

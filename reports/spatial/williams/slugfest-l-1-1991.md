@@ -1,19 +1,142 @@
-# SlugFest first-model spatial blockers
+# SlugFest first-model spatial evidence
 
 Status: **partial**. Coordinates use x left 0/right 1 and y rear 0/front 1.
 
 Exact retained VPX SHA-256: `c75825c0c39fcd89cc9d6c7c60d18fe3257e2c0a07a6321f43306c6d8e244424`. Embedded script: `162f1067a1c0c1f72509b69cde2dc9381f26ccb425f56830e1c8792041fa1f25`.
 Factory operations manual: `94d1bce9eaca3dd1b8df72d66050edba3310afdffd86a2a8927ceffb86b9820a`. Extraction manifest: `3e31614714de9b6d84f5817b5188c73ae1536f4165015f98329f12eda0c91730` (3636 files, 741886310 bytes).
+Photographs and reads: `review-artifacts/williams.slugfest-l-1.1991/playfield-2027`, manifest `07a9cd670429483985f3f2c40bb0a9334693a306affe68a09f990da30d2caf0b`.
 
-The manifest is reproducible with tools/build_external_evidence_manifest.py. It sorts every POSIX relative filename case-sensitively, records byte size and SHA-256, and hashes compact sorted-key UTF-8 JSON with a final LF. Only its own manifest pair is excluded.
+The manifests are reproducible with tools/build_external_evidence_manifest.py. It sorts every POSIX relative filename case-sensitively, records byte size and SHA-256, and hashes compact sorted-key UTF-8 JSON with a final LF. Only its own manifest pair is excluded.
 
-Normalization is x=raw_x/1100, y=raw_y/2000, rounded to six places. The committed spatial seed names every exact object and raw point. Cabinet/backbox objects outside the rectangle are classified from the factory physical evidence; they are never clamped into the playfield.
+Table objects are normalized as x=raw_x/1100, y=raw_y/2000, rounded to six places. Measured positions use the board of the factory drawing: its sides are x=0 and 1, its front edge y=1 and the corners of its curved rear edge y=0.175. `evidence/excerpts/williams.slugfest-l-1.1991/spatial-method.md` describes the method.
 
-- 53 insert Light centers are report-only reference candidates. They are invisible non-bulb insert overlays; no canonical emitter placement is asserted without physical socket reconciliation.
-- Three ramp-flasher Light centers are report-only candidates; canonical physical #912 socket positions are omitted until reconciled.
-- GI strings 0/3/4 have no physical bulb inventory or coordinates. Backbox/control-panel devices use not_applicable; no clamping of out-of-range cabinet Light coordinates.
+- The table's insert lights and flasher lights are reference candidates only. The photographs replace them: up to 0.049 apart, most at the outer ends of the third insert row.
+- Home plate, lamp 68, rests on one picture that encloses it and on the factory drawing. Lamps 12-18 rest on two pictures of different machines fitted a little beyond their controls.
+- GI strings 0, 1, 2 and 4, the bleachers, the control panel and the display are cabinet or backbox parts and have no playfield position; no cabinet object is clamped onto the playfield.
 - No registration anchor, baked-mesh primitive origin, Flasher sprite or lightmap receiver is used as a physical placement.
-- Model 60001 original dispenser is the physical baseline; later dispenser/cosmetic models and ticket conversion are documented but not fully recreated.
+
+## Inserts
+
+Each insert is measured on one picture; the other columns give its distance there from the drawing and from the other pictures. The limit is 0.025.
+
+| Lamp | x,y | Measured on | Distances | Rests on |
+| --- | --- | --- | --- | --- |
+| 12 | 0.112,0.182 | overlay-back | factory drawing 0.0019; underside-a 0.0119; underside-c 0.0135; front-a 0.0048; front-c 0.0034; lit-board 0.0051 | two pictures, extrapolated (overlay-back: 0.0525 beyond its controls, 4 controls held out over 0.1328, worst error 0.0057; front-c: 0.0537 beyond its controls, 4 controls held out over 0.1328, worst error 0.0086; the two pictures differ by 0.0034) |
+| 13 | 0.241,0.168 | overlay-back | factory drawing 0.003; underside-b 0.0196; underside-c 0.0041; front-a 0.0007; front-c 0.0015; lit-board 0.0017 | two pictures, extrapolated (overlay-back: 0.003 beyond its controls, 2 controls held out over 0.0509, worst error 0.004; front-c: 0.0038 beyond its controls, 2 controls held out over 0.0509, worst error 0.0055; the two pictures differ by 0.0015) |
+| 14 | 0.371,0.16 | overlay-back | factory drawing 0.0037; underside-a 0.0071; underside-b 0.0112; underside-c 0.0012; front-a 0.003; front-c 0.0014; lit-board 0.0009 | two pictures, extrapolated (overlay-back: 0.0039 beyond its controls, 2 controls held out over 0.0094, worst error 0.0047; front-c: 0.0039 beyond its controls, 2 controls held out over 0.0094, worst error 0.0027; the two pictures differ by 0.0014) |
+| 15 | 0.499,0.157 | overlay-back | factory drawing 0.0042; underside-a 0.0043; underside-b 0.0049; underside-c 0.0014; front-a 0.003; front-c 0.0019; lit-board 0.002 | two pictures, extrapolated (overlay-back: 0.0022 beyond its controls, 2 controls held out over 0.0099, worst error 0.0043; front-c: 0.0022 beyond its controls, 2 controls held out over 0.0099, worst error 0.0027; the two pictures differ by 0.0019) |
+| 16 | 0.628,0.16 | overlay-back | factory drawing 0.0036; underside-a 0.0202; underside-b 0.0093; front-a 0.0019; front-c 0.0019; lit-board 0.0011 | two pictures, extrapolated (overlay-back: 0.0036 beyond its controls, 2 controls held out over 0.0093, worst error 0.0045; front-c: 0.0036 beyond its controls, 2 controls held out over 0.0093, worst error 0.0025; the two pictures differ by 0.0019) |
+| 17 | 0.756,0.168 | overlay-back | factory drawing 0.0019; underside-a 0.0077; underside-b 0.0112; underside-c 0.0089; front-a 0.0015; front-c 0.0028; lit-board 0.0006 | two pictures, extrapolated (overlay-back: 0.0032 beyond its controls, 2 controls held out over 0.0508, worst error 0.0038; front-c: 0.0043 beyond its controls, 2 controls held out over 0.0508, worst error 0.006; the two pictures differ by 0.0028) |
+| 18 | 0.884,0.182 | overlay-back | factory drawing 0.0021; underside-a 0.0079; underside-b 0.0124; underside-c 0.0066; front-a 0.0017; front-c 0.0042; lit-board 0.0012 | two pictures, extrapolated (overlay-back: 0.0518 beyond its controls, 4 controls held out over 0.136, worst error 0.0061; front-c: 0.0559 beyond its controls, 4 controls held out over 0.1368, worst error 0.0068; the two pictures differ by 0.0042) |
+| 22 | 0.135,0.225 | overlay-back | factory drawing 0.0041; underside-b 0.0156; underside-c 0.0078; front-a 0.0027; front-c 0.0012; lit-board 0.0019 | enclosed by controls |
+| 23 | 0.257,0.213 | overlay-back | factory drawing 0.0009; underside-a 0.0081; underside-c 0.0024; front-a 0.0026; front-c 0.0023; lit-board 0.0014 | enclosed by controls |
+| 24 | 0.377,0.204 | overlay-back | factory drawing 0.0008; underside-c 0.002; front-a 0.0009; front-c 0.002; lit-board 0.0005 | enclosed by controls |
+| 25 | 0.499,0.202 | overlay-back | factory drawing 0.0039; underside-b 0.0123; underside-c 0.0115; front-a 0.0031; front-c 0.0032; lit-board 0.0008 | enclosed by controls |
+| 26 | 0.619,0.204 | overlay-back | factory drawing 0.0012; underside-b 0.0041; front-a 0.0023; front-c 0.0035; lit-board 0.001 | enclosed by controls |
+| 27 | 0.74,0.212 | overlay-back | factory drawing 0.001; underside-a 0.0095; underside-b 0.0057; underside-c 0.009; front-a 0.0019; front-c 0.003; lit-board 0.0019 | enclosed by controls |
+| 28 | 0.859,0.224 | overlay-back | factory drawing 0.0026; underside-a 0.0044; underside-b 0.0067; front-a 0.0025; front-c 0.0021; lit-board 0.0022 | enclosed by controls |
+| 32 | 0.16,0.269 | overlay-back | factory drawing 0.004; underside-c 0.0029; front-a 0.001; front-c 0.0018; lit-board 0.0019 | enclosed by controls |
+| 33 | 0.272,0.257 | overlay-back | factory drawing 0.0016; underside-a 0.0074; underside-b 0.0068; front-a 0.0024; front-c 0.0018; lit-board 0.0025 | enclosed by controls |
+| 34 | 0.385,0.249 | overlay-back | factory drawing 0.0017; underside-a 0.0022; underside-b 0.0051; front-a 0.0009; front-c 0.0027; lit-board 0.0021 | enclosed by controls |
+| 35 | 0.499,0.247 | overlay-back | factory drawing 0.0025; underside-b 0.0145; front-a 0.0021; front-c 0.0029; lit-board 0.0006 | enclosed by controls |
+| 36 | 0.611,0.249 | overlay-back | factory drawing 0.0012; front-a 0.0013; front-c 0.0029; lit-board 0.002 | enclosed by controls |
+| 37 | 0.724,0.257 | overlay-back | factory drawing 0.0025; underside-b 0.0072; front-a 0.0026; front-c 0.0033; lit-board 0.004 | enclosed by controls |
+| 38 | 0.836,0.268 | overlay-back | factory drawing 0.0042; underside-a 0.0072; underside-b 0.0121; front-a 0.0022; front-c 0.0038; lit-board 0.0034 | enclosed by controls |
+| 41 | 0.374,0.815 | bare-board | factory drawing 0.0132; overlay-back 0.0065; underside-a 0.0065; underside-b 0.0023; underside-c 0.01; lit-board 0.0074 | enclosed by controls |
+| 42 | 0.336,0.788 | bare-board | factory drawing 0.0121; overlay-back 0.0071; underside-a 0.0026; underside-b 0.0053; underside-c 0.0085; lit-board 0.002 | enclosed by controls |
+| 43 | 0.297,0.761 | bare-board | factory drawing 0.0093; overlay-back 0.0062; underside-a 0.0031; underside-b 0.0043; underside-c 0.0064; lit-board 0.0022 | enclosed by controls |
+| 44 | 0.259,0.734 | bare-board | factory drawing 0.0082; overlay-back 0.0103; underside-a 0.0024; underside-b 0.0021; underside-c 0.0064; lit-board 0.0072 | enclosed by controls |
+| 45 | 0.219,0.707 | bare-board | factory drawing 0.0062; overlay-back 0.0007; underside-a 0.0032; underside-b 0.0037; underside-c 0.004; lit-board 0.0033 | enclosed by controls |
+| 46 | 0.18,0.68 | bare-board | factory drawing 0.0062; overlay-back 0.0037; underside-a 0.0034; underside-b 0.0052; underside-c 0.0048; lit-board 0.002 | enclosed by controls |
+| 47 | 0.14,0.654 | bare-board | factory drawing 0.006; overlay-back 0.0078; underside-a 0.0069; underside-c 0.0086; lit-board 0.0083 | enclosed by controls |
+| 48 | 0.093,0.622 | underside-a | factory drawing 0.0091; bare-board 0.0026; overlay-back 0.0069; underside-b 0.006; underside-c 0.0034; front-a 0.0142; front-c 0.0099; lit-board 0.0044 | enclosed by controls |
+| 51 | 0.12,0.58 | overlay-back | factory drawing 0.0075; bare-board 0.004; underside-a 0.0053; underside-b 0.0144; underside-c 0.0049; lit-board 0.0041 | enclosed by controls |
+| 52 | 0.166,0.553 | overlay-back | factory drawing 0.0061; bare-board 0.009; underside-a 0.0101; underside-b 0.0073; underside-c 0.0076; lit-board 0.0076 | enclosed by controls |
+| 53 | 0.201,0.526 | overlay-back | factory drawing 0.0016; bare-board 0.0061; underside-a 0.0103; underside-b 0.0133; underside-c 0.0048; lit-board 0.0029 | enclosed by controls |
+| 54 | 0.241,0.511 | overlay-back | factory drawing 0.0078; bare-board 0.0046; underside-c 0.0038; lit-board 0.0023 | enclosed by controls |
+| 55 | 0.296,0.495 | overlay-back | factory drawing 0.0063; bare-board 0.0018; lit-board 0.0013 | enclosed by controls |
+| 56 | 0.355,0.48 | overlay-back | factory drawing 0.0032; bare-board 0.0023; underside-a 0.0133; lit-board 0.0082 | enclosed by controls |
+| 57 | 0.416,0.472 | overlay-back | factory drawing 0.0054; bare-board 0.0049; lit-board 0.0036 | enclosed by controls |
+| 58 | 0.496,0.464 | overlay-back | factory drawing 0.001; bare-board 0.0066; front-a 0.0109; front-c 0.0127; lit-board 0.0077 | enclosed by controls |
+| 61 | 0.58,0.469 | overlay-back | factory drawing 0.0055; bare-board 0.0095; underside-a 0.0159; underside-b 0.0143; lit-board 0.0074 | enclosed by controls |
+| 62 | 0.641,0.481 | overlay-back | factory drawing 0.0088; bare-board 0.0075; underside-a 0.0062; underside-b 0.008; underside-c 0.0052; lit-board 0.0015 | enclosed by controls |
+| 63 | 0.699,0.489 | overlay-back | factory drawing 0.009; bare-board 0.0086; underside-a 0.0109; underside-b 0.0103; underside-c 0.0073; lit-board 0.0071 | enclosed by controls |
+| 64 | 0.748,0.503 | overlay-back | factory drawing 0.0145; bare-board 0.0124; underside-a 0.0124; underside-b 0.0131; underside-c 0.0097; lit-board 0.0061 | enclosed by controls |
+| 65 | 0.792,0.524 | overlay-back | factory drawing 0.0166; bare-board 0.0131; underside-b 0.0152; underside-c 0.0152; lit-board 0.0045 | enclosed by controls |
+| 66 | 0.835,0.55 | overlay-back | factory drawing 0.0138; bare-board 0.0109; underside-a 0.0104; underside-b 0.0097; underside-c 0.0123; lit-board 0.0037 | enclosed by controls |
+| 67 | 0.868,0.579 | overlay-back | factory drawing 0.0142; bare-board 0.0101; underside-a 0.0116; underside-b 0.0054; underside-c 0.0036; lit-board 0.0056 | enclosed by controls |
+| 68 | 0.498,0.901 | bare-board | factory drawing 0.0107; lit-board 0.0138 | one picture and the factory drawing |
+| 71 | 0.861,0.653 | bare-board | factory drawing 0.0128; overlay-back 0.0063; underside-a 0.0055; underside-b 0.0096; underside-c 0.0022; lit-board 0.004 | enclosed by controls |
+| 72 | 0.82,0.681 | bare-board | factory drawing 0.008; overlay-back 0.0064; underside-a 0.0053; underside-b 0.0108; underside-c 0.0041; lit-board 0.0033 | enclosed by controls |
+| 73 | 0.78,0.708 | bare-board | factory drawing 0.0046; overlay-back 0.0033; underside-a 0.0066; underside-b 0.0067; underside-c 0.0061; lit-board 0.0029 | enclosed by controls |
+| 74 | 0.741,0.735 | bare-board | factory drawing 0.0036; overlay-back 0.0072; underside-a 0.0069; underside-b 0.0082; underside-c 0.0063; lit-board 0.0036 | enclosed by controls |
+| 75 | 0.702,0.762 | bare-board | factory drawing 0.0046; overlay-back 0.0079; underside-a 0.008; underside-b 0.0081; underside-c 0.0057; lit-board 0.0035 | enclosed by controls |
+| 76 | 0.662,0.789 | bare-board | factory drawing 0.0087; overlay-back 0.0137; underside-a 0.0077; underside-b 0.0078; underside-c 0.0069; lit-board 0.0073 | enclosed by controls |
+| 77 | 0.622,0.815 | bare-board | factory drawing 0.0111; overlay-back 0.0176; underside-a 0.0043; underside-b 0.0054; underside-c 0.0109; lit-board 0.0127 | enclosed by controls |
+| 78 | 0.896,0.623 | underside-a | factory drawing 0.0028; bare-board 0.0153; overlay-back 0.0156; underside-b 0.003; underside-c 0.0053; front-a 0.0095; front-c 0.012; lit-board 0.0165 | enclosed by controls |
+
+| Picture | Controls | Largest residual | Largest leave-one-out error |
+| --- | --- | --- | --- |
+| bare-board | 36 | 0.0158 | 0.0181 |
+| overlay-back | 56 | 0.0172 | 0.0189 |
+| underside-a | 42 | 0.0214 | 0.0496 |
+| underside-b | 45 | 0.0192 | 0.0584 |
+| underside-c | 38 | 0.0171 | 0.0183 |
+| front-a | 24 | 0.0095 | 0.0113 |
+| front-c | 24 | 0.011 | 0.0131 |
+| lit-board | 53 | 0.02 | 0.0245 |
+
+## Parts below the board
+
+Mixed is the distance over the lenses and both readers, which decides; the limit is 0.03. Worst is the largest single difference. Height is in table units, negative below the board.
+
+| Part | x,y | Height | Pictures | Mixed | Worst | Inside the controls | Confirmed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| bat-coil | 0.193,0.912 | -49 | 3 | 0.013 | 0.034 | yes | yes |
+| pitch-motor | 0.374,0.566 | -110 | 3 | 0.007 | 0.02 | yes | yes |
+| ramp-motor | 0.272,0.355 | -66 | 3 | 0.011 | 0.069 | yes | yes |
+| front-switch | 0.548,0.969 | -78 | 3 | 0.014 | 0.021 | yes | yes |
+| rear-switch | 0.616,0.154 | -123 | 3 | 0.017 | 0.036 | no | no |
+| tilt-front | 0.171,0.97 | -19 | 3 | 0.019 | 0.03 | yes | yes |
+| tilt-side | 0.075,0.801 | -20 | 2 | 0.009 | 0.017 | yes | yes |
+| magnet | 0.498,0.744 | 16 | 2 | 0.018 | 0.041 | yes | yes |
+| pitch-opto | 0.367,0.624 | -53 | 3 | 0.008 | 0.017 | yes | yes |
+| ramp-opto | 0.495,0.378 | -68 | 2 | 0.031 | 0.051 | yes | no |
+
+## Target board drawing on the table's contacts
+
+| Switch | Drawing | Table |
+| --- | --- | --- |
+| 41 | 0.119,0.171 | 0.117106,0.159426 |
+| 42 | 0.244,0.154 | 0.244591,0.155535 |
+| 43 | 0.371,0.148 | 0.372295,0.154143 |
+| 44 | 0.5,0.146 | 0.5,0.15375 |
+| 45 | 0.63,0.147 | 0.627705,0.154143 |
+| 46 | 0.761,0.157 | 0.755409,0.155535 |
+| 47 | 0.875,0.171 | 0.882894,0.161176 |
+
+## Positions that stay observed
+
+- switch.41: Left Target Panel. The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible.
+- switch.42: Target Panel 2 Left. The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible.
+- switch.43: Target Panel 3 Left. The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible.
+- switch.44: Center Target Panel. The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible.
+- switch.45: Target Panel 3 Right. The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible.
+- switch.46: Target Panel 2 Right. The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible.
+- switch.47: Right Target Panel. The position is the table's card face. Pictures of the raised panel agree with it only to 0.02-0.03, and the switch wire behind the card is not visible.
+- switch.51: Back Row Trough. Seen on three undersides that agree, but it lies just outside the controls, so nothing bounds the error there.
+- switch.55: Ramp Timing Opto. Seen on two undersides, but the result moves by more than the limit of 0.03 with the lens.
+- switch.61: Left Grandstand Return. Laid on the table's target contacts from the assembly drawing; no picture shows the part together with enough known points to confirm it.
+- switch.62: Middle Grandstand Return. Laid on the table's target contacts from the assembly drawing; no picture shows the part together with enough known points to confirm it.
+- switch.63: Right Grandstand Return. Laid on the table's target contacts from the assembly drawing; no picture shows the part together with enough known points to confirm it.
+- solenoid.20: Left Ramp Flasher. One picture of one machine shows the lamp; the undersides of three others hide the socket.
+- solenoid.25: Center Ramp Flasher. One picture of one machine shows the lamp; the undersides of three others hide the socket.
+- solenoid.26: Right Ramp Flasher. One picture of one machine shows the lamp; the undersides of three others hide the socket.
+- gi.3: GI Outfield. Laid on the table's target contacts from the assembly drawing; no picture shows the part together with enough known points to confirm it.
+
+## Table objects
+
+The insert lights follow script bindings (AllLamps plus TimerInterval), not names alone.
 
 | Device | Object | Raw x,y | Normalized x,y | Evidence role |
 | --- | --- | --- | --- | --- |
@@ -80,82 +203,3 @@ Normalization is x=raw_x/1100, y=raw_y/2000, rounded to six places. The committe
 | pinmame.output.solenoid 20 | Flasher20 | 346,798 | 0.314545,0.399 | candidate flasher Light center |
 | pinmame.output.solenoid 25 | Flasher25 | 551,634 | 0.500909,0.317 | candidate flasher Light center |
 | pinmame.output.solenoid 26 | Flasher26 | 761,798 | 0.691818,0.399 | candidate flasher Light center |
-
-The seven target contacts are explicit target-face projections, not surveyed switch-wire coordinates. The insert positions follow script bindings (AllLamps plus TimerInterval), not names alone. Flasher candidates use script-driven Light centers; their physical #912 socket positions still require reconciliation.
-
-## Physical devices without placements
-
-- switch.51: Back Row Trough. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- switch.52: Strike Trough. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- switch.54: Pitch Home. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- switch.55: Ramp Timing Opto. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- switch.56: Playfield Tilt 1. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- switch.57: Playfield Tilt 2. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- switch.61: Left Grandstand Return. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- switch.62: Middle Grandstand Return. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- switch.63: Right Grandstand Return. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.1: Baseball Bat. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.2: Pitch Magnet. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.20: Left Ramp Flasher. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.21: Center Ramp Motor. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.22: Pitch Motor Fast Drive. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.23: Pitch Motor Medium Drive. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.24: Pitch Motor Slow Drive. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.25: Center Ramp Flasher. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- solenoid.26: Right Ramp Flasher. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.12: Out Top Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.13: Out Top 2 Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.14: Out Top 3 Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.15: Out Top Center. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.16: Out Top 3 Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.17: Out Top 2 Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.18: Out Top Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.22: Single Middle Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.23: Double Middle 2 Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.24: Single Middle 3 Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.25: Sacrifice Middle Center. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.26: Single Middle 2 Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.27: Double Middle 1 Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.28: Single Middle Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.32: Double Bottom Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.33: Single Bottom 2 Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.34: Triple Bottom 3 Left. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.35: Home Run Bottom Center. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.36: Triple Bottom 2 Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.37: Single Bottom 1 Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.38: Double Bottom Right. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.41: Runner #32. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.42: Runner #31. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.43: Runner #30. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.44: Runner #29. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.45: Runner #28. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.46: Runner #27. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.47: Runner #26. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.48: Runner #25 (Third Base). Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.51: Runner #24. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.52: Runner #23. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.53: Runner #22. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.54: Runner #21. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.55: Runner #20. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.56: Runner #19. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.57: Runner #18. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.58: Runner #17 (Second Base). Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.61: Runner #16. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.62: Runner #15. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.63: Runner #14. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.64: Runner #13. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.65: Runner #12. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.66: Runner #11. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.67: Runner #10. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.68: Runner #1 (Home). Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.71: Runner #8. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.72: Runner #7. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.73: Runner #6. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.74: Runner #5. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.75: Runner #4. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.76: Runner #3. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.77: Runner #2. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- lamp.78: Runner #9 (First Base). Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- gi.0: GI Infield Top. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- gi.3: GI Outfield. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.
-- gi.4: GI Infield Bottom. Physical playfield device has no defensible exact retained socket/sensor/actuator coordinate.

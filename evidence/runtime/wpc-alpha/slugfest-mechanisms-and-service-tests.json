@@ -1,0 +1,862 @@
+{
+  "driver_ids": [
+    "sf_l1"
+  ],
+  "extractor": {
+    "id": "slugfest-mechanism-runs",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.slugfest-l-1.1991"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/slugfest_mechanism_probe.py --library <pinned-pinmame64.dll> --game sf_l1 --rom-path <authorized-read-only-roms> --work-dir <new-empty-state> --boot-wait 45 --observe 2 --scenario tools/harness-scenarios/wpc-alpha/sf-<scenario>.json [host model options] --dmd-dir <retained-dmd> --output <run>.json",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "sf_l1",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Top / WHT-BRN BRN",
+          "label": "gi-wiring: circuit 1 wires",
+          "pixel_sha256": "4a9c96fd3a9edcccef436d5b65b3724bafffc937ed23c525e5fb5741cb8c4f62"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Top / P.F. J120-7 120-1",
+          "label": "gi-wiring: circuit 1 playfield pins",
+          "pixel_sha256": "ad5bcebd0ea120d796b70957cef16cf5dfd51bb79762f5c662436456ab89f099"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Top / B.B. J121-7 121-1",
+          "label": "gi-wiring: circuit 1 backbox pins",
+          "pixel_sha256": "f12b829df81042fe0e2103b8d82c65d50885bf1c722c117fd4f141105af632d2"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Top / F110 5 AMP S.B.",
+          "label": "gi-wiring: circuit 1 fuse",
+          "pixel_sha256": "7da0eff06063811ac2ed82e2be9c0c8db1c3a3fb02b5e10a1b4a93c0af3fb9ed"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Top / DRIVER Q18",
+          "label": "gi-wiring: circuit 1 driver",
+          "pixel_sha256": "5046d25d5696e6888c03ce26b8d82809f249079a49b2db6c8961f270ad145472"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. BackBox / WHT-ORN ORN",
+          "label": "gi-wiring: circuit 2 wires",
+          "pixel_sha256": "7b36262b4564fbfe87db2231a85fcd3220a4f83dd8574c6d72ed5b68e0a827f2"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. BackBox / P.F. J120-8 120-2",
+          "label": "gi-wiring: circuit 2 playfield pins",
+          "pixel_sha256": "54e81a3da563a05687361527442b5f8bd5c0b222e62fd1ed9b53c9774eaa33c2"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. BackBox / B.B. J121-8 121-2",
+          "label": "gi-wiring: circuit 2 backbox pins",
+          "pixel_sha256": "fa65c1abb87b55b9cfffb756c1eaec58c3a1ff4a1ad019986e00aa9c38538385"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. BackBox / F109 5 AMP S.B.",
+          "label": "gi-wiring: circuit 2 fuse",
+          "pixel_sha256": "d62f79bed8a3cc63d8cad59a9a4f31f56786c36ea511a96f9f440dcca4d4d69f"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. BackBox / DRIVER Q10",
+          "label": "gi-wiring: circuit 2 driver",
+          "pixel_sha256": "a2513a4342bbfb5266dae75cd2e00a89bc4b58a2c3f0048344bc819cc720fc12"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Pitch Lamps / WHT-YEL YEL",
+          "label": "gi-wiring: circuit 3 wires",
+          "pixel_sha256": "bff3751355b3b78a961b85fe8ca45451e123d1c0be32ee987abcfb5a5c3efbd9"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Pitch Lamps / P.F. J120-9 120-3",
+          "label": "gi-wiring: circuit 3 playfield pins",
+          "pixel_sha256": "6f28b035db2850c5073d772c1c00371ec86c597270ae7186eca020ff5e69a30d"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Pitch Lamps / B.B. J121-9 121-3",
+          "label": "gi-wiring: circuit 3 backbox pins",
+          "pixel_sha256": "5b39d1fd139b8b92d22fb7ebd7ecc930704420679514833a9eef582933a76f23"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Pitch Lamps / F108 5 AMP S.B.",
+          "label": "gi-wiring: circuit 3 fuse",
+          "pixel_sha256": "68798d3fa54c7aff37a3ee2bfc60b934b6d281693023ec75f0f6a626e0110d5e"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Pitch Lamps / DRIVER Q14",
+          "label": "gi-wiring: circuit 3 driver",
+          "pixel_sha256": "3c05806cec2ebd2b95d202c427b54f0ac991b91c673d51246d6a7a5199b750ad"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Outfield / WHT-GRN GRN",
+          "label": "gi-wiring: circuit 4 wires",
+          "pixel_sha256": "99eb2ab7440c00bcbc4bbbecfcbeef289dc193acb28184d3a3090e80ded96e4c"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Outfield / P.F. J120-10 120-5",
+          "label": "gi-wiring: circuit 4 playfield pins",
+          "pixel_sha256": "a80643bba6f6eaea4a89191a810c35df79fbe2097baa22a5c36ee8131f02486d"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Outfield / B.B. J121-10 121-5",
+          "label": "gi-wiring: circuit 4 backbox pins",
+          "pixel_sha256": "3d7ecc985065756c3098b4abfeccfcd8852dcb1f5ecef68b432eb22b93e53751"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Outfield / F107 5 AMP S.B.",
+          "label": "gi-wiring: circuit 4 fuse",
+          "pixel_sha256": "caa1b4ee9228ad747ef3042d5db80fea0c237fe8ff9ac6dc2f4db07d14032fd9"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Outfield / DRIVER Q16",
+          "label": "gi-wiring: circuit 4 driver",
+          "pixel_sha256": "e7deed77f6ba62c8a627faef45c586969eced3b58363f1409586a20f781d0678"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Bot. / WHT-VIO VIO",
+          "label": "gi-wiring: circuit 5 wires",
+          "pixel_sha256": "004c64ac5f1b62b2640023aea2025ce24c6fc5032220f14e4f8f3a526ff90236"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Bot. / P.F. J120-11 120-6",
+          "label": "gi-wiring: circuit 5 playfield pins",
+          "pixel_sha256": "6fc73ed11cb187436c915d6abf54affcebdb0b418222fb2fcf63cc459eaa0bcd"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Bot. / B.B. J121-11 121-6",
+          "label": "gi-wiring: circuit 5 backbox pins",
+          "pixel_sha256": "53ddd4f7c9a6cc21187b06feb1dd2f7e9759f424ed10ac7cf944bb8639cc63c4"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Bot. / F106 5 AMP S.B.",
+          "label": "gi-wiring: circuit 5 fuse",
+          "pixel_sha256": "68d3bcf9f6372a7a20ca28d8a50d829c6e76c20dba1ff335744ae0c3ea4e62c9"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "G.I. Infield Bot. / DRIVER Q12",
+          "label": "gi-wiring: circuit 5 driver",
+          "pixel_sha256": "e186d494b8c88454bd657be8d150e2c94f0a3d32d296611eb27ce26cf5e6a62d"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Move Ramp Down / T.12 RUNNING / OPTO BEAM UNBLOCKED",
+          "label": "ramp-two-openings: ramp test 0",
+          "pixel_sha256": "65347959d5b091bf6c06914b7a8b0b3299a1fface2be8dca7f7ad1505e3925b8"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Move Ramp Up / T.12 Moving / OPTO BEAM UNBLOCKED",
+          "label": "ramp-two-openings: ramp test 2",
+          "pixel_sha256": "2cffecf61d6a1f89a4a9cecdbe7233a9b7e4702d1efbf1a910594f28b41ec097"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Move Ramp Up / T.12 RUNNING / OPTO BEAM UNBLOCKED",
+          "label": "ramp-two-openings: ramp test 3",
+          "pixel_sha256": "6a98346107352648c5affe864c32843f0980bd1341835f511102945dee7cbaff"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Move Ramp Up / T.12 Moving / OPTO BEAM BLOCKED",
+          "label": "ramp-two-openings: ramp test 9",
+          "pixel_sha256": "a2ce15dfd559073cf73073d68489c478712ef22b59a29d6d141537edd76a86a8"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Error, Not Down / T.12 RUNNING / OPTO BEAM UNBLOCKED",
+          "label": "ramp-openings-swapped: ramp test 0",
+          "pixel_sha256": "95d4beb025bb7bec2ce0387cb2d485ca8f64b12d045ecd9920cab473db7c7dd4"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Error, Not Up / T.12 RUNNING / OPTO BEAM UNBLOCKED",
+          "label": "ramp-openings-swapped: ramp test 5",
+          "pixel_sha256": "da012c469b219f26e3607f60fd5300035405e291ca32e7cf77ce8911ecf6adf3"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Error, Not Down / T.12 RUNNING / OPTO BEAM UNBLOCKED",
+          "label": "ramp-opto-clear: enter the ramp test",
+          "pixel_sha256": "95d4beb025bb7bec2ce0387cb2d485ca8f64b12d045ecd9920cab473db7c7dd4"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Error, Not Up / T.12 RUNNING / OPTO BEAM UNBLOCKED",
+          "label": "ramp-opto-clear: ramp test 2",
+          "pixel_sha256": "da012c469b219f26e3607f60fd5300035405e291ca32e7cf77ce8911ecf6adf3"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Fast / No Magnet / T.13 REPEAT / OPTO BEAM UNBLOCKED",
+          "label": "pitch-test: enter the pitch test",
+          "pixel_sha256": "07d4dd70d0fc2dc209af962c6c2a588a65a9530af1279032ab818a0979fdb7ff"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Fast / Magnet / T.13 REPEAT / OPTO BEAM UNBLOCKED",
+          "label": "pitch-test: sub-test 2 later",
+          "pixel_sha256": "848ffd97c50226f46a2945f70ce892fb658191da2949e3b1539041362c60fe10"
+        },
+        {
+          "active_solenoid_addresses": [
+            23,
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Med.+Slow/No Mag. / T.13 Pitching / OPTO BEAM BLOCKED",
+          "label": "pitch-test: sub-test 3",
+          "pixel_sha256": "f5bdb11d802b7207253bf0773b0c528b2d1bfc30ef4846c0c1bec5bcd787a839"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Med.+Slow/ Mag. / T.13 REPEAT / OPTO BEAM UNBLOCKED",
+          "label": "pitch-test: sub-test 4 later",
+          "pixel_sha256": "b2342af82be915babc070379681a6a0d6154751ec8802c101e5ac65bdfb62f54"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Med. / No Magnet / T.13 REPEAT / OPTO BEAM UNBLOCKED",
+          "label": "pitch-test: sub-test 5 later",
+          "pixel_sha256": "055b8a2085847a9b341cdd7affa29951453b53fa2ccaf6046783083f21e30abe"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Med. / Magnet / T.13 REPEAT / OPTO BEAM UNBLOCKED",
+          "label": "pitch-test: sub-test 6 later",
+          "pixel_sha256": "d0f40d580df23cebf66e4e1ea3c916a2d94d7ae25506cd965447832c3f27e396"
+        },
+        {
+          "active_solenoid_addresses": [
+            24,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Slow / No Magnet / T.13 Pitching / OPTO BEAM BLOCKED",
+          "label": "pitch-test: sub-test 7",
+          "pixel_sha256": "0ccb314b6ad568031016498a43212cee86c5ea40d27a0fa179ee14f7a0b0a4d7"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "Slow / Magnet / T.13 REPEAT / OPTO BEAM UNBLOCKED",
+          "label": "pitch-test: final observation",
+          "pixel_sha256": "024bb74f73a04ce1d3107239c542524be4649f76c0de0289ed5ae2abf7955e0e"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INNING / RUNS 0 / SCORE 0 / IVAN GOLDAROUN 0-0",
+          "label": "one-player-pitches: pitch 0 reaches the front trough",
+          "pixel_sha256": "180a3998464c5dd41841e12c99db3ccec30c5224f6071be30abd1186fbb3b0c5"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INNING 1 / VISITOR 0 / RUNS 0 / SCORE 0 / IVAN GOLDAROUN 0-0",
+          "label": "one-player-pitches: pitch 2 reaches the front trough",
+          "pixel_sha256": "ce4ac0eb4b7b9e0cb1d38118c2610c4a0352a9d4c346c900a43b296c535a612e"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INNING 1 / VISITOR 0 / RUNS 0 / SCORE 0 / JACQUE HITCH 0-0",
+          "label": "one-player-pitches: pitch 5 reaches the front trough",
+          "pixel_sha256": "e124bdbfdfac93533b83c5689f7f35c4762c6b157cced390e464e076b70c66ca"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INNING / RUNS 0 / SCORE 0 / JACQUE HITCH 0-0",
+          "label": "one-player-pitches: pitch 6 reaches the front trough",
+          "pixel_sha256": "99ebcfd11c78da5ae4c725b75b46a1883ec291da9633a1655d2b6010bda60b17"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "HOME RUN",
+          "label": "home-runs: middle grandstand",
+          "pixel_sha256": "9a56ac427550415e90a9f8ca6d3560cb6454b6e32b1daec2fd8845c38690700a"
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INNING 1 / VISITOR 1 / RUNS 1 / SCORE 103,160 / WILLIE BONNILLIE 0-0",
+          "label": "home-runs: pinch hit 2",
+          "pixel_sha256": "a861ef0b2c0b82c1e6b30022e2b37cd372f2061d9911e94db5ef37d412593ced"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "HOME RUN",
+          "label": "home-runs: left grandstand",
+          "pixel_sha256": "1079f4853b6d2291438a94348e61a6c4d86c745d4b6f51fb91912e44ef135dcb"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INNING 1 / VISITOR 2 / RUNS 2 / SCORE 156,320 / BALLS 0 STRIKES 0 OUTS 0",
+          "label": "home-runs: late 0",
+          "pixel_sha256": "2591e102152759c935172e7a91e4326a56b3c6025e44c821e429d4abbaaa4d96"
+        },
+        {
+          "active_solenoid_addresses": [
+            27,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INNING / RUNS 1 / SCORE 103,160 / PRESS ANY PITCH BUTTON",
+          "label": "dispenser-jam: ball in the rear trough",
+          "pixel_sha256": "0eb3178755db2885776974cdfc2829cfbc6e28597ac6539d0a9e98731d0f22f1"
+        },
+        {
+          "active_solenoid_addresses": [
+            28,
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "INNING / RUNS 1 / SCORE 103,160 / PRESS ANY PITCH BUTTON",
+          "label": "dispenser-jam: retry 6",
+          "pixel_sha256": "add95a59a5d754ac81d0d0cdb83d41646dcaf2537762b1b0674beb5ec9111d54"
+        }
+      ],
+      "runs": {
+        "dispenser-jam": {
+          "limitation": "The dispenser was absent, which the ROM cannot tell from a jam.",
+          "note": "No card ever passed opto 23. Motor 27 tried 8 times, 1.87-2.02 s on and 0.95-1.07 s apart; no knock followed. Lamp 28 then came on 0.00 s after the last try and flashed until the Unjammed button was pressed. Button 28 started 8 more tries 0.05 s after the press. The game went on all the while."
+        },
+        "gi-wiring": {
+          "note": "T.6 with Start held on each circuit prints wires, playfield and backbox connector pins, fuse and driver of all five strings."
+        },
+        "home-runs": {
+          "limitation": "The host model passed a card 0.5 s after the motor had started. The cam, its openings and its speed are inputs of the host model, not measurements of the factory part.",
+          "note": "Grandstand opto 62 with the ramp down and 61 after a Pinch Hit each read HOME RUN and dispensed two cards: 4 runs of motor 27 and 4 cards past opto 23. The first run began 0.15 s after the grandstand opto. The motor stopped 0.16-0.24 s after the card reached opto 23, and knocker 7 struck once per card (4). Pinch Hit 31 ran ramp motor 21 0.12 s after the press, up to the long opening; the home run that followed ran it on to the short one, 0.15 s after the grandstand opto. Coil 1 came on 0.02-0.04 s after bat button 26 for 0.13-0.14 s."
+        },
+        "one-player-pitches": {
+          "limitation": "The cam, its openings and its speed are inputs of the host model, not measurements of the factory part.",
+          "note": "One-player game, the same button for every pitch. 9 pitches: 24 with magnet 2 (2); 24 without the magnet (1); 23 without the magnet (3); 23 with magnet 2 (3). The motor stopped 0.07-0.18 s after opto 54 had cleared. The magnet came on 0.03-0.06 s after the opto had cleared and stayed on for 0.28-0.48 s."
+        },
+        "pitch-opto-stuck": {
+          "limitation": "The cam, its openings and its speed are inputs of the host model, not measurements of the factory part.",
+          "note": "Opto 54 was held clear. The pitch motor ran for 0.81 s and stopped without having seen the cam. No magnet pulse and no second try followed in the rest of the run."
+        },
+        "pitch-test": {
+          "limitation": "The cam, its openings and its speed are inputs of the host model, not measurements of the factory part.",
+          "note": "T.13. 17 pitches: 22 without the magnet (3); 22 with magnet 2 (2); 23+24 without the magnet (2); 23+24 with magnet 2 (2); 23 without the magnet (2); 23 with magnet 2 (2); 24 without the magnet (2); 24 with magnet 2 (2). The motor stopped 0.04-0.17 s after opto 54 had cleared. The magnet came on 0.00-0.05 s after the opto had cleared and stayed on for 0.20-0.48 s."
+        },
+        "ramp-openings-swapped": {
+          "limitation": "The cam, its openings and its speed are inputs of the host model, not measurements of the factory part.",
+          "note": "The same openings with the two blocked parts exchanged. 6 complete ramp moves, motor 21 on for 2.28-2.70 s each. It stopped 0.02-0.08 s after opto 55 had cleared. Every move ended in Error, Not Down or Error, Not Up."
+        },
+        "ramp-opto-clear": {
+          "limitation": "The cam, its openings and its speed are inputs of the host model, not measurements of the factory part.",
+          "note": "9 complete ramp moves, motor 21 on for 0.93-1.02 s each. Opto 55 never changed. Every move ended in Error, Not Down or Error, Not Up."
+        },
+        "ramp-two-openings": {
+          "limitation": "The cam, its openings and its speed are inputs of the host model, not measurements of the factory part.",
+          "note": "A cam with one long and one short opening per turn, the blocked part after the long one being the shorter (0.18 and 0.40 of a turn). 8 complete ramp moves, motor 21 on for 0.47-0.93 s each. It stopped 0.01-0.09 s after opto 55 had cleared. Every Move Ramp Down stopped in the short opening and every Move Ramp Up in the long one. No error was shown."
+        },
+        "two-player-pitches": {
+          "limitation": "The cam, its openings and its speed are inputs of the host model, not measurements of the factory part.",
+          "note": "Two-player game. 8 pitches: Fast Ball button 32: 22 without the magnet (2); Changeup button 33: 24 with magnet 2 (2); Curve button 34: 23+24 with magnet 2 (2); Screw Ball button 35: 23 with magnet 2 (2). The motor stopped 0.06-0.18 s after opto 54 had cleared. The magnet came on 0.00-0.04 s after the opto had cleared and stayed on for 0.33-0.48 s."
+        }
+      }
+    },
+    "raw_runs": [
+      {
+        "action_count": 87,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "gi-wiring",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model defaults.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-gi-wiring.json",
+        "scenario_sha256": "5f918910417f9e7c9487a495a3862962f7ebe252bf2d955bc4015e09c8dc6d0f",
+        "self_test_pulses": 0,
+        "sha256": "d0e1b03344a816e6e2670c0abad7c3d981fa411ad53abf3cff170148cea56247",
+        "snapshot_count": 89,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 40,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "ramp-two-openings",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model defaults.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-ramp-test.json",
+        "scenario_sha256": "d63400f57e38aa00f5153711082ff0cc770b108b30f8033e1f951e7be03e7926",
+        "self_test_pulses": 0,
+        "sha256": "5dcd35a7f3c8ff37077076da6772967e90aff35e045ed817d392ab493562a2af",
+        "snapshot_count": 42,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 40,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "ramp-openings-swapped",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model options: --ramp-windows 0.3-0.7,0.82-1.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-ramp-test.json",
+        "scenario_sha256": "d63400f57e38aa00f5153711082ff0cc770b108b30f8033e1f951e7be03e7926",
+        "self_test_pulses": 0,
+        "sha256": "fde42c7af92d76bf45cffa5cd7bfbdb14c8bbc9d8d7f8970943b4742f3bfaea3",
+        "snapshot_count": 42,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 40,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "ramp-opto-clear",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model options: --ramp-stuck clear.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-ramp-test.json",
+        "scenario_sha256": "d63400f57e38aa00f5153711082ff0cc770b108b30f8033e1f951e7be03e7926",
+        "self_test_pulses": 0,
+        "sha256": "7e4dedb13624c3f1c1d3e203ecc5c12689a7f4a31afd6f71dcd7e9afa092b396",
+        "snapshot_count": 42,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 32,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "pitch-test",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model defaults.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-pitch-test.json",
+        "scenario_sha256": "ed012219369d2020ba82517ec68f58e10c7ef00dc57eb7edd42c2957ae190206",
+        "self_test_pulses": 0,
+        "sha256": "e5d1d727e830515550446864eccad338107610fc1ddb378b052608a623e53350",
+        "snapshot_count": 34,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 32,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "two-player-pitches",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model defaults.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-two-player-pitches.json",
+        "scenario_sha256": "0087af405b6777f028e82a7bff2413ef3d5dda5f34a86781aac3fc0e140ffeff",
+        "self_test_pulses": 0,
+        "sha256": "c9c5e62962a083e91e70072162d18da283084deb32fb8b7ab952fcb27e7d51fb",
+        "snapshot_count": 34,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 35,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "one-player-pitches",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model defaults.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-one-player-pitches.json",
+        "scenario_sha256": "09e81d3e3243126ca0160883458115a4b68a3f385aacca02b81580eb86d2d862",
+        "self_test_pulses": 0,
+        "sha256": "ba2eb4ff6c2316e29fe81fa282ed729ef82ca89461e1b9ab6720ce7e7ff5ca30",
+        "snapshot_count": 37,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 30,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "home-runs",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model options: --card-delay 0.5.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-home-runs.json",
+        "scenario_sha256": "6d112c29de983e9de21dd0f0b76180a32e71adc0564e937e0ca89cadf4a27800",
+        "self_test_pulses": 0,
+        "sha256": "b55e5aca3a186e02844bfcf491ddee340a0b5ff564a06d2fc754c43253a0ac4d",
+        "snapshot_count": 32,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 27,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "dispenser-jam",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model defaults.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-dispenser-jam.json",
+        "scenario_sha256": "8a17d529c4d7139041d9d7b6c0dc854492f9d57b1ace36d6951f97c554f1438c",
+        "self_test_pulses": 0,
+        "sha256": "579a6ebf960722905b37be63ef88061d01ce71cb9a1a5c9df31e020320be3644",
+        "snapshot_count": 29,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      {
+        "action_count": 16,
+        "boot_wait_s": 45,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          },
+          {
+            "state": 1,
+            "switch": 24
+          },
+          {
+            "state": 0,
+            "switch": 28
+          }
+        ],
+        "name": "pitch-opto-stuck",
+        "nvram_initialization": "Empty state directory (factory initialization). Host model options: --pitch-stuck clear.",
+        "scenario_path": "tools/harness-scenarios/wpc-alpha/sf-pitch-opto-stuck.json",
+        "scenario_sha256": "01eb4d4d55d34f952665c5fc587cdbfdc34d1aaa17d4f65b21b5b0845ba1bd8d",
+        "self_test_pulses": 0,
+        "sha256": "b65729d3b1c4ec83500ebb68457e9bf891a845ed983e1029c44c929ff25b7697",
+        "snapshot_count": 18,
+        "watch_switches": [
+          51,
+          52,
+          54,
+          55
+        ]
+      }
+    ],
+    "rom_archive_sha256": "df2ef598bb12ca24e6a85415095e34ddcf1b0c4c454f8c513ed7148f4abf1ee6"
+  },
+  "source": {
+    "attribution": "Williams sf_l1 firmware; PinMAME contributors; visual frame transcription",
+    "kind": "runtime_scenario",
+    "license": "BSD-3-Clause (harness/emulator); ROM bytes and full traces not redistributed",
+    "manifest_algorithm": "source.sha256 is SHA-256 of manifest.json written by tools/build_external_evidence_manifest.py.",
+    "path": "review-artifacts/williams.slugfest-l-1.1991/harness-2027",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "a0c4112a21b4dd3bc6651aeb414f5e00b251c1a678d838c5d40c576691aeb2e1"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

@@ -1,0 +1,248 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sf_l1",
+  "notes": "Steps through the sub-tests of the Pitch Test while the host model turns the pitch cam.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 0
+    },
+    {
+      "switch": 24,
+      "state": 1
+    },
+    {
+      "switch": 28,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    51,
+    52,
+    54,
+    55
+  ],
+  "actions": [
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "Leave the factory settings notice",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 8,
+      "texts": [
+        "MAIN MENU B. BOOKKEEPING"
+      ],
+      "max_pulses": 8,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "Reach the main menu"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 7,
+      "texts": [
+        "MAIN MENU T. TESTS"
+      ],
+      "max_pulses": 5,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "Select Tests"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 8,
+      "texts": [
+        "T.1 SWITCH EDGES"
+      ],
+      "max_pulses": 2,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "Open the test menu"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 1",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 2",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 3",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 4",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 5",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 6",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 7",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 8",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 9",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 10",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 11",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 12",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "label": "enter the pitch test",
+      "hold_ms": 150,
+      "settle_s": 4
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "sub-test 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "sub-test 2",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "sub-test 2 later"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "sub-test 3",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "sub-test 3 later"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "sub-test 4",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "sub-test 4 later"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "sub-test 5",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "sub-test 5 later"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "sub-test 6",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "sub-test 6 later"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "sub-test 7",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "sub-test 7 later"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "sub-test 8",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "sub-test 8 later"
+    }
+  ]
+}

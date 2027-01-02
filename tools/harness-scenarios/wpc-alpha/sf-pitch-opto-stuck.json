@@ -1,0 +1,131 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sf_l1",
+  "notes": "One pitch while the host model holds the pitch opto clear.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 0
+    },
+    {
+      "switch": 24,
+      "state": 1
+    },
+    {
+      "switch": 28,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    51,
+    52,
+    54,
+    55
+  ],
+  "actions": [
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "Leave the factory settings notice",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "label": "close the coin door",
+      "settle_s": 8
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 1",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 2",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 3",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 4",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "label": "start a one-player game",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "introduction"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 0, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 0 thrown"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after 0"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "after 5"
+    }
+  ]
+}

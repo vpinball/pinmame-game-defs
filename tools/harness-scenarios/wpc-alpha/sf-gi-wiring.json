@@ -1,0 +1,649 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sf_l1",
+  "notes": "Opens the five information pages of every illumination circuit in the General Illumination test. All Illumination and each circuit have eight brightness steps.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 0
+    },
+    {
+      "switch": 24,
+      "state": 1
+    },
+    {
+      "switch": 28,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    51,
+    52,
+    54,
+    55
+  ],
+  "actions": [
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "Leave the factory settings notice",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 8,
+      "texts": [
+        "MAIN MENU B. BOOKKEEPING"
+      ],
+      "max_pulses": 8,
+      "hold_ms": 150,
+      "settle_s": 3,
+      "label": "Reach the main menu"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 7,
+      "texts": [
+        "MAIN MENU T. TESTS"
+      ],
+      "max_pulses": 5,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "Select Tests"
+    },
+    {
+      "type": "pulse_until_display",
+      "switch": 8,
+      "texts": [
+        "T.1 SWITCH EDGES"
+      ],
+      "max_pulses": 2,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "Open the test menu"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 1",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 2",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 3",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 4",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "test menu down 5",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "label": "enter the illumination test",
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "all illumination brightness 2",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "all illumination brightness 3",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "all illumination brightness 4",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "all illumination brightness 5",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "all illumination brightness 6",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "all illumination brightness 7",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "all illumination brightness 8",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1",
+      "hold_ms": 150,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "label": "circuit 1 wires",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 playfield pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 backbox pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 fuse",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 driver",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "circuit 1 leave",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 brightness 2",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 brightness 3",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 brightness 4",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 brightness 5",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 brightness 6",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 brightness 7",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 1 brightness 8",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2",
+      "hold_ms": 150,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "label": "circuit 2 wires",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 playfield pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 backbox pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 fuse",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 driver",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "circuit 2 leave",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 brightness 2",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 brightness 3",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 brightness 4",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 brightness 5",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 brightness 6",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 brightness 7",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 2 brightness 8",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3",
+      "hold_ms": 150,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "label": "circuit 3 wires",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 playfield pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 backbox pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 fuse",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 driver",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "circuit 3 leave",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 brightness 2",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 brightness 3",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 brightness 4",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 brightness 5",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 brightness 6",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 brightness 7",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 3 brightness 8",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4",
+      "hold_ms": 150,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "label": "circuit 4 wires",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 playfield pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 backbox pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 fuse",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 driver",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "circuit 4 leave",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 brightness 2",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 brightness 3",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 brightness 4",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 brightness 5",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 brightness 6",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 brightness 7",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 4 brightness 8",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5",
+      "hold_ms": 150,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "label": "circuit 5 wires",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 playfield pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 backbox pins",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 fuse",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 driver",
+      "hold_ms": 150,
+      "settle_s": 1.2
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "circuit 5 leave",
+      "hold_ms": 150,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 brightness 2",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 brightness 3",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 brightness 4",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 brightness 5",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 brightness 6",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 brightness 7",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "label": "circuit 5 brightness 8",
+      "hold_ms": 150,
+      "settle_s": 0.6
+    }
+  ]
+}

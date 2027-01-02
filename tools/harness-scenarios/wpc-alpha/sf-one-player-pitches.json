@@ -1,0 +1,316 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sf_l1",
+  "notes": "Starts a one-player game and presses the same pitch button for every pitch.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 0
+    },
+    {
+      "switch": 24,
+      "state": 1
+    },
+    {
+      "switch": 28,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    51,
+    52,
+    54,
+    55
+  ],
+  "actions": [
+    {
+      "type": "pulse",
+      "switch": 5,
+      "label": "Leave the factory settings notice",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "label": "close the coin door",
+      "settle_s": 8
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 1",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 2",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 3",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "label": "coin 4",
+      "hold_ms": 150,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "label": "start a one-player game",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "wait",
+      "seconds": 8,
+      "label": "introduction"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 0, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 0 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 0 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 1, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 1 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 1 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 2, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 2 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 2 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 3, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 3 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 3 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 4, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 4 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 4 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 5, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 5 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 5 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 6, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 6 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 6 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 7, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 7 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 7 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 32,
+      "channel": "solenoid",
+      "addresses": [
+        22,
+        23,
+        24
+      ],
+      "max_pulses": 12,
+      "hold_ms": 150,
+      "settle_s": 1.2,
+      "label": "pitch 8, pitch button 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.2,
+      "label": "pitch 8 thrown"
+    },
+    {
+      "type": "pulse",
+      "switch": 52,
+      "label": "pitch 8 reaches the front trough",
+      "hold_ms": 150,
+      "settle_s": 5
+    }
+  ]
+}
