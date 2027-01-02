@@ -156,6 +156,13 @@ def check_claims(runs: dict[str, Run]) -> dict[str, Any]:
 	need((13, 1) in r.changes("rollover 62 opens the Stargate", "lamp") and (13, 0) in r.changes("solenoid 2 fires", "lamp"), "starting multiball shuts an open Stargate")
 	need(6 in r.pulsed("solenoid 6 fires", "solenoid") and r.times["solenoid 6 fires"][1] - r.times["02 clear"][1] < 1, "in multiball hole 12 ejects at once")
 	need(r.score("12 clear") == r.score("02 clear") and not any(r.pulsed(label, "lamp") & {12, 13, 14, 15} for label in ("ball in 12 during three-ball multiball", "solenoid 6 fires", "12 clear")), "in multiball hole 12 pays nothing and restarts nothing")
+	r = runs["stargate-during-multiball"]
+	need(r.rises("ball in 31 with lamp 22 lit", *release) == release, "three captures start multiball in the run that tries the Stargate")
+	openers = ("target 60 during multiball", "target 61 during multiball", "rollover 62 during multiball")
+	need((4, 1) in r.changes("spot target 33 during multiball", "lamp") and (4, 0) in r.changes("rollover 62 during multiball", "lamp"), "1-2-3-4 lights green X in multiball too, and 62 collects it")
+	need([r.score(b) - r.score(a) for a, b in (("02 clear", openers[0]), (openers[0], openers[1]), ("spot target 33 during multiball", openers[2]))] == [6000, 12000, 30000], "three balls triple the unlit and the lit ball-save target and the green X")
+	need(not any(e["event"] == "lamp" and e["number"] == 13 and e["state"] and e["time_s"] > r.times["credit button: start a game"][1] for e in r.events), "nothing opens the Stargate during multiball")
+	need(6 in r.pulsed("solenoid 6 fires", "solenoid") and r.score("12 clear") == r.score("rollover 62 during multiball"), "with the Stargate shut, hole 12 ejects and pays nothing in multiball")
 	r = runs["stargate-multiball"]
 	need(2 in r.pulsed("solenoid 2 fires", "solenoid") and 6 in r.pulsed("solenoid 6 fires", "solenoid") and (13, 0) in r.changes("solenoid 2 fires", "lamp"), "hole 12 shuts the Stargate and 6 releases it")
 	r = runs["stargate-single-ball"]
@@ -191,9 +198,12 @@ def load_runs(runtime_root: Path) -> tuple[dict[str, Any], dict[str, Run]]:
 	facts = load_json(FACTS)
 	if check_manifest(runtime_root / "spirit-1982", "spirit") != facts["runtime_manifest_sha256"]:
 		raise RuntimeError("the retained runtime directory differs from its pinned manifest")
+	for directory, pinned in facts["added_runtime_manifests"].items():
+		if check_manifest(runtime_root / directory, "spirit") != pinned:
+			raise RuntimeError(f"the retained runtime directory {directory} differs from its pinned manifest")
 	runs = {}
 	for info in facts["runs"]:
-		path = runtime_root / "spirit-1982" / info["name"] / "run.json"
+		path = runtime_root / info.get("directory", "spirit-1982") / info["name"] / "run.json"
 		if not path.is_file() or sha(path) != info["run_sha256"]:
 			raise RuntimeError(f"missing or changed raw trace: {path}")
 		data = load_json(path)

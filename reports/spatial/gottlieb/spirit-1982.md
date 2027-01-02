@@ -26,16 +26,21 @@
 | `manual_quote_spot_targets` | `PINMAME_REVIEW_ARTIFACTS_ROOT` | `spirit-1982/flipprojets/flipprojets-PromSpirit_2-canvas.png` | `fcf7d1f983b9a4fab8d648ea52d0be7208914f00347a2bf31f420871a91347f4` |
 | `manual_quote_ball_targets` | `PINMAME_REVIEW_ARTIFACTS_ROOT` | `spirit-1982/flipprojets/flipprojets-PromSpirit_4-canvas.png` | `e01e94bdb0242140463e831a3a62ba4fa476de7a9e15e12f53c28482f69b6a9e` |
 | `vpm_platform_library` | `PINMAME_REVIEW_ARTIFACTS_ROOT` | `vpm-script-libs/sys80.vbs` | `5e14a206222039389c220aac40bf410e35fd7c730786bb6686d1b8ab6494de8c` |
+| `lightbox_schematic` | `PINMAME_REVIEW_ARTIFACTS_ROOT` | `spirit-1982/sources-2027-01-02/lightbox-schematic-e-21903.png` | `5b3f7284c70d255df25e4963447bfcb4d17a555fb719826591a8b214d9fa5e23` |
+| `switch_chart` | `PINMAME_REVIEW_ARTIFACTS_ROOT` | `spirit-1982/sources-2027-01-02/pinitech-switch-chart.html` | `9b38f2d382742d1190518cf4a5b1bd1901cbd273804479bb6656dc1089a37ec7` |
+| `magazine_page` | `PINMAME_REVIEW_ARTIFACTS_ROOT` | `spirit-1982/sources-2027-01-02/electronic-games-1982-12-page-124.pdf` | `faa323d6baa7ee57f2f1fb185e8ceb5df4ea8762641d0004d2bf107b530819d8` |
+| `rom_trace_script` | `PINMAME_REVIEW_ARTIFACTS_ROOT` | `spirit-1982/rom-trace-2027-01-02/trace_spirit_roms.py` | `ae95ed3639c613b8d6736eb8030ad46de120fc8cf6f4eeb31aab2ba5a96689d8` |
+| `rom_trace_output` | `PINMAME_REVIEW_ARTIFACTS_ROOT` | `spirit-1982/rom-trace-2027-01-02/trace-output.json` | `fc79749c1060813132b09e9056a211dc953a11bd508fc549a627e1a0e84c802a` |
 
 ## Blockers
 
-- No factory manual or location drawing for Spirit (model 673) is available, so no placement can be checked against one. IPDB lists the manual but does not serve it.
+- Of the factory manual for Spirit (model 673) only the lightbox schematic is public, so no placement can be checked against a location drawing. IPDB lists the manual but does not serve it.
 - All playfield positions come from one table. A stripped-playfield photograph agrees with 50 main-playfield objects to within 0.022 in leave-one-out checks; the same person read the photograph and compared it, so this does not raise any placement to validated. The table's author may have used similar photographs.
 - The upper playfield is missing from that photograph. Switches 05, 06, 15, 16, 25 and 26, lamps 16 and 17, the upper lamp 44 insert and solenoid 5 rest on the table alone.
 - No light in the table has a bulb mesh. Every lamp position is the centre of an insert light, and lamp 25 is the centre of the bumper body.
 - Coil positions are those of the parts they move: the middle target of each drop bank, each kick-out hole, the outhole, the ball release point and the centre of the movable ramp.
-- Switch 43 has one placement for each of the five slingshots the table binds to it, at the midpoint of the kicking edge. How many contacts each slingshot has is not known.
-- Switch 44 (third trough ball) and switch 64 (lane change) have no object in the table and no documented location.
+- Switch 43 has one placement for each of the five slingshots the table binds to it, at the midpoint of the kicking edge. The switch chart also counts five contacts; where on each rubber a contact sits is not known.
+- Switch 44 (trough) and switch 64 (on the right flipper) have no object in the table, and no drawing gives their place.
 - The bonus display sits in the middle of the main playfield. The table's six digits centre on x 0.461128, y 0.585379 and the photographed window on x 0.455, y 0.588, but a located display needs a manual source, so the definition gives it no position.
 - General illumination has no placement: the table's G.I. lights are render helpers and no socket list exists. PinMAME's G.I. output is a relay model.
-- Solenoids 3, 4 and 7, lamps 2, 6, 7, 8, 10, 11, 47, 48 and 51, switch 67 and 22 silent matrix positions have no proven load or contact, so they carry no position.
+- Solenoids 3, 4 and 7 and lamps 2, 6, 7, 8, 47, 48 and 51 have no proven load, so they carry no position. None of these lamps is in the lightbox.
