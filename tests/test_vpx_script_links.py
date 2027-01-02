@@ -155,6 +155,7 @@ PINNED_SCRIPTS = {
 		VPXTABLE_REVISION,
 		"Bone Busters Inc. (Gottlieb 1989) 1.6-Private.vbs",
 	),
+	"2d30cc6b87238f77724c3db45c28e3a1c2ad517822a34d0a3bbcd568e5cb19bf": (VPXTABLE_REPOSITORY, VPXTABLE_REVISION, "Freddy A Nightmare On Elm Street (Gottlieb 1994) 1.1b JPJ - Team PP - Hauntfreaks Mod.vbs"),
 }
 
 LINE_ENDING_VARIANTS = {

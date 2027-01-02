@@ -161,7 +161,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 155 | 1994 | Maverick | Data East | partial | 94% |
 | 156 | 1994 | The Who's Tommy Pinball Wizard | Data East | partial | 94% |
 | 157 | 1994 | WWF Royal Rumble | Data East | partial | 94% |
-| 158 | 1994 | Freddy: A Nightmare On Elm Street | Gottlieb | partial | 13% |
+| 158 | 1994 | Freddy: A Nightmare On Elm Street | Gottlieb | partial | 94% |
 | 159 | 1994 | Rescue 911 | Gottlieb | partial | 13% |
 | 160 | 1994 | World Challenge Soccer | Gottlieb | partial | 13% |
 | 161 | 1994 | Sir Lancelot | Peyper (Spain) | partial | 6% |

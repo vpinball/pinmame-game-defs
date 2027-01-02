@@ -1,0 +1,569 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "One game from the initialized NVRAM with the coin door (6) closed, three balls in the trough (22) and the fourth on the outhole switch (23). Two coins on chute 1 (0) and the credit button (4); the host answers the ball release (28) and the outhole coil (29), presses both flipper buttons, works each bumper, kicking rubber, target, rollover, opto and upkicker once, idles through the ball search and drains the ball to the outhole (23).",
+  "switch_converter": "gts3",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "attract"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "boiler door closed: motor switch 24 at 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 6,
+      "state": 1,
+      "settle_s": 0.5,
+      "label": "coin door 6 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1,
+      "label": "trough switch 22 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 7,
+      "label": "outhole switch 23 closed: four balls at rest"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin chute 1, coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 200,
+      "settle_s": 0.2,
+      "label": "start"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM releases a ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "trough switch 22 opens"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 20,
+      "active_only": true,
+      "label": "the ROM kicks the outhole (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "outhole 23 empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "trough switch 22 closes again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.9,
+      "label": "the running motor opens the boiler door: 24 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "the boiler door is open: 34 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.9,
+      "label": "the motor runs on and the door leaves its open end: 34 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 0.4,
+      "label": "the boiler door is closed again: 24 closes"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball on the shooter lane rollover 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 2,
+      "label": "the ball leaves the shooter lane: 25 opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 143,
+      "hold_ms": 500,
+      "settle_s": 1,
+      "label": "left flipper button 143 in play",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse",
+      "switch": 141,
+      "hold_ms": 500,
+      "settle_s": 1,
+      "label": "right flipper button 141 in play",
+      "snapshot_while_held": true
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 10,
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "top pop bumper 10 until coil 1 is seen"
+    },
+    {
+      "type": "set_switch",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.9,
+      "label": "the motor runs on and the boiler door leaves its closed end: 24 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 1,
+      "label": "the boiler door is open: 34 closes"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 11,
+      "channel": "solenoid",
+      "addresses": [
+        2
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "bottom pop bumper 11 until coil 2 is seen"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 12,
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "left kicking rubber 12 until coil 3 is seen"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 13,
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "right kicking rubber 13 until coil 4 is seen"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 14,
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "left kicking target 14 until coil 5 is seen"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 15,
+      "channel": "solenoid",
+      "addresses": [
+        6
+      ],
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "max_pulses": 6,
+      "label": "right kicking target 15 until coil 6 is seen"
+    },
+    {
+      "type": "pulse",
+      "switch": 94,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "bottom left target 94"
+    },
+    {
+      "type": "pulse",
+      "switch": 95,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top center target 95"
+    },
+    {
+      "type": "pulse",
+      "switch": 104,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top left target 104"
+    },
+    {
+      "type": "pulse",
+      "switch": 105,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top right target 105"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "inner bullseye 16"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "outer bullseye 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 96,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "soul target 1, 96"
+    },
+    {
+      "type": "pulse",
+      "switch": 106,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "soul target 2, 106"
+    },
+    {
+      "type": "pulse",
+      "switch": 97,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "soul target 3, 97"
+    },
+    {
+      "type": "pulse",
+      "switch": 107,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "soul target 4, 107"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "drop target 1, 17, down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 0.6,
+      "label": "drop target 2, 27, down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 0,
+      "label": "drop target 3, 37, down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        16
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the ROM resets the bank (16)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 17 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.1,
+      "label": "drop target 27 up"
+    },
+    {
+      "type": "set_switch",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 2,
+      "label": "drop target 37 up"
+    },
+    {
+      "type": "pulse",
+      "switch": 90,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "top left lane opto 90"
+    },
+    {
+      "type": "pulse",
+      "switch": 92,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "left return rollover 92"
+    },
+    {
+      "type": "pulse",
+      "switch": 93,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right return rollover 93"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the top left upkicker 21"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "the ROM kicks the top left upkicker (12)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 2,
+      "label": "top left upkicker 21 empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the bottom left upkicker 20"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "the ROM kicks the bottom left upkicker (14)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 2,
+      "label": "bottom left upkicker 20 empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 80,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball in the head upkicker opto 80"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        13
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "the ROM kicks the head upkicker opto (13)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 80,
+      "state": 0,
+      "settle_s": 2,
+      "label": "head upkicker opto 80 empty"
+    },
+    {
+      "type": "pulse",
+      "switch": 110,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "boiler door opto 110"
+    },
+    {
+      "type": "pulse",
+      "switch": 100,
+      "hold_ms": 100,
+      "settle_s": 1,
+      "label": "boiler trough opto 100"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "after the boiler"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 2,
+      "label": "claw save button 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 103,
+      "hold_ms": 100,
+      "settle_s": 2,
+      "label": "right outlane 103"
+    },
+    {
+      "type": "pulse",
+      "switch": 102,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "left outlane 102"
+    },
+    {
+      "type": "wait",
+      "seconds": 40,
+      "label": "no switch for 40 s: ball search"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 0,
+      "label": "the ball drains: outhole switch 23 closes"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 40,
+      "active_only": true,
+      "label": "the ROM releases the next ball (28)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "trough switch 22 opens"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        29
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "the ROM kicks the outhole (29)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "outhole 23 empty"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 0.3,
+      "label": "trough switch 22 closes again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 1,
+      "settle_s": 2,
+      "label": "next ball on the shooter lane rollover 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 25,
+      "state": 0,
+      "settle_s": 2,
+      "label": "it leaves the shooter lane: 25 opens"
+    }
+  ]
+}

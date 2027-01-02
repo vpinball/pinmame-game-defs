@@ -107,9 +107,10 @@ CORPUS_REPOSITORIES = (
 # Twister's curation replaces its 59 imported candidate devices from one corpus script.
 # Strange Science's curation replaces its 51 imported candidate devices from one corpus script.
 # Tee'd Off's curation replaces its 56 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 185
-EXPECTED_ATTACHED_DEVICES = 7552
-EXPECTED_ATTACHED_SCRIPTS = 210
+# Freddy replaces its 51 candidate devices from one script with its own curated definition.
+EXPECTED_ATTACHED_MACHINES = 184
+EXPECTED_ATTACHED_DEVICES = 7501
+EXPECTED_ATTACHED_SCRIPTS = 209
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:

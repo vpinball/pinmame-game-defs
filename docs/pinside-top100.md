@@ -230,7 +230,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 278 | High Roller Casino | `stern.high-roller-casino.2001` | 100% |
 | 280 | Super Mario Bros. | `gottlieb.super-mario-bros.1992` | 94% |
 | 281 | Police Force | `williams.police-force.1989` | 100% |
-| 282 | Freddy: A Nightmare On Elm Street | `gottlieb.freddy-a-nightmare-on-elm-street.1994` | 13% |
+| 282 | Freddy: A Nightmare On Elm Street | `gottlieb.freddy-a-nightmare-on-elm-street.1994` | 94% |
 | 283 | The Amazing Spider-Man | `gottlieb.the-amazing-spider-man.1980` | 100% |
 | 284 | Playboy | `stern.playboy.2002` | 13% |
 | 285 | Popeye Saves the Earth | `bally.popeye-saves-the-earth.1994` | 19% |
