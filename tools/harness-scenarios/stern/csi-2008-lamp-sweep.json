@@ -1,0 +1,691 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot CSI from an empty NVRAM, enter the Single Lamp Test and step through 89 positions, past the 80 lamps of the matrix to the three LEDs of the microscope.",
+ "actions": [
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_green",
+   "hold_ms": 400,
+   "settle_s": 3,
+   "label": "Back"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3,
+   "label": "Select 1: SERVICE MENU splash"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3,
+   "label": "Select 2: icon menu, DIAG highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 5,
+   "label": "Select 3: diagnostics menu, SW highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 1.5,
+   "label": "Plus 1: toward LAMP icon"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 1.5,
+   "label": "Plus 2: toward LAMP icon"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 1.5,
+   "label": "Plus 3: toward LAMP icon"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 4: lamp menu, ONE highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3,
+   "label": "Select 5: single lamp test, lamp 1 shown"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 5"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 6"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 7"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 8"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 9"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 10"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 11"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 12"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 13"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 14"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 15"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 16"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 17"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 18"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 19"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 20"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 21"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 22"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 23"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 24"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 25"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 26"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 27"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 28"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 29"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 30"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 31"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 32"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 33"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 34"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 35"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 36"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 37"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 38"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 39"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 40"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 41"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 42"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 43"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 44"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 45"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 46"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 47"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 48"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 49"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 50"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 51"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 52"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 53"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 54"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 55"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 56"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 57"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 58"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 59"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 60"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 61"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 62"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 63"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 64"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 65"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 66"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 67"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 68"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 69"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 70"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 71"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 72"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 73"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 74"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 75"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 76"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 77"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 78"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 79"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 80"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 81"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 82"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 83"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 84"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 85"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 86"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 87"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 88"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 1.0,
+   "label": "advance lamp test 89"
+  }
+ ]
+}

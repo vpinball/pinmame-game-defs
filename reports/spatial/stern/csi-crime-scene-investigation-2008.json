@@ -1,0 +1,2445 @@
+{
+  "coordinate_convention": {
+    "source_bounds": {
+      "bottom": 2115.0,
+      "left": 0.0,
+      "right": 952.0,
+      "top": 0.0
+    },
+    "space": "playfield",
+    "x": "x/952; 0=left, 1=right",
+    "y": "y/2115; 0=rear/backglass, 1=apron/player"
+  },
+  "disclosures": [
+    "The manual's drawings are pages of one manual and count as one source, so none of them checks another.",
+    "The pages front-1 and rear-1 show one machine, and front-2 and rear-2 another.",
+    "The general illumination's list of sockets is made from the drawings: no chart counts them. Two openings that the drawing of the underside shows, a large round one and a long one near switch 14, are not identified and are left out.",
+    "The socket gL2 of the drawing could not be found at its place on the photograph front-2, and gL4 was read .024 away from it, so both are observed only.",
+    "Nothing identifies the third lamp of coil 21; the red dome at the upper left corner is the only lamp without another name.",
+    "The back panel stands upright at the rear edge, so y is 0 for its lamps; only the drawing of the top gives their x.",
+    "The retained table has one trigger for the magnet and switch 40, and its right slingshot is one wall, which stands for both blade switches."
+  ],
+  "format": "pinmame-spatial-blockers",
+  "machine_id": "stern.csi-crime-scene-investigation.2008",
+  "not_applicable_device_count": 102,
+  "placed_device_count": 153,
+  "placement_count": 199,
+  "projections": {
+    "auto launch (coil 2)": "The retained table's plunger.",
+    "bullet flash (coil 25)": "The bullet.",
+    "bumpers (coils 9-11, switches 30-32, lamps 60-62)": "The bumper's centre.",
+    "centrifuge and microscope flash (coils 20 and 28)": "The opening below which the socket sits.",
+    "flippers (coils 14-16) and end-of-stroke contacts (81, 83 and 87)": "The flipper's shaft; coils and contacts sit on the flipper assembly below the playfield.",
+    "insert lamps": "The insert the lamp lights from below.",
+    "microscope LEDs (lamps 86-88)": "The LED board in the lens, one place for all three.",
+    "microscope opto 40": "The magnet's core in the loop below the lens.",
+    "photographer's figure (third place of coil 22) and illumination lamps 31-33": "The light that the retained table draws for the output.",
+    "skull (coil 29 and switches 10-12)": "The skull; the motor and its switches sit below the playfield.",
+    "slingshot coils (17 and 18)": "The place where the kicker arm strikes."
+  },
+  "promotion_decision": "partial: the placements in unresolved_geometry rest on one weak source each. They are the trough, the lane switches along the edges, both spinners, the skull with its eyes, the lower flippers, the top bumper, the slingshots, the posts, the motor and the relays, the flash lamps, the signs and toy lamps, a few inserts and the general illumination that no second source shows. Every other used or optional playfield device has a place that two independent sources confirm, or a disclosed projection onto such a place.",
+  "register": {
+    "confirmed": {
+      "bumper-left": {
+        "checks": [
+          {
+            "offset": 0.0052,
+            "page": "underside",
+            "read": "bumper-left"
+          }
+        ],
+        "object": "Bumper.Bumper3",
+        "x": 0.165494,
+        "y": 0.312758
+      },
+      "bumper-right": {
+        "checks": [
+          {
+            "offset": 0.004,
+            "page": "underside",
+            "read": "bumper-right"
+          }
+        ],
+        "object": "Bumper.Bumper2",
+        "x": 0.332988,
+        "y": 0.268516
+      },
+      "flipper-upper": {
+        "checks": [
+          {
+            "offset": 0.0059,
+            "page": "underside",
+            "read": "flipper-upper"
+          }
+        ],
+        "object": "Flipper.LeftFlipper1",
+        "x": 0.190615,
+        "y": 0.409703
+      },
+      "l11": {
+        "checks": [
+          {
+            "offset": 0.0121,
+            "page": "underside",
+            "read": "l11"
+          },
+          {
+            "offset": 0.0114,
+            "page": "front-1",
+            "read": "l11"
+          },
+          {
+            "offset": 0.0093,
+            "page": "front-2",
+            "read": "l11"
+          }
+        ],
+        "object": "Light.l11",
+        "x": 0.506828,
+        "y": 0.70721
+      },
+      "l12": {
+        "checks": [
+          {
+            "offset": 0.0093,
+            "page": "underside",
+            "read": "l12"
+          },
+          {
+            "offset": 0.0101,
+            "page": "front-1",
+            "read": "l12"
+          },
+          {
+            "offset": 0.0103,
+            "page": "front-2",
+            "read": "l12"
+          }
+        ],
+        "object": "Light.l12",
+        "x": 0.550406,
+        "y": 0.706626
+      },
+      "l16": {
+        "checks": [
+          {
+            "offset": 0.0035,
+            "page": "underside",
+            "read": "l16"
+          }
+        ],
+        "object": "Light.l16",
+        "x": 0.066176,
+        "y": 0.705083
+      },
+      "l17": {
+        "checks": [
+          {
+            "offset": 0.003,
+            "page": "underside",
+            "read": "l17"
+          },
+          {
+            "offset": 0.0122,
+            "page": "front-2",
+            "read": "l17"
+          }
+        ],
+        "object": "Light.l17",
+        "x": 0.131303,
+        "y": 0.668144
+      },
+      "l19": {
+        "checks": [
+          {
+            "offset": 0.0099,
+            "page": "underside",
+            "read": "l19"
+          }
+        ],
+        "object": "Light.l19",
+        "x": 0.283745,
+        "y": 0.530112
+      },
+      "l22": {
+        "checks": [
+          {
+            "offset": 0.0125,
+            "page": "underside",
+            "read": "l22"
+          },
+          {
+            "offset": 0.0187,
+            "page": "rear-2",
+            "read": "l22"
+          }
+        ],
+        "object": "Light.l22",
+        "x": 0.715861,
+        "y": 0.309817
+      },
+      "l24": {
+        "checks": [
+          {
+            "offset": 0.0032,
+            "page": "underside",
+            "read": "l24"
+          },
+          {
+            "offset": 0.0201,
+            "page": "front-2",
+            "read": "l24"
+          }
+        ],
+        "object": "Light.l24",
+        "x": 0.79174,
+        "y": 0.665846
+      },
+      "l25": {
+        "checks": [
+          {
+            "offset": 0.0127,
+            "page": "underside",
+            "read": "l25"
+          }
+        ],
+        "object": "Light.l25",
+        "x": 0.874723,
+        "y": 0.70503
+      },
+      "l26": {
+        "checks": [
+          {
+            "offset": 0.0009,
+            "page": "underside",
+            "read": "l26"
+          },
+          {
+            "offset": 0.0168,
+            "page": "front-1",
+            "read": "l26"
+          },
+          {
+            "offset": 0.0222,
+            "page": "front-2",
+            "read": "l26"
+          }
+        ],
+        "object": "Light.l26",
+        "x": 0.150473,
+        "y": 0.45721
+      },
+      "l27": {
+        "checks": [
+          {
+            "offset": 0.0049,
+            "page": "underside",
+            "read": "l27"
+          },
+          {
+            "offset": 0.0142,
+            "page": "front-2",
+            "read": "l27"
+          }
+        ],
+        "object": "Light.l27",
+        "x": 0.176996,
+        "y": 0.486584
+      },
+      "l28": {
+        "checks": [
+          {
+            "offset": 0.0126,
+            "page": "front-2",
+            "read": "l28"
+          }
+        ],
+        "object": "Light.l28",
+        "x": 0.175814,
+        "y": 0.514716
+      },
+      "l29": {
+        "checks": [
+          {
+            "offset": 0.009,
+            "page": "front-2",
+            "read": "l29"
+          }
+        ],
+        "object": "Light.l29",
+        "x": 0.16636,
+        "y": 0.548463
+      },
+      "l36": {
+        "checks": [
+          {
+            "offset": 0.0179,
+            "page": "underside",
+            "read": "l36"
+          }
+        ],
+        "object": "Light.l36",
+        "x": 0.083246,
+        "y": 0.380496
+      },
+      "l37": {
+        "checks": [
+          {
+            "offset": 0.0054,
+            "page": "underside",
+            "read": "l37"
+          }
+        ],
+        "object": "Light.l37",
+        "x": 0.123424,
+        "y": 0.427423
+      },
+      "l38": {
+        "checks": [
+          {
+            "offset": 0.015,
+            "page": "underside",
+            "read": "l38"
+          },
+          {
+            "offset": 0.0122,
+            "page": "front-1",
+            "read": "l38"
+          },
+          {
+            "offset": 0.0123,
+            "page": "front-2",
+            "read": "l38"
+          }
+        ],
+        "object": "Light.l38",
+        "x": 0.464286,
+        "y": 0.739835
+      },
+      "l4": {
+        "checks": [
+          {
+            "offset": 0.0079,
+            "page": "underside",
+            "read": "l4"
+          },
+          {
+            "offset": 0.0056,
+            "page": "front-2",
+            "read": "l4"
+          }
+        ],
+        "object": "Light.l4",
+        "x": 0.445903,
+        "y": 0.826418
+      },
+      "l40": {
+        "checks": [
+          {
+            "offset": 0.0234,
+            "page": "underside",
+            "read": "l40"
+          }
+        ],
+        "object": "Light.l40",
+        "x": 0.789902,
+        "y": 0.555089
+      },
+      "l44": {
+        "checks": [
+          {
+            "offset": 0.0087,
+            "page": "underside",
+            "read": "l44"
+          },
+          {
+            "offset": 0.0193,
+            "page": "front-2",
+            "read": "l44"
+          }
+        ],
+        "object": "Light.l44",
+        "x": 0.887342,
+        "y": 0.528723
+      },
+      "l48": {
+        "checks": [
+          {
+            "offset": 0.0128,
+            "page": "rear-1",
+            "read": "l48"
+          },
+          {
+            "offset": 0.003,
+            "page": "rear-2",
+            "read": "l48"
+          }
+        ],
+        "object": "Light.l48",
+        "x": 0.47479,
+        "y": 0.335704
+      },
+      "l49": {
+        "checks": [
+          {
+            "offset": 0.0083,
+            "page": "underside",
+            "read": "l49"
+          },
+          {
+            "offset": 0.0068,
+            "page": "rear-1",
+            "read": "l49"
+          },
+          {
+            "offset": 0.0114,
+            "page": "rear-2",
+            "read": "l49"
+          }
+        ],
+        "object": "Light.l49",
+        "x": 0.476891,
+        "y": 0.39805
+      },
+      "l5": {
+        "checks": [
+          {
+            "offset": 0.0053,
+            "page": "underside",
+            "read": "l5"
+          },
+          {
+            "offset": 0.0015,
+            "page": "front-1",
+            "read": "l5"
+          },
+          {
+            "offset": 0.0028,
+            "page": "front-2",
+            "read": "l5"
+          }
+        ],
+        "object": "Light.l5",
+        "x": 0.505515,
+        "y": 0.807861
+      },
+      "l53": {
+        "checks": [
+          {
+            "offset": 0.0093,
+            "page": "underside",
+            "read": "l53"
+          },
+          {
+            "offset": 0.0155,
+            "page": "rear-2",
+            "read": "l53"
+          }
+        ],
+        "object": "Light.l53",
+        "x": 0.59875,
+        "y": 0.305206
+      },
+      "l54": {
+        "checks": [
+          {
+            "offset": 0.0072,
+            "page": "underside",
+            "read": "l54"
+          },
+          {
+            "offset": 0.0065,
+            "page": "rear-1",
+            "read": "l54"
+          },
+          {
+            "offset": 0.008,
+            "page": "rear-2",
+            "read": "l54"
+          }
+        ],
+        "object": "Light.l54",
+        "x": 0.577206,
+        "y": 0.352423
+      },
+      "l55": {
+        "checks": [
+          {
+            "offset": 0.015,
+            "page": "underside",
+            "read": "l55"
+          },
+          {
+            "offset": 0.0173,
+            "page": "rear-1",
+            "read": "l55"
+          },
+          {
+            "offset": 0.0108,
+            "page": "rear-2",
+            "read": "l55"
+          }
+        ],
+        "object": "Light.l55",
+        "x": 0.563775,
+        "y": 0.402582
+      },
+      "l57": {
+        "checks": [
+          {
+            "offset": 0.0136,
+            "page": "underside",
+            "read": "l57"
+          }
+        ],
+        "object": "Light.l57",
+        "x": 0.591124,
+        "y": 0.245035
+      },
+      "l58": {
+        "checks": [
+          {
+            "offset": 0.0101,
+            "page": "underside",
+            "read": "l58"
+          },
+          {
+            "offset": 0.017,
+            "page": "rear-2",
+            "read": "l58"
+          }
+        ],
+        "object": "Light.l58",
+        "x": 0.654412,
+        "y": 0.248995
+      },
+      "l6": {
+        "checks": [
+          {
+            "offset": 0.004,
+            "page": "underside",
+            "read": "l6"
+          },
+          {
+            "offset": 0.002,
+            "page": "front-1",
+            "read": "l6"
+          },
+          {
+            "offset": 0.0031,
+            "page": "front-2",
+            "read": "l6"
+          }
+        ],
+        "object": "Light.l6",
+        "x": 0.564076,
+        "y": 0.826773
+      },
+      "l63": {
+        "checks": [
+          {
+            "offset": 0.0038,
+            "page": "underside",
+            "read": "l63"
+          },
+          {
+            "offset": 0.0152,
+            "page": "rear-2",
+            "read": "l63"
+          }
+        ],
+        "object": "Light.l63",
+        "x": 0.402705,
+        "y": 0.339664
+      },
+      "l67": {
+        "checks": [
+          {
+            "offset": 0.0064,
+            "page": "underside",
+            "read": "l67"
+          }
+        ],
+        "object": "Light.l67",
+        "x": 0.759454,
+        "y": 0.179433
+      },
+      "l69": {
+        "checks": [
+          {
+            "offset": 0.0047,
+            "page": "underside",
+            "read": "l69"
+          },
+          {
+            "offset": 0.0051,
+            "page": "rear-1",
+            "read": "l69"
+          },
+          {
+            "offset": 0.0144,
+            "page": "front-2",
+            "read": "l69"
+          }
+        ],
+        "object": "Light.l69",
+        "x": 0.666289,
+        "y": 0.51533
+      },
+      "l70": {
+        "checks": [
+          {
+            "offset": 0.0118,
+            "page": "underside",
+            "read": "l70"
+          },
+          {
+            "offset": 0.013,
+            "page": "front-1",
+            "read": "l70"
+          },
+          {
+            "offset": 0.0119,
+            "page": "rear-1",
+            "read": "l70"
+          },
+          {
+            "offset": 0.0163,
+            "page": "front-2",
+            "read": "l70"
+          }
+        ],
+        "object": "Light.l70",
+        "x": 0.646374,
+        "y": 0.546345
+      },
+      "l72": {
+        "checks": [
+          {
+            "offset": 0.0148,
+            "page": "underside",
+            "read": "l72"
+          },
+          {
+            "offset": 0.0194,
+            "page": "rear-1",
+            "read": "l72"
+          },
+          {
+            "offset": 0.0152,
+            "page": "front-2",
+            "read": "l72"
+          }
+        ],
+        "object": "Light.l72",
+        "x": 0.731604,
+        "y": 0.538216
+      },
+      "l73": {
+        "checks": [
+          {
+            "offset": 0.0093,
+            "page": "underside",
+            "read": "l73"
+          },
+          {
+            "offset": 0.0024,
+            "page": "front-1",
+            "read": "l73"
+          },
+          {
+            "offset": 0.0044,
+            "page": "front-2",
+            "read": "l73"
+          }
+        ],
+        "object": "Light.l73",
+        "x": 0.506828,
+        "y": 0.739716
+      },
+      "l74": {
+        "checks": [
+          {
+            "offset": 0.0068,
+            "page": "underside",
+            "read": "l74"
+          },
+          {
+            "offset": 0.0092,
+            "page": "front-1",
+            "read": "l74"
+          },
+          {
+            "offset": 0.0053,
+            "page": "front-2",
+            "read": "l74"
+          }
+        ],
+        "object": "Light.l74",
+        "x": 0.54937,
+        "y": 0.739598
+      },
+      "l77": {
+        "checks": [
+          {
+            "offset": 0.0131,
+            "page": "underside",
+            "read": "l77"
+          },
+          {
+            "offset": 0.0061,
+            "page": "front-1",
+            "read": "l77"
+          },
+          {
+            "offset": 0.0115,
+            "page": "front-2",
+            "read": "l77"
+          }
+        ],
+        "object": "Light.l77",
+        "x": 0.464286,
+        "y": 0.771749
+      },
+      "l78": {
+        "checks": [
+          {
+            "offset": 0.0064,
+            "page": "underside",
+            "read": "l78"
+          },
+          {
+            "offset": 0.0035,
+            "page": "front-1",
+            "read": "l78"
+          },
+          {
+            "offset": 0.0041,
+            "page": "front-2",
+            "read": "l78"
+          }
+        ],
+        "object": "Light.l78",
+        "x": 0.506828,
+        "y": 0.771631
+      },
+      "l79": {
+        "checks": [
+          {
+            "offset": 0.0038,
+            "page": "underside",
+            "read": "l79"
+          },
+          {
+            "offset": 0.0047,
+            "page": "front-1",
+            "read": "l79"
+          },
+          {
+            "offset": 0.0082,
+            "page": "front-2",
+            "read": "l79"
+          }
+        ],
+        "object": "Light.l79",
+        "x": 0.54937,
+        "y": 0.771513
+      },
+      "l80": {
+        "checks": [
+          {
+            "offset": 0.0109,
+            "page": "underside",
+            "read": "l80"
+          },
+          {
+            "offset": 0.0119,
+            "page": "front-1",
+            "read": "l80"
+          },
+          {
+            "offset": 0.015,
+            "page": "front-2",
+            "read": "l80"
+          }
+        ],
+        "object": "Light.l80",
+        "x": 0.591649,
+        "y": 0.771513
+      },
+      "lane-sw5": {
+        "checks": [
+          {
+            "offset": 0.013,
+            "page": "underside",
+            "read": "lane-sw5"
+          }
+        ],
+        "object": "Trigger.Sw5",
+        "x": 0.735819,
+        "y": 0.410609
+      },
+      "lane-sw6": {
+        "checks": [
+          {
+            "offset": 0.0122,
+            "page": "underside",
+            "read": "lane-sw6"
+          }
+        ],
+        "object": "Trigger.Sw6",
+        "x": 0.851366,
+        "y": 0.438505
+      },
+      "magnet": {
+        "checks": [
+          {
+            "offset": 0.0151,
+            "page": "underside",
+            "read": "magnet"
+          }
+        ],
+        "object": "Trigger.Magnet",
+        "x": 0.826681,
+        "y": 0.363002
+      },
+      "opto-sw33": {
+        "checks": [
+          {
+            "offset": 0.0038,
+            "page": "underside",
+            "read": "opto-sw33"
+          }
+        ],
+        "object": "Trigger.Sw33",
+        "x": 0.465807,
+        "y": 0.242771
+      },
+      "scoop": {
+        "checks": [
+          {
+            "offset": 0.0148,
+            "page": "underside",
+            "read": "scoop"
+          }
+        ],
+        "object": "Kicker.Sw35",
+        "x": 0.338189,
+        "y": 0.487071
+      },
+      "slot-sw51": {
+        "checks": [
+          {
+            "offset": 0.0054,
+            "page": "top",
+            "read": "slot-sw51"
+          }
+        ],
+        "object": "Trigger.Sw51",
+        "x": 0.200064,
+        "y": 0.713545
+      },
+      "sw1": {
+        "checks": [
+          {
+            "offset": 0.0149,
+            "page": "underside",
+            "read": "sw1"
+          }
+        ],
+        "object": "HitTarget.sw1",
+        "x": 0.272528,
+        "y": 0.498416
+      },
+      "sw25": {
+        "checks": [
+          {
+            "offset": 0.0073,
+            "page": "underside",
+            "read": "sw25"
+          }
+        ],
+        "object": "Trigger.sw25",
+        "x": 0.132415,
+        "y": 0.710793
+      },
+      "sw28": {
+        "checks": [
+          {
+            "offset": 0.0078,
+            "page": "underside",
+            "read": "sw28"
+          }
+        ],
+        "object": "Trigger.Sw28",
+        "x": 0.79077,
+        "y": 0.723831
+      },
+      "sw49": {
+        "checks": [
+          {
+            "offset": 0.0212,
+            "page": "underside",
+            "read": "sw49"
+          }
+        ],
+        "object": "HitTarget.sw49",
+        "x": 0.37892,
+        "y": 0.299912
+      },
+      "vuk": {
+        "checks": [
+          {
+            "offset": 0.0023,
+            "page": "underside",
+            "read": "vuk"
+          }
+        ],
+        "object": "Kicker.Sw36",
+        "x": 0.850292,
+        "y": 0.244862
+      }
+    },
+    "drawn": {
+      "b193": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.391,
+        "y": 0.226
+      },
+      "ball-1": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.865,
+        "y": 0.876
+      },
+      "ball-2": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.807,
+        "y": 0.89
+      },
+      "ball-3": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.749,
+        "y": 0.906
+      },
+      "ball-4": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.69,
+        "y": 0.923
+      },
+      "bullet": {
+        "enclosed": true,
+        "page": "top",
+        "x": 0.359,
+        "y": 0.5
+      },
+      "dome-left": {
+        "enclosed": true,
+        "page": "top",
+        "x": 0.3,
+        "y": 0.748
+      },
+      "dome-right": {
+        "enclosed": true,
+        "page": "top",
+        "x": 0.763,
+        "y": 0.75
+      },
+      "dome-skull": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.106,
+        "y": 0.016
+      },
+      "gC1": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.569,
+        "y": 0.133
+      },
+      "gC2": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.582,
+        "y": 0.115
+      },
+      "gC3": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.442,
+        "y": 0.056
+      },
+      "gC4": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.483,
+        "y": 0.047
+      },
+      "gL1": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.071,
+        "y": 0.618
+      },
+      "gL2": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.084,
+        "y": 0.466
+      },
+      "gL3": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.046,
+        "y": 0.445
+      },
+      "gL4": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.158,
+        "y": 0.37
+      },
+      "gM1": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.797,
+        "y": 0.459
+      },
+      "gR1": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.887,
+        "y": 0.637
+      },
+      "gR2": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.887,
+        "y": 0.599
+      },
+      "gS1": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.037,
+        "y": 0.516
+      },
+      "gS2": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.043,
+        "y": 0.492
+      },
+      "gUL1": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.073,
+        "y": 0.13
+      },
+      "gUL2": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.065,
+        "y": 0.111
+      },
+      "gUR1": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.887,
+        "y": 0.022
+      },
+      "gUR2": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.929,
+        "y": 0.036
+      },
+      "hat-left": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.152,
+        "y": 0.408
+      },
+      "hat-right": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.851,
+        "y": 0.118
+      },
+      "motor": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.45,
+        "y": 0.176
+      },
+      "post-centre": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.471,
+        "y": 0.253
+      },
+      "post-left": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.137,
+        "y": 0.146
+      },
+      "post-right": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.405,
+        "y": 0.083
+      },
+      "reflector-rear-1": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.12,
+        "y": 0.222
+      },
+      "reflector-rear-2": {
+        "enclosed": false,
+        "page": "top",
+        "x": 0.185,
+        "y": 0.235
+      },
+      "reflector-scope": {
+        "enclosed": true,
+        "page": "top",
+        "x": 0.793,
+        "y": 0.475
+      },
+      "reflector-sling-left": {
+        "enclosed": true,
+        "page": "top",
+        "x": 0.264,
+        "y": 0.688
+      },
+      "reflector-sling-right": {
+        "enclosed": true,
+        "page": "top",
+        "x": 0.759,
+        "y": 0.691
+      },
+      "relay-2c": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.619,
+        "y": 0.274
+      },
+      "relay-2s": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.415,
+        "y": 0.113
+      },
+      "scope-board": {
+        "enclosed": true,
+        "page": "top",
+        "x": 0.83,
+        "y": 0.398
+      },
+      "sling-left-front": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.295,
+        "y": 0.75
+      },
+      "sling-left-rear": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.278,
+        "y": 0.708
+      },
+      "x20a": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.522,
+        "y": 0.126
+      },
+      "x21a": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.302,
+        "y": 0.157
+      },
+      "x21b": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.174,
+        "y": 0.093
+      },
+      "x21c": {
+        "enclosed": false,
+        "page": "underside",
+        "x": 0.298,
+        "y": 0.067
+      },
+      "x22a": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.254,
+        "y": 0.294
+      },
+      "x22b": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.221,
+        "y": 0.264
+      },
+      "x395": {
+        "enclosed": true,
+        "page": "underside",
+        "x": 0.811,
+        "y": 0.42
+      }
+    },
+    "general_illumination": {
+      "1": "sl1",
+      "10": "gR2",
+      "11": "gS1",
+      "12": "gS2",
+      "13": "gM1",
+      "14": "gM2",
+      "15": "gUL1",
+      "16": "gUL2",
+      "17": "gC1",
+      "18": "gC2",
+      "19": "gC3",
+      "2": "sl2",
+      "20": "gC4",
+      "21": "gUR1",
+      "22": "gUR2",
+      "23": "b193",
+      "24": "reflector-sling-left",
+      "25": "reflector-sling-right",
+      "26": "reflector-scope",
+      "27": "reflector-rear-1",
+      "28": "reflector-rear-2",
+      "29": "panel-1",
+      "3": "sr1",
+      "30": "panel-2",
+      "31": "panel-3",
+      "32": "panel-4",
+      "33": "panel-5",
+      "34": "panel-6",
+      "35": "panel-7",
+      "36": "panel-8",
+      "37": "panel-9",
+      "38": "panel-10",
+      "4": "sr2",
+      "5": "gL1",
+      "6": "gL2",
+      "7": "gL3",
+      "8": "gL4",
+      "9": "gR1"
+    },
+    "limit": 0.025,
+    "pages": {
+      "front-1": {
+        "art": "front-1",
+        "controls": 22,
+        "image": {
+          "height": 3000,
+          "path": "csi-crime-scene-investigation-2008/placement-2027-01-01/pictures/pinside_market_118609_1_752146e97e87.jpeg",
+          "root": "review-artifacts",
+          "sha256": "11da000c79b823710004413d09f9ca4577dc5a6bb19dcd21b2baa32ed7b18aa4",
+          "width": 2250
+        },
+        "leave_one_out_max": 0.0231,
+        "locator": "Pinside market ad 118609, picture 1",
+        "residual_max": 0.0164
+      },
+      "front-2": {
+        "art": "front-2",
+        "controls": 27,
+        "image": {
+          "height": 3000,
+          "path": "csi-crime-scene-investigation-2008/placement-2027-01-01/pictures/pinside_market_163817_10_caba39406ed6.jpeg",
+          "root": "review-artifacts",
+          "sha256": "21f033783bfb81ca8e0fede4cd216baada5a77d2c31dab10d6f6963e6e68d8e5",
+          "width": 2250
+        },
+        "leave_one_out_max": 0.0222,
+        "locator": "Pinside market ad 163817, picture 10",
+        "residual_max": 0.017
+      },
+      "rear-1": {
+        "art": "rear-1",
+        "controls": 13,
+        "image": {
+          "height": 3000,
+          "path": "csi-crime-scene-investigation-2008/placement-2027-01-01/pictures/pinside_market_118609_2_2feb2e548af3.jpeg",
+          "root": "review-artifacts",
+          "sha256": "f1ddd69888d7ab696ebf2122e3ac45f7a0971483e2fc2c00bcc64ca201add32d",
+          "width": 2250
+        },
+        "leave_one_out_max": 0.0201,
+        "locator": "Pinside market ad 118609, picture 2",
+        "residual_max": 0.0167
+      },
+      "rear-2": {
+        "art": "rear-2",
+        "controls": 14,
+        "image": {
+          "height": 3000,
+          "path": "csi-crime-scene-investigation-2008/placement-2027-01-01/pictures/pinside_market_163817_9_dc4a05216df8.jpeg",
+          "root": "review-artifacts",
+          "sha256": "4324ff22e87d527c5dc28f5d1f9abf1f8628a3d8f6c640e2da7e2d5647815835",
+          "width": 2250
+        },
+        "leave_one_out_max": 0.0187,
+        "locator": "Pinside market ad 163817, picture 9",
+        "residual_max": 0.0158
+      },
+      "top": {
+        "art": "manual",
+        "controls": 25,
+        "image": {
+          "height": 1586,
+          "path": "csi-crime-scene-investigation-2008/placement-2027-01-01/pages/manual-pdf-6.png",
+          "root": "review-artifacts",
+          "sha256": "3b5e61252fbe1b2adccf1169ae24320e768b45fd9a9a168b41679a87263f1534",
+          "width": 1229
+        },
+        "leave_one_out_max": 0.0171,
+        "locator": "CSIManual.pdf, PDF page 6, Main Playfield Top, the page's raster of 1229 by 1585 pixels",
+        "residual_max": 0.0136
+      },
+      "underside": {
+        "art": "manual",
+        "controls": 36,
+        "image": {
+          "height": 1586,
+          "path": "csi-crime-scene-investigation-2008/placement-2027-01-01/pages/manual-pdf-7.png",
+          "root": "review-artifacts",
+          "sha256": "65b3893ce5054b3ca57232f29cadc384c7d4b7061f571038867c8a0ed34113f3",
+          "width": 1229
+        },
+        "leave_one_out_max": 0.013,
+        "locator": "CSIManual.pdf, PDF page 7, Main Playfield (Bottom), the page's raster of 1229 by 1585 pixels",
+        "residual_max": 0.0116
+      }
+    },
+    "photograph_limit": 0.025,
+    "photographs": {},
+    "positions": {
+      "gM2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "rear-1"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "gM2",
+        "x": 0.795,
+        "y": 0.44
+      },
+      "l10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "front-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l10",
+        "x": 0.45,
+        "y": 0.698
+      },
+      "l13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l13",
+        "x": 0.365,
+        "y": 0.61
+      },
+      "l14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "front-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "front-2"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0123,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l14",
+        "x": 0.362,
+        "y": 0.579
+      },
+      "l15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0127,
+            "page": "front-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l15",
+        "x": 0.356,
+        "y": 0.542
+      },
+      "l23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0128,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l23",
+        "x": 0.707,
+        "y": 0.346
+      },
+      "l3": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0057,
+            "page": "front-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0147,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0139,
+          "pages": {
+            "front-1": {
+              "beyond_hull": 0.0478,
+              "held_out": 8,
+              "hold_out_distance": 0.106,
+              "worst_held_out_error": 0.0191
+            },
+            "front-2": {
+              "beyond_hull": 0.0516,
+              "held_out": 10,
+              "hold_out_distance": 0.1094,
+              "worst_held_out_error": 0.0213
+            }
+          }
+        },
+        "page": "underside",
+        "read": "l3",
+        "x": 0.503,
+        "y": 0.874
+      },
+      "l42": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0191,
+            "page": "front-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0095,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l42",
+        "x": 0.736,
+        "y": 0.624
+      },
+      "l45": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0088,
+            "page": "front-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0178,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l45",
+        "x": 0.369,
+        "y": 0.644
+      },
+      "l50": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0162,
+            "page": "front-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0084,
+            "page": "rear-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0081,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l50",
+        "x": 0.48,
+        "y": 0.431
+      },
+      "l51": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0048,
+            "page": "front-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0158,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0121,
+          "pages": {
+            "front-1": {
+              "beyond_hull": 0.0297,
+              "held_out": 3,
+              "hold_out_distance": 0.0604,
+              "worst_held_out_error": 0.0224
+            },
+            "front-2": {
+              "beyond_hull": 0.0019,
+              "held_out": 2,
+              "hold_out_distance": 0.0559,
+              "worst_held_out_error": 0.0188
+            }
+          }
+        },
+        "page": "underside",
+        "read": "l51",
+        "x": 0.48,
+        "y": 0.46
+      },
+      "l52": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0159,
+            "page": "front-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.012,
+            "page": "rear-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.011,
+            "page": "front-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0092,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l52",
+        "x": 0.481,
+        "y": 0.489
+      },
+      "l56": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "rear-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l56",
+        "x": 0.555,
+        "y": 0.417
+      },
+      "l59": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0203,
+            "page": "front-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0158,
+            "page": "front-2"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l59",
+        "x": 0.544,
+        "y": 0.446
+      },
+      "l66": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "rear-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l66",
+        "x": 0.796,
+        "y": 0.532
+      },
+      "l68": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0231,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l68",
+        "x": 0.757,
+        "y": 0.257
+      },
+      "l71": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0167,
+            "page": "front-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0118,
+            "page": "rear-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0227,
+            "page": "front-2"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0096,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l71",
+        "x": 0.615,
+        "y": 0.564
+      },
+      "l76": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "front-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "l76",
+        "x": 0.401,
+        "y": 0.769
+      },
+      "sl1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0215,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "sl1",
+        "x": 0.258,
+        "y": 0.754
+      },
+      "sl2": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0043,
+            "page": "front-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0206,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "sl2",
+        "x": 0.258,
+        "y": 0.723
+      },
+      "sr1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0174,
+            "page": "front-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0074,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "sr1",
+        "x": 0.717,
+        "y": 0.752
+      },
+      "sr2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0076,
+            "page": "front-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "sr2",
+        "x": 0.738,
+        "y": 0.721
+      },
+      "sw41": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0096,
+            "page": "rear-1"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "sw41",
+        "x": 0.764,
+        "y": 0.497
+      },
+      "sw44": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0181,
+            "page": "rear-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "sw44",
+        "x": 0.762,
+        "y": 0.296
+      },
+      "sw45": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "rear-2"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside",
+        "read": "sw45",
+        "x": 0.763,
+        "y": 0.322
+      }
+    },
+    "raised": {},
+    "raised_parts": {},
+    "read_by": {
+      "pages": "The outlines of the parts on the manual's drawings were measured on the rendered pages by program, and the curator chose which outline belongs to which part; the domes, light hats, reflectors, balls, posts, motor and relays were read by the curator. Two readers who had seen neither the drawings nor the table read the four photographs from gridded crops.",
+      "photographs": {
+        "date": "2027-01-01",
+        "first": "no photograph of this machine is solved as a camera"
+      }
+    },
+    "retained_artifacts": {
+      "directory": "csi-crime-scene-investigation-2008/placement-2027-01-01",
+      "manifest_sha256": "7b66cde92994a76f4526e1405e34f4ff9fbc90bf5c2c36c6047806be2bd2ebdf"
+    },
+    "seeds": {
+      "cameras": {
+        "path": "tools/seeds/stern/csi-crime-scene-investigation-2008-cameras.json",
+        "sha256": "4a7b60d907a1c67e4f7dc246f821b068a6cdf245455477dd7aa211c9ef91d516"
+      },
+      "register": {
+        "path": "tools/seeds/stern/csi-crime-scene-investigation-2008-register.json",
+        "sha256": "fa1af8addf7bf964c6cea22dccea7a8ce2880dbbc3b1bac85638a1692ed0f0bf"
+      },
+      "spatial": {
+        "path": "tools/seeds/stern/csi-crime-scene-investigation-2008-spatial.json",
+        "sha256": "a06759384d7a0d78bd9335b0cd329e616813065f141231dad1d5a285bcc8d6ae"
+      }
+    },
+    "stability": {},
+    "stability_method": "Every photograph is solved again with every lens its own controls allow. mixed is the largest move over every mixture of the two readers' reads and decides; worst moves all reads at once in the worst directions."
+  },
+  "source_hashes": {
+    "ipdb_manual_sha256": "a56935098dab59e3d486ed2dcab5ab57a88a87f2b637ea4f823f5cf027f29f74",
+    "manual_sha256": "bf918873d582f4fbd152db777b8ecef66c77692a88e6ddaf3ce99409e396055e",
+    "rules_sha256": "1d90cc14d41bdf22c12d82cc183370299ad0048e85df4f45afa7097819683f10",
+    "script_sha256": "ba2a4a67287602af4d8278d9eaff6fb8977f23c4e94a02845aed7cec31f9a776",
+    "table_sha256": "6ebd7f068bf6e1da4efa35bd70486cba19ca29c16fc71f5efd60845d819aa54d"
+  },
+  "unresolved_geometry": [
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-2.sensor",
+      "reason": "Only the retained table places it. The manual's drawings show the bank, and no photograph shows its targets clearly."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-3.sensor",
+      "reason": "Only the retained table places it. The manual's drawings show the bank, and no photograph shows its targets clearly."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-4.sensor",
+      "reason": "Only the retained table places it. The manual's drawings show the bank, and no photograph shows its targets clearly."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-7.sensor",
+      "reason": "Only the retained table places it."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-8.sensor",
+      "reason": "Only the retained table places the skull and its eyes."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-9.sensor",
+      "reason": "Only the retained table places the skull and its eyes."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-10.sensor",
+      "reason": "Only the retained table places the skull and its eyes."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-11.sensor",
+      "reason": "Only the retained table places the skull and its eyes."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-12.sensor",
+      "reason": "Only the retained table places the skull and its eyes."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "switch.matrix-14.sensor",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines whose controls enclose the trough.",
+      "placement": "switch.matrix-18.sensor",
+      "reason": "It lies in the trough, beyond the controls of every page; the drawing of the top alone shows the balls' places."
+    },
+    {
+      "needed": "Undersides of two machines whose controls enclose the trough.",
+      "placement": "switch.matrix-19.sensor",
+      "reason": "It lies in the trough, beyond the controls of every page; the drawing of the top alone shows the balls' places."
+    },
+    {
+      "needed": "Undersides of two machines whose controls enclose the trough.",
+      "placement": "switch.matrix-20.sensor",
+      "reason": "It lies in the trough, beyond the controls of every page; the drawing of the top alone shows the balls' places."
+    },
+    {
+      "needed": "Undersides of two machines whose controls enclose the trough.",
+      "placement": "switch.matrix-21.sensor",
+      "reason": "It lies in the trough, beyond the controls of every page; the drawing of the top alone shows the balls' places."
+    },
+    {
+      "needed": "Undersides of two machines whose controls enclose the trough.",
+      "placement": "switch.matrix-22.sensor",
+      "reason": "It lies in the trough, beyond the controls of every page; the drawing of the top alone shows the balls' places."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "switch.matrix-23.sensor",
+      "reason": "Only the retained table places it."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "switch.matrix-24.sensor",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Clear reads of the slingshots' switches on the undersides of two machines.",
+      "placement": "switch.matrix-26.sensor",
+      "reason": "One source places the slingshot's parts, the drawing of the underside on the left and the retained table on the right, and the pictures of undersides do not resolve the blade switches."
+    },
+    {
+      "needed": "Clear reads of the slingshots' switches on the undersides of two machines.",
+      "placement": "switch.matrix-26.sensor.2",
+      "reason": "One source places the slingshot's parts, the drawing of the underside on the left and the retained table on the right, and the pictures of undersides do not resolve the blade switches."
+    },
+    {
+      "needed": "Clear reads of the slingshots' switches on the undersides of two machines.",
+      "placement": "switch.matrix-27.sensor",
+      "reason": "One source places the slingshot's parts, the drawing of the underside on the left and the retained table on the right, and the pictures of undersides do not resolve the blade switches."
+    },
+    {
+      "needed": "Clear reads of the slingshots' switches on the undersides of two machines.",
+      "placement": "switch.matrix-27.sensor.2",
+      "reason": "One source places the slingshot's parts, the drawing of the underside on the left and the retained table on the right, and the pictures of undersides do not resolve the blade switches."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "switch.matrix-29.sensor",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "switch.matrix-30.sensor",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "A photograph of the centrifuge without its cover, or the missing switch pages of the manual.",
+      "placement": "switch.matrix-34.sensor",
+      "reason": "Only the retained table places it, and no source shows the part itself."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-37.sensor",
+      "reason": "Only the retained table places it."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "switch.matrix-38.sensor",
+      "reason": "Only the retained table places it."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "switch.matrix-39.sensor",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "switch.flipper-83.sensor",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "switch.flipper-81.sensor",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines whose controls enclose the trough.",
+      "placement": "solenoid.1.effect",
+      "reason": "It lies in the trough, beyond the controls of every page; the drawing of the top alone shows the balls' places."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.2.effect",
+      "reason": "Only the retained table's plunger stands for the launcher."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.5.effect",
+      "reason": "The manual's drawings alone show the post, and its place lies beyond the controls of at least one of them."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.6.effect",
+      "reason": "The manual's drawing of the underside alone shows the motor, beyond that page's controls."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "solenoid.7.effect",
+      "reason": "Only the retained table places it. The manual's drawings show the bank, and no photograph shows its targets clearly."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.9.effect",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.12.effect",
+      "reason": "The manual's drawings alone show the post, and its place lies beyond the controls of at least one of them."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.15.effect",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.16.effect",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Clear reads of the slingshots' switches on the undersides of two machines.",
+      "placement": "solenoid.17.effect",
+      "reason": "One source places the slingshot's parts, the drawing of the underside on the left and the retained table on the right, and the pictures of undersides do not resolve the blade switches."
+    },
+    {
+      "needed": "Clear reads of the slingshots' switches on the undersides of two machines.",
+      "placement": "solenoid.18.effect",
+      "reason": "One source places the slingshot's parts, the drawing of the underside on the left and the retained table on the right, and the pictures of undersides do not resolve the blade switches."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "solenoid.19.emitter",
+      "reason": "The manual's drawing of the top alone shows the dome."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "solenoid.19.emitter.2",
+      "reason": "The manual's drawing of the top alone shows the dome."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.20.emitter",
+      "reason": "The socket lies beyond the controls of the pages that show it, or only one page shows it."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.20.emitter.2",
+      "reason": "The socket lies beyond the controls of the pages that show it, or only one page shows it."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides, and a photograph of the three lamps when they flash, or the missing coil chart of the manual.",
+      "placement": "solenoid.21.emitter",
+      "reason": "The two sockets lie beyond the controls of the pages that show them, and the drawing of the top alone shows the red dome, which no source ties to this output."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides, and a photograph of the three lamps when they flash, or the missing coil chart of the manual.",
+      "placement": "solenoid.21.emitter.2",
+      "reason": "The two sockets lie beyond the controls of the pages that show them, and the drawing of the top alone shows the red dome, which no source ties to this output."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides, and a photograph of the three lamps when they flash, or the missing coil chart of the manual.",
+      "placement": "solenoid.21.emitter.3",
+      "reason": "The two sockets lie beyond the controls of the pages that show them, and the drawing of the top alone shows the red dome, which no source ties to this output."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides, and photographs from above with the figure in view.",
+      "placement": "solenoid.22.emitter",
+      "reason": "The two sockets lie beyond the controls of the photographs that show them, and no source shows where the photographer's figure stands."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides, and photographs from above with the figure in view.",
+      "placement": "solenoid.22.emitter.2",
+      "reason": "The two sockets lie beyond the controls of the photographs that show them, and no source shows where the photographer's figure stands."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides, and photographs from above with the figure in view.",
+      "placement": "solenoid.22.emitter.3",
+      "reason": "The two sockets lie beyond the controls of the photographs that show them, and no source shows where the photographer's figure stands."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "solenoid.23.emitter",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "solenoid.23.emitter.2",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the lamp when it flashes, or the missing coil chart of the manual.",
+      "placement": "solenoid.25.emitter",
+      "reason": "No source shows the socket; the place is the bullet, which the drawing of the top alone shows."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "solenoid.26.emitter",
+      "reason": "The manual's drawing of the top alone shows the light hat."
+    },
+    {
+      "needed": "Undersides of two machines with the relay's wires in view, or the missing wiring pages of the manual.",
+      "placement": "solenoid.27.effect",
+      "reason": "The manual's drawing of the underside alone shows the relay, and only the letters 2c and 2s suggest which output drives it."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.28.emitter",
+      "reason": "The socket lies beyond the controls of the pages that show it, or only one page shows it."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "solenoid.29.effect",
+      "reason": "Only the retained table places the skull and its eyes."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "solenoid.30.effect",
+      "reason": "The manual's drawings alone show the post, and its place lies beyond the controls of at least one of them."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "solenoid.31.emitter",
+      "reason": "The manual's drawing of the top alone shows the light hat."
+    },
+    {
+      "needed": "Undersides of two machines with the relay's wires in view, or the missing wiring pages of the manual.",
+      "placement": "solenoid.32.effect",
+      "reason": "The manual's drawing of the underside alone shows the relay, and only the letters 2c and 2s suggest which output drives it."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.9.emitter",
+      "reason": "Only the retained table places it; no picture shows its socket clearly."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.18.emitter",
+      "reason": "Only the retained table places it; no picture shows its socket clearly."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "lamp.20.emitter",
+      "reason": "Only the retained table places the lamp on the billboard."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "lamp.21.emitter",
+      "reason": "Only the retained table places the lamp on the billboard."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.30.emitter",
+      "reason": "Only the retained table places it; no picture shows its socket clearly."
+    },
+    {
+      "needed": "A photograph of the lamp when it is lit, or the missing lamp chart of the manual.",
+      "placement": "lamp.31.emitter",
+      "reason": "No source shows the socket; the place is the retained table's light."
+    },
+    {
+      "needed": "A photograph of the lamp when it is lit, or the missing lamp chart of the manual.",
+      "placement": "lamp.32.emitter",
+      "reason": "No source shows the socket; the place is the retained table's light."
+    },
+    {
+      "needed": "A photograph of the lamp when it is lit, or the missing lamp chart of the manual.",
+      "placement": "lamp.33.emitter",
+      "reason": "No source shows the socket; the place is the retained table's light."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.34.emitter",
+      "reason": "Only the retained table places it; no picture shows its socket clearly."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.35.emitter",
+      "reason": "Only the retained table places it; no picture shows its socket clearly."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.41.emitter",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.43.emitter",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "lamp.46.emitter",
+      "reason": "The manual's drawing of the top alone shows the bullet."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.47.emitter",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.60.emitter",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.64.emitter",
+      "reason": "The retained table places it, and the other views of it lie beyond the controls of their pages."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.65.emitter",
+      "reason": "The reads on the undersides of both machines lie up to .029 away from the table's insert and the drawings."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "lamp.75.emitter",
+      "reason": "Only the retained table places it; no picture shows its socket clearly."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "lamp.86.emitter",
+      "reason": "The manual's drawing of the top alone shows the microscope's lens."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "lamp.87.emitter",
+      "reason": "The manual's drawing of the top alone shows the microscope's lens."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "lamp.88.emitter",
+      "reason": "The manual's drawing of the top alone shows the microscope's lens."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.5",
+      "reason": "The manual's drawing of the underside alone gives the socket within its controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.6",
+      "reason": "The manual's drawing of the underside alone gives the socket within its controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.7",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.8",
+      "reason": "The manual's drawing of the underside alone gives the socket within its controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.9",
+      "reason": "The manual's drawing of the underside alone gives the socket within its controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.10",
+      "reason": "The manual's drawing of the underside alone gives the socket within its controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.11",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.12",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.13",
+      "reason": "The manual's drawing of the underside alone gives the socket within its controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.15",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.16",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.17",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.18",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.19",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.20",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.21",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.22",
+      "reason": "The manual's drawing of the underside alone shows the socket, beyond that page's controls."
+    },
+    {
+      "needed": "Undersides of two machines with controls on all sides of the part.",
+      "placement": "gi.0.emitter.23",
+      "reason": "The manual's drawing of the underside alone gives the socket within its controls."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "gi.0.emitter.24",
+      "reason": "The manual's drawing of the top alone shows the reflector."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "gi.0.emitter.25",
+      "reason": "The manual's drawing of the top alone shows the reflector."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "gi.0.emitter.26",
+      "reason": "The manual's drawing of the top alone shows the reflector."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "gi.0.emitter.27",
+      "reason": "The manual's drawing of the top alone shows the reflector."
+    },
+    {
+      "needed": "Photographs from above of two machines with the part in view, solved with controls on all sides.",
+      "placement": "gi.0.emitter.28",
+      "reason": "The manual's drawing of the top alone shows the reflector."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.29",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.30",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.31",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.32",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.33",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.34",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.35",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.36",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.37",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    },
+    {
+      "needed": "A photograph of the back panel from the front with controls on both sides of the lamp.",
+      "placement": "gi.0.emitter.38",
+      "reason": "The drawing of the top alone gives its x along the back panel."
+    }
+  ],
+  "validated_placement_count": 85,
+  "version": 1
+}

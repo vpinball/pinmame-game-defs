@@ -18,7 +18,7 @@ EXPECTED_PLATFORM_COUNTS = {
 	"pinmame.capcom": 1,  # Airborne and Pinball Magic now declare their platform through their curators.
 	"pinmame.dataeast": 5,  # Back to the Future, Teenage Mutant Ninja Turtles, The Simpsons and Star Trek also replace the bulk attachment with their own pinned sources.
 	# NBA now declares SAM through its game-specific curator.
-	"pinmame.sam": 2,  # World Poker Tour, Family Guy, Shrek, Wheel of Fortune and Indiana Jones now declare SAM through their game-specific curators.
+	"pinmame.sam": 1,  # World Poker Tour, Family Guy, Shrek, Wheel of Fortune, CSI and Indiana Jones now declare SAM through their game-specific curators.
 	# Seawitch, Nine Ball and Galaxy now declare their platform through their game-specific curators.
 	# Meteor now declares its platform through its curator, and its folded meteora residual record is gone.
 	"pinmame.stern-mpu200": 13,  # Catacomb, Flight 2000 and Orbitor 1 use game-specific core sources.
@@ -148,8 +148,8 @@ class PinmameIoAttachmentTests(unittest.TestCase):
 		)
 
 	def test_sam_partials_introduced_by_the_attachment_model_game_on(self) -> None:
-		# Shrek, the original example, now declares SAM through its own curator; CSI is still an attachment partial.
-		definition = load_json(ROOT / "machines/partial/stern/csi-crime-scene-investigation-2008.json")
+		# Shrek, the original example, now declares SAM through its own curator; Kooky Carnival is still an attachment partial.
+		definition = load_json(ROOT / "machines/partial/stern/simpsons-kooky-carnival-the-redemption-v2-0-2008.json")
 		self.assertIn(definition["machine"]["id"], {d["machine"]["id"] for d in attached_definitions()})
 		self.assertEqual("pinmame.sam", definition["controller"]["platform"])
 		matches = [output for output in definition["outputs"] if output["binding"] == {"device": 33, "group": "pinmame.output.solenoid"}]

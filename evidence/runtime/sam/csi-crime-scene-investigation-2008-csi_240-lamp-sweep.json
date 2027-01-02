@@ -1,0 +1,1819 @@
+{
+  "driver_ids": [
+    "csi_240"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.csi-crime-scene-investigation.2008"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game csi_240 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/csi-2008-lamp-sweep.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Plus steps to the next lamp",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "csi_240",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / START BUTTON / LAMP #1 / YEL-BRN / RED-BRN",
+          "label": "Select 5: single lamp test, lamp 1 shown",
+          "nonzero_pixels": 658,
+          "pixel_sha256": "ebe57750669aa5f5715e144e2bea47fbc48495a4c5729742da31b542eb000193"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / TOURNAMENT START BUTTON / LAMP #2 / YEL-RED / RED-BRN",
+          "label": "advance lamp test 2",
+          "nonzero_pixels": 765,
+          "pixel_sha256": "9fb2b91e2d27fd7fba08921a8fd9e551b6179c5b4b4cffca11f22276dabcd15b"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SHOOT AGAIN / LAMP #3 / YEL-ORG / RED-BRN",
+          "label": "advance lamp test 3",
+          "nonzero_pixels": 656,
+          "pixel_sha256": "be4eae10af33220eb04f5a80b4fe997e80e16e46375b3386bd9ebc2e327e4410"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SKULL MULTIBALL / LAMP #4 / YEL-BLK / RED-BRN",
+          "label": "advance lamp test 4",
+          "nonzero_pixels": 675,
+          "pixel_sha256": "29ee556e8668c74e83aad53af2c15d584357dfbea5b7063ff6557a9860f19919"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTRIFUGE MULTIBALL / LAMP #5 / YEL-GRN / RED-BRN",
+          "label": "advance lamp test 5",
+          "nonzero_pixels": 734,
+          "pixel_sha256": "fd3fab2e6004831ec3ebf2ec8b01c66f30752f979e238eed241e035868728624"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE MULTIBALL / LAMP #6 / YEL-BLU / RED-BRN",
+          "label": "advance lamp test 6",
+          "nonzero_pixels": 734,
+          "pixel_sha256": "ef98998f18a1a9aa9cf84e4466040ed91c584254fcfe9f9be744a5f6349e4ac0"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED / LAMP #7 / YEL-VIO / RED-BRN",
+          "label": "advance lamp test 7",
+          "nonzero_pixels": 617,
+          "pixel_sha256": "6c9d7803764b661d76656119311f93b759fb8c96dd5783b721435c9a07774727"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED / LAMP #8 / YEL-GRY / RED-BRN",
+          "label": "advance lamp test 8",
+          "nonzero_pixels": 626,
+          "pixel_sha256": "83982079bb9be1d41f876b79deb7a7f382606e42f2743a6d9cae96aafafe7917"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / TIRE TRACK / LAMP #9 / YEL-BRN / RED-BLK",
+          "label": "advance lamp test 9",
+          "nonzero_pixels": 636,
+          "pixel_sha256": "3c4b084252575c6ae21e4bc207f4f692f6c23c20d1801babdfb536e2836d92ef"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BLOOD / LAMP #10 / YEL-RED / RED-BLK",
+          "label": "advance lamp test 10",
+          "nonzero_pixels": 615,
+          "pixel_sha256": "191a53c1ba1ca7e90e56720f518536e2c6c5476d5a782c6ea048297bd63ba131"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / FINGERPRINTS / LAMP #11 / YEL-ORG / RED-BLK",
+          "label": "advance lamp test 11",
+          "nonzero_pixels": 670,
+          "pixel_sha256": "02835a67d644ab59f79107e3984001fe5681e319b89a03ab5b2cdebba8bff5be"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / HAIR / FIBER / LAMP #12 / YEL-BLK / RED-BLK",
+          "label": "advance lamp test 12",
+          "nonzero_pixels": 649,
+          "pixel_sha256": "2a7f314314722d4896d4ab8221e5d209473799adab75b36eeb1231cf27742848"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CSI BONUS X / LAMP #13 / YEL-GRN / RED-BLK",
+          "label": "advance lamp test 13",
+          "nonzero_pixels": 645,
+          "pixel_sha256": "c33aef9bb69bfa5fb1e2af3fb2a9d0405b032f0869b89985dde55d402c42d241"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LAB / LAMP #14 / YEL-BLU / RED-BLK",
+          "label": "advance lamp test 14",
+          "nonzero_pixels": 581,
+          "pixel_sha256": "7b6d64347aa8a6b0bc123c62ef4a6ebda3e659c7a7c37351ac3838fce305353f"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BALLISTICS / LAMP #15 / YEL-VIO / RED-BLK",
+          "label": "advance lamp test 15",
+          "nonzero_pixels": 634,
+          "pixel_sha256": "08018ff06743b89342f06ae5a2b5faf8151a016befb0ddd3761b12648709282a"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT OUTLANE / LAMP #16 / YEL-GRY / RED-BLK",
+          "label": "advance lamp test 16",
+          "nonzero_pixels": 659,
+          "pixel_sha256": "79644dc817665e19a8617b7402a91d722e3277314bfeeaa0dd419a51701591a7"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / (C)SI / LAMP #17 / YEL-BRN / RED-ORG",
+          "label": "advance lamp test 17",
+          "nonzero_pixels": 595,
+          "pixel_sha256": "bc180277ba4d82c0663d53a82cfb950d95e45cf9d04c6526cb27241c50e14734"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / C(S)I / LAMP #18 / YEL-RED / RED-ORG",
+          "label": "advance lamp test 18",
+          "nonzero_pixels": 601,
+          "pixel_sha256": "d60d131cac5fc1a6c693aa4150b02c3e6ea368f1db3e2d45a5ed61e45e322235"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BULLET #1 / LAMP #19 / YEL-ORG / RED-ORG",
+          "label": "advance lamp test 19",
+          "nonzero_pixels": 640,
+          "pixel_sha256": "8cfd89a997281eb22d609eb99dfa4cdcda82177767578dcbe3bc004d2aaae7af"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SUSPECT SHAKEDOWN / LAMP #20 / YEL-BLK / RED-ORG",
+          "label": "advance lamp test 20",
+          "nonzero_pixels": 718,
+          "pixel_sha256": "27c47f3141b83cd0f94927ad14909ea0f78d8b56a1a1701244a91e46a2a69177"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / FINGERPRINT FRENZY / LAMP #21 / YEL-GRN / RED-ORG",
+          "label": "advance lamp test 21",
+          "nonzero_pixels": 727,
+          "pixel_sha256": "6855104958d7464002ee5672b3839a8868f2b58ef608a509a84d51509c14b0c0"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BULLET #3 / LAMP #22 / YEL-BLU / RED-ORG",
+          "label": "advance lamp test 22",
+          "nonzero_pixels": 641,
+          "pixel_sha256": "4892d0621aa0dcb42b6d65b6a74a866a4adad9701a6ab9c044ddfe8add6c0fb9"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BULLET #4 / LAMP #23 / YEL-VIO / RED-ORG",
+          "label": "advance lamp test 23",
+          "nonzero_pixels": 635,
+          "pixel_sha256": "b4b47b6185af463ad86f3d7037e2563e23288eac9842a7168e56fee5c87e4976"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CS(I) / LAMP #24 / YEL-GRY / RED-ORG",
+          "label": "advance lamp test 24",
+          "nonzero_pixels": 593,
+          "pixel_sha256": "7ad06c9a01ebdfaa2b534bde1ce416c375205250f6b267be766b5585999f8ba3"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SPECIAL / LAMP #25 / YEL-BRN / RED-YEL",
+          "label": "advance lamp test 25",
+          "nonzero_pixels": 623,
+          "pixel_sha256": "015050ec6c911dbfa2ba3ba78679d3b82bd720dce65929fd9fb4a056f79d5963"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT ORBIT (GREEN) / LAMP #26 / YEL-RED / RED-YEL",
+          "label": "advance lamp test 26",
+          "nonzero_pixels": 705,
+          "pixel_sha256": "142abdd300ee1ab9d77b2df81064511797c25c6a764a37ce54c8df8a6004ad5c"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT ORBIT (BLUE) / LAMP #27 / YEL-ORG / RED-YEL",
+          "label": "advance lamp test 27",
+          "nonzero_pixels": 684,
+          "pixel_sha256": "8180895a52ea40cf625794ee73e1aee629452182e5d3d269f6c4dc8799daab96"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / DN(A) / LAMP #28 / YEL-BLK / RED-YEL",
+          "label": "advance lamp test 28",
+          "nonzero_pixels": 601,
+          "pixel_sha256": "32e569d25c6c6c3f87ba9f73274f0ed0801b5bcf2a08a3da48b6ac0eda1ce8da"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / D(N)A / LAMP #29 / YEL-GRN / RED-YEL",
+          "label": "advance lamp test 29",
+          "nonzero_pixels": 605,
+          "pixel_sha256": "df11a72d574278176182ad4bba9ca4f4cc1e15d9b4275d0a0b7d3a6e8d45f7f1"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / (D)NA / LAMP #30 / YEL-BLU / RED-YEL",
+          "label": "advance lamp test 30",
+          "nonzero_pixels": 599,
+          "pixel_sha256": "b42a7f05b95399186fbf442797547f5def0982fc6aaeee7270a83067be676c04"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SKULL ILLUMINATION / LAMP #31 / YEL-VIO / RED-YEL",
+          "label": "advance lamp test 31",
+          "nonzero_pixels": 710,
+          "pixel_sha256": "148d7a21e7a21f7db6db5ab8995b0dda97bc5fdfed613db451b6474209f6d445"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTRIFUGE ILLUMINATION / LAMP #32 / YEL-GRY / RED-YEL",
+          "label": "advance lamp test 32",
+          "nonzero_pixels": 767,
+          "pixel_sha256": "1e1224ba057ea7697b658af809c832b9cd1adfc46f0abcf16f6ce7794b969d44"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE ILLUMINATION / LAMP #33 / YEL-BRN / RED-GRN",
+          "label": "advance lamp test 33",
+          "nonzero_pixels": 784,
+          "pixel_sha256": "e78128b268020b85a68992628446fac5895f45575eb5e1cf3f9e49e5995a5dc7"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / FOOT PRINTS / LAMP #34 / YEL-RED / RED-GRN",
+          "label": "advance lamp test 34",
+          "nonzero_pixels": 661,
+          "pixel_sha256": "6afd31760542989c78a945a5f52b6a7cd10a289244447fef8e19223be2ae1b69"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / DEFENSE WOUNDS / LAMP #35 / YEL-ORG / RED-GRN",
+          "label": "advance lamp test 35",
+          "nonzero_pixels": 699,
+          "pixel_sha256": "acb6e5f6a2e27d780a72f7c7bce9552c6c097ca3f3b097a01474dfb2c880073b"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / L. ORBIT ARROW / LAMP #36 / YEL-BLK / RED-GRN",
+          "label": "advance lamp test 36",
+          "nonzero_pixels": 676,
+          "pixel_sha256": "13d09f042eca6b3f7108804f0d36d655ea587abacca3faa252bead2552fed1f5"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT ORBIT (RED) / LAMP #37 / YEL-GRN / RED-GRN",
+          "label": "advance lamp test 37",
+          "nonzero_pixels": 685,
+          "pixel_sha256": "3d39dc2df335740005d629e854dd9f22c537c5d98a00cfae427ef82c2a4bbcc6"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / INSECTS / LAMP #38 / YEL-BLU / RED-GRN",
+          "label": "advance lamp test 38",
+          "nonzero_pixels": 625,
+          "pixel_sha256": "42f47302317a457a9e8a4d702102e6271d94f3b2d96b3e401754db1703e08031"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED / LAMP #39 / YEL-VIO / RED-GRN",
+          "label": "advance lamp test 39",
+          "nonzero_pixels": 631,
+          "pixel_sha256": "c6269236a4423a93a9d3579c768a2b33da1ac9311d4baa13e81cf071a8fc8e69"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE (R.) (RED) / LAMP #40 / YEL-GRY / RED-GRN",
+          "label": "advance lamp test 40",
+          "nonzero_pixels": 721,
+          "pixel_sha256": "8c6257a055a68ca338721f7f48a6e225db7ba8ebe4a254e823f09b06789f8803"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE (R.) (GREEN) / LAMP #41 / YEL-BRN / RED-BLU",
+          "label": "advance lamp test 41",
+          "nonzero_pixels": 739,
+          "pixel_sha256": "697b972cab3cb91df25b57ca33415f31f6152936f73f6ee09fbaa108407dba01"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE (R.) (BLUE) / LAMP #42 / YEL-RED / RED-BLU",
+          "label": "advance lamp test 42",
+          "nonzero_pixels": 729,
+          "pixel_sha256": "818c011424a2a54963159fae18f0b1412b181f8887df1922fa308d6bdba4a820"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CSI BONUS X (R. ORBIT) / LAMP #43 / YEL-ORG / RED-BLU",
+          "label": "advance lamp test 43",
+          "nonzero_pixels": 712,
+          "pixel_sha256": "de26dbf2abf97ad55a35ac8b2bb00e416cc8294034f22dd92f7c300c9bbae5c7"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / R. ORBIT ARROW / LAMP #44 / YEL-BLK / RED-BLU",
+          "label": "advance lamp test 44",
+          "nonzero_pixels": 668,
+          "pixel_sha256": "839414ac20478ea624e5ae40f20f0456f58ccd8d33fc9254520f27dffee3a92c"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / EXTRA BALL / LAMP #45 / YEL-GRN / RED-BLU",
+          "label": "advance lamp test 45",
+          "nonzero_pixels": 642,
+          "pixel_sha256": "82e070b0c62c71b1f2c5818d3e66d77ca5c74524a993ff8d68e600e3daebd582"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BULLET L.E.D. / LAMP #46 / YEL-BLU / RED-BLU",
+          "label": "advance lamp test 46",
+          "nonzero_pixels": 640,
+          "pixel_sha256": "d7ab523a7950bfe7e5bc467ce87d612e5316b3c682a21ecf2fc224ea4f49ec9e"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTRIFUGE MB (TOP) / LAMP #47 / YEL-VIO / RED-BLU",
+          "label": "advance lamp test 47",
+          "nonzero_pixels": 705,
+          "pixel_sha256": "0406938a045864f40e34a778b77a9c9e7a5edeeb659e4423dcaa645d405cce85"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTRIFUGE MB (BOT) / LAMP #48 / YEL-GRY / RED-BLU",
+          "label": "advance lamp test 48",
+          "nonzero_pixels": 714,
+          "pixel_sha256": "6f9fd814de4f66314e48a09610d52795ea04e831622754c71bb2553af8b2e772"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTRIFUGE ARROW / LAMP #49 / YEL-BRN / RED-VIO",
+          "label": "advance lamp test 49",
+          "nonzero_pixels": 709,
+          "pixel_sha256": "c4500bf35ca1142cd44299950347da1c6eba1fcd65af8c076e613d63e0033a0f"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTRIFUGE (RED) / LAMP #50 / YEL-RED / RED-VIO",
+          "label": "advance lamp test 50",
+          "nonzero_pixels": 697,
+          "pixel_sha256": "77dd3eb0d70efcc909ec601279f56d26c633e6ba8a350de95ddf8a881bb548c0"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTRIFUGE (GREEN) / LAMP #51 / YEL-ORG / RED-VIO",
+          "label": "advance lamp test 51",
+          "nonzero_pixels": 711,
+          "pixel_sha256": "eddc7162756858e15c4155215997b3ee2ff62fe65215c874abc29db204330792"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTRIFUGE (BLUE) / LAMP #52 / YEL-BLK / RED-VIO",
+          "label": "advance lamp test 52",
+          "nonzero_pixels": 698,
+          "pixel_sha256": "3b63733ca6d327272f0e5754b7af92eed5bd263d67cf168719ba2aba432cdfb1"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LIGHT LOCK / LAMP #53 / YEL-GRN / RED-VIO",
+          "label": "advance lamp test 53",
+          "nonzero_pixels": 640,
+          "pixel_sha256": "c4655d98ef9cf80ed8379592ae90125546d3e026a103b74c02c66634c9ee471b"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / C. RAMP ARROW / LAMP #54 / YEL-BLU / RED-VIO",
+          "label": "advance lamp test 54",
+          "nonzero_pixels": 660,
+          "pixel_sha256": "7a08367100e99b2132e2174778124ea98b7e544c638277116cafeba90a6d1ff0"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTER RAMP (RED) / LAMP #55 / YEL-VIO / RED-VIO",
+          "label": "advance lamp test 55",
+          "nonzero_pixels": 693,
+          "pixel_sha256": "0c9a4748d902be38db832db443b5e37d53e6a84257f8446759c44eba310db868"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTER RAMP (GREEN) / LAMP #56 / YEL-GRY / RED-VIO",
+          "label": "advance lamp test 56",
+          "nonzero_pixels": 718,
+          "pixel_sha256": "1f8536090235e794c99cfba65bb7453fa018c67db7060ce4658ccb8644cbfdb1"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LOCK 1 / LAMP #57 / YEL-BRN / RED-GRY",
+          "label": "advance lamp test 57",
+          "nonzero_pixels": 606,
+          "pixel_sha256": "09ff23b9c25b7dd84c4a85cfc6e15540df12a8f251200d8a5124abef67ab6abd"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LOCK 2 / LAMP #58 / YEL-RED / RED-GRY",
+          "label": "advance lamp test 58",
+          "nonzero_pixels": 615,
+          "pixel_sha256": "01144d289f7c596ccdbecdb5af9aec3ceeb9f787b8d5bfe15af88e28debb84e0"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CENTER RAMP (BLUE) / LAMP #59 / YEL-ORG / RED-GRY",
+          "label": "advance lamp test 59",
+          "nonzero_pixels": 711,
+          "pixel_sha256": "1e740c17f01275a8ebb296f7fb6e737ef02d6b370b24f2313099ea898f63dc52"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / TOP POP BUMPER / LAMP #60 / YEL-BLK / RED-GRY",
+          "label": "advance lamp test 60",
+          "nonzero_pixels": 687,
+          "pixel_sha256": "1e54c83f13fb48b9e561acee3b1a71bdcff3691736f98ec031765be18118038f"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / RIGHT POP BUMPER / LAMP #61 / YEL-GRN / RED-GRY",
+          "label": "advance lamp test 61",
+          "nonzero_pixels": 705,
+          "pixel_sha256": "68158e8b5e59523e71844e6b8dce602b60c393dd47559e4f47147710389c0018"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / LEFT POP BUMPER / LAMP #62 / YEL-BLU / RED-GRY",
+          "label": "advance lamp test 62",
+          "nonzero_pixels": 689,
+          "pixel_sha256": "0c44d983f085ebd550c49dbf2862f0bf1f29fa3a2d4b002844d93d4cabb0d521"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BULLET #2 / LAMP #63 / YEL-VIO / RED-GRY",
+          "label": "advance lamp test 63",
+          "nonzero_pixels": 636,
+          "pixel_sha256": "8d8ed826f0c887934a2b6bca0beb46dad9f5f922d7ec5848052c2624d3fb8e83"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SKILL SHOT / LAMP #64 / YEL-GRY / RED-GRY",
+          "label": "advance lamp test 64",
+          "nonzero_pixels": 635,
+          "pixel_sha256": "d4114f4c313bb9c3c8ef1c889da15841b7d52ce7dd4240b999afe9e8bd1514a1"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE ARROW (LEFT) / LAMP #65 / YEL-BRN / RED-WHT",
+          "label": "advance lamp test 65",
+          "nonzero_pixels": 762,
+          "pixel_sha256": "f3b0af290ae107be3d14485a962f4d3bb03f2f5abbe3ea897612d71603707275"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE ARROW (RIGHT) / LAMP #66 / YEL-RED / RED-WHT",
+          "label": "advance lamp test 66",
+          "nonzero_pixels": 777,
+          "pixel_sha256": "11f84cce50b911c209413750db36049e138e6248607eab124878f75cb3e83ca2"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / RIGHT SPINNER ARROW / LAMP #67 / YEL-ORG / RED-WHT",
+          "label": "advance lamp test 67",
+          "nonzero_pixels": 732,
+          "pixel_sha256": "07de14abd7586c0a0958aa3d22de85862870db2b767f884fefdc79f6a7c0c453"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / A/V ARROW / LAMP #68 / YEL-BLK / RED-WHT",
+          "label": "advance lamp test 68",
+          "nonzero_pixels": 643,
+          "pixel_sha256": "95ad148025060eee790bd45cf49717ed616e6f5be49b4f78d0cb8bbe50e3196d"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE (L.) (RED) / LAMP #69 / YEL-GRN / RED-WHT",
+          "label": "advance lamp test 69",
+          "nonzero_pixels": 723,
+          "pixel_sha256": "b2a0d20e39e29a2e52732df3ad0487cf55eafac54a5ebe82a8b092b774323880"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE (L.) (GREEN) / LAMP #70 / YEL-BLU / RED-WHT",
+          "label": "advance lamp test 70",
+          "nonzero_pixels": 734,
+          "pixel_sha256": "1a82c59d67abc54d3f7c26548fc1cb0312bcea35f94dc4e7090b1fd7ace2c671"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE (L.) (BLUE) / LAMP #71 / YEL-VIO / RED-WHT",
+          "label": "advance lamp test 71",
+          "nonzero_pixels": 714,
+          "pixel_sha256": "615f3ba54eb754a0d941f30e7d5df55fc043f373303c58667b16db337b39886f"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BULLET #5 / LAMP #72 / YEL-GRY / RED-WHT",
+          "label": "advance lamp test 72",
+          "nonzero_pixels": 636,
+          "pixel_sha256": "ce7d4d4d1504e76345ebdb9e25a27ba54567175402fd95694c64c7a71de8976c"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BITE MARKS / LAMP #73 / YEL-BRN / RED",
+          "label": "advance lamp test 73",
+          "nonzero_pixels": 613,
+          "pixel_sha256": "eb166e90395d81d717fea90a114e5bdef65143b2ea2da180aa182001111973db"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / GSR / LAMP #74 / YEL-RED / RED",
+          "label": "advance lamp test 74",
+          "nonzero_pixels": 551,
+          "pixel_sha256": "91e37190cd1ea40be255de83f99f5a35a6486a44343f09e1bc6b574f781d841c"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / SKIN CELLS / LAMP #75 / YEL-ORG / RED",
+          "label": "advance lamp test 75",
+          "nonzero_pixels": 601,
+          "pixel_sha256": "2db9e819c7eeb1df70a8e98e8989f39a0f669c253a0154d3b736b5e21173088c"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / CARTRIDGE CASINGS / LAMP #76 / YEL-BLK / RED",
+          "label": "advance lamp test 76",
+          "nonzero_pixels": 666,
+          "pixel_sha256": "e5e4506b27d3160ed4ec5d27871908d935ce2a33043ff03e7971d6326dc904ed"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / BROKEN GLASS / LAMP #77 / YEL-GRN / RED",
+          "label": "advance lamp test 77",
+          "nonzero_pixels": 627,
+          "pixel_sha256": "e68b599d3274277d17a196c8df1b48c1f2965a1961b26b8ee07a773afbb9d94c"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / AUDIO / VIDEO / LAMP #78 / YEL-BLU / RED",
+          "label": "advance lamp test 78",
+          "nonzero_pixels": 631,
+          "pixel_sha256": "c71e738527137fd7d602057aac896527bab92b07fd40fcd825439a3c631f1dda"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / TOOL MARKS / LAMP #79 / YEL-VIO / RED",
+          "label": "advance lamp test 79",
+          "nonzero_pixels": 608,
+          "pixel_sha256": "d3a79e27208302e96eb7f6ef83f70cdaf4459b2112c72f422e1d6174db532544"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / PAPER TRAIL / LAMP #80 / YEL-GRY / RED",
+          "label": "advance lamp test 80",
+          "nonzero_pixels": 622,
+          "pixel_sha256": "7e543321ab1345e4acc1cd1173da9a05e7c716d22eeb26851f1997efb733c6a8"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED / LAMP #81 / NONE / NONE",
+          "label": "advance lamp test 81",
+          "nonzero_pixels": 589,
+          "pixel_sha256": "63c3b8417bcb8d91cadbc29c6bb8cd021444820ed6d3b3b8441d5f9266baff1e"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED / LAMP #82 / NONE / NONE",
+          "label": "advance lamp test 82",
+          "nonzero_pixels": 592,
+          "pixel_sha256": "e3622e3dad3d303b42fec959435e6aa78f901c6e5cdb6114051512384adf48b2"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED / LAMP #83 / NONE / NONE",
+          "label": "advance lamp test 83",
+          "nonzero_pixels": 591,
+          "pixel_sha256": "2b047c0ce1126282f1ee2c32f24b5bca19346d4d54f8a34291c361c32296b1c5"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED / LAMP #84 / NONE / NONE",
+          "label": "advance lamp test 84",
+          "nonzero_pixels": 589,
+          "pixel_sha256": "1d7ff1f3abcb168cd125ccf40a145219586cd38388a98f361e70026816d2fffb"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / NOT USED / LAMP #85 / NONE / NONE",
+          "label": "advance lamp test 85",
+          "nonzero_pixels": 592,
+          "pixel_sha256": "c1e6e3b146ba4f76f0c4e2082048f23166aca102088a2eb75f07d625ac8393b5"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE L.E.D. (BLUE) / LAMP #86 / AUX: C-STRB. / DATA #2",
+          "label": "advance lamp test 86",
+          "nonzero_pixels": 763,
+          "pixel_sha256": "00f750ee1c21d7ff72e1f7534580da8189d0204eb3911ae570a39aca9712b23c"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE L.E.D. (GREEN) / LAMP #87 / AUX: C-STRB. / DATA #1",
+          "label": "advance lamp test 87",
+          "nonzero_pixels": 768,
+          "pixel_sha256": "563b3584a87dcb24b5816695c5e85feb88722f8ce52f3e8bb69aeabed94e19c5"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SINGLE LAMP TEST / MICROSCOPE L.E.D. (RED) / LAMP #88 / AUX: C-STRB. / DATA #0",
+          "label": "advance lamp test 88",
+          "nonzero_pixels": 755,
+          "pixel_sha256": "ce533a65265ccf73ec60d4a825be0e5bfbd1486bb1812008cf9e4f2b5dea7de7"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 1: public 1 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 2: public 2 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 3: public 3 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 4: public 4 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 5: public 5 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 6: public 6 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 7: public 7 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 8: public 8 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 9: public 9 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 10: public 10 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 11: public 11 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 12: public 12 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 13: public 13 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 14: public 14 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 15: public 15 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 16: public 16 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 17: public 17 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 18: public 18 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 19: public 19 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 20: public 20 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 21: public 21 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 22: public 22 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 23: public 23 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 24: public 24 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 25: public 25 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 26: public 26 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 27: public 27 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 28: public 28 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 29: public 29 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 30: public 30 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 31: public 31 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 32: public 32 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 33: public 33 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 34: public 34 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 35: public 35 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 36: public 36 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 37: public 37 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 38: public 38 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 39: public 39 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 40: public 40 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 41: public 41 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 42: public 42 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 43: public 43 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 44: public 44 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 45: public 45 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 46: public 46 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 47: public 47 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 48: public 48 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 49: public 49 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 50: public 50 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 51: public 51 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 52: public 52 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 53: public 53 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 54: public 54 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 55: public 55 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 56: public 56 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 57: public 57 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 58: public 58 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 59: public 59 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 60: public 60 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 61: public 61 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 62: public 62 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 63: public 63 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 64: public 64 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 65: public 65 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 66: public 66 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 67: public 67 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 68: public 68 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 69: public 69 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 70: public 70 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 71: public 71 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 72: public 72 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 73: public 73 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 74: public 74 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 75: public 75 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 76: public 76 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 77: public 77 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 78: public 78 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 79: public 79 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 80: public 80 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 81: public  light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 82: public  light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 83: public  light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 84: public  light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 85: public  light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 86: public 86 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 87: public 87 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [],
+          "input_kind": "key",
+          "input_name": "service_plus",
+          "label": "selector position 88: public 88 light and nothing else turns on",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 98,
+        "initial_switches": [],
+        "name": "lamp-sweep-csi_240",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/csi-crime-scene-investigation-2008/harness-2027-01-01/lamp-sweep-csi_240/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/csi-2008-lamp-sweep.json",
+        "scenario_sha256": "ce1bc549654d656cf56332c9f99f4838acd48b3029815f397c9f7d0e2c0c8823",
+        "self_test_pulses": 0,
+        "sha256": "6ff920e58ac9081e2d6267ef076abca83986fd8b5b62b05f5bff7fa9b5cd41d0",
+        "snapshot_count": 99
+      }
+    ],
+    "rom_archive_sha256": "21b7b31e186f7569e0fa0680700334b7a7ac7b92e9f463ae1af8239cff3bc4a1"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest lamp-sweep-csi_240/manifest.json SHA-256 3d559bfadb881bffaf631757351b5649df5457dbea88f95d9e6f0bab477bdf21.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/csi-crime-scene-investigation-2008/harness-2027-01-01/lamp-sweep-csi_240",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "6ff920e58ac9081e2d6267ef076abca83986fd8b5b62b05f5bff7fa9b5cd41d0"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

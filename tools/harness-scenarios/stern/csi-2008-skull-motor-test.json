@@ -1,0 +1,180 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "Boot CSI with the three skull position switches 10 to 12 at 1 and work the ROM's Skull Motor Test with Plus and Minus; the switch of the destination goes to 0 while the motor runs. Shows which way coils 29 and 32 move the skull and which level of a switch stops it.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial 10 at 1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial 11 at 1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 12,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial 12 at 1"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_green",
+   "hold_ms": 400,
+   "settle_s": 3.0,
+   "label": "Back"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3.0,
+   "label": "Select 1: SERVICE MENU splash"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 3.0,
+   "label": "Select 2: icon menu, DIAG highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 5,
+   "label": "Select 3: diagnostics menu, SW highlighted"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 2"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 3"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 400,
+   "settle_s": 2,
+   "label": "Plus 4"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 4: CSI test menu"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_select",
+   "hold_ms": 700,
+   "settle_s": 4,
+   "label": "Select 5: skull motor test"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 0.6,
+   "label": "move 1, up to the middle: key"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 0,
+   "settle_s": 2,
+   "label": "move 1, up to the middle: switch 11 at 0"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 1,
+   "settle_s": 1,
+   "label": "move 1, up to the middle: switch 11 back at 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_plus",
+   "hold_ms": 200,
+   "settle_s": 0.6,
+   "label": "move 2, up to the top: key"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 0,
+   "settle_s": 2,
+   "label": "move 2, up to the top: switch 10 at 0"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 1,
+   "settle_s": 1,
+   "label": "move 2, up to the top: switch 10 back at 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_black",
+   "hold_ms": 200,
+   "settle_s": 0.6,
+   "label": "move 3, down to the middle: key"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 0,
+   "settle_s": 2,
+   "label": "move 3, down to the middle: switch 11 at 0"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 1,
+   "settle_s": 1,
+   "label": "move 3, down to the middle: switch 11 back at 1"
+  },
+  {
+   "type": "pulse_key",
+   "key": "service_black",
+   "hold_ms": 200,
+   "settle_s": 0.6,
+   "label": "move 4, down to the bottom: key"
+  },
+  {
+   "type": "set_switch",
+   "switch": 12,
+   "state": 0,
+   "settle_s": 2,
+   "label": "move 4, down to the bottom: switch 12 at 0"
+  }
+ ]
+}

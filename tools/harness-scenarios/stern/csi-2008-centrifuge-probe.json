@@ -1,0 +1,1266 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "CSI: a game with a served and plunged ball, then 130 turns of a ball in the centrifuge, which the rules ask for before the first Centrifuge Multiball, and a second ball in the centrifuge. Shows when the ROM runs the motor and raises the center post.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 18 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 19,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 19 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 20,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 20 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 21 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 10 at 1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 11 at 1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 12,
+   "state": 0,
+   "settle_s": 0.05,
+   "label": "initial switch 12 at 0: the skull is down"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 4"
+  },
+  {
+   "type": "pulse",
+   "switch": 16,
+   "hold_ms": 500,
+   "settle_s": 6,
+   "label": "Start button"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 0,
+   "settle_s": 0.05,
+   "label": "trough: the served ball leaves and switch 18 opens"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 1,
+   "settle_s": 3,
+   "label": "ball in the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 0,
+   "settle_s": 1.5,
+   "label": "ball plunged out of the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 36,
+   "state": 1,
+   "settle_s": 9,
+   "label": "skill shot: ball in the A/V hole 36"
+  },
+  {
+   "type": "set_switch",
+   "switch": 36,
+   "state": 0,
+   "settle_s": 2,
+   "label": "skill shot: the ball leaves 36"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 1,
+   "settle_s": 0.2,
+   "label": "spin: ball at the entrance 33"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 0,
+   "settle_s": 0.2,
+   "label": "spin: ball past the entrance"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 1 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 2 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 3 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 4 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 5 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 6 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 7 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 8 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 9 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 10 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 11 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 12 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 13 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 14 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 15 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 16 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 17 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 18 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 19 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 20 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 21 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 22 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 23 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 24 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 25 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 26 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 27 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 28 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 29 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 30 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 31 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 32 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 33 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 34 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 35 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 36 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 37 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 38 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 39 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 40 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 41 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 42 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 43 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 44 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 45 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 46 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 47 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 48 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 49 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 50 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 51 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 52 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 53 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 54 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 55 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 56 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 57 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 58 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 59 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 60 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 61 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 62 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 63 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 64 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 65 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 66 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 67 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 68 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 69 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 70 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 71 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 72 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 73 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 74 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 75 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 76 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 77 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 78 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 79 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 80 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 81 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 82 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 83 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 84 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 85 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 86 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 87 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 88 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 89 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 90 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 91 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 92 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 93 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 94 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 95 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 96 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 97 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 98 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 99 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 100 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 101 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 102 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 103 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 104 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 105 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 106 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 107 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 108 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 109 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 110 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 111 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 112 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 113 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 114 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 115 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 116 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 117 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 118 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 119 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 120 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 121 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 122 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 123 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 124 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 125 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 126 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 127 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 128 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 129 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "spin: turn 130 of the ball 34"
+  },
+  {
+   "type": "wait",
+   "seconds": 8,
+   "label": "spin: the ball has left"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 1,
+   "settle_s": 0.2,
+   "label": "lock: ball at the entrance 33"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 0,
+   "settle_s": 0.2,
+   "label": "lock: ball past the entrance"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 1 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 2 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 3 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 4 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 5 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 6 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 7 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 8 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 9 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 10 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 11 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 12 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 13 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 14 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 15 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 16 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 17 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 18 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 19 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 20 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 21 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 22 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 23 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 30,
+   "settle_s": 0.12,
+   "label": "lock: turn 24 of the ball 34"
+  },
+  {
+   "type": "wait",
+   "seconds": 6,
+   "label": "lock: the ball stays in the centrifuge"
+  },
+  {
+   "type": "pulse",
+   "switch": 49,
+   "hold_ms": 40,
+   "settle_s": 2,
+   "label": "lock: bullet target 2 beside the post 49"
+  },
+  {
+   "type": "pulse",
+   "switch": 7,
+   "hold_ms": 40,
+   "settle_s": 2,
+   "label": "lock: left spinner 7"
+  },
+  {
+   "type": "wait",
+   "seconds": 20,
+   "label": "lock: the locked ball is released"
+  }
+ ]
+}

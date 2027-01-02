@@ -1,0 +1,507 @@
+{
+ "format": "pinmame-harness-scenario",
+ "version": 1,
+ "notes": "CSI: four balls in the trough and the skull down, 30 s for the boot, four coins, Start, one plunged ball, then the playfield switches in turn. Shows which coils and flash lamps the rules answer each switch with.",
+ "actions": [
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 18 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 19,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 19 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 20,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 20 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 21,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 21 closed"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 10 at 1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 1,
+   "settle_s": 0.05,
+   "label": "initial switch 11 at 1"
+  },
+  {
+   "type": "set_switch",
+   "switch": 12,
+   "state": 0,
+   "settle_s": 0.05,
+   "label": "initial switch 12 at 0: the skull is down"
+  },
+  {
+   "type": "wait",
+   "seconds": 30,
+   "label": "boot stabilization"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 2"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 3"
+  },
+  {
+   "type": "pulse",
+   "switch": 65,
+   "hold_ms": 300,
+   "settle_s": 0.7,
+   "label": "coin 4"
+  },
+  {
+   "type": "pulse",
+   "switch": 16,
+   "hold_ms": 500,
+   "settle_s": 6,
+   "label": "Start button"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 0,
+   "settle_s": 0.05,
+   "label": "trough: the served ball leaves and switch 18 opens"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 1,
+   "settle_s": 3,
+   "label": "ball in the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 23,
+   "state": 0,
+   "settle_s": 1.5,
+   "label": "ball plunged out of the shooter lane"
+  },
+  {
+   "type": "set_switch",
+   "switch": 36,
+   "state": 1,
+   "settle_s": 9,
+   "label": "skill shot: ball in the A/V hole 36"
+  },
+  {
+   "type": "set_switch",
+   "switch": 36,
+   "state": 0,
+   "settle_s": 2,
+   "label": "skill shot: the ball leaves 36"
+  },
+  {
+   "type": "pulse",
+   "switch": 39,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: right orbit 39"
+  },
+  {
+   "type": "pulse",
+   "switch": 14,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: left orbit 14"
+  },
+  {
+   "type": "pulse",
+   "switch": 7,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: left spinner 7"
+  },
+  {
+   "type": "pulse",
+   "switch": 38,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: right spinner 38"
+  },
+  {
+   "type": "pulse",
+   "switch": 30,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: top bumper 30"
+  },
+  {
+   "type": "pulse",
+   "switch": 31,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: right bumper 31"
+  },
+  {
+   "type": "pulse",
+   "switch": 32,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: left bumper 32"
+  },
+  {
+   "type": "pulse",
+   "switch": 26,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: left slingshot 26"
+  },
+  {
+   "type": "pulse",
+   "switch": 27,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: right slingshot 27"
+  },
+  {
+   "type": "pulse",
+   "switch": 51,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: outer left return lane 51"
+  },
+  {
+   "type": "pulse",
+   "switch": 25,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: inner left return lane 25"
+  },
+  {
+   "type": "pulse",
+   "switch": 28,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "a: right return lane 28"
+  },
+  {
+   "type": "set_switch",
+   "switch": 2,
+   "state": 1,
+   "settle_s": 1,
+   "label": "drop target D 2 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 3,
+   "state": 1,
+   "settle_s": 1,
+   "label": "drop target N 3 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 4,
+   "state": 1,
+   "settle_s": 0.3,
+   "label": "drop target A 4 falls"
+  },
+  {
+   "type": "set_switch",
+   "switch": 2,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "drop target 2 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 3,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "drop target 3 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 4,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "drop target 4 stands again"
+  },
+  {
+   "type": "set_switch",
+   "switch": 35,
+   "state": 1,
+   "settle_s": 9,
+   "label": "saucer 1: ball in the bullet saucer 35"
+  },
+  {
+   "type": "set_switch",
+   "switch": 35,
+   "state": 0,
+   "settle_s": 2,
+   "label": "saucer 1: the ball leaves 35"
+  },
+  {
+   "type": "pulse",
+   "switch": 1,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "bullets: target 1 1"
+  },
+  {
+   "type": "pulse",
+   "switch": 49,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "bullets: target 2 49"
+  },
+  {
+   "type": "pulse",
+   "switch": 44,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "bullets: target 3 44"
+  },
+  {
+   "type": "pulse",
+   "switch": 45,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "bullets: target 4 45"
+  },
+  {
+   "type": "pulse",
+   "switch": 41,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "bullets: target 5 41"
+  },
+  {
+   "type": "set_switch",
+   "switch": 35,
+   "state": 1,
+   "settle_s": 12,
+   "label": "saucer 2: ball in the bullet saucer 35"
+  },
+  {
+   "type": "set_switch",
+   "switch": 35,
+   "state": 0,
+   "settle_s": 2,
+   "label": "saucer 2: the ball leaves 35"
+  },
+  {
+   "type": "pulse",
+   "switch": 37,
+   "hold_ms": 40,
+   "settle_s": 1.5,
+   "label": "skull 1: centre ramp made 37"
+  },
+  {
+   "type": "set_switch",
+   "switch": 12,
+   "state": 1,
+   "settle_s": 0.5,
+   "label": "skull 1: switch 12 at 1, the skull leaves the bottom"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 0,
+   "settle_s": 2,
+   "label": "skull 1: switch 11 at 0, the skull is in the middle"
+  },
+  {
+   "type": "pulse",
+   "switch": 37,
+   "hold_ms": 40,
+   "settle_s": 1.5,
+   "label": "skull 2: centre ramp made 37"
+  },
+  {
+   "type": "set_switch",
+   "switch": 8,
+   "state": 1,
+   "settle_s": 3,
+   "label": "skull 2: ball locked in the left eye 8"
+  },
+  {
+   "type": "set_switch",
+   "switch": 11,
+   "state": 1,
+   "settle_s": 0.5,
+   "label": "skull 2: switch 11 at 1, the skull leaves the middle"
+  },
+  {
+   "type": "set_switch",
+   "switch": 10,
+   "state": 0,
+   "settle_s": 3,
+   "label": "skull 2: switch 10 at 0, the skull is up"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 1,
+   "settle_s": 0.3,
+   "label": "centrifuge 1: ball at the entrance 33"
+  },
+  {
+   "type": "set_switch",
+   "switch": 33,
+   "state": 0,
+   "settle_s": 0.3,
+   "label": "centrifuge 1: ball past the entrance"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 40,
+   "settle_s": 0.25,
+   "label": "centrifuge 1: turn 1 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 40,
+   "settle_s": 0.25,
+   "label": "centrifuge 1: turn 2 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 40,
+   "settle_s": 0.25,
+   "label": "centrifuge 1: turn 3 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 40,
+   "settle_s": 0.25,
+   "label": "centrifuge 1: turn 4 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 40,
+   "settle_s": 0.25,
+   "label": "centrifuge 1: turn 5 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 40,
+   "settle_s": 0.25,
+   "label": "centrifuge 1: turn 6 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 40,
+   "settle_s": 0.25,
+   "label": "centrifuge 1: turn 7 of the ball 34"
+  },
+  {
+   "type": "pulse",
+   "switch": 34,
+   "hold_ms": 40,
+   "settle_s": 0.25,
+   "label": "centrifuge 1: turn 8 of the ball 34"
+  },
+  {
+   "type": "wait",
+   "seconds": 6,
+   "label": "centrifuge 1: the ball has left"
+  },
+  {
+   "type": "pulse",
+   "switch": 5,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "microscope 1: left entrance 5"
+  },
+  {
+   "type": "set_switch",
+   "switch": 40,
+   "state": 1,
+   "settle_s": 2,
+   "label": "microscope 1: ball at the magnet 40"
+  },
+  {
+   "type": "set_switch",
+   "switch": 40,
+   "state": 0,
+   "settle_s": 1,
+   "label": "microscope 1: the ball leaves 40"
+  },
+  {
+   "type": "pulse",
+   "switch": 6,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "microscope 1: right entrance 6"
+  },
+  {
+   "type": "pulse",
+   "switch": 84,
+   "hold_ms": 300,
+   "settle_s": 1,
+   "label": "flip: left flipper button 84"
+  },
+  {
+   "type": "pulse",
+   "switch": 82,
+   "hold_ms": 300,
+   "settle_s": 1,
+   "label": "flip: right flipper button 82"
+  },
+  {
+   "type": "pulse",
+   "switch": 88,
+   "hold_ms": 300,
+   "settle_s": 1,
+   "label": "flip: upper left flipper button 88"
+  },
+  {
+   "type": "pulse",
+   "switch": 24,
+   "hold_ms": 40,
+   "settle_s": 2.0,
+   "label": "end: left outlane 24"
+  },
+  {
+   "type": "set_switch",
+   "switch": 18,
+   "state": 1,
+   "settle_s": 8,
+   "label": "end: the ball is back in the trough"
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+  "driver_ids": [
+    "csi_240"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.csi-crime-scene-investigation.2008"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game csi_240 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/csi-2008-skull-motor-test.json --dmd-dir <external-dmd-dir> --output <external-run.json>. The scenario sets the switch of each position to 0 where the cam would",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "csi_240",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "GAME-SPECIFIC TESTS",
+          "label": "Plus 4",
+          "nonzero_pixels": 1998,
+          "pixel_sha256": "44473556828f4bc4fb48e9e3c090d6ad4bddc7f8cafefa422790673e41561215"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST",
+          "label": "Select 4: CSI test menu",
+          "nonzero_pixels": 1346,
+          "pixel_sha256": "cd37ab4a678a8eb3e5d468cfeb2fb9a3cdfc9385d08f1f328ac3c35b3ef4652e"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / USE -/+ OR 'SELECT' TO TEST",
+          "label": "Select 5: skull motor test",
+          "nonzero_pixels": 757,
+          "pixel_sha256": "efcc3c9013ce756d5d0aa301e5f2b6364616da2a88706dcaacc93b1236877e32"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / MOVING TO SWITCH #11",
+          "label": "move 1, up to the middle: key",
+          "nonzero_pixels": 745,
+          "pixel_sha256": "0561fd2fbed267153689f4d01759d9932ea4f33d0ec08752145962273ccfdc8e"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / USE -/+ OR 'SELECT' TO TEST; 11 dark",
+          "label": "move 1, up to the middle: switch 11 at 0",
+          "nonzero_pixels": 708,
+          "pixel_sha256": "b41b5f82a86a0a0ad27f1324b4d0fc052296685fb7bce6a3a708593b8ead55f2"
+        },
+        {
+          "active_solenoid_addresses": [
+            29
+          ],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / MOVING TO SWITCH #10",
+          "label": "move 2, up to the top: key",
+          "nonzero_pixels": 747,
+          "pixel_sha256": "a5a1d37d827eccb3528513d1d980efc9c13efee3b8084996600f7d95448c032b"
+        },
+        {
+          "active_solenoid_addresses": [
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / USE -/+ OR 'SELECT' TO TEST; 10 dark",
+          "label": "move 2, up to the top: switch 10 at 0",
+          "nonzero_pixels": 716,
+          "pixel_sha256": "eff37bafc7e82b3aaf52210011601c9d2b0d07f90b6dd3c77bc2648844c8ac2a"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / MOVING TO SWITCH #11",
+          "label": "move 3, down to the middle: key",
+          "nonzero_pixels": 745,
+          "pixel_sha256": "0561fd2fbed267153689f4d01759d9932ea4f33d0ec08752145962273ccfdc8e"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / USE -/+ OR 'SELECT' TO TEST; 11 dark",
+          "label": "move 3, down to the middle: switch 11 at 0",
+          "nonzero_pixels": 708,
+          "pixel_sha256": "b41b5f82a86a0a0ad27f1324b4d0fc052296685fb7bce6a3a708593b8ead55f2"
+        },
+        {
+          "active_solenoid_addresses": [
+            29,
+            32
+          ],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / MOVING TO SWITCH #12",
+          "label": "move 4, down to the bottom: key",
+          "nonzero_pixels": 748,
+          "pixel_sha256": "7499bdf668af4cdb33dda74013de8a29fd1120bcbe0bb5b0b3c6da4090c1422a"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "SKULL MOTOR TEST / 12 11 10 / USE -/+ OR 'SELECT' TO TEST; 12 dark",
+          "label": "move 4, down to the bottom: switch 12 at 0",
+          "nonzero_pixels": 714,
+          "pixel_sha256": "37bdfeb801b5a65091ab58e42b9bf0a39476f6c8cba757da81cdeb963497527c"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "initial 10 at 1: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "initial 11 at 1: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "initial 12 at 1: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "move 1, up to the middle: switch 11 at 0: public 29 changed 1 times, public 32 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "move 1, up to the middle: switch 11 back at 1: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "move 2, up to the top: switch 10 at 0: public 29 changed 1 times, public 32 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "move 2, up to the top: switch 10 back at 1: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "move 3, down to the middle: switch 11 at 0: public 29 changed 1 times, public 32 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29,
+            32
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "move 3, down to the middle: switch 11 back at 1: no public solenoid changed",
+          "observed_switch_addresses": [],
+          "result": "no_matching_transition",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            12
+          ],
+          "input_address": 12,
+          "input_kind": "switch",
+          "label": "move 4, down to the bottom: switch 12 at 0: public 29 changed 1 times, public 32 changed 1 times",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            29,
+            32
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 25,
+        "initial_switches": [],
+        "name": "skull-motor-test-csi_240",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/csi-crime-scene-investigation-2008/harness-2027-01-01/skull-motor-test-csi_240/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/csi-2008-skull-motor-test.json",
+        "scenario_sha256": "071a814b426c21ac9e565548df4ed2699f4d6e6648ff32137f9f01402b29a469",
+        "self_test_pulses": 0,
+        "sha256": "668736d1db18ca95eec220e60fac94b06a26502277de34e54ab95b4437ba19d0",
+        "snapshot_count": 26
+      }
+    ],
+    "rom_archive_sha256": "21b7b31e186f7569e0fa0680700334b7a7ac7b92e9f463ae1af8239cff3bc4a1"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. The interpreted texts are readings by eye of the frames whose pixel SHA-256 they stand beside. Directory manifest skull-motor-test-csi_240/manifest.json SHA-256 6bcf1cf6b75d6d91e74717658806f800f77994d0a4d2045a766cb30edd38c712.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/csi-crime-scene-investigation-2008/harness-2027-01-01/skull-motor-test-csi_240",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "668736d1db18ca95eec220e60fac94b06a26502277de34e54ab95b4437ba19d0"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

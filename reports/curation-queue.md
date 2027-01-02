@@ -54,7 +54,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 48 | 2009 | Lord of the Rings Limited Edition | Stern | partial | 94% |
 | 49 | 2009 | NBA | Stern | partial | 88% |
 | 50 | 2008 | Batman: The Dark Knight Pro | Stern | partial | 94% |
-| 51 | 2008 | CSI: Crime Scene Investigation | Stern | partial | 19% |
+| 51 | 2008 | CSI: Crime Scene Investigation | Stern | partial | 94% |
 | 52 | 2008 | Indiana Jones | Stern | partial | 94% |
 | 53 | 2008 | Shrek | Stern | author_ready | 100% |
 | 54 | 2008 | Simpsons Kooky Carnival, The (Redemption) (V2.0) | Stern | partial | 13% |
