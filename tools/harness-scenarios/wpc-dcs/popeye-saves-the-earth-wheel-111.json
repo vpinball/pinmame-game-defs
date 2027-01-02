@@ -1,0 +1,246 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 20.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "Escape out of the fresh-NVRAM loop",
+      "settle_s": 15.0,
+      "switch": 5,
+      "type": "pulse"
+    },
+    {
+      "label": "attract mode",
+      "seconds": 12.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 1",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 2",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 3",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "coin 4",
+      "settle_s": 1.0,
+      "switch": 1,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "start button 13",
+      "settle_s": 0.2,
+      "switch": 13,
+      "type": "pulse"
+    },
+    {
+      "active_only": true,
+      "addresses": [
+        5
+      ],
+      "channel": "solenoid",
+      "label": "trough coil 5 fires for the first ball",
+      "timeout_s": 60.0,
+      "type": "wait_until_output"
+    },
+    {
+      "label": "ball passes the trough jam opto 57",
+      "settle_s": 0.1,
+      "state": 1,
+      "switch": 57,
+      "type": "set_switch"
+    },
+    {
+      "label": "jam opto clear",
+      "settle_s": 0.05,
+      "state": 0,
+      "switch": 57,
+      "type": "set_switch"
+    },
+    {
+      "label": "the first ball leaves the trough, the balls roll down and 56 opens",
+      "settle_s": 0.3,
+      "state": 0,
+      "switch": 56,
+      "type": "set_switch"
+    },
+    {
+      "label": "the first ball in the shooter lane 86",
+      "settle_s": 2.0,
+      "state": 1,
+      "switch": 86,
+      "type": "set_switch"
+    },
+    {
+      "addresses": [
+        3
+      ],
+      "channel": "solenoid",
+      "hold_ms": 150,
+      "label": "ball launch button 23 pressed until the ball shooter coil 3 fires",
+      "max_pulses": 5,
+      "settle_s": 0.3,
+      "switch": 23,
+      "type": "pulse_until_output"
+    },
+    {
+      "label": "ball leaves the shooter lane",
+      "settle_s": 0.8,
+      "state": 0,
+      "switch": 86,
+      "type": "set_switch"
+    },
+    {
+      "label": "wheel opto 1 (46) to 1",
+      "settle_s": 0.05,
+      "state": 1,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "wheel opto 2 (47) to 1",
+      "settle_s": 0.05,
+      "state": 1,
+      "switch": 47,
+      "type": "set_switch"
+    },
+    {
+      "label": "wheel opto 3 (48) to 1",
+      "settle_s": 0.05,
+      "state": 1,
+      "switch": 48,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 120,
+      "label": "ball drops through the wheel exit opto 37, wheel code 111",
+      "settle_s": 0.4,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "label": "wheel opto 1 (46) back to 0",
+      "settle_s": 0.05,
+      "state": 0,
+      "switch": 46,
+      "type": "set_switch"
+    },
+    {
+      "label": "wheel opto 2 (47) back to 0",
+      "settle_s": 0.05,
+      "state": 0,
+      "switch": 47,
+      "type": "set_switch"
+    },
+    {
+      "label": "wheel opto 3 (48) back to 0",
+      "settle_s": 0.05,
+      "state": 0,
+      "switch": 48,
+      "type": "set_switch"
+    },
+    {
+      "label": "award frame 1",
+      "seconds": 0.5,
+      "type": "wait"
+    },
+    {
+      "label": "award frame 2",
+      "seconds": 0.5,
+      "type": "wait"
+    },
+    {
+      "label": "award frame 3",
+      "seconds": 0.5,
+      "type": "wait"
+    },
+    {
+      "label": "award frame 4",
+      "seconds": 0.5,
+      "type": "wait"
+    },
+    {
+      "label": "award frame 5",
+      "seconds": 0.5,
+      "type": "wait"
+    },
+    {
+      "label": "award frame 6",
+      "seconds": 0.5,
+      "type": "wait"
+    },
+    {
+      "label": "award frame 7",
+      "seconds": 0.5,
+      "type": "wait"
+    },
+    {
+      "label": "award frame 8",
+      "seconds": 0.5,
+      "type": "wait"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 51
+    },
+    {
+      "state": 1,
+      "switch": 52
+    },
+    {
+      "state": 1,
+      "switch": 53
+    },
+    {
+      "state": 1,
+      "switch": 54
+    },
+    {
+      "state": 1,
+      "switch": 55
+    },
+    {
+      "state": 1,
+      "switch": 56
+    },
+    {
+      "state": 1,
+      "switch": 22
+    },
+    {
+      "state": 1,
+      "switch": 24
+    }
+  ],
+  "notes": "Boot the Popeye Saves the Earth LX-5 ROM from an empty NVRAM with the coin door closed (22) and six balls in the trough (51 to 56), PinMAME's built-in mechanisms disabled, and launch the first ball through the wheel with the optos 46, 47 and 48 at 1, 1 and 1, to read the award the ROM gives for that code.",
+  "version": 1,
+  "watch_switches": [
+    37,
+    46,
+    47,
+    48,
+    86
+  ]
+}

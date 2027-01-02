@@ -153,7 +153,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 147 | 1995 | No Fear: Dangerous Sports | Williams | partial | 94% |
 | 148 | 1994 | U.S.A. Football (Redemption, P08) | Alvin G | partial | 6% |
 | 149 | 1994 | Corvette | Bally | partial | 88% |
-| 150 | 1994 | Popeye Saves the Earth | Bally | partial | 19% |
+| 150 | 1994 | Popeye Saves the Earth | Bally | partial | 94% |
 | 151 | 1994 | The Addams Family Gold | Bally | author_ready | 100% |
 | 152 | 1994 | The Shadow | Bally | partial | 94% |
 | 153 | 1994 | World Cup Soccer | Bally | author_ready | 100% |

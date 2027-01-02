@@ -31,7 +31,7 @@ EXPECTED_PLATFORM_COUNTS = {
 	# 2026-10-09) declare their platform from the curated definition.
 	"pinmame.wpc-95": 2,
 	# Demolition Man (curated 2026-10-09) now declares its platform from the curated definition.
-	"pinmame.wpc-dcs": 2,
+	"pinmame.wpc-dcs": 1,  # Popeye Saves the Earth now declares its platform through its curator.
 	"pinmame.wpc-fliptronic": 3,  # Gold, The Party Zone and Hurricane now cite their dedicated pinned core sources.
 	# The Shadow (curated 2026-09-26) and Corvette (curated 2026-10-16) now declare their platform from the curated definition.
 	# Dirty Harry now cites its dedicated curator's pinned core source, and The Flintstones now declares its platform from the
@@ -133,18 +133,20 @@ class PinmameIoAttachmentTests(unittest.TestCase):
 			self.assertFalse(module in UNMAPPED_MODULES, (definition["machine"]["id"], module))
 
 	def test_candidate_devices_carry_candidate_provenance(self) -> None:
-		definition = load_json(ROOT / "machines/partial/bally/popeye-saves-the-earth-1994.json")
-		self.assertEqual("pinmame.wpc-dcs", definition["controller"]["platform"])
+		definition = load_json(ROOT / "machines/partial/williams/millionaire-1987.json")
+		self.assertEqual("pinmame.system-11", definition["controller"]["platform"])
 		labels = {device["id"]: device for device in definition["inputs"]}
-		self.assertIn("switch.launch", labels)
-		self.assertEqual({"device": 23, "group": "pinmame.input.switch"}, labels["switch.launch"]["binding"])
-		self.assertEqual("candidate", labels["switch.launch"]["provenance"]["status"])
+		self.assertIn("switch.start", labels)
+		self.assertEqual({"device": 3, "group": "pinmame.input.switch"}, labels["switch.start"]["binding"])
+		self.assertEqual("candidate", labels["switch.start"]["provenance"]["status"])
 		self.assertTrue(any(source["id"].startswith("pinmame.driver.") for source in definition["sources"]))
 		# The attachment deliberately does not model WPC channel 32; it must not
 		# appear as a physical coil either.
+		wpc = [attached for attached in attached_definitions() if attached["controller"]["platform"].startswith("pinmame.wpc")]
+		self.assertTrue(wpc)
 		self.assertEqual(
 			[],
-			[output for output in definition["outputs"] if output["binding"] == {"device": 32, "group": "pinmame.output.solenoid"}],
+			[output for attached in wpc for output in attached["outputs"] if output["binding"] == {"device": 32, "group": "pinmame.output.solenoid"}],
 		)
 
 	def test_sam_partials_introduced_by_the_attachment_model_game_on(self) -> None:
